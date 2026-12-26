@@ -1,9 +1,13 @@
 # QISHの窝
 
 > QISH 的二次元小窝。  
-> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面与相册 · 看板娘梓
+> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面、相册与看板娘梓 · 漫画册 · 窝内收音机
 
 **在线访问：** <https://elibertoandres49-oss.github.io/yoru-observatory/>
+
+![QISHの窝 · v7 首页（梓已彩色，右下角收音机收起为胶囊）](screenshots/v7-hero-colored.jpg)
+
+![v7 · 05 漫画册全屏阅览](screenshots/v7-manga-reader.jpg)
 
 ![QISHの窝 · 黑白主题首页](screenshots/hero-dark.jpg)
 
@@ -22,7 +26,15 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 这次改了什么（v6 更新）
+## 这次改了什么（v7 更新）
+
+- **梓变彩色了**：`#live-canvas` 的灰度滤镜换成 `saturate(1.16) contrast(1.02)`，Live2D 立绘按模型原本的颜色显示（紫灰头发、红领结、肤色）；舞台外框、对白气泡、贴纸仍然是黑白印刷风。
+- **背景墙重拼**：素材仍是你给的 36 页 ZIP，但重新切了一版——按页面留白切出 **84 块分镜**（每页最多三块，含整页大格），挑出 **78 块**装进 **7 行（每行 10–12 块）× 2 份 = 156 个节点**，速度（86–137 秒）、方向、水平偏移和每行上下微移都重新排过，版本号 `qish-manga-wall-v3`；墙图总大小从 4.1 MB 降到 2.75 MB。
+- **新增 05 · 漫画册**：把同一本漫画的 36 页做成可翻阅的书架（`assets/manga/page-01…36.webp`，原 800px 宽、WebP q74，共 7.3 MB，懒加载）。点任意一页进全屏阅览：`←/→` 或点左右两侧翻页、`Home/End` 跳首尾、`Esc` 退出、手机上左右滑动，顶部有页码与「适应宽度 / 整页显示」切换，底部细进度条可点跳页，旁边预加载前后各页。
+- **新增窝内收音机**：右下角黑白墨块播放器，默认收成一颗小胶囊（唱片 + 曲名 + 播放 + 展开），展开后是完整控制台：播放 / 暂停、上一首 / 下一首、可拖动进度、音量、列表循环 / 单曲循环 / 随机、歌单面板。音量、模式、当前曲目、展开状态都记在 `localStorage["qish-music-v1…"]`；不自动播放，遵循浏览器策略；文件缺失会提示并跳下一首。移动端胶囊挪到左下角，不挡看板娘。
+- **导航与文案**：导航新增 `05 漫画`，页脚「去逛逛」同步；跑马灯改成「NEW: 漫画册开张 · 窝内收音机上线」；`site-version` 升到 `qish-nest-v7`。
+
+## 之前改了什么（v6 更新）
 
 - **番剧封面和相册恢复原色**：Bangumi 封面、缩略图与灯箱大图不再使用 `grayscale` 滤镜，直接按原图颜色显示。黑白的只是站点外框、漫画墙与梓的 Live2D 画布。
 - **Bangumi 式多条件搜索**：关键词可留空，按**类型**（TV / 剧场版 / OVA / OAD / WEB / 动态漫画）、**年份**（2010–今年，更早也有单独选项）、**最低评分**（6.0–9.0+）、**排序**（相关度 / 热度 / 排名 / 评分）和 **标签**（最多 8 个，逗号分隔）找番；不再只是按名字搜。
@@ -30,19 +42,19 @@
 
 以下是黑白版保留的设定：
 
-- **背景改用 ZIP 里的素材拼**：来源是 `A:\qq\5821948a5f6b9a4f93e6c575.zip` 的 36 张 800px 宽黑白漫画页。处理脚本按页面里的天然留白切出 **48 块分镜**，转为 WebP 存入 `assets/manga-wall/`，再以每行 8 块 × 2 份组成 6 行、**96 个 `<img>` 分镜节点**的流动墙。旧的 8 个原创矢量分镜彻底移除。
+- **背景改用 ZIP 里的素材拼**（v7 已重切，见下一节）：来源是 `A:\qq\5821948a5f6b9a4f93e6c575.zip` 的 36 张黑白漫画页，旧版切 48 块 × 6 行；现在是 84 块切出、78 块上墙 × 7 行 = 156 个节点的流动墙，旧的 8 个原创矢量分镜早已彻底移除。
 - **站点外壳变成黑白**：导航、标题高光、按钮、标签、资料卡边框、番剧卡片和相册控件的界面颜色只保留黑、白、灰阶——不再有粉、蓝、黄、薄荷绿或紫色；卡片与控件的圆角改成方角分镜 / 印刷墨块几何，并加入网点纸（screentone）底纹。
-- **媒体保留原色**：漫画墙是黑白原页拼贴；梓的 Live2D 画布由灰度滤镜显示；Bangumi 封面与相册缩略图 / 大图按原色显示。用户上传的照片仍按原样保存在 IndexedDB，未改色、未上传。
+- **媒体保留原色**：漫画墙是黑白原页拼贴；**v7 起梓的 Live2D 画布也按贴图原色显示**；Bangumi 封面与相册缩略图 / 大图按原色显示。用户上传的照片仍按原样保存在 IndexedDB，未改色、未上传。
 - **保留**：QISHの窝 名字与首屏、关于我、03 番剧架（Bangumi 搜索 / 本机收藏）、04 图片分区、纯黑 / 纯白主题切换、梓的 Live2D 看板娘、无日志的四段结构。
 
-## 漫画墙：从 ZIP 到 96 个流动分镜
+## 漫画墙：从 ZIP 到 156 个流动分镜
 
 1. **素材**：`A:\qq\5821948a5f6b9a4f93e6c575.zip` 内含 36 张 JPG（约 800 × 1160，`L` 灰度模式）。这些是用户提供的漫画页，原图不直接上传到站点。
-2. **切分**：`qa/build_manga_wall_assets.py` 读取 ZIP 中图片，逐行统计墨迹比例，把整行留白（墨迹 < 2.5% 的连续白带）视为分镜之间的横向间隙；保留高度 ≥ 50px 的内容带，取每页最大的一块作为第一批，再对多格页面取第二块，最终从全部 36 页得到 **48 个分镜块**（覆盖 36 / 36 页）。每块元数据（源文件、裁切坐标、输出尺寸）记录在 `qa/manga_wall_assets/manifest.json`，可在切分总览 `qa/manga_wall_assets/tiles_contact.jpg` 中查看。
-3. **输出**：裁剪结果统一转成宽 720px 的灰度 WebP（`wall-01.webp` … `wall-48.webp`，共约 4.1 MB），放入 `assets/manga-wall/`。同时生成 `wall-data.js`，包含 48 个图片相对路径与 6 行排布。
-4. **拼排**：`app.js` 的 `buildMangaWall()` 只读取 `window.QISH_MANGA_WALL`。每行取 8 个不同分镜，复制成两份等宽 `.wall-group` 放进 `.wall-track`；轨道从 `translate3d(0,0,0)` 到 `translate3d(-50%,0,0)` 无缝循环，6 行交替反向，周期分别为 102 / 82 / 116 / 90 / 124 / 96 秒；每行带少量水平偏移与整体 `-1.2°` 倾斜。
-5. **总数**：6 行 × 8 块 × 2 份 = **96 个图片面板**，仅请求 **48 个去重后的本站资源**；没有旧 SVG、没有外链图片、没有额外字体。图片在本站内，初次加载即可看到墙。
-6. **主题适配**：白色主题用漫画原作的白纸黑墨，`opacity: 0.22`；黑色主题用 `invert(1)` 变成黑底白墨，`opacity: 0.185`。墙层仍是 `z-index:1`：在每个区块的纯色底之上、正文内容 `z-index:2` 之下；卡片 / 面板有自己的纸色，会盖住墙。`prefers-reduced-motion` 下轨道停止移动，静止保留 96 个分镜。
+2. **切分（v7 重切）**：`tools/build_manga_assets.py` 读取 ZIP，逐行统计墨迹比例，把整行留白（墨迹 < 2.5% 的连续白带）视为分镜之间的横向间隙；每页最多取 3 块（含量高够大的整页大格），36 页共切出 **84 个分镜块**，挑出 **78 块**上墙。
+3. **输出**：裁剪结果统一转成宽 **560px** 的灰度 WebP（`wall-01.webp` … `wall-84.webp`，共约 2.75 MB），放入 `assets/manga-wall/`；同时生成 `wall-data.js`（`version = qish-manga-wall-v3`），含每行分块、方向、时长与水平 / 垂直偏移。
+4. **拼排**：`app.js` 的 `buildMangaWall()` 只读取 `window.QISH_MANGA_WALL`。按 `sizes = [12, 11, 11, 12, 10, 11, 11]` 取块，复制成两份等宽 `.wall-group` 放进 `.wall-track`；轨道从 `translate3d(0,0,0)` 到 `translate3d(-50%,0,0)` 无缝循环，7 行交替反向，周期 121 / 93 / 137 / 86 / 129 / 101 / 112 秒；每行带 `--wall-nudge` 上下微移和水平偏移，整体 `-1.2°` 倾斜。
+5. **总数**：**7 行 × 78 块 × 2 份 = 156 个图片面板**，仅请求 **78 个去重后的本站资源**；没有外链图片、没有额外字体，初次加载即可看到墙。
+6. **主题适配**：白色主题用漫画原作的白纸黑墨，`opacity: 0.22`；黑色主题用 `invert(1)` 变成黑底白墨，`opacity: 0.185`。墙层仍是 `z-index:1`：在每个区块的纯色底之上、正文内容 `z-index:2` 之下；卡片 / 面板有自己的纸色，会盖住墙。`prefers-reduced-motion` 下 7 条轨道全部停止移动。
 
 > 墙内漫画页的著作权属于原权利人；此次仅按照用户提供的素材用于该个人站点的背景拼贴，详见 [NOTICES.md](NOTICES.md)。站点代码不声称拥有这些漫画素材。
 
@@ -56,7 +68,7 @@
 - **对比度**：9 组关键正文在纯底上的最低对比度为 **12.29:1（黑）/ 9.74:1（白）**；把墙图的“最坏情况满墨”按各自 opacity 叠到底色上，最低仍为 **7.82:1（黑）/ 5.76:1（白）**。辅助文字带有主题底色光晕。
 - **自动化核查**：本地 QA 遍历全部样式表 `cssText`，没有任何非中性 RGB / hex；检查梓画布仍为灰度，而 Bangumi 封面、相册缩略图 / 大图的计算 `filter` 为 `none`（已恢复原色）。
 
-## 页面结构（保留 v4 的信息架构）
+## 页面结构（v4 信息架构 + v7 漫画册）
 
 | 区块 | 内容 | 预览 |
 | --- | --- | --- |
@@ -64,6 +76,7 @@
 | **02 关于我 · ABOUT ME** | QISH 作者档案卡（Q 标志、`ovo`、资料行、GitHub / bilibili / QISH 小站）与三章：动画与漫画、游戏与音乐、代码与折腾。档案卡现在是灰白网点纸卡。 | [黑](screenshots/about-dark.jpg) · [白](screenshots/about-light.jpg) |
 | **03 番剧架 · BANGUMI SHELF** | 本机收藏架（`00` 起；空状态是写着「空」的黑白漫画电视）+ Bangumi 多条件搜索台：关键词可留空，类型 / 年份 / 最低评分 / 排序 / 标签筛选；每页 12 部，显示「第 x / 共 y 页」，有页码、首页 / 末页与跳页。**番剧封面已恢复原色**。 | [空状态](screenshots/bangumi-empty-light.jpg) · [搜索](screenshots/bangumi-search-light.jpg) · [收藏 · 白](screenshots/bangumi-shelf-light.jpg) · [收藏 · 黑](screenshots/bangumi-shelf-dark.jpg) |
 | **04 图片分区 · SNAPSHOTS** | 本地相册功能完整保留：多选 / 拖拽导入、缩略图、大图灯箱、方向键循环、删除、清空、IndexedDB 持久化；**照片按原色显示**（v6 已去掉相册的灰度滤镜）。 | [空状态](screenshots/gallery-empty-light.jpg) · [白](screenshots/gallery-light.jpg) · [黑](screenshots/gallery-dark.jpg) · [大图](screenshots/photo-lightbox.jpg) |
+| **05 漫画册 · MANGA READER** | 36 页书架（懒加载缩略图）+ 全屏阅览器：方向键 / 点击 / 滑动翻页、`Home` / `End`、`Esc` 退出、适应宽度切换、进度条跳页、前后页预加载。页面就是背景墙的素材来源。 | v7 新增，见 `screenshots/` 与本地运行 |
 | **本回完 · 页尾** | 「窝里见。」结束卡；四项导航、社交链接、关于本站、web badges；页脚与结束卡同样已灰阶化。 | [页尾](screenshots/endcard-light.jpg) |
 
 ## Bangumi 番剧架：多条件搜索 + 真实分页（v6）
@@ -82,16 +95,17 @@
 
 ## 梓、主题与相册（保留）
 
-- **梓**：`model/SingleEye.moc3` 928 × 2804、13 个画元；只写右眼 `ParamEyeROpen` / `ParamEyeBallX/Y` / `ParamEyeBallRX/RY`，无任何左眼写入；眨眼只在 `[0,1]` 两帧之间，待机由 `beforeModelUpdate` 驱动身体重心 Z 约 ±1.55°、呼吸 0.46–0.75。看板娘仍在首页轻量出现，没有额外角色档案。Live2D 画布由 CSS 灰度显示，原始模型与贴图未改。
+- **梓**：`model/SingleEye.moc3` 928 × 2804、13 个画元；只写右眼 `ParamEyeROpen` / `ParamEyeBallX/Y` / `ParamEyeBallRX/RY`，无任何左眼写入；眨眼只在 `[0,1]` 两帧之间，待机由 `beforeModelUpdate` 驱动身体重心 Z 约 ±1.55°、呼吸 0.46–0.75。看板娘仍在首页轻量出现，没有额外角色档案。**v7 起画布按模型原色显示**（`filter: saturate(1.16) contrast(1.02)`），模型与贴图文件未改。
 - **主题**：`localStorage["qish-blog-theme"]`（键名沿用），`<head>` 内联脚本首屏前恢复；白色主题 / 黑色主题分别切换 `data-theme`、`theme-color`、按钮 `aria-pressed`，墙图同步在正相（黑墨白纸）与反相（白墨黑纸）之间切换。
 - **相册**：IndexedDB `qish-after-school-gallery` / `photos`（库名沿用，上一版照片可继续显示）；Blob 原图本地保存、不上传；原图彩色数据不被改写，**v6 起缩略图与灯箱大图恢复原色显示**（移除了相册的 grayscale 滤镜）。支持 JPG / PNG / WebP / GIF / AVIF / BMP，单张 ≤ 20 MB、最多 60 张；空状态、拖拽、删除、清空、单图模式、焦点归还与移动端两列布局均保留。
-- **减弱动效**：6 条墙轨 `animation:none`、跑马灯 / 梓待机 / 光标跟随停用，内容全部直接显示；手动主题 / 搜索 / 收藏 / 相册按钮仍可用。
+- **减弱动效**：7 条墙轨 `animation:none`、跑马灯 / 梓待机 / 光标跟随 / 唱片旋转停用，内容全部直接显示；手动主题 / 搜索 / 收藏 / 相册 / 翻页 / 播放按钮仍可用。
 
 ## 内容来源与可编辑位置
 
 - QISH 资料来自用户提供的 `QISH.github.io-main` 旧站与公开 GitHub 资料：网名 **QISH**、口头禅 **ovo**、喜欢动画 / 漫画 / 游戏 / 音乐，以及旧站已有的追番表、Rhythm 4K、聊天室、合成大千世与 QISH 小站项目页链接。没有编造真实姓名、生日、学校、职业、住址、私人邮箱或具体最爱番名；未使用旧站示例邮箱 `qish@example.com` 或蓝发旧头像。
 - 链接：GitHub <https://github.com/elibertoandres49-oss/QISH.github.io>、bilibili <https://space.bilibili.com/594604605>、QISH 小站项目页 <https://elibertoandres49-oss.github.io/QISH.github.io/projects.html>。站内无日志板块。
-- **换漫画墙素材**：替换 `A:\qq\5821948a5f6b9a4f93e6c575.zip` 后重新运行 `python qa\build_manga_wall_assets.py`；脚本会重写 `assets/manga-wall/wall-*.webp`、`wall-data.js` 与 QA manifest / contact sheet。当前实现读取脚本顶部的 `ZIP_PATH` 常量。
+- **换漫画墙 / 换漫画册素材**：替换 `A:\qq\5821948a5f6b9a4f93e6c575.zip` 后运行 `python tools\build_manga_assets.py`。脚本读 `ZIP_PATH` 常量，一次性重写 `assets/manga-wall/wall-*.webp` + `wall-data.js`（墙）与 `assets/manga/page-*.webp` + `manga-data.js`（漫画册）。翻阅顺序由脚本里的 `ORDER` 数组决定（1 起、对应按文件名排序后的第几页），页数变了只要改 `ORDER` 即可；`PRINTED` 只是记录扫描件上印的页码。
+- **换歌 / 加歌**：音频丢进 `assets/music/`（`.m4a / .mp3 / .ogg / .wav / .aac`），在 `assets/music/playlist.js` 的 `tracks` 里加一行 `{ title, artist, src }`。路径必须写成 `./assets/music/文件名`，`app.js` 的 `MUSIC_SRC_RE` 只接受本站路径。当前三首是 AI 生成的示例纯器乐，随时可换。
 - **改配色 / 圆角 / 网点**：`styles.css` 末段的 `v5` 区块集中管理单色 token、灰度滤镜、方角几何和网点纸；更末尾的 `v6` 区块是 Bangumi 多条件搜索 / 分页 UI 与「媒体恢复原色」的覆盖规则（`.anime-poster img`、`.photo-open img`、`#photo-dialog-img` 均为 `filter:none`）。`index.html` 无彩色内联样式（favicon 也已灰阶化）。若以后想改回灰度媒体，只需把 v6 那三条 `filter: none` 改回 `grayscale(1)`，不涉及 IndexedDB 原图。
 - **改文案 / 名称**：`index.html` 的 `.brand-copy`、`#hero-title`、`.hero-lead`、`.hero-desc`、`#bangumi-title`、`.about-body`、页脚；Bangumi 行为常量在 `app.js`：`BGM_SEARCH_LIMIT`、`BGM_MAX_SHELF`、`BGM_SHELF_KEY`。
 
@@ -99,24 +113,39 @@
 
 ```text
 qish-nest/
-├─ index.html                 单页结构与内联 SVG（均已灰阶化）
-├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 灰度滤镜、响应式
-├─ app.js                     从 wall-data.js 拼漫画墙、Bangumi 番剧架、Live2D、相册
+├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 新增漫画册与收音机）
+├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 区块在文件末尾
+├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 新增漫画阅览与收音机
+├─ tools/
+│  └─ build_manga_assets.py   ZIP → 墙分镜 + 漫画册页面 + 两份 data.js
 ├─ serve_site.py · start_site.bat · .nojekyll
 ├─ README.md · QA_REPORT.md · NOTICES.md · qa-report.json
 ├─ assets/
-│  ├─ og-cover.jpg            1200 × 750 黑白 OG 封面（新版首页生成）
-│  └─ manga-wall/
-│     ├─ wall-01.webp … wall-48.webp   从用户 ZIP 漫画页切出的 48 个黑白分镜（720px 宽）
-│     └─ wall-data.js         48 张图的排布：6 行 × 8 块 × 2 份
-├─ screenshots/               19 张新版 JPG 预览（黑白外壳 / 墙 / 梓，番剧封面与相册原色）
+│  ├─ og-cover.jpg            1200 × 750 黑白 OG 封面
+│  ├─ manga-wall/
+│  │  ├─ wall-01.webp … wall-84.webp   84 个黑白分镜（560px 宽，v3 重切）
+│  │  └─ wall-data.js         78 块排进 7 行 × 2 份 = 156 个节点
+│  ├─ manga/
+│  │  ├─ page-01.webp … page-36.webp   漫画册 36 页（原 800px 宽，Q74）
+│  │  └─ manga-data.js        window.QISH_MANGA（标题 / 话数 / 页序）
+│  └─ music/
+│     ├─ track-01.m4a … track-03.m4a   示例纯器乐（可替换）
+│     └─ playlist.js          window.QISH_MUSIC（歌单）
+├─ screenshots/               预览 JPG（黑白外壳 / 墙 / 梓 / 番剧 / 相册）
 ├─ model/                     SingleEye 模型、纹理与动作（沿用，未改）
 └─ vendor/                    Cubism Core / PixiJS / pixi-live2d-display（沿用，未改）
 ```
 
+## 漫画册与收音机（v7）
+
+- **漫画册**：`window.QISH_MANGA.pages` 是按阅读顺序排好的 36 条 `{src, printed}`；`app.js` 只接受 `./assets/manga/page-NN.webp` 这一种路径，渲染成 `.manga-card`，点击后用原生 `<dialog>` 打开 `#manga-dialog`。阅读器一次只加载当前页，并在后台预取前后各两页；`←/→`、`PageUp/PageDown`、`Home/End`、`Esc`、点击左右 32% 区域、手机左右滑动都能翻页；顶部「适应宽度 / 整页显示」在有跨页大图和细小对白时切换；底部进度条可点任意位置跳页。打开阅读器时 `body.modal-open` 会顺手把收音机淡出，避免叠在画面上。
+- **收音机**：`window.QISH_MUSIC.tracks` 提供歌单，`app.js` 只接受 `./assets/music/*.m4a|mp3|ogg|wav|aac`。默认收成胶囊（唱片 + 曲名 + 播放 + 展开），点曲名或展开键变成完整控制台；歌单面板里可切歌、调音量、切循环 / 单曲 / 随机。音量、模式、当前曲目存在 `localStorage["qish-music-v1"]`，展开状态存在 `qish-music-v1-view`；`preload="none"`，不点播放不下载音频，也不会自动播放。文件缺失时提示一次并跳到下一首，连续失败到曲目数就停下。支持 `navigator.mediaSession`（锁屏 / 系统媒体键显示曲名）。
+
 ## 验证摘要
 
-2026-12-26 在真实 Microsoft Edge（Headless、Chromium、WebGL 2 via SwiftShader）上：本地 **110 / 110** 项自动检查通过，线上 HTTPS 冒烟 **43 / 43** 项通过，合并 **153 / 153 项通过**，`failed = []`。原始数据见 [qa-report.json](qa-report.json)，逐项摘要见 [QA_REPORT.md](QA_REPORT.md)。
+**v7（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：控制台 0 error / 0 warning，页面 0 异常，0 失败请求。实测：`site-version=qish-nest-v7`；墙 **156 个 `#manga-wall img` 全部加载成功、7 行、`qish-manga-wall-v3`**；`#live-canvas` 计算 `filter = saturate(1.16) contrast(1.02)`（彩色）；漫画架 36 张缩略图全部加载、桌面 9 列；阅读器打开后页码 `01`、按 `→` 变 `02`、`Esc` 正常关闭；收音机默认 `data-mode=collapsed`（235 × 48 胶囊），收起状态下点播放能播（`currentTime` 前进）、曲长 150 s、展开后 336 × 72 且在视口内、歌单 3 首；移动端收起胶囊 235 × 48 位于左下、展开 374 px 不溢出，横向溢出 0。
+
+v6（保留）：本地 **110 / 110** 项自动检查通过，线上 HTTPS 冒烟 **43 / 43** 项通过，合并 **153 / 153 项通过**，`failed = []`。原始数据见 [qa-report.json](qa-report.json)，逐项摘要见 [QA_REPORT.md](QA_REPORT.md)。
 
 关键实测：
 
@@ -125,17 +154,19 @@ qish-nest/
 - **对比度**：9 组关键正文纯底最低 12.29:1（黑）/ 9.74:1（白）；按墙 opacity 叠上最坏满墨后最低 **7.82:1（黑）/ 5.76:1（白）**。同时墙图仍保持 0.185（黑）/ 0.22（白）的透明度，漫画分镜依然可见。
 - **主题与背景**：七表面在暗色全为 `rgb(0,0,0)` / `background-image:none`，亮色全为 `rgb(255,255,255)` / none；白色墙面正相、黑墙面反相；reload 持久；深滚切换即时。
 - **功能回归**：Bangumi 真实公共 API 搜「孤独摇滚」12 条（首条「孤独摇滚！」）→ 找到 19 部、共 2 页；「命运石之门」找到 52 部、共 5 页，点下一页请求 `offset=12` 且内容换页，跳页到第 3 页、末页显示余量、首页回到第 1 页；只选筛选（关键词留空）也搜出结果并带总页数；添加一条 → `01` / localStorage 1 条、刷新仍保留、清空后为空；相册导入 3 张 / 灯箱 / 删除 / 清空 / 持久化；梓模型 928 × 2804、视线与头部跟随、眨眼 `[0,1]`、无左眼写入、待机摆动与呼吸正常；所有断点无横向溢出。
-- **线上**：<https://elibertoandres49-oss.github.io/yoru-observatory/> 标题 `QISHの窝 · 个人博客`、`site-version=qish-nest-v4`；线上加载 96 个墙图（48 去重）并实际流动；线上翻页、仅筛选搜索、彩色封面 / 相册与 390 × 844 移动端通过；无失败请求 / 页面错误，外部请求仅 Bangumi API / 封面域。
+- **线上**：<https://elibertoandres49-oss.github.io/yoru-observatory/> 标题 `QISHの窝 · 个人博客`；v6 线上为 `site-version=qish-nest-v4`，v7 需重新上传后才会变成 `v7`；线上加载 96 个墙图（48 去重）并实际流动；线上翻页、仅筛选搜索、彩色封面 / 相册与 390 × 844 移动端通过；无失败请求 / 页面错误，外部请求仅 Bangumi API / 封面域。
 
 ### 复现 / 重新生成
 
 ```powershell
-python qa\build_manga_wall_assets.py     # ZIP → assets/manga-wall + QA manifest & contact sheet
-python qa\qish_nest_qa.py                # 本地 110 项 → qa/qish_nest_qa/report.json
-python qa\qish_nest_live.py              # 公开 HTTPS 43 项 → qa/qish_nest_qa/live_report.json
+python tools\build_manga_assets.py       # ZIP → assets/manga-wall + assets/manga + 两份 data.js
+python qa\qish_nest_qa.py                # v6 本地 110 项
+python qa\qish_nest_live.py              # v6 公开 HTTPS 43 项
 python qa\merge_qish_nest_report.py      # → qa-report.json
 python qa\capture_qish_nest_previews.py  # 重拍 screenshots/ 与 assets/og-cover.jpg
 ```
+
+v7 的浏览器验收脚本不随站点发布（在临时目录跑），只依赖 `python -m http.server` 与 Playwright；站点本身不需要任何构建步骤。
 
 ## 部署
 

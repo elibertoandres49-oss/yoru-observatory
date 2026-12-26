@@ -31,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "bangumi", "gallery"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "gallery", "manga"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -146,8 +146,9 @@
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
 
   function syncModalLock() {
-    var openDialog = $("#photo-dialog");
-    document.body.classList.toggle("modal-open", !!(openDialog && openDialog.open));
+    var photoOpen = !!($("#photo-dialog") && $("#photo-dialog").open);
+    var mangaOpen = !!($("#manga-dialog") && $("#manga-dialog").open);
+    document.body.classList.toggle("modal-open", photoOpen || mangaOpen);
   }
 
   /* ======================================================================
@@ -670,7 +671,8 @@
       var duration = Math.max(30, Number(row.dur) || 100);
       var direction = row.direction === "reverse" ? "reverse" : "normal";
       var offset = Number(row.offset) || 0;
-      markup += '<div class="wall-row" data-wall-row="' + (rowIndex + 1) + '"><div class="wall-track" style="--wall-dur:' + duration + 's;--wall-direction:' + direction + ';--wall-offset:' + offset + 'px">';
+      var nudge = Number(row.nudge) || 0;
+      markup += '<div class="wall-row" data-wall-row="' + (rowIndex + 1) + '" style="--wall-nudge:' + nudge + 'px"><div class="wall-track" style="--wall-dur:' + duration + 's;--wall-direction:' + direction + ';--wall-offset:' + offset + 'px">';
       for (var repeat = 0; repeat < 2; repeat += 1) {
         markup += '<div class="wall-group">';
         row.images.forEach(function (imageIndex) {
@@ -1524,6 +1526,550 @@
     });
   }
 
+  /* ======================================================================
+     05 · MANGA READER
+     - Reads window.QISH_MANGA (assets/manga/manga-data.js), renders the page
+       shelf and opens a full-screen reader with keyboard, click and swipe.
+     - Pages are plain static WebP files shipped with the site; nothing is
+       uploaded and nothing is fetched from a third party.
+     ====================================================================== */
+
+  var MANGA_SRC_RE = /^\.\/assets\/manga\/page-\d{2}\.webp$/;
+
+  function initMangaReader() {
+    var grid = $("#manga-grid");
+    var dialog = $("#manga-dialog");
+    if (!grid || !dialog) return;
+
+    var config = window.QISH_MANGA || {};
+    var pages = (Array.isArray(config.pages) ? config.pages : []).filter(function (page) {
+      return page && typeof page.src === "string" && MANGA_SRC_RE.test(page.src);
+    });
+    var startButton = $("#manga-start");
+    if (!pages.length) {
+      if (startButton) startButton.hidden = true;
+      return;
+    }
+
+    var countEl = $("#manga-count");
+    var chapterEl = $("#manga-chapter");
+    var img = $("#manga-page-img");
+    var stage = $("#manga-dialog-stage");
+    var countLabel = $("#manga-dialog-count");
+    var totalLabel = $("#manga-dialog-total");
+    var titleEl = $("#manga-dialog-title");
+    var progress = $("#manga-progress");
+    var progressFill = $("#manga-progress-fill");
+    var loading = $("#manga-loading");
+    var fitButton = $("#manga-fit");
+    var prevButton = $("#manga-prev");
+    var nextButton = $("#manga-next");
+    var closeButton = $("#manga-dialog-close");
+
+    if (countEl) countEl.textContent = pad2(pages.length);
+    if (chapterEl && config.chapter) chapterEl.textContent = config.chapter;
+    if (titleEl) titleEl.textContent = [config.title, config.chapter].filter(Boolean).join(" · ") || "漫画册";
+    if (totalLabel) totalLabel.textContent = String(pages.length);
+    if (progress) progress.setAttribute("aria-valuemax", String(pages.length));
+
+    var shelf = "";
+    pages.forEach(function (page, index) {
+      shelf += '<div class="manga-cell" role="listitem">' +
+        '<button class="manga-card" type="button" data-manga-page="' + index + '" aria-label="打开第 ' + (index + 1) + ' 页">' +
+        '<span class="manga-card-frame"><img src="' + page.src + '" alt="" loading="lazy" decoding="async" draggable="false"></span>' +
+        '<span class="manga-card-num">' + pad2(index + 1) + '</span>' +
+        '</button></div>';
+    });
+    grid.innerHTML = shelf;
+
+    var reader = { index: 0, trigger: null, loaded: {}, wide: false };
+
+    function preload(index) {
+      if (index < 0 || index >= pages.length || reader.loaded[index]) return;
+      reader.loaded[index] = true;
+      var image = new Image();
+      image.decoding = "async";
+      image.src = pages[index].src;
+    }
+
+    function paint(index) {
+      var target = clamp(index, 0, pages.length - 1);
+      reader.index = target;
+      loading.hidden = false;
+      img.classList.remove("is-ready");
+      img.src = pages[target].src;
+      img.alt = "漫画第 " + (target + 1) + " 页";
+      countLabel.textContent = pad2(target + 1);
+      progress.setAttribute("aria-valuenow", String(target + 1));
+      progressFill.style.width = ((target + 1) / pages.length * 100).toFixed(2) + "%";
+      prevButton.disabled = target === 0;
+      nextButton.disabled = target === pages.length - 1;
+      stage.scrollTop = 0;
+      preload(target + 1);
+      preload(target - 1);
+      preload(target + 2);
+    }
+
+    function open(index, trigger) {
+      reader.trigger = trigger || null;
+      if (!dialog.open) {
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      }
+      document.body.classList.add("modal-open");
+      paint(index);
+      window.requestAnimationFrame(function () {
+        if (closeButton) closeButton.focus({ preventScroll: true });
+      });
+    }
+
+    function close() {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+
+    function step(delta) {
+      paint(reader.index + delta);
+    }
+
+    img.addEventListener("load", function () {
+      loading.hidden = true;
+      img.classList.add("is-ready");
+    });
+    img.addEventListener("error", function () {
+      loading.hidden = true;
+      showToast("这一页没加载出来，检查一下 assets/manga/ 里的文件。", true);
+    });
+
+    grid.addEventListener("click", function (event) {
+      var card = event.target.closest("[data-manga-page]");
+      if (!card) return;
+      open(Number(card.getAttribute("data-manga-page")), card);
+    });
+    if (startButton) {
+      startButton.addEventListener("click", function () { open(0, startButton); });
+    }
+
+    prevButton.addEventListener("click", function () { step(-1); });
+    nextButton.addEventListener("click", function () { step(1); });
+    if (closeButton) closeButton.addEventListener("click", close);
+
+    dialog.addEventListener("close", function () {
+      syncModalLock();
+      var trigger = reader.trigger;
+      reader.trigger = null;
+      if (trigger && typeof trigger.focus === "function") trigger.focus({ preventScroll: true });
+    });
+    dialog.addEventListener("cancel", function () { syncModalLock(); });
+
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        step(1);
+      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        paint(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        paint(pages.length - 1);
+      }
+    });
+
+    stage.addEventListener("click", function (event) {
+      if (event.target.closest("button")) return;
+      var rect = stage.getBoundingClientRect();
+      var x = event.clientX - rect.left;
+      if (x < rect.width * 0.32) step(-1);
+      else if (x > rect.width * 0.68) step(1);
+    });
+
+    var touchStart = null;
+    stage.addEventListener("touchstart", function (event) {
+      var touch = event.changedTouches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+    stage.addEventListener("touchend", function (event) {
+      if (!touchStart) return;
+      var touch = event.changedTouches[0];
+      var dx = touch.clientX - touchStart.x;
+      var dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function seek(clientX) {
+      var rect = progress.getBoundingClientRect();
+      var ratio = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 0.9999);
+      paint(Math.floor(ratio * pages.length));
+    }
+    progress.addEventListener("click", function (event) { seek(event.clientX); });
+    progress.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+    });
+
+    if (fitButton) {
+      fitButton.addEventListener("click", function () {
+        reader.wide = !reader.wide;
+        dialog.classList.toggle("is-wide", reader.wide);
+        fitButton.setAttribute("aria-pressed", String(reader.wide));
+        fitButton.textContent = reader.wide ? "整页显示" : "适应宽度";
+        stage.scrollTop = 0;
+      });
+    }
+
+    window.__QISH_MANGA_READER__ = {
+      get count() { return pages.length; },
+      get index() { return reader.index; },
+      get isOpen() { return !!dialog.open; },
+      open: open,
+      close: close,
+      goTo: paint
+    };
+  }
+
+  /* ======================================================================
+     NEST RADIO · monochrome music player
+     - Playlist comes from assets/music/playlist.js (window.QISH_MUSIC).
+     - Audio files are local; nothing streams from a third party.
+     - Volume, mode and last track stay in localStorage.
+     ====================================================================== */
+
+  var MUSIC_KEY = "qish-music-v1";
+  var MUSIC_SRC_RE = /^\.\/assets\/music\/[\w.-]+\.(m4a|mp3|ogg|wav|aac)$/i;
+  var MUSIC_MODES = ["loop-all", "loop-one", "shuffle"];
+  var MUSIC_MODE_LABELS = { "loop-all": "列表循环", "loop-one": "单曲循环", "shuffle": "随机播放" };
+
+  function initMusicPlayer() {
+    var dock = $("#music-dock");
+    var audio = $("#music-audio");
+    if (!dock || !audio) return;
+
+    var config = window.QISH_MUSIC || {};
+    var tracks = (Array.isArray(config.tracks) ? config.tracks : []).filter(function (track) {
+      return track && typeof track.src === "string" && MUSIC_SRC_RE.test(track.src) &&
+        typeof track.title === "string" && track.title.trim();
+    });
+    if (!tracks.length) {
+      dock.hidden = true;
+      return;
+    }
+
+    var titleEl = $("#music-title");
+    var playButton = $("#music-play");
+    var prevButton = $("#music-prev");
+    var nextButton = $("#music-next");
+    var listToggle = $("#music-list-toggle");
+    var panel = $("#music-panel");
+    var panelClose = $("#music-panel-close");
+    var listEl = $("#music-list");
+    var seek = $("#music-seek");
+    var seekFill = $("#music-seek-fill");
+    var timeEl = $("#music-time");
+    var volumeInput = $("#music-volume");
+    var modeButton = $("#music-mode");
+    var collapseButton = $("#music-collapse");
+
+    var player = { index: 0, mode: "loop-all", volume: 0.8, loaded: false, failures: 0, warned: false, view: "collapsed" };
+
+    try {
+      var savedView = localStorage.getItem(MUSIC_KEY + "-view");
+      if (savedView === "expanded" || savedView === "collapsed") player.view = savedView;
+    } catch (error) { /* private mode */ }
+
+    try {
+      var saved = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        if (Number.isInteger(saved.index) && saved.index >= 0 && saved.index < tracks.length) player.index = saved.index;
+        if (MUSIC_MODES.indexOf(saved.mode) >= 0) player.mode = saved.mode;
+        if (typeof saved.volume === "number") player.volume = clamp(saved.volume, 0, 1);
+      }
+    } catch (error) { /* private mode */ }
+
+    function persist() {
+      try {
+        localStorage.setItem(MUSIC_KEY, JSON.stringify({ index: player.index, mode: player.mode, volume: player.volume }));
+      } catch (error) { /* private mode */ }
+    }
+
+    function formatTime(seconds) {
+      if (!isFinite(seconds) || seconds < 0) return "0:00";
+      var total = Math.round(seconds);
+      return Math.floor(total / 60) + ":" + pad2(total % 60);
+    }
+
+    function buildList() {
+      var fragment = document.createDocumentFragment();
+      tracks.forEach(function (track, index) {
+        var item = document.createElement("li");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "music-item";
+        button.dataset.track = String(index);
+
+        var num = document.createElement("span");
+        num.className = "music-item-num";
+        num.textContent = pad2(index + 1);
+
+        var text = document.createElement("span");
+        text.className = "music-item-text";
+        var name = document.createElement("strong");
+        name.textContent = track.title.trim();
+        var artist = document.createElement("small");
+        artist.textContent = (track.artist || "NEST RADIO").trim();
+        text.appendChild(name);
+        text.appendChild(artist);
+
+        var mark = document.createElement("span");
+        mark.className = "music-item-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = "♪";
+
+        button.appendChild(num);
+        button.appendChild(text);
+        button.appendChild(mark);
+        item.appendChild(button);
+        fragment.appendChild(item);
+      });
+      listEl.replaceChildren(fragment);
+    }
+
+    function markActive() {
+      $$(".music-item", listEl).forEach(function (item) {
+        var on = Number(item.dataset.track) === player.index;
+        item.classList.toggle("is-current", on);
+        item.setAttribute("aria-current", on ? "true" : "false");
+      });
+    }
+
+    function updateTime() {
+      var duration = audio.duration;
+      var ratio = isFinite(duration) && duration > 0 ? audio.currentTime / duration : 0;
+      seekFill.style.width = (clamp(ratio, 0, 1) * 100).toFixed(2) + "%";
+      seek.setAttribute("aria-valuenow", String(Math.round(clamp(ratio, 0, 1) * 100)));
+      timeEl.textContent = formatTime(audio.currentTime) + " / " + formatTime(duration);
+      dock.classList.toggle("is-loaded", isFinite(duration) && duration > 0);
+    }
+
+    function setPlaying(on) {
+      dock.classList.toggle("is-playing", on);
+      playButton.setAttribute("aria-pressed", String(on));
+      playButton.setAttribute("aria-label", on ? "暂停" : "播放");
+    }
+
+    function setTrack(index, autoplay) {
+      player.index = ((index % tracks.length) + tracks.length) % tracks.length;
+      var track = tracks[player.index];
+      audio.src = track.src;
+      player.loaded = true;
+      titleEl.textContent = track.title.trim();
+      titleEl.title = track.title.trim() + (track.artist ? " · " + track.artist.trim() : "");
+      markActive();
+      updateTime();
+      persist();
+      if (autoplay) {
+        var promise = audio.play();
+        if (promise && promise.catch) {
+          promise.catch(function () { setPlaying(false); });
+        }
+      }
+    }
+
+    function playCurrent() {
+      if (!player.loaded) {
+        setTrack(player.index, true);
+        return;
+      }
+      var promise = audio.play();
+      if (promise && promise.catch) {
+        promise.catch(function () {
+          setPlaying(false);
+          showToast("浏览器挡住了自动播放，点一下播放键就好。", true);
+        });
+      }
+    }
+
+    function stepTrack(delta, autoplay) {
+      var shouldPlay = autoplay === true || !audio.paused;
+      if (player.mode === "shuffle" && delta > 0 && tracks.length > 1) {
+        var pick = player.index;
+        while (pick === player.index) pick = Math.floor(Math.random() * tracks.length);
+        setTrack(pick, shouldPlay);
+        return;
+      }
+      setTrack(player.index + delta, shouldPlay);
+    }
+
+    function cycleMode() {
+      var next = MUSIC_MODES[(MUSIC_MODES.indexOf(player.mode) + 1) % MUSIC_MODES.length];
+      player.mode = next;
+      modeButton.textContent = MUSIC_MODE_LABELS[next];
+      modeButton.setAttribute("aria-pressed", String(next !== "loop-all"));
+      modeButton.classList.toggle("is-on", next !== "loop-all");
+      persist();
+    }
+
+    function seekTo(clientX) {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var rect = seek.getBoundingClientRect();
+      var ratio = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+      audio.currentTime = ratio * audio.duration;
+      updateTime();
+    }
+
+    buildList();
+    markActive();
+    audio.volume = player.volume;
+    volumeInput.value = String(Math.round(player.volume * 100));
+    modeButton.textContent = MUSIC_MODE_LABELS[player.mode];
+    modeButton.classList.toggle("is-on", player.mode !== "loop-all");
+    titleEl.textContent = tracks[player.index].title.trim();
+    updateTime();
+    setView(player.view);
+
+    playButton.addEventListener("click", function () {
+      if (!player.loaded) playCurrent();
+      else if (audio.paused) playCurrent();
+      else audio.pause();
+    });
+
+    prevButton.addEventListener("click", function () {
+      if (audio.currentTime > 3.2 && isFinite(audio.duration)) {
+        audio.currentTime = 0;
+        updateTime();
+        return;
+      }
+      stepTrack(-1, false);
+    });
+    nextButton.addEventListener("click", function () { stepTrack(1, false); });
+
+    listEl.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-track]");
+      if (!button) return;
+      setTrack(Number(button.dataset.track), true);
+    });
+
+    function setPanel(open) {
+      panel.hidden = !open;
+      dock.classList.toggle("is-open", open);
+      listToggle.setAttribute("aria-expanded", String(open));
+      listToggle.setAttribute("aria-label", open ? "收起歌单" : "打开歌单");
+    }
+
+    function setView(view) {
+      var expanded = view === "expanded";
+      player.view = expanded ? "expanded" : "collapsed";
+      dock.dataset.mode = player.view;
+      if (!expanded) setPanel(false);
+      if (collapseButton) {
+        collapseButton.setAttribute("aria-expanded", String(expanded));
+        collapseButton.setAttribute("aria-label", expanded ? "收起播放器" : "展开播放器");
+      }
+      try {
+        localStorage.setItem(MUSIC_KEY + "-view", player.view);
+      } catch (error) { /* private mode */ }
+    }
+    listToggle.addEventListener("click", function () { setPanel(panel.hidden); });
+    panelClose.addEventListener("click", function () { setPanel(false); });
+
+    function toggleView() {
+      setView(player.view === "expanded" ? "collapsed" : "expanded");
+    }
+    if (collapseButton) collapseButton.addEventListener("click", toggleView);
+    var musicInfo = $(".music-info", dock);
+    if (musicInfo) {
+      musicInfo.addEventListener("click", function () {
+        if (player.view === "collapsed") setView("expanded");
+      });
+    }
+
+    seek.addEventListener("pointerdown", function (event) {
+      seek.setPointerCapture(event.pointerId);
+      seekTo(event.clientX);
+    });
+    seek.addEventListener("pointermove", function (event) {
+      if (seek.hasPointerCapture && seek.hasPointerCapture(event.pointerId)) seekTo(event.clientX);
+    });
+    seek.addEventListener("keydown", function (event) {
+      if (!isFinite(audio.duration)) return;
+      if (event.key === "ArrowRight") { event.preventDefault(); audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); updateTime(); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 5); updateTime(); }
+    });
+
+    volumeInput.addEventListener("input", function () {
+      player.volume = clamp(Number(volumeInput.value) / 100, 0, 1);
+      audio.volume = player.volume;
+      audio.muted = player.volume === 0;
+      persist();
+    });
+
+    modeButton.addEventListener("click", cycleMode);
+
+    audio.addEventListener("play", function () {
+      setPlaying(true);
+      player.failures = 0;
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.metadata = new window.MediaMetadata({
+            title: tracks[player.index].title.trim(),
+            artist: (tracks[player.index].artist || "QISHの窝").trim(),
+            album: "窝内收音机"
+          });
+        } catch (error) { /* older browsers */ }
+      }
+    });
+    audio.addEventListener("pause", function () { setPlaying(false); });
+    audio.addEventListener("timeupdate", updateTime);
+    audio.addEventListener("loadedmetadata", updateTime);
+    audio.addEventListener("durationchange", updateTime);
+    audio.addEventListener("ended", function () {
+      if (player.mode === "loop-one") {
+        audio.currentTime = 0;
+        playCurrent();
+        return;
+      }
+      stepTrack(1, true);
+    });
+    audio.addEventListener("error", function () {
+      if (!player.loaded) return;
+      player.failures += 1;
+      if (!player.warned) {
+        player.warned = true;
+        showToast("这首曲子没找到：把音频放进 assets/music/ 并在 playlist.js 登记一下。", true);
+      }
+      if (player.failures >= tracks.length) {
+        setPlaying(false);
+        return;
+      }
+      setTrack(player.index + 1, false);
+    });
+
+    if ("mediaSession" in navigator && navigator.mediaSession.setActionHandler) {
+      try {
+        navigator.mediaSession.setActionHandler("play", playCurrent);
+        navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+        navigator.mediaSession.setActionHandler("previoustrack", function () { stepTrack(-1, false); });
+        navigator.mediaSession.setActionHandler("nexttrack", function () { stepTrack(1, false); });
+      } catch (error) { /* not supported */ }
+    }
+
+    window.__QISH_MUSIC__ = {
+      get tracks() { return tracks.map(function (t) { return { title: t.title, artist: t.artist, src: t.src }; }); },
+      get index() { return player.index; },
+      get playing() { return !audio.paused; },
+      get volume() { return audio.volume; },
+      get mode() { return player.mode; },
+      play: playCurrent,
+      pause: function () { audio.pause(); },
+      next: function () { stepTrack(1, false); },
+      prev: function () { stepTrack(-1, false); },
+      select: function (index) { setTrack(index, true); }
+    };
+  }
+
   /* ---------- expose small read-only QA / embedding hooks ---------- */
   window.__QISH_BLOG__ = {
     state: state,
@@ -1533,6 +2079,8 @@
   };
 
   buildMangaWall();
+  initMangaReader();
+  initMusicPlayer();
   galleryReadyPromise = initGallery();
   window.__QISH_GALLERY__ = {
     get ready() { return gallery.ready; },

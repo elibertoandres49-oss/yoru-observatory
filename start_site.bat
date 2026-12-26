@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title QISH - After School Blog
+title QISH no Ie - Personal Blog
 
 where py >nul 2>nul
 if %errorlevel%==0 (

@@ -1,6 +1,8 @@
 /* ==========================================================================
-   QISH 的放学后 — 2010s manga / anime personal blog
-   - QISH's blog UI: navigation, theme, journal reading dialog, local gallery
+   QISHの窝 — 2010s manga / anime personal nest
+   - Blog UI: navigation, pure black/white theme, flowing monochrome manga wall
+   - Bangumi anime shelf: search animation subjects and keep local favorites
+   - Local photo gallery (IndexedDB); 梓 as a lightweight Live2D mascot
    - 梓 as a lightweight Live2D mascot: cursor follow, blink, breathing & sway
    - Everything is static; photos and theme choice stay in this browser.
    ========================================================================== */
@@ -29,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "journal", "gallery"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "gallery"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -143,69 +145,10 @@
   });
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
 
-  /* ======================================================================
-     JOURNAL READING DIALOG
-     ====================================================================== */
-
-  var postDialog = $("#post-dialog");
-  var postDialogTitle = $("#post-dialog-title");
-  var postDialogMeta = $("#post-dialog-meta");
-  var postDialogBody = $("#post-dialog-body");
-  var postDialogClose = $("#post-dialog-close");
-  var postDialogScroll = $("#post-dialog-scroll");
-  var lastPostTrigger = null;
-
   function syncModalLock() {
-    var anyOpen = (postDialog && postDialog.open) || ($("#photo-dialog") && $("#photo-dialog").open);
-    document.body.classList.toggle("modal-open", !!anyOpen);
+    var openDialog = $("#photo-dialog");
+    document.body.classList.toggle("modal-open", !!(openDialog && openDialog.open));
   }
-
-  function openPost(id, trigger) {
-    var template = document.getElementById("post-" + id);
-    var card = trigger && trigger.closest ? trigger.closest(".post-card") : null;
-    if (!template || !card) return;
-    lastPostTrigger = trigger;
-    postDialogTitle.textContent = card.getAttribute("data-title") || "日志";
-    postDialogMeta.textContent = card.getAttribute("data-meta") || "";
-    postDialogBody.innerHTML = template.innerHTML;
-    postDialogScroll.scrollTop = 0;
-    if (typeof postDialog.showModal === "function") {
-      if (!postDialog.open) postDialog.showModal();
-    } else {
-      postDialog.setAttribute("open", "");
-    }
-    syncModalLock();
-    postDialogClose.focus({ preventScroll: true });
-  }
-
-  function closePostDialog() {
-    if (postDialog.open && typeof postDialog.close === "function") postDialog.close();
-    else finishPostClose();
-  }
-
-  function finishPostClose() {
-    syncModalLock();
-    var trigger = lastPostTrigger;
-    lastPostTrigger = null;
-    if (trigger && document.contains(trigger) && trigger.offsetParent !== null) {
-      trigger.focus({ preventScroll: true });
-    } else {
-      var fallback = $(".post-open");
-      if (fallback) fallback.focus({ preventScroll: true });
-    }
-  }
-
-  document.addEventListener("click", function (event) {
-    var button = event.target.closest ? event.target.closest("[data-open-post]") : null;
-    if (!button) return;
-    event.preventDefault();
-    openPost(button.getAttribute("data-open-post"), button);
-  });
-  postDialogClose.addEventListener("click", closePostDialog);
-  postDialog.addEventListener("click", function (event) {
-    if (event.target === postDialog) closePostDialog();
-  });
-  postDialog.addEventListener("close", finishPostClose);
 
   /* ======================================================================
      LOCAL PHOTO WALL (Snapshots)
@@ -709,6 +652,588 @@
   });
 
   /* ======================================================================
+     BLACK-AND-WHITE MANGA WALL — original decorative panels, flowing rows
+     ====================================================================== */
+
+  function buildMangaWall() {
+    var wall = $("#manga-wall");
+    var rowsRoot = $("#wall-rows");
+    if (!wall || !rowsRoot) return;
+
+    var symbols = [
+      `<symbol id="wall-art-eye" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M16 50 86 30M12 86l72-20M15 129l74-28M304 40l-72 25M306 86l-78 13M302 139l-76-16"/>
+          <path d="M32 24v150M288 24v150" stroke-dasharray="2 9"/>
+        </g>
+        <path d="M50 104C98 45 222 40 276 100 222 149 105 159 50 104Z" fill="var(--t-bg)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="166" cy="99" r="42" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="5"/>
+        <circle cx="166" cy="99" r="18" fill="currentColor"/>
+        <path d="M143 66c10-8 23-11 35-10" fill="none" stroke="var(--t-bg)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M55 92 42 77M276 92l14-17M86 57l-9-15M237 54l10-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M224 129c26-3 47 1 63 12-25 1-47-2-67-8 9-2 1-4 4-4Z" fill="currentColor" fill-opacity=".24"/>
+      </symbol>`,
+      `<symbol id="wall-art-rooftop" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="252" cy="55" r="33" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/>
+        <path d="M14 154 58 131l32 10 42-56 42 37 38-17 41 31 30-14 25 24v38H14Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M40 170v-29M57 170v-22M268 170v-35M284 170v-25" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M84 66c7-8 12-8 19 0-7-8-12-8-19 0Zm28-11c7-8 12-8 19 0-7-8-12-8-19 0Zm-77 34c7-8 12-8 19 0-7-8-12-8-19 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="22" y="26" width="148" height="46" rx="15" fill="var(--t-bg)" stroke="currentColor" stroke-width="3"/>
+        <text x="96" y="57" text-anchor="middle" font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-size="23" font-weight="900" fill="currentColor">放課後!</text>
+        <path d="M83 73v11M106 73l-2 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="currentColor"><circle cx="291" cy="119" r="3"/><circle cx="28" cy="119" r="2.5"/><circle cx="178" cy="33" r="2.4"/></g>
+      </symbol>`,
+      `<symbol id="wall-art-impact" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <path d="M20 24 92 66M14 96h76M24 170l69-37M297 23l-69 43M305 94h-78M299 172l-73-40M158 14v40M77 20l24 37M244 20l-24 38M28 118l43 7M292 118l-48 8"/>
+        </g>
+        <path d="M160 34 181 80 230 65 203 106 246 138 193 137 183 183 152 142 110 176 121 127 76 119 119 95 103 51 141 77Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <text x="158" y="128" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="43" font-weight="900" fill="var(--t-bg)" stroke="currentColor" stroke-width="2" paint-order="stroke" letter-spacing="-2">ドン!!</text>
+        <g fill="currentColor"><circle cx="40" cy="148" r="4"/><circle cx="282" cy="48" r="4"/><circle cx="271" cy="161" r="3"/></g>
+      </symbol>`,
+      `<symbol id="wall-art-voices" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 50h284M18 152h284" stroke-dasharray="3 8"/></g>
+        <g stroke="currentColor" stroke-width="3" fill="var(--t-bg)" stroke-linejoin="round">
+          <rect x="22" y="22" width="132" height="54" rx="20"/><path d="M44 74v18l22-18"/>
+          <rect x="164" y="38" width="134" height="52" rx="19"/><path d="M257 88v16l-19-16"/>
+          <rect x="51" y="112" width="162" height="58" rx="21"/><path d="M84 168v18l24-18"/>
+        </g>
+        <g font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-weight="900" fill="currentColor">
+          <text x="88" y="59" text-anchor="middle" font-size="25">おかえり!</text>
+          <text x="231" y="73" text-anchor="middle" font-size="25">ただいま</text>
+          <text x="132" y="149" text-anchor="middle" font-size="28">QISHの窝?</text>
+        </g>
+        <path d="M264 118c1.8 12 7 18 19 21-12 3-17.2 9-19 21-1.8-12-7-18-19-21 12-3 17.2-9 19-21Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
+        <g fill="currentColor"><circle cx="37" cy="111" r="4"/><circle cx="285" cy="180" r="4"/></g>
+      </symbol>`,
+      `<symbol id="wall-art-cat" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M64 78 58 22l51 35c19-7 39-7 58 0l49-35-5 56c20 18 31 41 31 66 0 38-52 52-105 52-62 0-108-19-108-55 0-24 13-46 35-63Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M86 150c17 10 43 15 72 15s58-6 77-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 8"/>
+        <g fill="var(--t-bg)" stroke="currentColor" stroke-width="4"><ellipse cx="117" cy="110" rx="21" ry="25"/><ellipse cx="201" cy="110" rx="21" ry="25"/></g>
+        <g fill="currentColor"><ellipse cx="121" cy="112" rx="7" ry="16"/><ellipse cx="197" cy="112" rx="7" ry="16"/></g>
+        <path d="m154 133 6-5 6 5-6 7Z" fill="currentColor"/>
+        <path d="M160 140c-1 8-9 12-18 8M160 140c1 8 9 12 18 8M119 145l-38-7M117 154l-38 7M198 145l37-8M200 154l36 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="21" y="24" width="83" height="31" rx="12" fill="var(--t-bg)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="63" y="46" text-anchor="middle" font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-size="17" font-weight="900" fill="currentColor">にゃー</text>
+        <path d="M270 31c1.6 11 6 16 17 19-11 2.6-15.4 7.6-17 19-1.6-11.4-6-16.4-17-19 11-3 15.4-8 17-19Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
+      </symbol>`,
+      `<symbol id="wall-art-snack" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g stroke="currentColor" stroke-width="4" fill="var(--t-bg)" stroke-linejoin="round">
+          <path d="M63 65h55l9 93c1 9-4 15-14 15H70c-10 0-15-6-14-15l7-93Z"/>
+          <path d="M63 65c7-20 48-20 55 0" fill="none"/>
+          <rect x="65" y="96" width="53" height="42" rx="4" fill="currentColor" fill-opacity=".16"/>
+        </g>
+        <text x="91" y="126" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="900" fill="currentColor">牛奶</text>
+        <path d="M68 83h48M69 158h50" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+          <path d="M154 153 215 61l59 92c6 10-1 19-13 19h-93c-12 0-19-9-14-19Z" fill="currentColor" fill-opacity=".16"/>
+          <path d="M190 178v-24h49c0 14-4 23-15 24h-34Z" fill="currentColor" fill-opacity=".28"/>
+        </g>
+        <rect x="199" y="144" width="32" height="15" rx="3" fill="var(--t-bg)" stroke="currentColor" stroke-width="2"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M148 82c7-9 13-9 20 0-7-9-13-9-20 0Zm123-18c7-9 13-9 20 0-7-9-13-9-20 0ZM279 94v18M270 103h18"/></g>
+        <g fill="currentColor"><circle cx="149" cy="51" r="4"/><circle cx="268" cy="147" r="4"/><circle cx="130" cy="116" r="3"/></g>
+        <rect x="245" y="26" width="53" height="27" rx="9" fill="var(--t-bg)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="271" y="45" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="currentColor" letter-spacing="1">SNACK!</text>
+      </symbol>`,
+      `<symbol id="wall-art-ribbon" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 31h280M20 170h280" stroke-dasharray="3 8"/></g>
+        <path d="M160 98C127 51 53 31 40 80c-12 43 48 69 109 37-15 33-27 44-41 57 37-6 52-24 58-47 12 28 35 41 62 46-11-17-22-37-27-58 39 20 75 16 82-24 4-34-49-38-123 7Z" fill="currentColor" fill-opacity=".17" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M46 65c12-10 32 3 49 19M261 64c-16 20-45 30-73 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="160" cy="110" r="18" fill="var(--t-bg)" stroke="currentColor" stroke-width="4"/>
+        <g fill="currentColor"><path d="M160 24c1.6 10 6.4 15 17 18-11 2.6-15.4 8-17 18-1.6-10.5-6-15.4-17-18 11-2.6 15.4-7.4 17-18Z"/><path d="M281 96c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z"/><path d="M27 119c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z"/><circle cx="222" cy="24" r="3"/><circle cx="65" cy="158" r="3"/></g>
+        <text x="295" y="160" text-anchor="end" font-family="'Noto Sans JP',sans-serif" font-size="13" font-weight="900" fill="currentColor">キラキラ</text>
+      </symbol>`,
+      `<symbol id="wall-art-masthead" viewBox="0 0 320 200">
+        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 26h272M24 174h272"/></g>
+        <text x="160" y="99" text-anchor="middle" font-family="'Noto Sans SC','Noto Sans JP',sans-serif" font-size="48" font-weight="900" fill="currentColor" letter-spacing="-1">QISHの窝</text>
+        <text x="160" y="130" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="currentColor" letter-spacing="3">STAY COZY · VOL.02</text>
+        <path d="M37 151c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z" fill="currentColor" fill-opacity=".3"/>
+        <path d="M274 32 278 42l11 1-8.4 7.2 2.3 10.8-9.9-5.8-9.9 5.8 2.3-10.8L257 43l11-1 6-10Z" fill="currentColor" fill-opacity=".3"/>
+        <g fill="currentColor"><circle cx="37" cy="41" r="3"/><circle cx="281" cy="151" r="3"/></g>
+      </symbol>`
+    ];
+
+    var artIds = ["eye", "rooftop", "impact", "voices", "cat", "snack", "ribbon", "masthead"];
+    var rowDefs = [
+      { arts: [0, 1, 2, 4, 6, 3, 5, 7], widths: [1.65, 1.28, 1.5, 1.32, 1.48, 1.68, 1.3, 1.82], dur: "106s", dir: "normal", offset: -40 },
+      { arts: [3, 7, 0, 5, 1, 6, 2, 4], widths: [1.42, 1.72, 1.3, 1.56, 1.65, 1.38, 1.52, 1.3], dur: "84s", dir: "reverse", offset: -180 },
+      { arts: [5, 2, 4, 1, 7, 0, 6, 3], widths: [1.56, 1.32, 1.7, 1.42, 1.38, 1.58, 1.3, 1.68], dur: "120s", dir: "normal", offset: -100 },
+      { arts: [1, 6, 3, 0, 5, 2, 7, 4], widths: [1.38, 1.58, 1.32, 1.68, 1.36, 1.56, 1.68, 1.3], dur: "92s", dir: "reverse", offset: -240 },
+      { arts: [6, 0, 5, 7, 2, 4, 3, 1], widths: [1.6, 1.42, 1.34, 1.66, 1.48, 1.56, 1.32, 1.74], dur: "126s", dir: "normal", offset: -60 },
+      { arts: [4, 3, 7, 2, 6, 1, 0, 5], widths: [1.36, 1.55, 1.68, 1.38, 1.42, 1.6, 1.7, 1.32], dur: "98s", dir: "reverse", offset: -200 }
+    ];
+
+    var markup = '<svg class="wall-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">' + symbols.join("") + "</svg>";
+    rowDefs.forEach(function (row, rowIndex) {
+      markup += '<div class="wall-row"><div class="wall-track" style="--wall-dur:' + row.dur + ';--wall-direction:' + row.dir + ';--wall-offset:' + row.offset + 'px">';
+      for (var repeat = 0; repeat < 2; repeat += 1) {
+        markup += '<div class="wall-group">';
+        row.arts.forEach(function (artIndex, column) {
+          markup += '<div class="wall-panel" style="--wall-w:' + row.widths[column] + '"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false"><use href="#wall-art-' + artIds[artIndex] + '"></use></svg></div>';
+        });
+        markup += "</div>";
+      }
+      markup += "</div></div>";
+    });
+    rowsRoot.innerHTML = markup;
+    wall.dataset.wallReady = "true";
+  }
+
+  /* ======================================================================
+     BANGUMI SHELF
+     - Search animation subjects through the public Bangumi API and keep a
+       local shelf in localStorage (no login, no password, no upload).
+     - Optionally import the public anime collection of a Bangumi username.
+     - All remote text is rendered with textContent; IDs and URLs are checked.
+     ====================================================================== */
+
+  var BGM_API = "https://api.bgm.tv";
+  var BGM_SHELF_KEY = "qish-bangumi-shelf-v1";
+  var BGM_SEARCH_LIMIT = 12;
+  var BGM_MAX_SHELF = 300;
+  var BGM_TONES = ["sky", "pink", "yellow", "mint", "lav"];
+  var BGM_TYPE_LABELS = { 0: "窝内收藏", 1: "想看", 2: "看过", 3: "在看", 4: "搁置", 5: "抛弃" };
+
+  var bgmEmpty = $("#bgm-empty");
+  var bgmGrid = $("#bgm-grid");
+  var bgmGridWrap = $("#bgm-grid-wrap");
+  var bgmCount = $("#bgm-count");
+  var bgmActions = $("#bgm-actions");
+  var bgmClear = $("#bgm-clear");
+  var bgmShelfMoreWrap = $("#bgm-shelf-more-wrap");
+  var bgmShelfMore = $("#bgm-shelf-more");
+  var bgmShelfProgress = $("#bgm-shelf-progress");
+  var bgmSearchForm = $("#bgm-search-form");
+  var bgmSearchInput = $("#bgm-search-input");
+  var bgmSearchButton = $("#bgm-search-btn");
+  var bgmSearchNote = $("#bgm-search-note");
+  var bgmResults = $("#bgm-results");
+  var bgmMoreRow = $("#bgm-more-row");
+  var bgmMore = $("#bgm-more");
+
+  var bgmState = {
+    shelf: [],
+    shelfVisible: 15,
+    searchResults: [],
+    searchQuery: "",
+    searchOffset: 0,
+    searchTotal: 0,
+    searchSeq: 0,
+    searching: false
+  };
+
+  function bgmText(value, max) {
+    return String(value == null ? "" : value).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max || 160);
+  }
+  function bgmTypeLabel(status) {
+    return BGM_TYPE_LABELS[Number(status)] || "收藏";
+  }
+  function bgmTone(id) {
+    var text = String(id || "");
+    var sum = 0;
+    for (var i = 0; i < text.length; i += 1) sum += text.charCodeAt(i);
+    return BGM_TONES[sum % BGM_TONES.length];
+  }
+  function bgmPickImage(images) {
+    if (!images || typeof images !== "object") return "";
+    var order = [images.common, images.medium, images.large, images.small, images.grid];
+    for (var i = 0; i < order.length; i += 1) {
+      var url = String(order[i] || "");
+      if (/^https:\/\/(lain\.bgm\.tv|bgm\.tv|bangumi\.tv)\/[^\s"'<>]+$/i.test(url) && url.length < 500) return url;
+    }
+    return "";
+  }
+  function bgmSanitize(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var id = String(raw.id == null ? "" : raw.id);
+    if (!/^\d{1,10}$/.test(id)) return null;
+    var original = bgmText(raw.original, 180);
+    var title = bgmText(raw.title || raw.name || raw.name_cn || original, 150) || "未命名番剧";
+    var image = typeof raw.image === "string" ? raw.image : "";
+    if (!/^https:\/\/(lain\.bgm\.tv|bgm\.tv|bangumi\.tv)\/[^\s"'<>]+$/i.test(image) || image.length > 500) image = "";
+    return {
+      id: id,
+      title: title,
+      original: original,
+      image: image,
+      score: clamp(Number(raw.score) || 0, 0, 10),
+      rank: Math.max(0, Number(raw.rank) || 0),
+      date: bgmText(raw.date, 20),
+      eps: Math.max(0, Number(raw.eps) || 0),
+      status: clamp(Number(raw.status) || 0, 0, 5),
+      rate: clamp(Number(raw.rate) || 0, 0, 10),
+      addedAt: Number(raw.addedAt) || 0,
+      from: raw.from === "bangumi" ? "bangumi" : "local"
+    };
+  }
+  function bgmFromSubject(subject, extra) {
+    if (!subject || typeof subject !== "object") return null;
+    var id = String(subject.id == null ? "" : subject.id);
+    if (!/^\d{1,10}$/.test(id)) return null;
+    return bgmSanitize({
+      id: id,
+      title: subject.name_cn || subject.name || "未命名番剧",
+      original: subject.name || "",
+      image: bgmPickImage(subject.images),
+      score: Number(subject.score) || 0,
+      rank: Number(subject.rank) || 0,
+      date: subject.date || "",
+      eps: Number(subject.eps) || 0,
+      status: extra && extra.status || 0,
+      rate: extra && extra.rate || 0,
+      addedAt: extra && extra.addedAt || Date.now(),
+      from: extra && extra.from || "local"
+    });
+  }
+  function bgmLoadShelf() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(BGM_SHELF_KEY) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      var out = [];
+      var seen = {};
+      parsed.forEach(function (raw) {
+        var item = bgmSanitize(raw);
+        if (item && !seen[item.id]) { seen[item.id] = true; out.push(item); }
+      });
+      return out.slice(0, BGM_MAX_SHELF);
+    } catch (error) { return []; }
+  }
+  function bgmPersist() {
+    try {
+      localStorage.setItem(BGM_SHELF_KEY, JSON.stringify(bgmState.shelf));
+      return true;
+    } catch (error) { return false; }
+  }
+  function bgmInShelf(id) {
+    for (var i = 0; i < bgmState.shelf.length; i += 1) {
+      if (bgmState.shelf[i].id === id) return true;
+    }
+    return false;
+  }
+  function bgmTypeBadge(item, mode) {
+    var badge = document.createElement("span");
+    badge.className = "anime-tag";
+    if (mode === "shelf") {
+      badge.textContent = bgmTypeLabel(item.status);
+    } else {
+      badge.textContent = item.eps > 0 ? item.eps + " 话" : "ANIME";
+    }
+    return badge;
+  }
+  function bgmBuildCard(item, mode) {
+    var card = document.createElement("article");
+    card.className = "anime-card";
+    card.setAttribute("role", "listitem");
+    card.setAttribute("data-anime-id", item.id);
+
+    var poster = document.createElement("div");
+    poster.className = "anime-poster";
+    poster.dataset.tone = bgmTone(item.id);
+    var fallback = document.createElement("span");
+    fallback.className = "anime-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = (item.title || "?").trim().charAt(0) || "?";
+    poster.appendChild(fallback);
+    if (item.image) {
+      var image = document.createElement("img");
+      image.src = item.image;
+      image.alt = item.title + " 的 Bangumi 封面";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.setAttribute("referrerpolicy", "no-referrer");
+      image.addEventListener("error", function () { poster.classList.add("is-broken"); });
+      poster.appendChild(image);
+    } else {
+      poster.classList.add("is-broken");
+    }
+    poster.appendChild(bgmTypeBadge(item, mode));
+    if (mode === "shelf") {
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "anime-remove";
+      remove.setAttribute("data-bgm-remove", item.id);
+      remove.setAttribute("aria-label", "从番剧架移除：" + item.title);
+      remove.title = "从番剧架移除";
+      remove.textContent = "×";
+      poster.appendChild(remove);
+    }
+
+    var info = document.createElement("div");
+    info.className = "anime-info";
+    var heading = document.createElement("h3");
+    heading.className = "anime-title";
+    var link = document.createElement("a");
+    link.href = "https://bgm.tv/subject/" + item.id;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.title;
+    link.title = "在 Bangumi 查看「" + item.title + "」";
+    heading.appendChild(link);
+    info.appendChild(heading);
+    if (item.original && item.original !== item.title) {
+      var originalName = document.createElement("p");
+      originalName.className = "anime-original";
+      originalName.lang = "ja";
+      originalName.textContent = item.original;
+      info.appendChild(originalName);
+    }
+    var meta = document.createElement("div");
+    meta.className = "anime-meta";
+    if (item.score > 0) {
+      var score = document.createElement("span");
+      score.className = "anime-score";
+      score.textContent = "★ " + item.score.toFixed(1);
+      meta.appendChild(score);
+    }
+    var year = "";
+    if (item.date) {
+      var match = item.date.match(/^(\d{4})/);
+      if (match) year = match[1];
+    }
+    if (year) {
+      var yearEl = document.createElement("span");
+      yearEl.className = "anime-year";
+      yearEl.textContent = year;
+      meta.appendChild(yearEl);
+    }
+    if (item.rate > 0) {
+      var mine = document.createElement("span");
+      mine.className = "anime-myrate";
+      mine.textContent = "我的 " + item.rate;
+      meta.appendChild(mine);
+    }
+    if (!meta.children.length) {
+      var idLabel = document.createElement("span");
+      idLabel.className = "anime-year";
+      idLabel.textContent = "BGM #" + item.id;
+      meta.appendChild(idLabel);
+    }
+    info.appendChild(meta);
+
+    if (mode === "result") {
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "anime-add";
+      add.setAttribute("data-bgm-add", item.id);
+      add.setAttribute("aria-pressed", "false");
+      info.appendChild(add);
+    }
+    card.appendChild(poster);
+    card.appendChild(info);
+    return card;
+  }
+  function bgmRefreshAddButtons() {
+    $$("[data-bgm-add]", bgmResults).forEach(function (button) {
+      var on = bgmInShelf(button.getAttribute("data-bgm-add"));
+      button.classList.toggle("is-added", on);
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "★ 已收藏" : "＋ 收藏";
+    });
+  }
+  function bgmRenderShelf() {
+    var total = bgmState.shelf.length;
+    bgmCount.textContent = pad2(total);
+    bgmEmpty.hidden = total > 0;
+    bgmGridWrap.hidden = total === 0;
+    bgmActions.hidden = total === 0;
+    bgmGrid.replaceChildren();
+    if (!total) {
+      bgmShelfMoreWrap.hidden = true;
+      return;
+    }
+    var limit = Math.min(bgmState.shelfVisible, total);
+    for (var i = 0; i < limit; i += 1) bgmGrid.appendChild(bgmBuildCard(bgmState.shelf[i], "shelf"));
+    bgmShelfMoreWrap.hidden = total <= limit;
+    bgmShelfProgress.textContent = "已摆 " + limit + " / " + total + " 部";
+  }
+  function bgmRenderResults() {
+    bgmResults.replaceChildren();
+    bgmState.searchResults.forEach(function (item) {
+      bgmResults.appendChild(bgmBuildCard(item, "result"));
+    });
+    bgmRefreshAddButtons();
+    var end = bgmState.searchOffset + bgmState.searchResults.length;
+    bgmMoreRow.hidden = !(bgmState.searchResults.length > 0 && end < bgmState.searchTotal && end < 60);
+  }
+  function bgmErrorText(error) {
+    if (error && Number(error.status) === 404) return "没有找到这个 Bangumi 用户名";
+    if (error && Number(error.status) === 429) return "请求有点快，请稍等一下再试";
+    if (error && (error.name === "AbortError" || /abort|timeout/i.test(String(error.message || "")))) return "Bangumi 回应得有点慢，请稍后再试";
+    if (error && error.name === "TypeError") return "网络好像没有连上 Bangumi";
+    return "Bangumi 暂时没有回应，请稍后再试";
+  }
+  async function bgmFetch(url, options, timeoutMs) {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = window.setTimeout(function () { if (controller) controller.abort(); }, timeoutMs || 26000);
+    try {
+      var config = Object.assign({}, options || {});
+      config.headers = Object.assign({ "Accept": "application/json" }, options && options.headers || {});
+      if (controller) config.signal = controller.signal;
+      var response = await fetch(url, config);
+      if (!response.ok) {
+        var httpError = new Error("HTTP " + response.status);
+        httpError.status = response.status;
+        throw httpError;
+      }
+      return await response.json();
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+  function bgmSearchBusy(busy) {
+    bgmState.searching = busy;
+    bgmSearchButton.disabled = busy;
+    var label = bgmSearchButton.querySelector("span");
+    if (label) label.textContent = busy ? "翻目录中…" : "搜索 Bangumi";
+  }
+  async function bgmRunSearch(keyword, offset) {
+    var query = bgmText(keyword, 80);
+    if (!query) {
+      bgmSearchNote.textContent = "先输入一部番的名字，再搜索。";
+      bgmSearchInput.focus();
+      return;
+    }
+    bgmState.searchSeq += 1;
+    var seq = bgmState.searchSeq;
+    bgmSearchBusy(true);
+    bgmMoreRow.hidden = true;
+    bgmSearchNote.textContent = "正在翻 Bangumi 的番剧目录…";
+    try {
+      var data = await bgmFetch(BGM_API + "/v0/search/subjects?limit=" + BGM_SEARCH_LIMIT + "&offset=" + offset, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keyword: query, sort: "match", filter: { type: [2], nsfw: false } })
+      });
+      if (seq !== bgmState.searchSeq) return;
+      var rows = Array.isArray(data && data.data) ? data.data : [];
+      var items = [];
+      rows.forEach(function (subject) {
+        if (!subject || Number(subject.type) !== 2) return;
+        var item = bgmFromSubject(subject, { status: 0, rate: 0, from: "local" });
+        if (item) items.push(item);
+      });
+      bgmState.searchResults = items;
+      bgmState.searchQuery = query;
+      bgmState.searchOffset = offset;
+      bgmState.searchTotal = Number(data && data.total) || items.length;
+      if (!items.length) {
+        bgmResults.replaceChildren();
+        bgmMoreRow.hidden = true;
+        bgmSearchNote.textContent = "没有找到匹配的动画，换个名字试试？";
+      } else {
+        bgmSearchNote.textContent = "找到 " + bgmState.searchTotal + " 部动画 · 正在看第 " + (offset + 1) + "–" + (offset + items.length) + " 部";
+        bgmRenderResults();
+      }
+    } catch (error) {
+      if (seq !== bgmState.searchSeq) return;
+      bgmState.searchResults = [];
+      bgmResults.replaceChildren();
+      bgmMoreRow.hidden = true;
+      bgmSearchNote.textContent = bgmErrorText(error) + "。";
+      showToast("Bangumi 搜索没有成功：" + bgmErrorText(error), true);
+    } finally {
+      if (seq === bgmState.searchSeq) bgmSearchBusy(false);
+    }
+  }
+  function bgmShorten(value, max) {
+    var text = String(value || "");
+    return text.length > max ? text.slice(0, max - 1) + "…" : text;
+  }
+  function bgmRemoveShelf(id) {
+    var index = -1;
+    for (var i = 0; i < bgmState.shelf.length; i += 1) {
+      if (bgmState.shelf[i].id === id) { index = i; break; }
+    }
+    if (index < 0) return;
+    var item = bgmState.shelf[index];
+    bgmState.shelf.splice(index, 1);
+    bgmState.shelfVisible = Math.max(15, Math.min(bgmState.shelfVisible, bgmState.shelf.length || 15));
+    bgmPersist();
+    bgmRenderShelf();
+    bgmRefreshAddButtons();
+    showToast("已从番剧架移除「" + bgmShorten(item.title, 20) + "」", false);
+  }
+  function bgmToggleShelf(item) {
+    if (!item) return;
+    if (bgmInShelf(item.id)) {
+      bgmRemoveShelf(item.id);
+      return;
+    }
+    var record = bgmSanitize(Object.assign({}, item, { status: 0, addedAt: Date.now(), from: "local" }));
+    if (!record) return;
+    bgmState.shelf.unshift(record);
+    if (bgmState.shelf.length > BGM_MAX_SHELF) bgmState.shelf = bgmState.shelf.slice(0, BGM_MAX_SHELF);
+    bgmPersist();
+    bgmRenderShelf();
+    bgmRefreshAddButtons();
+    showToast("已把「" + bgmShorten(record.title, 20) + "」放进番剧架", false);
+  }
+  function bgmResultById(id) {
+    for (var i = 0; i < bgmState.searchResults.length; i += 1) {
+      if (bgmState.searchResults[i].id === id) return bgmState.searchResults[i];
+    }
+    return null;
+  }
+  bgmSearchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    bgmRunSearch(bgmSearchInput.value, 0);
+  });
+  bgmMore.addEventListener("click", function () {
+    if (bgmState.searching) return;
+    bgmRunSearch(bgmState.searchQuery, bgmState.searchOffset + BGM_SEARCH_LIMIT);
+  });
+  bgmResults.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("[data-bgm-add]") : null;
+    if (!button) return;
+    bgmToggleShelf(bgmResultById(button.getAttribute("data-bgm-add")));
+  });
+  bgmGrid.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("[data-bgm-remove]") : null;
+    if (button) bgmRemoveShelf(button.getAttribute("data-bgm-remove"));
+  });
+  bgmShelfMore.addEventListener("click", function () {
+    bgmState.shelfVisible += 15;
+    bgmRenderShelf();
+  });
+  bgmClear.addEventListener("click", function () {
+    if (!bgmState.shelf.length) return;
+    if (!window.confirm("确定清空本机番剧架里的 " + bgmState.shelf.length + " 部番剧收藏吗？此操作不会影响你的 Bangumi 账号。")) return;
+    bgmState.shelf = [];
+    bgmState.shelfVisible = 15;
+    try { localStorage.removeItem(BGM_SHELF_KEY); } catch (error) { /* ignore */ }
+    bgmRenderShelf();
+    bgmRefreshAddButtons();
+    showToast("本机番剧架已清空", false);
+  });
+  document.addEventListener("click", function (event) {
+    var quick = event.target.closest ? event.target.closest("[data-bgm-query]") : null;
+    if (!quick) return;
+    var query = quick.getAttribute("data-bgm-query");
+    bgmSearchInput.value = query;
+    bgmRunSearch(query, 0);
+    if (bgmSearchForm.scrollIntoView) bgmSearchForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  });
+
+  bgmState.shelf = bgmLoadShelf();
+  bgmRenderShelf();
+
+  window.__QISH_BANGUMI__ = {
+    get shelf() { return bgmState.shelf.map(function (item) { return { id: item.id, title: item.title, status: item.status, from: item.from }; }); },
+    get searchResults() { return bgmState.searchResults.map(function (item) { return { id: item.id, title: item.title }; }); },
+    get searchQuery() { return bgmState.searchQuery; },
+    get searchTotal() { return bgmState.searchTotal; },
+    get searching() { return bgmState.searching; }
+  };
+
+  /* ======================================================================
      LIVE2D MASCOT — 梓
      Only the authored validation range is used: gaze + small head motion,
      idle breathing, body sway, clean two-frame blink. No runtime auto-blink
@@ -941,6 +1466,7 @@
     setTheme: applyTheme
   };
 
+  buildMangaWall();
   galleryReadyPromise = initGallery();
   window.__QISH_GALLERY__ = {
     get ready() { return gallery.ready; },

@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-blog-v1">
-  <meta name="description" content="QISH 的放学后——QISH 的个人博客。动画、漫画、游戏、代码，还有一点不想长大的日常。">
-  <title>QISH 的放学后 · 个人博客</title>
+  <meta name="site-version" content="qish-nest-v2">
+  <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、Bangumi 番剧收藏架、动画、漫画、游戏与日常。">
+  <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:site_name" content="QISH 的放学后">
-  <meta property="og:title" content="QISH 的放学后 · 个人博客">
-  <meta property="og:description" content="动画、漫画、游戏、代码，还有一点不想长大的日常。欢迎来到 QISH 的放学后。">
+  <meta property="og:site_name" content="QISHの窝">
+  <meta property="og:title" content="QISHの窝 · 个人博客">
+  <meta property="og:description" content="流动的黑白漫画墙、Bangumi 番剧收藏架，还有一点不想长大的日常。欢迎来到 QISHの窝。">
   <meta property="og:image" content="./assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="750">
-  <meta property="og:image:alt" content="QISH 的放学后个人博客首页封面">
+  <meta property="og:image:alt" content="QISHの窝个人博客首页封面">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QISH 的放学后 · 个人博客">
+  <meta name="twitter:title" content="QISHの窝 · 个人博客">
   <meta name="twitter:description" content="动画、漫画、游戏、代码，还有一点不想长大的日常。">
   <meta name="twitter:image" content="./assets/og-cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffd84d'/%3E%3Cpath d='M11 14h42v28H32l-10 9v-9H11z' fill='%2314111c'/%3E%3Cpath d='m32 20 3.1 6.5 7.1.9-5.2 4.9 1.3 7L32 35.8 25.7 39.3l1.3-7-5.2-4.9 7.1-.9L32 20Z' fill='%23ff6b8a'/%3E%3C/svg%3E">
@@ -35,11 +35,15 @@
   </script>
 </head>
 <body>
+  <!-- Flowing black-and-white manga wall, rebuilt in app.js (decorative, behind all content) -->
+  <div class="manga-wall" id="manga-wall" aria-hidden="true">
+    <div class="wall-rows" id="wall-rows"></div>
+  </div>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="QISH 的放学后 · 回到首页">
+      <a class="brand" href="#home" aria-label="QISHの窝 · 回到首页">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 44 44" fill="none">
             <path class="brand-bubble" d="M5 6h34v23H25l-8 8v-8H5V6Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
@@ -47,15 +51,15 @@
           </svg>
         </span>
         <span class="brand-copy">
-          <strong>QISH 的放学后</strong>
-          <small>QISH'S AFTER SCHOOL · PERSONAL BLOG</small>
+          <strong>QISHの窝</strong>
+          <small>QISH'S COZY CORNER · PERSONAL BLOG</small>
         </span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="#home" data-nav="home" class="is-active" aria-current="location"><i>01</i><span>首页</span></a>
         <a href="#about" data-nav="about"><i>02</i><span>关于我</span></a>
-        <a href="#journal" data-nav="journal"><i>03</i><span>日志</span></a>
+        <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
       </nav>
 
@@ -82,27 +86,22 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-meta">
-            <span class="issue-tag">VOL. 01</span>
+            <span class="issue-tag">VOL. 02</span>
             <span>2026 · 冬号</span>
             <i aria-hidden="true">✦</i>
-            <span>PERSONAL BLOG</span>
+            <span>PERSONAL ANIME NEST</span>
           </div>
 
           <h1 class="hero-title" id="hero-title">
-            <span class="hero-title-top">
-              <span class="title-qish">QISH</span><span class="title-no">的</span><span class="title-kana" lang="ja">ほうかご</span>
-            </span>
-            <span class="hero-title-main">
-              <span class="title-star" aria-hidden="true">★</span><span class="title-main-text">放学后</span><span class="title-bang" aria-hidden="true">!</span>
-            </span>
+            <span class="title-qish">QISH</span><span class="title-no" lang="ja">の</span><span class="title-main-text">窝</span><span class="title-star" aria-hidden="true">★</span><span class="title-bang" aria-hidden="true">!</span>
           </h1>
 
-          <p class="hero-lead">你好，我是 <strong>QISH</strong>。<br>一个喜欢动画、漫画、游戏和音乐的普通人。</p>
-          <p class="hero-desc">这里是我的私人小站：写点最近在追的番、在做的游戏，记下一些没什么用但很开心的小事。进来随便逛逛吧。</p>
+          <p class="hero-lead">你好，我是 <strong>QISH</strong>。<br>这里是我的二次元小窝。</p>
+          <p class="hero-desc">一个喜欢动画、漫画、游戏和音乐的普通人。窝里有我的番剧收藏架、乱七八糟的小爱好，还有一点不想长大的放学后心情。</p>
 
           <div class="hero-actions">
-            <a class="btn btn-pop" href="#journal">
-              <span>翻开日志</span>
+            <a class="btn btn-pop" href="#bangumi">
+              <span>去番剧架翻翻</span>
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-outline" href="#about">
@@ -111,7 +110,7 @@
           </div>
 
           <div class="hero-note">
-            <span class="note-star" aria-hidden="true">✦</span><span>不定期更新中</span><i>·</i><span>永远在补番的路上</span>
+            <span class="note-star" aria-hidden="true">✦</span><span>窝门常开</span><i>·</i><span>永远在补番的路上</span>
           </div>
         </div>
 
@@ -129,7 +128,7 @@
 
               <div class="panel-label"><span>看板娘</span><b>梓</b></div>
               <div class="panel-index" aria-hidden="true"><b>01</b><small>LOOKING<br>AT YOU</small></div>
-              <div class="speech-bubble">欢迎回来～<br>今天也来翻翻日志吧！</div>
+              <div class="speech-bubble">欢迎回来～<br>今天也来窝里坐坐吧！</div>
               <button class="mascot-blink" id="mascot-blink" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M2.8 12c2.6-4 5.8-6 9.2-6s6.6 2 9.2 6c-2.6 4-5.8 6-9.2 6s-6.6-2-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
                 <span>眨一下眼</span>
@@ -137,7 +136,7 @@
 
               <div class="model-loader" id="model-loader" role="status" aria-live="polite">
                 <div class="loader-burst" aria-hidden="true"><i>梓</i></div>
-                <p>正在叫梓出来</p>
+                <p>正在把梓叫进窝里</p>
                 <small>LOADING MASCOT · LIVE2D</small>
               </div>
               <div class="model-error" id="model-error" role="alert" hidden>
@@ -160,10 +159,10 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>QISH 的放学后</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW POST：「放学后，重新开张。」</span><i>✦</i><span>欢迎常来玩！</span><i>✦</i><span>QISH 的放学后</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW POST：「放学后，重新开张。」</span><i>✦</i><span>欢迎常来玩！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 番剧架开张 · 收藏来自 Bangumi</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 番剧架开张 · 收藏来自 Bangumi</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
         </div>
         <div class="marquee-group">
-          <span>QISH 的放学后</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW POST：「放学后，重新开张。」</span><i>✦</i><span>欢迎常来玩！</span><i>✦</i><span>QISH 的放学后</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW POST：「放学后，重新开张。」</span><i>✦</i><span>欢迎常来玩！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 番剧架开张 · 收藏来自 Bangumi</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 番剧架开张 · 收藏来自 Bangumi</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
         </div>
       </div>
     </div>
@@ -206,7 +205,7 @@
 
           <div class="about-body">
             <p class="about-lead" data-reveal>你好，我是 <strong>QISH</strong>。一个喜欢动画、漫画、游戏和音乐的人，偶尔也写代码。</p>
-            <p data-reveal>这个博客是我的放学后基地：记录最近在追的番、在玩的游戏、做出来的小玩意，还有一些突然冒出来的日常。更新不一定准时，但每次都是认真写的。</p>
+            <p data-reveal>QISHの窝是我的放学后基地：摆着在追的番、在玩的游戏和做出来的小玩意，也收着一些突然冒出来的日常。这里不赶稿，想到什么就添一点什么。</p>
 
             <div class="about-chapters">
               <article data-reveal>
@@ -227,7 +226,7 @@
                 <span class="chapter-no" aria-hidden="true">03</span>
                 <div>
                   <h3>代码与折腾</h3>
-                  <p>不是正经程序员，但很喜欢把脑洞做成能点开的小东西。追番表、聊天室、合成大千世，还有你正在看的这个博客。</p>
+                  <p>不是正经程序员，但很喜欢把脑洞做成能点开的小东西。追番表、聊天室、合成大千世，还有你正在逛的这个 QISHの窝。</p>
                 </div>
               </article>
             </div>
@@ -238,106 +237,100 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 03 · JOURNAL ───────────────────────── -->
-    <section class="journal" id="journal" aria-labelledby="journal-title" tabindex="-1">
+    <!-- ───────────────────────── 03 · BANGUMI SHELF ───────────────────────── -->
+    <section class="bangumi" id="bangumi" aria-labelledby="bangumi-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">03</span><span>日志</span><span class="k-line" aria-hidden="true"></span><span class="k-en">JOURNAL</span></p>
-            <h2 class="section-title" id="journal-title" data-reveal>最近写下的。<br><span class="hl hl-pink">随便看看。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧架</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF</span></p>
+            <h2 class="section-title" id="bangumi-title" data-reveal>把喜欢的番，<br><span class="hl hl-pink">搬进窝里。</span></h2>
           </div>
-          <p class="section-side" data-reveal>追番、游戏、折腾代码，还有一些不值一提但很开心的小事。四篇日志，点开就能读。</p>
+          <p class="section-side" data-reveal>番剧资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。搜一部番、点一下收藏，它就会留在这台浏览器里的番剧架上。</p>
         </header>
 
-        <div class="post-grid">
-          <article class="post-card post-card--featured" data-title="放学后，重新开张。" data-meta="2026.12.26 · 置顶 / 随笔 · 3 MIN READ" data-reveal>
-            <span class="post-tape" aria-hidden="true"></span>
-            <div class="post-top"><span class="post-no" aria-hidden="true">01</span><span class="post-cat">置顶 / 随笔</span></div>
-            <div class="post-copy">
-              <time datetime="2026-12-26">2026.12.26</time>
-              <h3>放学后，<br>重新开张。</h3>
-              <p>我给博客换了一身新衣服：大分镜、网点纸、粗描边，还有一点十多年前放学后蹲在电视机前的味道。</p>
+        <div class="bgm-shell" id="bangumi-app" data-reveal>
+          <div class="bgm-head">
+            <div class="bgm-count-block">
+              <span class="bgm-small-label">MY ANIME SHELF</span>
+              <p class="bgm-count"><strong id="bgm-count">00</strong><span>部收藏</span></p>
             </div>
-            <div class="post-bottom">
-              <span class="post-read">3 MIN READ</span>
-              <button class="post-open" type="button" data-open-post="p1">翻开这一页 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="bgm-head-tools">
+              <span class="bgm-source-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                收藏存在此浏览器
+              </span>
+              <a class="btn btn-bgm-site" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">
+                <span>去 Bangumi</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </div>
-            <span class="post-watermark" aria-hidden="true">01</span>
-            <span class="post-dots" aria-hidden="true"></span>
-          </article>
-          <template id="post-p1">
-            <p class="post-lead-p">折腾了一阵子，新的个人博客终于上线了。</p>
-            <p>这次想要的风格很明确：像 2010 年代的漫画杂志和深夜动画——大块的分镜、夸张的标题字、随处可见的网点纸和星星。不是那种一本正经的“作品集”，而是一本可以随手翻翻的放学后读物。</p>
-            <p>所以你会看到很多不太“克制”的颜色：天蓝、草莓粉、柠檬黄，还有黑白两块随时可以切换的背景。白天是清爽的漫画页，晚上是只剩台灯和屏幕的黑色分镜。</p>
-            <p>看板娘是梓。她负责在首页打个招呼、偶尔眨眨眼；剩下的内容，就都是关于我的了——最近在追什么、在玩什么、又在折腾什么小玩意。</p>
-            <p>那么，放学后见。欢迎常来翻翻。</p>
-            <p class="post-sign-p">—— QISH</p>
-          </template>
+          </div>
 
-          <article class="post-card post-card--side post-card--pink" data-title="追番表，为什么总是越记越长？" data-meta="2026.12.18 · 动画 / 追番 · 4 MIN READ" data-reveal style="--reveal-delay:.06s">
-            <div class="post-top"><span class="post-no" aria-hidden="true">02</span><span class="post-cat">动画 / 追番</span></div>
-            <div class="post-copy">
-              <time datetime="2026-12-18">2026.12.18</time>
-              <h3>追番表，为什么总是越记越长？</h3>
-              <p>每次都说这季只追两三部，结果列表还是越来越长。大概追番这件事，本来就像攒零食吧。</p>
+          <div class="bgm-empty" id="bgm-empty">
+            <div class="bgm-empty-art" aria-hidden="true">
+              <svg viewBox="0 0 320 210" fill="none">
+                <path d="M0 187h320" stroke="#16121e" stroke-width="3" stroke-dasharray="6 8"/>
+                <rect x="36" y="20" width="214" height="158" rx="22" fill="#ffd0dc" stroke="#16121e" stroke-width="4"/>
+                <rect x="55" y="44" width="162" height="105" rx="12" fill="#fffdf5" stroke="#16121e" stroke-width="4"/>
+                <text x="136" y="115" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="52" font-weight="900" fill="#16121e">空</text>
+                <path d="M95 42 115 9l12 8M198 42l-12-30-10 11" stroke="#16121e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="235" cy="78" r="9" fill="#ffe99c" stroke="#16121e" stroke-width="3"/>
+                <circle cx="235" cy="113" r="9" fill="#bde8ff" stroke="#16121e" stroke-width="3"/>
+                <path d="M218 155h36" stroke="#16121e" stroke-width="4" stroke-linecap="round"/>
+                <path d="M274 34c1.6 12 6.5 17 18 19-11.5 2-16.4 7-18 19-1.6-12-6.5-17-18-19 11.5-2 16.4-7 18-19Z" fill="#ffe99c" stroke="#16121e" stroke-width="3"/>
+                <rect x="16" y="158" width="35" height="14" rx="4" fill="#ffe99c" stroke="#16121e" stroke-width="3"/>
+                <path d="M270 170c8 0 13 5 13 13s-5 13-13 13" stroke="#16121e" stroke-width="3" stroke-linecap="round"/>
+                <text x="294" y="204" text-anchor="end" font-family="monospace" font-size="8" font-weight="700" fill="#16121e" letter-spacing="1">EMPTY SHELF</text>
+              </svg>
             </div>
-            <div class="post-bottom">
-              <span class="post-read">4 MIN READ</span>
-              <button class="post-open" type="button" data-open-post="p2">翻开这一页 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="bgm-empty-copy">
+              <span class="bgm-small-label">YOUR SHELF IS WAITING</span>
+              <h3>架子还空着。</h3>
+              <p>在下面搜一部喜欢的番，点一下「收藏」，它就会出现在这里。搭一面只属于自己的番剧架吧。</p>
+              <div class="bgm-quick" aria-label="快捷搜索">
+                <span>试试搜：</span>
+                <button type="button" data-bgm-query="孤独摇滚">孤独摇滚</button>
+                <button type="button" data-bgm-query="命运石之门">命运石之门</button>
+                <button type="button" data-bgm-query="夏目友人帐">夏目友人帐</button>
+                <button type="button" data-bgm-query="排球少年">排球少年</button>
+              </div>
             </div>
-            <span class="post-dots" aria-hidden="true"></span>
-          </article>
-          <template id="post-p2">
-            <p class="post-lead-p">每次新一季开播前，我都会很认真地和自己说：这次只追两三部，真的。</p>
-            <p>然后打开追番表，看见这个也想看、那个好像也不错，等回过神来，列表已经又长了一截。</p>
-            <p>追番这件事对我来说一直很像“攒零食”：不一定马上吃完，但抽屉里必须满满当当才有安全感。有些作品适合周末一口气补完，有些要留到深夜，配一碗泡面慢慢看；还有些，明明嘴上说着“一般般”，却一集不落地追到了结尾。</p>
-            <p>追番表就是我的零食柜。看过什么、看到第几集、想不想推荐给别人，全都记在里面。它不高级，但很管用。</p>
-            <p>如果你也经常“只再看一集”，那我们大概能做朋友。</p>
-            <p class="post-sign-p">—— QISH</p>
-          </template>
+          </div>
 
-          <article class="post-card post-card--side post-card--yellow" data-title="做了一个四键音游，然后自己先玩上头了。" data-meta="2026.12.09 · 游戏 / 音游 · 5 MIN READ" data-reveal style="--reveal-delay:.12s">
-            <div class="post-top"><span class="post-no" aria-hidden="true">03</span><span class="post-cat">游戏 / 音游</span></div>
-            <div class="post-copy">
-              <time datetime="2026-12-09">2026.12.09</time>
-              <h3>做了一个四键音游，然后自己先玩上头了。</h3>
-              <p>Rhythm 4K 一开始只是一个小点子，结果谱面还没写几首，我自己先上瘾了。</p>
+          <div class="bgm-grid-wrap" id="bgm-grid-wrap" hidden>
+            <div class="bgm-grid" id="bgm-grid" role="list" aria-label="我的 Bangumi 番剧收藏"></div>
+            <div class="bgm-shelf-more" id="bgm-shelf-more-wrap" hidden>
+              <button class="btn bgm-more" id="bgm-shelf-more" type="button">再摆几部</button>
+              <span id="bgm-shelf-progress"></span>
             </div>
-            <div class="post-bottom">
-              <span class="post-read">5 MIN READ</span>
-              <button class="post-open" type="button" data-open-post="p3">翻开这一页 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-            <span class="post-dots" aria-hidden="true"></span>
-          </article>
-          <template id="post-p3">
-            <p class="post-lead-p">Rhythm 4K 一开始只是我脑子里冒出来的一个小点子：能不能在网页里做一个只有四个键的下落式音游？</p>
-            <p>真正开始写之后才发现，音符下落的节奏、判定时机、打击的手感，每一样都比看上去麻烦。尤其是“手感”这种东西，代码里没有现成的参数，只能一遍一遍地试，改到自己也愿意再来一把为止。</p>
-            <p>结果就是：游戏还没做得多完整，我自己先玩上头了。手速不一定跟得上，但至少谱面可以先写起来。</p>
-            <p>以后大概还会继续加歌、加谱面、修各种小毛病。毕竟——做游戏的理由，有时候就是“因为我想玩”。</p>
-            <p class="post-sign-p">—— QISH</p>
-          </template>
+          </div>
 
-          <article class="post-card post-card--wide" data-title="聊天室、合成大千世，还有一堆小玩意。" data-meta="2026.11.28 · 折腾 / 项目 · 4 MIN READ" data-reveal>
-            <div class="post-side-number" aria-hidden="true"><span>04</span><small>CODE / 折腾</small></div>
-            <div class="post-copy">
-              <time datetime="2026-11-28">2026.11.28</time>
-              <h3>聊天室、合成大千世，还有一堆小玩意。</h3>
-              <p>我的项目列表看起来像放学后的秘密基地：追番表、实时聊天室、四键音游，还有目标是合成“大千世”的合成游戏。</p>
+          <div class="bgm-actions" id="bgm-actions" hidden>
+            <p>收藏保存在此浏览器里，不会上传；点标题可以跳到 Bangumi 看条目详情。</p>
+            <button class="bgm-clear" id="bgm-clear" type="button">清空本机番剧架</button>
+          </div>
+
+          <div class="bgm-search-block">
+            <div class="bgm-block-head">
+              <div>
+                <span class="bgm-small-label">FIND ANIME · SEARCH BANGUMI</span>
+                <h3>搜一部番，放进窝里。</h3>
+              </div>
+              <span class="bgm-powered">POWERED BY <b>Bangumi</b></span>
             </div>
-            <button class="post-open" type="button" data-open-post="p4">翻开这一页 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="post-dots" aria-hidden="true"></span>
-          </article>
-          <template id="post-p4">
-            <p class="post-lead-p">除了博客，我平时还喜欢做一些没什么“大用”、但很好玩的小东西。</p>
-            <p>比如可以和朋友实时聊天的聊天室，可以记录进度和评分的追番表，还有那个经典规则、目标是合成“大千世”的合成游戏。它们有的写得很随意，有的修修补补了很多次，但每一个都是某个放学后或者深夜的脑洞产物。</p>
-            <p>我很喜欢这种从零到“诶，居然真的能跑”的过程。哪怕最后只有自己和几个朋友在玩，也觉得值了。</p>
-            <p>如果你也喜欢折腾，欢迎来我的项目页逛逛。说不定下一个“没用但好玩”的东西，就是从那里冒出来的。</p>
-            <p><a class="post-link" href="https://elibertoandres49-oss.github.io/QISH.github.io/projects.html" target="_blank" rel="noopener noreferrer">去 QISH 小站的项目页逛逛 <span aria-hidden="true">↗</span></a></p>
-            <p class="post-sign-p">—— QISH</p>
-          </template>
+            <form class="bgm-search-form" id="bgm-search-form" role="search">
+              <label class="sr-only" for="bgm-search-input">搜索 Bangumi 番剧</label>
+              <div class="bgm-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="m15.4 15.4 4.3 4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                <input id="bgm-search-input" type="search" name="keyword" placeholder="输入番名，例如：孤独摇滚" autocomplete="off" maxlength="80" aria-describedby="bgm-search-note">
+              </div>
+              <button class="btn btn-pop bgm-search-btn" id="bgm-search-btn" type="submit"><span>搜索 Bangumi</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+            <p class="bgm-search-note" id="bgm-search-note" role="status" aria-live="polite">动画条目来自 Bangumi，搜原名也可以。</p>
+            <div class="bgm-results" id="bgm-results" role="list" aria-label="Bangumi 搜索结果"></div>
+            <div class="bgm-more-row" id="bgm-more-row" hidden><button class="btn bgm-more" id="bgm-more" type="button">再翻一批 <span aria-hidden="true">→</span></button></div>
+          </div>
         </div>
-
-        <p class="journal-end" data-reveal><span aria-hidden="true">✦</span> 更多日志正在路上…… <span aria-hidden="true">✦</span></p>
       </div>
     </section>
 
@@ -429,8 +422,8 @@
     <section class="endcard" aria-labelledby="end-title">
       <div class="container endcard-inner">
         <span class="endcard-kicker" data-reveal>— 本回完 —</span>
-        <h2 id="end-title" data-reveal>放学后见<span class="end-dot">。</span></h2>
-        <p data-reveal>QISH 的放学后 · 下次更新见！</p>
+        <h2 id="end-title" data-reveal>窝里见<span class="end-dot">。</span></h2>
+        <p data-reveal>QISHの窝 · 下次更新见！</p>
         <a class="btn btn-pop" href="#home" data-reveal><span>回到封面</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 20V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="endcard-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✦</i></div>
       </div>
@@ -441,14 +434,14 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="brand" href="#home" aria-label="QISH 的放学后 · 回到首页">
+          <a class="brand" href="#home" aria-label="QISHの窝 · 回到首页">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 44 44" fill="none">
                 <path class="brand-bubble" d="M5 6h34v23H25l-8 8v-8H5V6Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
                 <path class="brand-star" d="m22 11 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.2 6-.8L22 11Z"/>
               </svg>
             </span>
-            <span class="brand-copy"><strong>QISH 的放学后</strong><small>QISH'S AFTER SCHOOL</small></span>
+            <span class="brand-copy"><strong>QISHの窝</strong><small>QISH'S COZY CORNER</small></span>
           </a>
           <p>一个普通人的二次元日常记录本。<br>动画、漫画、游戏、代码，还有一点不想长大的心情。</p>
         </div>
@@ -457,7 +450,7 @@
           <ul>
             <li><a href="#home">封面</a></li>
             <li><a href="#about">关于我</a></li>
-            <li><a href="#journal">日志</a></li>
+            <li><a href="#bangumi">番剧架</a></li>
             <li><a href="#gallery">图片分区</a></li>
           </ul>
         </nav>
@@ -471,20 +464,20 @@
         </div>
         <div class="footer-col footer-note">
           <h3>关于本站 / ABOUT</h3>
-          <p>个人博客，纯手工 HTML / CSS / JS。看板娘：梓。照片只保存在你自己的浏览器里，不上传服务器。</p>
+          <p>个人博客，纯手工 HTML / CSS / JS。看板娘：梓。番剧资料来自 Bangumi。照片只保存在你自己的浏览器里，不上传服务器。</p>
         </div>
       </div>
       <div class="footer-badges" aria-hidden="true">
         <span>HTML 5</span><span>CSS 3</span><span>NO FRAMEWORK</span><span>LOCAL ONLY</span><span>2010s STYLE</span><span>MADE WITH ♥</span>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 QISH · 放学后小站</span>
+        <span>© 2026 QISH · QISHの窝</span>
         <span>Made with ♥ and too much anime.</span>
       </div>
     </div>
   </footer>
 
-  <!-- file input + lightbox + reading dialog + toast -->
+  <!-- file input + lightbox + toast -->
   <input class="sr-only" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp" multiple tabindex="-1" aria-hidden="true">
 
   <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
@@ -514,26 +507,9 @@
     </div>
   </dialog>
 
-  <dialog class="post-dialog" id="post-dialog" aria-labelledby="post-dialog-title">
-    <div class="post-dialog-shell">
-      <div class="post-dialog-top">
-        <span class="post-dialog-kicker">QISH'S JOURNAL</span>
-        <button class="post-dialog-close" id="post-dialog-close" type="button" aria-label="关闭文章">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="post-dialog-scroll" id="post-dialog-scroll">
-        <span class="post-dialog-meta" id="post-dialog-meta"></span>
-        <h2 class="post-dialog-title" id="post-dialog-title">文章</h2>
-        <div class="post-dialog-body" id="post-dialog-body"></div>
-        <div class="post-dialog-end" aria-hidden="true">— END —</div>
-      </div>
-    </div>
-  </dialog>
-
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <noscript><div class="noscript">此站点需要启用 JavaScript 才能载入看板娘、切换背景并阅读日志。</div></noscript>
+  <noscript><div class="noscript">此站点需要启用 JavaScript 才能载入看板娘、切换背景、浏览番剧架与相册。</div></noscript>
 
   <script src="./vendor/live2dcubismcore.min.js"></script>
   <script src="./vendor/pixi.min.js"></script>

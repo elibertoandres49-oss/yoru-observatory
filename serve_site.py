@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny local server for QISH 的放学后 · 个人博客.
+"""Tiny local server for QISHの窝 · 个人博客.
 
 Serves only the site folder on the loopback interface, then opens the default
 browser. Python's standard library is the only dependency.
@@ -49,7 +49,7 @@ def make_server(port: int, quiet: bool = False) -> SiteServer:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve the QISH 的放学后 blog locally.")
+    parser = argparse.ArgumentParser(description="Serve the QISHの窝 blog locally.")
     parser.add_argument("--port", type=int, default=8765, help="Loopback port (default: 8765, 0 picks a free one)")
     parser.add_argument("--no-browser", action="store_true", help="Do not open a browser window")
     parser.add_argument("--quiet", action="store_true", help="Do not print request logs")
@@ -63,7 +63,7 @@ def main() -> None:
     port = server.server_address[1]
     url = f"http://127.0.0.1:{port}/"
     print()
-    print("  QISH 的放学后 · 个人博客")
+    print("  QISHの窝 · 个人博客")
     print(f"  {url}")
     print("  只会监听本机 127.0.0.1；关闭这个窗口或按 Ctrl+C 即可停止。")
     print()

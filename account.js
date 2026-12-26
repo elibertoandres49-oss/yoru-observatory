@@ -1,0 +1,855 @@
+/* ==========================================================================
+   QISHの窝 · 窝内账号（v8）
+   - 和 QISH 小站共用同一个 Supabase 项目（账号互通，同一个 github.io 源下
+     连登录态都共用 storageKey）。
+   - 懒加载：没有登录态时，只有点「登录」或滚到留言板才初始化客户端，首屏
+     仍然 0 外部请求。
+   - 云同步：番剧架 + 漫画进度，按 id / 时间戳合并，本机改动防抖上传。
+   - 留言板：公开可读、登录可发、只能删自己的。
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+
+  var AUTH_KEY = "qish-auth-v1";
+  var SHELF_KEY = "qish-bangumi-shelf-v1";
+  var PROGRESS_KEY = "qish-manga-progress-v1";
+  var STATE_TABLE = "qish_user_state";
+  var GUEST_TABLE = "qish_guestbook";
+  var PROFILE_TABLE = "public_user_list";
+  var MAX_MESSAGES = 50;
+  var PUSH_DELAY = 1400;
+  var MISSING_TABLE_HINT = "云端表还没建：先在 Supabase 里跑一次 supabase/account-setup.sql，再回来刷新。";
+
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+
+  var app = {
+    sb: null,
+    booted: false,
+    user: null,
+    profile: null,
+    authMode: "login",
+    busy: false,
+    pushTimer: 0,
+    pulling: false,
+    guestbook: [],
+    guestState: "idle",
+    guestError: "",
+    lastSyncAt: 0
+  };
+
+  var els = {};
+
+  /* ---------------------------------------------------------------- utils */
+
+  function toast(message, isError) {
+    var el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-visible");
+    if (isError) el.setAttribute("data-tone", "error");
+    else el.removeAttribute("data-tone");
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () {
+      el.classList.remove("is-visible");
+    }, 4200 + Math.min(String(message).length * 26, 1600));
+  }
+
+  function nickOf(user, profile) {
+    var nick = profile && profile.nickname;
+    if (!nick && user && user.user_metadata) nick = user.user_metadata.nickname;
+    if (!nick && user && user.email) nick = String(user.email).split("@")[0];
+    return String(nick || "无名氏").slice(0, 20);
+  }
+
+  function initialOf(name) {
+    var value = String(name || "访").trim();
+    return value ? value.slice(0, 1).toUpperCase() : "访";
+  }
+
+  function formatTime(iso) {
+    var date = iso ? new Date(iso) : null;
+    if (!date || isNaN(date.getTime())) return "刚刚";
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) +
+      " " + pad(date.getHours()) + ":" + pad(date.getMinutes());
+  }
+
+  function friendly(error) {
+    if (!error) return "操作失败，请稍后重试。";
+    var message = String(error.message || error.error_description || error || "");
+    var code = String(error.code || "");
+    if (code === "42P01" || /relation .* does not exist/i.test(message) || /Could not find the table/i.test(message)) {
+      return MISSING_TABLE_HINT;
+    }
+    if (/Invalid login credentials/i.test(message)) return "邮箱或密码不对，再试一次。";
+    if (/Email not confirmed/i.test(message)) return "邮箱还没验证：先去邮箱点确认链接。";
+    if (/User already registered/i.test(message)) return "这个邮箱注册过了，直接登录吧。";
+    if (/Password should be at least/i.test(message)) return "密码至少 6 位。";
+    if (/rate limit|too many requests/i.test(message)) return "试得太快了，等一分钟再来。";
+    if (/Failed to fetch|NetworkError|network/i.test(message)) return "连不上 Supabase，检查一下网络或代理。";
+    if (/denied|permission|row-level security/i.test(message)) return "这行数据没有权限（检查 SQL 里的 policy / grant）。";
+    return message || "操作失败，请稍后重试。";
+  }
+
+  function readShelf() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(SHELF_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) { return []; }
+  }
+
+  function readProgress() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+      if (!parsed || typeof parsed !== "object") return {};
+      if (!isFinite(Number(parsed.index))) return {};
+      return { index: Number(parsed.index), total: Number(parsed.total) || 0, at: Number(parsed.at) || 0 };
+    } catch (error) { return {}; }
+  }
+
+  function mergeShelf(local, cloud) {
+    var map = {};
+    var order = [];
+    function put(item) {
+      if (!item || !item.id) return;
+      var key = String(item.id);
+      var prev = map[key];
+      if (!prev) { map[key] = item; order.push(key); return; }
+      if (Number(item.addedAt || 0) > Number(prev.addedAt || 0)) map[key] = item;
+    }
+    (Array.isArray(local) ? local : []).forEach(put);
+    (Array.isArray(cloud) ? cloud : []).forEach(put);
+    return order
+      .map(function (key) { return map[key]; })
+      .sort(function (a, b) { return Number(b.addedAt || 0) - Number(a.addedAt || 0); })
+      .slice(0, 300);
+  }
+
+  function mergeProgress(local, cloud) {
+    var a = local && isFinite(Number(local.index)) ? local : null;
+    var b = cloud && isFinite(Number(cloud.index)) ? cloud : null;
+    if (!a && !b) return null;
+    if (!a) return b;
+    if (!b) return a;
+    return Number(b.at || 0) > Number(a.at || 0) ? b : a;
+  }
+
+  /* ---------------------------------------------------------------- client */
+
+  function initClient() {
+    if (app.sb) return app.sb;
+    if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+    try {
+      app.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storage: window.localStorage,
+          storageKey: AUTH_KEY
+        }
+      });
+      app.sb.auth.onAuthStateChange(function (event, session) {
+        var nextUser = session && session.user ? session.user : null;
+        var wasUser = app.user;
+        app.user = nextUser;
+        if (nextUser && (!wasUser || wasUser.id !== nextUser.id)) {
+          afterSignIn();
+        } else if (!nextUser && wasUser) {
+          afterSignOut();
+        } else {
+          renderAccount();
+        }
+      });
+    } catch (error) {
+      return null;
+    }
+    return app.sb;
+  }
+
+  function hasStoredSession() {
+    try { return !!localStorage.getItem(AUTH_KEY); } catch (error) { return false; }
+  }
+
+  function lockBody(on) {
+    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog"].some(function (sel) {
+      var el = $(sel);
+      return el && el.open;
+    });
+    document.body.classList.toggle("modal-open", on || others);
+  }
+
+  /* ---------------------------------------------------------------- state */
+
+  async function afterSignIn() {
+    renderAccount();
+    closeAuthDialog();
+    var profile = await loadProfile();
+    app.profile = profile;
+    renderAccount();
+    var result = await pullState();
+    await loadGuestbook(true);
+    if (result && result.ok) {
+      if (result.changed) {
+        toast("云端档案已合并：" + (result.shelf || 0) + " 部番剧 · 读到第 " + (result.manga ? result.manga + 1 : "—") + " 页");
+      } else {
+        toast("已登录：" + nickOf(app.user, app.profile));
+      }
+    } else if (result && result.error) {
+      toast(friendly(result.error), true);
+    }
+  }
+
+  function afterSignOut() {
+    app.profile = null;
+    renderAccount();
+    renderGuestbookState();
+    renderGuestbook();
+    toast("已退出登录，本机数据还留着。");
+  }
+
+  async function loadProfile() {
+    if (!app.sb || !app.user) return null;
+    try {
+      var res = await app.sb.from(PROFILE_TABLE).select("nickname").eq("user_id", app.user.id).maybeSingle();
+      if (res.error) return null;
+      return res.data || null;
+    } catch (error) { return null; }
+  }
+
+  async function pullState() {
+    if (!app.sb || !app.user) return { ok: false, reason: "anon" };
+    app.pulling = true;
+    try {
+      var res = await app.sb.from(STATE_TABLE).select("bangumi, manga, updated_at").eq("user_id", app.user.id).maybeSingle();
+      if (res.error) return { ok: false, error: res.error };
+      var cloud = res.data || { bangumi: [], manga: {} };
+      var localShelf = readShelf();
+      var localProgress = readProgress();
+      var mergedShelf = mergeShelf(localShelf, cloud.bangumi);
+      var mergedProgress = mergeProgress(localProgress, cloud.manga);
+      var changed = mergedShelf.length !== localShelf.length;
+      if (!changed) {
+        var localIds = localShelf.map(function (item) { return String(item && item.id); }).join("|");
+        var mergedIds = mergedShelf.map(function (item) { return String(item && item.id); }).join("|");
+        changed = localIds !== mergedIds;
+      }
+      if (mergedProgress && (!localProgress.index || Number(mergedProgress.at || 0) > Number(localProgress.at || 0))) {
+        if (mergedProgress.index !== localProgress.index) changed = true;
+      }
+      try {
+        localStorage.setItem(SHELF_KEY, JSON.stringify(mergedShelf));
+        if (mergedProgress) localStorage.setItem(PROGRESS_KEY, JSON.stringify(mergedProgress));
+      } catch (error) { /* private mode */ }
+
+      if (window.__QISH_BANGUMI__ && typeof window.__QISH_BANGUMI__.reloadShelf === "function") {
+        window.__QISH_BANGUMI__.reloadShelf();
+      }
+      if (mergedProgress && window.__QISH_MANGA_READER__ && typeof window.__QISH_MANGA_READER__.setResume === "function") {
+        window.__QISH_MANGA_READER__.setResume(mergedProgress.index);
+      }
+
+      app.lastSyncAt = Date.now();
+      renderSyncInfo();
+      await pushState(true);
+      return {
+        ok: true,
+        changed: changed,
+        shelf: mergedShelf.length,
+        manga: mergedProgress ? Number(mergedProgress.index) : 0
+      };
+    } finally {
+      app.pulling = false;
+    }
+  }
+
+  async function pushState(silent) {
+    if (!app.sb || !app.user) return { ok: false, reason: "anon" };
+    var payload = {
+      user_id: app.user.id,
+      bangumi: readShelf(),
+      manga: readProgress(),
+      updated_at: new Date().toISOString()
+    };
+    try {
+      var res = await app.sb.from(STATE_TABLE).upsert(payload, { onConflict: "user_id" });
+      if (res.error) {
+        if (!silent) toast(friendly(res.error), true);
+        return { ok: false, error: res.error };
+      }
+      app.lastSyncAt = Date.now();
+      renderSyncInfo();
+      return { ok: true };
+    } catch (error) {
+      if (!silent) toast(friendly(error), true);
+      return { ok: false, error: error };
+    }
+  }
+
+  function schedulePush() {
+    if (!app.user || app.pulling) return;
+    window.clearTimeout(app.pushTimer);
+    app.pushTimer = window.setTimeout(function () { pushState(true); }, PUSH_DELAY);
+  }
+
+  /* 本机改动（收藏 / 翻页）自动排队上传：只包一层 localStorage，
+     不动 app.js 里的业务代码。 */
+  try {
+    var rawSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      rawSetItem.call(this, key, value);
+      if (this === window.localStorage && (key === SHELF_KEY || key === PROGRESS_KEY)) schedulePush();
+    };
+  } catch (error) { /* ignore */ }
+
+  /* ---------------------------------------------------------------- render */
+
+  function renderAccount() {
+    if (!els.trigger) return;
+    var logged = !!app.user;
+    var name = logged ? nickOf(app.user, app.profile) : "登录";
+    if (els.avatar) els.avatar.textContent = logged ? initialOf(name) : "访";
+    if (els.name) els.name.textContent = name.length > 8 ? name.slice(0, 8) + "…" : name;
+    els.trigger.classList.toggle("is-logged", logged);
+    els.trigger.setAttribute("aria-label", logged ? "账号：" + name + "，打开账号菜单" : "登录或注册账号");
+    if (els.menuName) els.menuName.textContent = logged ? name : "本机访客";
+    if (els.menuSub) {
+      els.menuSub.textContent = logged
+        ? (app.user.email || "已登录")
+        : "登录后同步番剧架与阅读进度";
+    }
+    if (els.menuLogout) els.menuLogout.hidden = !logged;
+    if (els.menuProfile) els.menuProfile.textContent = logged ? "我的资料 / 云端同步" : "登录 / 注册";
+    renderSyncInfo();
+    renderProfileDialog();
+    renderGuestbookState();
+  }
+
+  function renderSyncInfo() {
+    if (!els.syncShelf) return;
+    var shelf = readShelf().length;
+    var progress = readProgress();
+    if (!app.user) {
+      els.syncShelf.textContent = "本机 " + shelf + " 部（未连接）";
+      els.syncManga.textContent = progress.index ? "第 " + (progress.index + 1) + " 页（本机）" : "未开始";
+      els.syncTime.textContent = "—";
+      return;
+    }
+    els.syncShelf.textContent = "本机 " + shelf + " 部 / 已连接";
+    els.syncManga.textContent = progress.index ? "第 " + (progress.index + 1) + " 页" : "未开始";
+    els.syncTime.textContent = app.lastSyncAt ? formatTime(new Date(app.lastSyncAt).toISOString()) : "等待同步";
+  }
+
+  function renderProfileDialog() {
+    if (!els.profileBadge) return;
+    var logged = !!app.user;
+    var name = logged ? nickOf(app.user, app.profile) : "未登录";
+    els.profileBadge.textContent = initialOf(name);
+    if (els.profileName) els.profileName.textContent = name;
+    if (els.profileMail) els.profileMail.textContent = logged ? (app.user.email || "已登录") : "本机访客";
+    if (els.profileNickname && document.activeElement !== els.profileNickname) {
+      els.profileNickname.value = logged ? nickOf(app.user, app.profile) : "";
+    }
+    if (els.profileSave) els.profileSave.disabled = !logged;
+    if (els.profilePush) els.profilePush.disabled = !logged;
+    if (els.profilePull) els.profilePull.disabled = !logged;
+  }
+
+  function renderGuestbookState() {
+    var logged = !!app.user;
+    if (els.gbState) els.gbState.textContent = logged ? nickOf(app.user, app.profile) : "登录后可留言";
+    if (els.gbSubmit) els.gbSubmit.disabled = !logged || app.busy;
+    if (els.gbInput) {
+      els.gbInput.disabled = !logged;
+      els.gbInput.placeholder = logged ? "想说的话，500 字以内…" : "登录之后才能留言…";
+    }
+    if (els.gbHint) {
+      els.gbHint.textContent = logged
+        ? "以「" + nickOf(app.user, app.profile) + "」的名义留言，发出去所有人都能看到。"
+        : "登录后才能发。账号和 QISH 小站通用。";
+    }
+  }
+
+  /* ---------------------------------------------------------------- auth ui */
+
+  function openAuthDialog(mode, message) {
+    initClient();
+    if (!els.authDialog) return;
+    setAuthMode(mode || "login");
+    setAuthMessage(message || "");
+    if (!els.authDialog.open) {
+      if (typeof els.authDialog.showModal === "function") els.authDialog.showModal();
+      else els.authDialog.setAttribute("open", "");
+    }
+    lockBody(true);
+    window.setTimeout(function () {
+      var target = app.authMode === "register" ? els.authNickname : els.authEmail;
+      if (target) target.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function closeAuthDialog() {
+    if (els.authDialog && els.authDialog.open) els.authDialog.close();
+    lockBody(false);
+  }
+
+  function setAuthMode(mode) {
+    app.authMode = mode === "register" ? "register" : "login";
+    $$("[data-auth-tab]").forEach(function (tab) {
+      var on = tab.getAttribute("data-auth-tab") === app.authMode;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+    });
+    if (els.authNicknameField) els.authNicknameField.hidden = app.authMode !== "register";
+    if (els.authSubmit) {
+      var label = els.authSubmit.querySelector("span");
+      if (label) label.textContent = app.authMode === "register" ? "注册" : "登录";
+    }
+    if (els.authPassword) {
+      els.authPassword.autocomplete = app.authMode === "register" ? "new-password" : "current-password";
+    }
+    setAuthMessage("");
+  }
+
+  function setAuthMessage(message, tone) {
+    if (!els.authMsg) return;
+    els.authMsg.textContent = message || "";
+    els.authMsg.setAttribute("data-tone", tone || "info");
+    els.authMsg.hidden = !message;
+  }
+
+  async function submitAuth(event) {
+    event.preventDefault();
+    if (app.busy) return;
+    var client = initClient();
+    if (!client) {
+      setAuthMessage("登录组件没加载出来，检查一下 vendor/supabase.min.js 是否存在。", "error");
+      return;
+    }
+    var email = String(els.authEmail && els.authEmail.value || "").trim();
+    var password = String(els.authPassword && els.authPassword.value || "");
+    var nickname = String(els.authNickname && els.authNickname.value || "").trim();
+    if (!email || !password) { setAuthMessage("邮箱和密码都要填。", "error"); return; }
+    if (password.length < 6) { setAuthMessage("密码至少 6 位。", "error"); return; }
+    if (app.authMode === "register" && !nickname) { setAuthMessage("注册时给自己起个昵称吧。", "error"); return; }
+
+    app.busy = true;
+    if (els.authSubmit) els.authSubmit.disabled = true;
+    var original = els.authSubmit ? els.authSubmit.textContent : "";
+    if (els.authSubmit) els.authSubmit.textContent = app.authMode === "register" ? "注册中…" : "登录中…";
+
+    try {
+      if (app.authMode === "login") {
+        var login = await client.auth.signInWithPassword({ email: email, password: password });
+        if (login.error) throw login.error;
+        setAuthMessage("登录成功，正在同步云端档案…", "ok");
+      } else {
+        var signup = await client.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: { nickname: nickname },
+            emailRedirectTo: location.origin + location.pathname
+          }
+        });
+        if (signup.error) throw signup.error;
+        if (!signup.data || !signup.data.user) {
+          setAuthMessage("如果这个邮箱还没注册过，验证邮件马上就到，去邮箱点一下。", "info");
+        } else if (!signup.data.session) {
+          setAuthMessage("注册好了，去邮箱点验证链接，然后回来登录。", "info");
+        } else {
+          app.user = signup.data.user;
+          try {
+            await client.from(PROFILE_TABLE).upsert({ user_id: signup.data.user.id, nickname: nickname }, { onConflict: "user_id" });
+          } catch (error) { /* 昵称存不上不阻塞 */ }
+          await afterSignIn();
+          setAuthMessage("注册成功，欢迎进窝。", "ok");
+        }
+      }
+    } catch (error) {
+      setAuthMessage(friendly(error), "error");
+    } finally {
+      app.busy = false;
+      if (els.authSubmit) {
+        els.authSubmit.disabled = false;
+        els.authSubmit.textContent = original || "登录";
+        var label = els.authSubmit.querySelector("span");
+        if (label) label.textContent = app.authMode === "register" ? "注册" : "登录";
+      }
+      renderGuestbookState();
+    }
+  }
+
+  async function signOut() {
+    if (!app.sb) return;
+    try { await app.sb.auth.signOut({ scope: "local" }); } catch (error) { /* ignore */ }
+    app.user = null;
+    app.profile = null;
+    closeMenu();
+    afterSignOut();
+  }
+
+  function openProfileDialog() {
+    if (!app.user) { openAuthDialog("login", "先登录，才有云端档案。"); return; }
+    closeMenu();
+    if (!els.profileDialog) return;
+    renderProfileDialog();
+    if (!els.profileDialog.open) {
+      if (typeof els.profileDialog.showModal === "function") els.profileDialog.showModal();
+      else els.profileDialog.setAttribute("open", "");
+    }
+    lockBody(true);
+    window.setTimeout(function () { if (els.profileNickname) els.profileNickname.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeProfileDialog() {
+    if (els.profileDialog && els.profileDialog.open) els.profileDialog.close();
+    lockBody(false);
+  }
+
+  async function saveNickname() {
+    if (!app.sb || !app.user) return;
+    var nickname = String(els.profileNickname && els.profileNickname.value || "").trim();
+    if (nickname.length < 1) { setProfileMessage("昵称不能为空。", "error"); return; }
+    var res = await app.sb.from(PROFILE_TABLE).upsert({ user_id: app.user.id, nickname: nickname.slice(0, 20) }, { onConflict: "user_id" });
+    if (res.error) { setProfileMessage(friendly(res.error), "error"); return; }
+    app.profile = { nickname: nickname.slice(0, 20) };
+    renderAccount();
+    setProfileMessage("昵称已保存。", "ok");
+  }
+
+  function setProfileMessage(message, tone) {
+    if (!els.profileMsg) return;
+    els.profileMsg.textContent = message || "";
+    els.profileMsg.setAttribute("data-tone", tone || "info");
+    els.profileMsg.hidden = !message;
+  }
+
+  /* ---------------------------------------------------------------- menu */
+
+  function toggleMenu(force) {
+    if (!els.menu) return;
+    var next = typeof force === "boolean" ? force : els.menu.hidden;
+    els.menu.hidden = !next;
+    if (els.trigger) els.trigger.setAttribute("aria-expanded", String(next));
+  }
+
+  function closeMenu() { toggleMenu(false); }
+
+  /* ---------------------------------------------------------------- guestbook */
+
+  async function loadGuestbook(force) {
+    var client = initClient();
+    if (!client) { renderGuestbookState(); return; }
+    if (app.guestState === "loading") return;
+    app.guestState = "loading";
+    if (els.gbHint && !app.user) els.gbHint.textContent = "正在翻留言…";
+    try {
+      var res = await client.from(GUEST_TABLE).select("id, user_id, nickname, content, created_at")
+        .order("created_at", { ascending: false }).limit(MAX_MESSAGES);
+      if (res.error) {
+        app.guestState = "error";
+        app.guestbook = [];
+        app.guestError = friendly(res.error);
+        renderGuestbook();
+        renderGuestbookState();
+        return;
+      }
+      app.guestState = "ready";
+      app.guestbook = res.data || [];
+      renderGuestbook();
+      renderGuestbookState();
+    } catch (error) {
+      app.guestState = "error";
+      app.guestbook = [];
+      app.guestError = friendly(error);
+      renderGuestbook();
+      renderGuestbookState();
+    }
+  }
+
+  function renderGuestbook() {
+    if (!els.gbList) return;
+    var list = app.guestbook || [];
+    if (els.gbCount) els.gbCount.textContent = list.length < 10 ? "0" + list.length : String(list.length);
+    if (els.gbEmpty) {
+      if (app.guestState === "error") {
+        els.gbEmpty.textContent = app.guestError || "云端没连上，点右上角「刷新留言」再试一次。";
+      } else if (app.user) {
+        els.gbEmpty.textContent = "还没有人留言，你可以当第一个。";
+      } else {
+        els.gbEmpty.textContent = "还没有留言。登录之后可以在这里留一句。";
+      }
+      els.gbEmpty.hidden = list.length > 0 || app.guestState === "loading" || app.guestState === "idle";
+    }
+    els.gbList.replaceChildren();
+    list.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "gb-item";
+      li.setAttribute("data-gb-id", String(item.id));
+
+      var head = document.createElement("div");
+      head.className = "gb-item-head";
+
+      var badge = document.createElement("span");
+      badge.className = "gb-item-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = initialOf(item.nickname);
+
+      var who = document.createElement("div");
+      who.className = "gb-item-who";
+      var name = document.createElement("strong");
+      name.textContent = String(item.nickname || "无名氏").slice(0, 24);
+      var time = document.createElement("span");
+      time.textContent = formatTime(item.created_at);
+      who.appendChild(name);
+      who.appendChild(time);
+
+      head.appendChild(badge);
+      head.appendChild(who);
+
+      if (app.user && item.user_id === app.user.id) {
+        var del = document.createElement("button");
+        del.className = "gb-item-delete";
+        del.type = "button";
+        del.textContent = "删";
+        del.setAttribute("aria-label", "删除这条留言");
+        del.addEventListener("click", function () { deleteMessage(item.id); });
+        head.appendChild(del);
+      }
+
+      var body = document.createElement("p");
+      body.className = "gb-item-text";
+      body.textContent = String(item.content || "");
+
+      li.appendChild(head);
+      li.appendChild(body);
+      els.gbList.appendChild(li);
+    });
+  }
+
+  async function postMessage(event) {
+    event.preventDefault();
+    if (app.busy) return;
+    if (!app.sb || !app.user) {
+      openAuthDialog("login", "先登录，再留言。");
+      return;
+    }
+    var content = String(els.gbInput && els.gbInput.value || "").trim();
+    if (content.length < 1) { if (els.gbHint) els.gbHint.textContent = "写点什么再发。"; return; }
+    if (content.length > 500) { if (els.gbHint) els.gbHint.textContent = "太长了，500 字以内。"; return; }
+
+    app.busy = true;
+    if (els.gbSubmit) { els.gbSubmit.disabled = true; els.gbSubmit.textContent = "发送中…"; }
+    try {
+      var nickname = nickOf(app.user, app.profile);
+      var res = await app.sb.from(GUEST_TABLE).insert({
+        user_id: app.user.id,
+        nickname: nickname.slice(0, 24),
+        content: content
+      });
+      if (res.error) {
+        if (els.gbHint) els.gbHint.textContent = friendly(res.error);
+        return;
+      }
+      if (els.gbInput) els.gbInput.value = "";
+      if (els.gbHint) els.gbHint.textContent = "发出去了。";
+      await loadGuestbook(true);
+    } catch (error) {
+      if (els.gbHint) els.gbHint.textContent = friendly(error);
+    } finally {
+      app.busy = false;
+      if (els.gbSubmit) els.gbSubmit.textContent = "发出去";
+      renderGuestbookState();
+    }
+  }
+
+  async function deleteMessage(id) {
+    if (!app.sb || !app.user) return;
+    try {
+      var res = await app.sb.from(GUEST_TABLE).delete().eq("id", id);
+      if (res.error) { toast(friendly(res.error), true); return; }
+      app.guestbook = (app.guestbook || []).filter(function (item) { return String(item.id) !== String(id); });
+      renderGuestbook();
+    } catch (error) { toast(friendly(error), true); }
+  }
+
+  /* ---------------------------------------------------------------- wiring */
+
+  function cacheElements() {
+    els.trigger = $("#account-trigger");
+    els.avatar = $("#account-avatar");
+    els.name = $("#account-name");
+    els.menu = $("#account-menu");
+    els.menuName = $("#account-menu-name");
+    els.menuSub = $("#account-menu-sub");
+    els.menuProfile = $("#account-menu-profile");
+    els.menuLogout = $("#account-menu-logout");
+
+    els.authDialog = $("#auth-dialog");
+    els.authForm = $("#auth-form");
+    els.authEmail = $("#auth-email");
+    els.authPassword = $("#auth-password");
+    els.authNickname = $("#auth-nickname");
+    els.authNicknameField = $("#auth-nickname-field");
+    els.authSubmit = $("#auth-submit");
+    els.authMsg = $("#auth-msg");
+    els.authClose = $("#auth-close");
+
+    els.profileDialog = $("#profile-dialog");
+    els.profileBadge = $("#profile-badge");
+    els.profileName = $("#profile-name");
+    els.profileMail = $("#profile-mail");
+    els.profileNickname = $("#profile-nickname");
+    els.profileSave = $("#profile-save");
+    els.profilePush = $("#profile-push");
+    els.profilePull = $("#profile-pull");
+    els.profileMsg = $("#profile-msg");
+    els.profileClose = $("#profile-close");
+    els.syncShelf = $("#profile-sync-shelf");
+    els.syncManga = $("#profile-sync-manga");
+    els.syncTime = $("#profile-sync-time");
+
+    els.gbForm = $("#gb-form");
+    els.gbInput = $("#gb-input");
+    els.gbSubmit = $("#gb-submit");
+    els.gbHint = $("#gb-hint");
+    els.gbList = $("#gb-list");
+    els.gbEmpty = $("#gb-empty");
+    els.gbCount = $("#gb-count");
+    els.gbState = $("#gb-state");
+    els.gbRefresh = $("#gb-refresh");
+  }
+
+  function wire() {
+    if (els.trigger) {
+      els.trigger.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (app.user) toggleMenu();
+        else openAuthDialog("login");
+      });
+    }
+    document.addEventListener("click", function (event) {
+      if (!els.menu || els.menu.hidden) return;
+      if (els.menu.contains(event.target) || (els.trigger && els.trigger.contains(event.target))) return;
+      closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && els.menu && !els.menu.hidden) closeMenu();
+    });
+
+    if (els.menuProfile) {
+      els.menuProfile.addEventListener("click", function () {
+        if (app.user) openProfileDialog();
+        else openAuthDialog("login");
+      });
+    }
+    if (els.menuLogout) els.menuLogout.addEventListener("click", signOut);
+
+    $$("[data-auth-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () { setAuthMode(tab.getAttribute("data-auth-tab")); });
+    });
+    if (els.authForm) els.authForm.addEventListener("submit", submitAuth);
+    if (els.authClose) els.authClose.addEventListener("click", closeAuthDialog);
+    if (els.authDialog) {
+      els.authDialog.addEventListener("close", function () { lockBody(false); });
+      els.authDialog.addEventListener("cancel", function () { lockBody(false); });
+    }
+
+    if (els.profileClose) els.profileClose.addEventListener("click", closeProfileDialog);
+    if (els.profileDialog) {
+      els.profileDialog.addEventListener("close", function () { lockBody(false); });
+      els.profileDialog.addEventListener("cancel", function () { lockBody(false); });
+    }
+    if (els.profileSave) els.profileSave.addEventListener("click", saveNickname);
+    if (els.profilePush) {
+      els.profilePush.addEventListener("click", async function () {
+        setProfileMessage("正在上传…");
+        var res = await pushState(false);
+        setProfileMessage(res.ok ? "本机档案已上传。" : "上传失败，看上面的提示。", res.ok ? "ok" : "error");
+      });
+    }
+    if (els.profilePull) {
+      els.profilePull.addEventListener("click", async function () {
+        setProfileMessage("正在拉取…");
+        var res = await pullState();
+        if (res.ok) setProfileMessage("已从云端合并：" + res.shelf + " 部番剧 · 第 " + (res.manga ? res.manga + 1 : "—") + " 页。", "ok");
+        else setProfileMessage(friendly(res.error), "error");
+      });
+    }
+
+    if (els.gbForm) els.gbForm.addEventListener("submit", postMessage);
+    if (els.gbRefresh) {
+      els.gbRefresh.addEventListener("click", function () {
+        app.guestState = "idle";
+        loadGuestbook(true);
+      });
+    }
+  }
+
+  async function boot() {
+    cacheElements();
+    wire();
+    renderAccount();
+    renderGuestbookState();
+
+    if (hasStoredSession()) {
+      var client = initClient();
+      if (client) {
+        try {
+          var session = await client.auth.getSession();
+          if (session && session.data && session.data.session && session.data.session.user) {
+            app.user = session.data.session.user;
+            app.profile = await loadProfile();
+            renderAccount();
+            pullState();
+            loadGuestbook();
+          } else {
+            loadGuestbook();
+          }
+        } catch (error) {
+          loadGuestbook();
+        }
+      }
+    } else {
+      /* 没有登录态就先不联网：滚到留言板再初始化 */
+      var section = $("#guestbook");
+      if (section && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            observer.disconnect();
+            renderGuestbookState();
+            loadGuestbook();
+          }
+        }, { rootMargin: "240px 0px" });
+        observer.observe(section);
+      }
+    }
+    app.booted = true;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  /* 给自动化留的只读接口 */
+  window.__QISH_ACCOUNT__ = {
+    get user() { return app.user ? { id: app.user.id, email: app.user.email } : null; },
+    get nickname() { return app.user ? nickOf(app.user, app.profile) : null; },
+    get guestbook() { return app.guestbook.slice(); },
+    get guestState() { return app.guestState; },
+    get lastSyncAt() { return app.lastSyncAt; },
+    openAuth: openAuthDialog,
+    openProfile: openProfileDialog,
+    reloadGuestbook: function () { app.guestState = "idle"; return loadGuestbook(true); },
+    push: function () { return pushState(false); },
+    pull: function () { return pullState(); }
+  };
+})();

@@ -31,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "bangumi", "gallery", "manga"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "gallery", "manga", "guestbook"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1298,7 +1298,13 @@
     get searchPage() { return bgmState.searchPage; },
     get searchPageCount() { return bgmState.searchPageCount; },
     get lastParams() { return bgmState.lastParams ? JSON.parse(JSON.stringify(bgmState.lastParams)) : null; },
-    get searching() { return bgmState.searching; }
+    get searching() { return bgmState.searching; },
+    reloadShelf: function () {
+      bgmState.shelf = bgmLoadShelf();
+      bgmRenderShelf();
+      bgmRefreshAddButtons();
+      return bgmState.shelf.length;
+    }
   };
 
   /* ======================================================================
@@ -1535,6 +1541,7 @@
      ====================================================================== */
 
   var MANGA_SRC_RE = /^\.\/assets\/manga\/page-\d{2}\.webp$/;
+  var MANGA_PROGRESS_KEY = "qish-manga-progress-v1";
 
   function initMangaReader() {
     var grid = $("#manga-grid");
@@ -1583,6 +1590,32 @@
     grid.innerHTML = shelf;
 
     var reader = { index: 0, trigger: null, loaded: {}, wide: false };
+    var savedProgress = 0;
+    try {
+      var storedProgress = JSON.parse(localStorage.getItem(MANGA_PROGRESS_KEY) || "null");
+      if (storedProgress && isFinite(Number(storedProgress.index))) {
+        savedProgress = clamp(Math.round(Number(storedProgress.index)), 0, pages.length - 1);
+      }
+    } catch (error) { savedProgress = 0; }
+
+    function saveProgress(index) {
+      savedProgress = index;
+      try {
+        localStorage.setItem(MANGA_PROGRESS_KEY, JSON.stringify({ index: index, total: pages.length, at: Date.now() }));
+      } catch (error) { /* private mode */ }
+      if (!startButton) return;
+      var label = startButton.querySelector("span");
+      if (label && !dialog.open) {
+        label.textContent = savedProgress > 0 ? "接着读 · 第 " + (savedProgress + 1) + " 页" : "从第一页开始读";
+      }
+    }
+
+    if (startButton && savedProgress > 0) {
+      var resumeLabel = startButton.querySelector("span");
+      if (resumeLabel) resumeLabel.textContent = "接着读 · 第 " + (savedProgress + 1) + " 页";
+      var resumeCard = grid.querySelector('[data-manga-page="' + savedProgress + '"]');
+      if (resumeCard) resumeCard.classList.add("is-last-read");
+    }
 
     function preload(index) {
       if (index < 0 || index >= pages.length || reader.loaded[index]) return;
@@ -1605,6 +1638,7 @@
       prevButton.disabled = target === 0;
       nextButton.disabled = target === pages.length - 1;
       stage.scrollTop = 0;
+      saveProgress(target);
       preload(target + 1);
       preload(target - 1);
       preload(target + 2);
@@ -1647,7 +1681,7 @@
       open(Number(card.getAttribute("data-manga-page")), card);
     });
     if (startButton) {
-      startButton.addEventListener("click", function () { open(0, startButton); });
+      startButton.addEventListener("click", function () { open(savedProgress, startButton); });
     }
 
     prevButton.addEventListener("click", function () { step(-1); });
@@ -1725,9 +1759,14 @@
       get count() { return pages.length; },
       get index() { return reader.index; },
       get isOpen() { return !!dialog.open; },
+      get resume() { return savedProgress; },
       open: open,
       close: close,
-      goTo: paint
+      goTo: paint,
+      setResume: function (index) {
+        saveProgress(clamp(Math.round(Number(index) || 0), 0, pages.length - 1));
+        return savedProgress;
+      }
     };
   }
 

@@ -1,6 +1,6 @@
 # 第三方组件、素材与隐私说明
 
-本目录是 **QISHの窝**——以 QISH 为主角的黑白漫画风个人博客：流动漫画墙来自用户提供的 ZIP 漫画页，站点外壳为纯黑 / 白 / 灰阶配色，带 Bangumi 番剧架、本地图片分区与轻量 Live2D 看板娘。站点外壳是黑白的，但 **Bangumi 番剧封面与用户相册照片保留原本的颜色**。
+本目录是 **QISHの窝**——以 QISH 为主角的黑白漫画风个人博客：流动漫画墙来自用户提供的 ZIP 漫画页，站点外壳为纯黑 / 白 / 灰阶配色，带 Bangumi 番剧架、本地图片分区、漫画册、窝内收音机、留言板与轻量 Live2D 看板娘。站点外壳是黑白的，但 **Bangumi 番剧封面与用户相册照片保留原本的颜色**。账号与留言走用户自己的 Supabase 项目（见第 9 节）。
 
 ## 1. 运行库
 
@@ -9,8 +9,9 @@
 | **Live2D Cubism Core for Web** | 5.1.0（05.01.0000） | `vendor/live2dcubismcore.min.js` | © Live2D Inc. 专有软件。此处仅作为本地 Live2D 模型运行的 SDK 内核使用，受 **Live2D Cubism SDK Release License** 约束。不得把该文件单独提取、修改或用于未获授权的商业产品；对外发布或商用前请自行确认适用的 SDK 许可等级与署名要求。 |
 | **PixiJS** | 6.5.10 | `vendor/pixi.min.js` | MIT License · https://github.com/pixijs/pixijs |
 | **pixi-live2d-display** | 0.4.0（Cubism 4 browser build） | `vendor/pixi-live2d-display-cubism4.min.js` | MIT License · https://github.com/guansss/pixi-live2d-display |
+| **supabase-js** | 2.45.0（UMD） | `vendor/supabase.min.js` | MIT License · https://github.com/supabase/supabase-js |
 
-`vendor/` 中文件内容与用户提供的原始 Live2D 交付包一致，未作修改。各项目的版权归原作者所有，许可文本以其上游仓库 / 发行包为准。
+`vendor/` 中除 v8 新增的 `supabase.min.js` 外，其余文件内容与用户提供的原始 Live2D 交付包一致，未作修改。各项目的版权归原作者所有，许可文本以其上游仓库 / 发行包为准。
 
 ## 2. 背景漫画墙：用户提供的漫画页
 
@@ -56,11 +57,21 @@
 - **黑白主题偏好**：`localStorage["qish-blog-theme"]` 保存 `dark` / `light`；`<head>` 内联脚本首次绘制前恢复。键名沿用上一版。
 - **本机番剧架**：`localStorage["qish-bangumi-shelf-v1"]`；可逐条移除或清空；清除浏览器站点数据也会删除。界面外框是黑白漫画 UI，番剧封面按原色显示。
 - **收音机偏好**：`localStorage["qish-music-v1"]`（音量、循环模式、当前曲目）与 `qish-music-v1-view`（收起 / 展开），只存在本机，不上传，也不含任何账号信息。
+- **登录之后的网络请求（v8）**：没有登录态时，Supabase 客户端根本不会初始化，首屏仍是 0 个外部请求；只有点「登录」按钮，或滚动到 06 留言板时，页面才向 `gmrzngjwwqftkwatrqcd.supabase.co` 发起请求（登录、拉取自己的同步数据、读留言）。未登录访问留言板只会读取公开留言列表，不写入任何东西。
 - **用户导入的照片**：IndexedDB 数据库 **`qish-after-school-gallery`**，对象仓库 `photos`，Blob 保存在当前浏览器（库名沿用上一版）。照片不上传、不被其他访客看到、不用于分析 / 广告 / 训练。**v6 起缩略图与灯箱大图按原图颜色显示**（相册不再有灰度滤镜），原图数据保持原样；可逐张删除或清空。
 - 照片、本机番剧收藏与主题偏好按浏览器和站点源（协议 + 域名 + 端口）隔离，不跨设备同步。浏览器禁用本地存储时，照片可能只保留在本次会话，页面会提示；本机收藏可能刷新后不保留。
 - 没有第三方 iframe、广告、分析脚本或追踪像素。`serve_site.py` 只监听 `127.0.0.1` 用于本地预览；线上 GitHub Pages 按其政策处理常规访问日志，Bangumi 按其政策处理 API 请求；站点自身不收集访客数据，不上传访客本地收藏或照片。
 
-## 9. 商用 / 公开传播提醒
+## 9. 账号系统、云同步与留言数据（v8）
+
+- **同一个账号池**：本站没有自己的后端，账号、番剧架与阅读进度、留言板都走用户自己的 **Supabase** 项目（`https://gmrzngjwwqftkwatrqcd.supabase.co`，与用户旧站 QISH 小站是同一个项目）。注册 / 登录由 Supabase Auth（邮箱 + 密码）完成，本项目只使用其公开的 anon key，不接触服务端密钥。
+- **哪些数据会离开本机**：登录后，番剧架的条目摘要（id、标题、原名、封面 URL、年份、话数、评分 / 排名、状态、添加时间）与漫画阅读页码会写入该项目的 `public.qish_user_state`；留言（昵称 + 正文 + 时间 + 用户 id）写入 `public.qish_guestbook`。**相册照片永不上传**，仍只存在当前浏览器 IndexedDB 中。
+- **留言是公开的**：`qish_guestbook` 对所有访客可读。站点只展示昵称与正文，不展示邮箱；删除只对自己那条开放（RLS 策略限制 `user_id = auth.uid()`）。
+- **本机会话**：Supabase 会话保存在 `localStorage["qish-auth-v1"]`，与旧站共用同一个 key，所以两个站点的登录状态互通；退出登录会清掉该键。清除浏览器站点数据等于在本机登出。
+- **第三方处理**：Supabase 按其自身条款与隐私政策处理这些数据（含邮箱与密码哈希）；GitHub Pages 只按政策记录常规访问日志。本站自身不做统计、不做广告、不接入任何分析或追踪脚本。
+- **建表脚本**：`supabase/account-setup.sql` 需要在 Supabase 控制台手动执行一次，用于创建上述两张表与对应的行级安全（RLS）策略；文件内只包含建表、策略与授权语句，不含任何密钥。
+
+## 10. 商用 / 公开传播提醒
 
 若要把本站或其中素材用于公开传播、直播、游戏、虚拟主播、商业宣传等，请先确认：
 
@@ -69,6 +80,7 @@
 3. Live2D Cubism Core / SDK 的许可与署名要求；
 4. Bangumi 番剧标题、封面与资料的使用边界；
 5. `assets/music/` 内示例曲（AI 生成）或你替换进来的音乐在本站的公开播放授权；
-6. 「梓」看板娘命名、页面文案与黑白界面设计是否符合你的使用场景。
+6. 「梓」看板娘命名、页面文案与黑白界面设计是否符合你的使用场景；
+7. 留言板与账号同步存进 Supabase 的内容是否适合公开（留言对所有访客可见）。
 
 以上提示不构成法律意见；具体以各权利人许可条款为准。

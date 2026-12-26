@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v7">
+  <meta name="site-version" content="qish-nest-v8">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -62,9 +62,24 @@
         <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
         <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>06</i><span>留言</span></a>
       </nav>
 
       <div class="header-tools">
+        <div class="account-slot" id="account-slot">
+          <button class="account-trigger" id="account-trigger" type="button" aria-expanded="false" aria-controls="account-menu" aria-haspopup="true">
+            <span class="account-avatar" id="account-avatar" aria-hidden="true">访</span>
+            <span class="account-name" id="account-name">登录</span>
+          </button>
+          <div class="account-menu" id="account-menu" hidden>
+            <p class="account-menu-head">
+              <strong id="account-menu-name">本机访客</strong>
+              <span id="account-menu-sub">登录后同步番剧架与阅读进度</span>
+            </p>
+            <button class="account-menu-item" id="account-menu-profile" type="button">我的资料 / 云端同步</button>
+            <button class="account-menu-item" id="account-menu-logout" type="button" hidden>退出登录</button>
+          </div>
+        </div>
         <div class="theme-switch" role="group" aria-label="切换页面背景颜色">
           <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false" aria-label="纯白背景" title="切换到纯白背景">
             <span class="theme-dot theme-dot-light" aria-hidden="true"></span><span>白</span>
@@ -510,6 +525,47 @@
       </div>
     </section>
 
+    <!-- ───────────────────────── 06 · GUESTBOOK ───────────────────────── -->
+    <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
+          </div>
+          <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
+        </header>
+
+        <div class="gb-shell" data-reveal>
+          <div class="gb-head">
+            <div class="gb-head-info">
+              <span class="gb-small-label">GUESTBOOK <i>·</i> 窝内留言</span>
+              <p class="gb-title-line"><strong id="gb-count">00</strong><span>条</span><i aria-hidden="true">✦</i><span id="gb-state">客人</span></p>
+            </div>
+            <button class="gb-refresh" id="gb-refresh" type="button">刷新留言</button>
+          </div>
+
+          <form class="gb-form" id="gb-form" autocomplete="off" novalidate>
+            <label class="gb-input-wrap">
+              <span class="sr-only">留言内容</span>
+              <textarea class="gb-input" id="gb-input" rows="3" maxlength="500" placeholder="想说的话，500 字以内…"></textarea>
+            </label>
+            <div class="gb-form-foot">
+              <p class="gb-hint" id="gb-hint">登录后才能发。</p>
+              <button class="btn btn-pop gb-submit" id="gb-submit" type="submit" disabled><span>发出去</span></button>
+            </div>
+          </form>
+
+          <ol class="gb-list" id="gb-list" aria-live="polite"></ol>
+          <p class="gb-empty" id="gb-empty" hidden>还没有人留言，你可以当第一个。</p>
+          <p class="gb-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>留言存在 QISH 的 Supabase 项目里，公开可见；只保存昵称，不显示邮箱。想删就点自己那条右下角的「删」。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────────────────── END CARD ───────────────────────── -->
     <section class="endcard" aria-labelledby="end-title">
       <div class="container endcard-inner">
@@ -637,6 +693,87 @@
     </div>
   </dialog>
 
+  <!-- account / login + register -->
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <div class="auth-shell">
+      <div class="auth-top">
+        <div class="auth-meta">
+          <span class="auth-kicker">ACCOUNT <i>·</i> 窝内账号</span>
+          <h3 id="auth-dialog-title">登录 QISHの窝</h3>
+        </div>
+        <button class="photo-dialog-close" id="auth-close" type="button" aria-label="关闭登录窗口">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+        <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">登录</button>
+        <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">注册</button>
+      </div>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <label class="auth-field" id="auth-nickname-field" hidden>
+          <span>昵称</span>
+          <input id="auth-nickname" type="text" maxlength="20" placeholder="给自己起个名字" autocomplete="nickname">
+        </label>
+        <label class="auth-field">
+          <span>邮箱</span>
+          <input id="auth-email" type="email" required placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label class="auth-field">
+          <span>密码</span>
+          <input id="auth-password" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="current-password">
+        </label>
+        <button class="btn btn-pop auth-submit" id="auth-submit" type="submit"><span>登录</span></button>
+        <p class="auth-msg" id="auth-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-note">账号与 <a href="https://elibertoandres49-oss.github.io/QISH.github.io/auth.html" target="_blank" rel="noopener noreferrer">QISH 小站</a> 互通，同一项目同一套账号。密码由 Supabase 托管，本站看不到也存不到。</p>
+    </div>
+  </dialog>
+
+  <!-- profile / cloud sync -->
+  <dialog class="auth-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="auth-shell">
+      <div class="auth-top">
+        <div class="auth-meta">
+          <span class="auth-kicker">PROFILE <i>·</i> 我的资料</span>
+          <h3 id="profile-dialog-title">窝内档案</h3>
+        </div>
+        <button class="photo-dialog-close" id="profile-close" type="button" aria-label="关闭资料窗口">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="profile-head">
+        <span class="profile-badge" id="profile-badge" aria-hidden="true">Q</span>
+        <div class="profile-head-text">
+          <strong id="profile-name">未登录</strong>
+          <span id="profile-mail">本机访客</span>
+        </div>
+      </div>
+
+      <label class="auth-field">
+        <span>昵称</span>
+        <input id="profile-nickname" type="text" maxlength="20" placeholder="1—20 个字">
+      </label>
+
+      <div class="profile-sync">
+        <div class="profile-sync-row"><span>番剧架</span><b id="profile-sync-shelf">未连接</b></div>
+        <div class="profile-sync-row"><span>阅读进度</span><b id="profile-sync-manga">未连接</b></div>
+        <div class="profile-sync-row"><span>最后同步</span><b id="profile-sync-time">—</b></div>
+      </div>
+
+      <div class="auth-actions">
+        <button class="btn btn-pop" id="profile-save" type="button"><span>保存昵称</span></button>
+        <button class="btn btn-outline" id="profile-push" type="button">上传本机</button>
+        <button class="btn btn-outline" id="profile-pull" type="button">拉回云端</button>
+      </div>
+      <p class="auth-msg" id="profile-msg" role="status" aria-live="polite"></p>
+      <p class="auth-note">云端只存番剧 id / 标题 / 封面链接与漫画页码，不存照片、不存密码、不存邮箱。</p>
+    </div>
+  </dialog>
+
   <!-- monochrome nest radio -->
   <aside class="music-dock" id="music-dock" data-mode="collapsed" aria-label="窝内收音机">
     <div class="music-panel" id="music-panel" hidden>
@@ -703,6 +840,8 @@
   <script src="./assets/manga-wall/wall-data.js"></script>
   <script src="./assets/manga/manga-data.js"></script>
   <script src="./assets/music/playlist.js"></script>
+  <script src="./vendor/supabase.min.js"></script>
   <script src="./app.js"></script>
+  <script src="./account.js"></script>
 </body>
 </html>

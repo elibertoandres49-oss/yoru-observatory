@@ -1,7 +1,7 @@
 # QISHの窝
 
 > QISH 的二次元小窝。  
-> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面、相册与看板娘梓 · 漫画册 · 窝内收音机
+> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面、相册与看板娘梓 · 漫画册 · 窝内收音机 · 账号与留言板
 
 **在线访问：** <https://elibertoandres49-oss.github.io/yoru-observatory/>
 
@@ -26,7 +26,17 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 这次改了什么（v7 更新）
+## 这次改了什么（v8 更新）
+
+- **账号系统（与 QISH 小站同一个 Supabase 项目）**：右上角多了一颗账号胶囊，未登录显示「访」，登录后显示昵称首字与昵称。用的是旧站 `QISH.github.io` 的同一个项目 `gmrzngjwwqftkwatrqcd`、同一个 `auth.html` 注册流程、同一个 localStorage 键 `qish-auth-v1`——**在旧站注册过的邮箱，这里直接登录即可**，反之亦然。
+- **云同步番剧架 + 阅读进度**：登录后自动 pull 云端 → 与本机数据合并 → 写回本机 → 刷新界面 → 再 push 合并结果。番剧按 `id` 合并（重复的取 `addedAt` 更大的那条），阅读进度按 `at` 取新。之后在本机继续收藏 / 翻页，会在 1400 ms 防抖后自动上传；资料弹窗里也有「上传本机 / 拉回云端」两个手动按钮。
+- **新增 06 · 留言板**：登录后可发 500 字以内留言，公开可见；自己的留言右下角有「删」，别人的没有；未登录时输入框禁用并提示登录。「刷新留言」会重新拉一次。
+- **SDK 本地化 + 懒加载**：`vendor/supabase.min.js`（`@supabase/supabase-js@2.45.0` UMD，108 KB）随站点发布，不引 CDN。**没有登录态时根本不初始化客户端**，首屏仍是 0 个外部请求；只有点「登录」或滚动到留言板时才联网。
+- **导航与版本**：导航新增 `06 留言`，`site-version` 升到 `qish-nest-v8`。
+
+> ⚠️ **上线前必须先跑一次建表脚本**：`supabase/account-setup.sql`。Supabase 控制台 → SQL Editor → 整段粘贴 → Run。没跑之前登录是正常的，但同步和留言都会提示「云端表还没建」。
+
+## 之前改了什么（v7 更新）
 
 - **梓变彩色了**：`#live-canvas` 的灰度滤镜换成 `saturate(1.16) contrast(1.02)`，Live2D 立绘按模型原本的颜色显示（紫灰头发、红领结、肤色）；舞台外框、对白气泡、贴纸仍然是黑白印刷风。
 - **背景墙重拼**：素材仍是你给的 36 页 ZIP，但重新切了一版——按页面留白切出 **84 块分镜**（每页最多三块，含整页大格），挑出 **78 块**装进 **7 行（每行 10–12 块）× 2 份 = 156 个节点**，速度（86–137 秒）、方向、水平偏移和每行上下微移都重新排过，版本号 `qish-manga-wall-v3`；墙图总大小从 4.1 MB 降到 2.75 MB。
@@ -34,7 +44,7 @@
 - **新增窝内收音机**：右下角黑白墨块播放器，默认收成一颗小胶囊（唱片 + 曲名 + 播放 + 展开），展开后是完整控制台：播放 / 暂停、上一首 / 下一首、可拖动进度、音量、列表循环 / 单曲循环 / 随机、歌单面板。音量、模式、当前曲目、展开状态都记在 `localStorage["qish-music-v1…"]`；不自动播放，遵循浏览器策略；文件缺失会提示并跳下一首。移动端胶囊挪到左下角，不挡看板娘。
 - **导航与文案**：导航新增 `05 漫画`，页脚「去逛逛」同步；跑马灯改成「NEW: 漫画册开张 · 窝内收音机上线」；`site-version` 升到 `qish-nest-v7`。
 
-## 之前改了什么（v6 更新）
+## 更早改了什么（v6 更新）
 
 - **番剧封面和相册恢复原色**：Bangumi 封面、缩略图与灯箱大图不再使用 `grayscale` 滤镜，直接按原图颜色显示。黑白的只是站点外框、漫画墙与梓的 Live2D 画布。
 - **Bangumi 式多条件搜索**：关键词可留空，按**类型**（TV / 剧场版 / OVA / OAD / WEB / 动态漫画）、**年份**（2010–今年，更早也有单独选项）、**最低评分**（6.0–9.0+）、**排序**（相关度 / 热度 / 排名 / 评分）和 **标签**（最多 8 个，逗号分隔）找番；不再只是按名字搜。
@@ -68,7 +78,7 @@
 - **对比度**：9 组关键正文在纯底上的最低对比度为 **12.29:1（黑）/ 9.74:1（白）**；把墙图的“最坏情况满墨”按各自 opacity 叠到底色上，最低仍为 **7.82:1（黑）/ 5.76:1（白）**。辅助文字带有主题底色光晕。
 - **自动化核查**：本地 QA 遍历全部样式表 `cssText`，没有任何非中性 RGB / hex；检查梓画布仍为灰度，而 Bangumi 封面、相册缩略图 / 大图的计算 `filter` 为 `none`（已恢复原色）。
 
-## 页面结构（v4 信息架构 + v7 漫画册）
+## 页面结构（v4 信息架构 + v7 漫画册 + v8 留言板）
 
 | 区块 | 内容 | 预览 |
 | --- | --- | --- |
@@ -77,6 +87,7 @@
 | **03 番剧架 · BANGUMI SHELF** | 本机收藏架（`00` 起；空状态是写着「空」的黑白漫画电视）+ Bangumi 多条件搜索台：关键词可留空，类型 / 年份 / 最低评分 / 排序 / 标签筛选；每页 12 部，显示「第 x / 共 y 页」，有页码、首页 / 末页与跳页。**番剧封面已恢复原色**。 | [空状态](screenshots/bangumi-empty-light.jpg) · [搜索](screenshots/bangumi-search-light.jpg) · [收藏 · 白](screenshots/bangumi-shelf-light.jpg) · [收藏 · 黑](screenshots/bangumi-shelf-dark.jpg) |
 | **04 图片分区 · SNAPSHOTS** | 本地相册功能完整保留：多选 / 拖拽导入、缩略图、大图灯箱、方向键循环、删除、清空、IndexedDB 持久化；**照片按原色显示**（v6 已去掉相册的灰度滤镜）。 | [空状态](screenshots/gallery-empty-light.jpg) · [白](screenshots/gallery-light.jpg) · [黑](screenshots/gallery-dark.jpg) · [大图](screenshots/photo-lightbox.jpg) |
 | **05 漫画册 · MANGA READER** | 36 页书架（懒加载缩略图）+ 全屏阅览器：方向键 / 点击 / 滑动翻页、`Home` / `End`、`Esc` 退出、适应宽度切换、进度条跳页、前后页预加载。页面就是背景墙的素材来源。 | v7 新增，见 `screenshots/` 与本地运行 |
+| **06 留言板 · GUESTBOOK** | 登录后可发 500 字留言（公开可见、只存昵称不存邮箱），自己的留言可删；带「刷新留言」、条数统计和当前身份提示。登录 / 注册与「我的资料 / 云端同步」用原生 `<dialog>` 弹出，黑白墨块按钮，与全站风格一致。 | v8 新增，见本地运行 |
 | **本回完 · 页尾** | 「窝里见。」结束卡；四项导航、社交链接、关于本站、web badges；页脚与结束卡同样已灰阶化。 | [页尾](screenshots/endcard-light.jpg) |
 
 ## Bangumi 番剧架：多条件搜索 + 真实分页（v6）
@@ -91,7 +102,7 @@
 - **显示页数 / 翻页（不再限制 60 条）**：每页 12 部，按 Bangumi 返回的 `total` 计算 `Math.ceil(total / 12)` 页。搜索提示显示「找到 N 部动画 · 第 x / y 页 · 共 y 页」；分页条显示「第 x / 共 y 页 · 每页 12 部」。提供首页、上一页、页码按钮（含省略号）、下一页、末页和「跳到第 N 页」，不可用的方向按钮禁用；新搜索回到第 1 页，点击页码后滚回结果顶部。旧的「再翻一批」与 `#bgm-more` 已删除，`offset` 只由页码计算。
 - 条目：标题链接 `https://bgm.tv/subject/{数字id}`，新窗口并带 `noopener noreferrer`；封面从 `https://lain.bgm.tv/r/400/...` 按需加载，失败时露出灰阶首字占位；所有远程文本用 `textContent` 写入，id / 链接 / 封面 URL 都校验后使用。**v6 起封面按原色显示**（`filter: none`，不再灰度转黑白）。
 - 收藏：`localStorage["qish-bangumi-shelf-v1"]`，只存数字 id、标题、原名、封面 URL、年份、话数、评分 / 排名（如有）、状态、添加时间、来源标记；最多 300 部，一次显示 15 部，「再摆几部」每次 +15。新收藏置顶，可在卡片 × 或「清空本机番剧架」移除；确认清空不影响任何 Bangumi 账号。
-- 网络：初始加载 **0 个外部请求**；只有用户搜索或展示已收藏条目时才访问 Bangumi API / 封面域（`api.bgm.tv`、`lain.bgm.tv`）；字体、模型、漫画墙与界面全部本地。数据是这台浏览器本地收藏，不跨设备同步；无登录，也没有上传。
+- 网络：初始加载 **0 个外部请求**；只有用户搜索或展示已收藏条目时才访问 Bangumi API / 封面域（`api.bgm.tv`、`lain.bgm.tv`）；字体、模型、漫画墙与界面全部本地。**v8 起**登录后本机收藏与阅读进度会同步到自己的 Supabase 账号（见下文「账号、云同步与留言板」），不登录时数据仍只在这台浏览器里。
 
 ## 梓、主题与相册（保留）
 
@@ -107,15 +118,18 @@
 - **换漫画墙 / 换漫画册素材**：替换 `A:\qq\5821948a5f6b9a4f93e6c575.zip` 后运行 `python tools\build_manga_assets.py`。脚本读 `ZIP_PATH` 常量，一次性重写 `assets/manga-wall/wall-*.webp` + `wall-data.js`（墙）与 `assets/manga/page-*.webp` + `manga-data.js`（漫画册）。翻阅顺序由脚本里的 `ORDER` 数组决定（1 起、对应按文件名排序后的第几页），页数变了只要改 `ORDER` 即可；`PRINTED` 只是记录扫描件上印的页码。
 - **换歌 / 加歌**：音频丢进 `assets/music/`（`.m4a / .mp3 / .ogg / .wav / .aac`），在 `assets/music/playlist.js` 的 `tracks` 里加一行 `{ title, artist, src }`。路径必须写成 `./assets/music/文件名`，`app.js` 的 `MUSIC_SRC_RE` 只接受本站路径。当前三首是 AI 生成的示例纯器乐，随时可换。
 - **改配色 / 圆角 / 网点**：`styles.css` 末段的 `v5` 区块集中管理单色 token、灰度滤镜、方角几何和网点纸；更末尾的 `v6` 区块是 Bangumi 多条件搜索 / 分页 UI 与「媒体恢复原色」的覆盖规则（`.anime-poster img`、`.photo-open img`、`#photo-dialog-img` 均为 `filter:none`）。`index.html` 无彩色内联样式（favicon 也已灰阶化）。若以后想改回灰度媒体，只需把 v6 那三条 `filter: none` 改回 `grayscale(1)`，不涉及 IndexedDB 原图。
-- **改文案 / 名称**：`index.html` 的 `.brand-copy`、`#hero-title`、`.hero-lead`、`.hero-desc`、`#bangumi-title`、`.about-body`、页脚；Bangumi 行为常量在 `app.js`：`BGM_SEARCH_LIMIT`、`BGM_MAX_SHELF`、`BGM_SHELF_KEY`。
+- **改文案 / 名称**：`index.html` 的 `.brand-copy`、`#hero-title`、`.hero-lead`、`.hero-desc`、`#bangumi-title`、`.about-body`、`.guestbook` 的标题与提示、页脚；Bangumi 行为常量在 `app.js`：`BGM_SEARCH_LIMIT`、`BGM_MAX_SHELF`、`BGM_SHELF_KEY`；账号 / 同步 / 留言的常量在 `account.js`：`SUPABASE_URL`、`SUPABASE_ANON_KEY`、`STATE_TABLE`、`GUEST_TABLE`、`MAX_MESSAGES`、`MAX_CONTENT`。
 
 ## 目录结构
 
 ```text
 qish-nest/
-├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 新增漫画册与收音机）
-├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 区块在文件末尾
-├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 新增漫画阅览与收音机
+├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 漫画册与收音机；v8 账号胶囊、留言板、两个 dialog）
+├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 / v8 区块在文件末尾
+├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 漫画阅览与收音机；v8 阅读进度钩子
+├─ account.js                 v8 账号、云同步、留言板（暴露 window.__QISH_ACCOUNT__）
+├─ supabase/
+│  └─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（上线前跑一次）
 ├─ tools/
 │  └─ build_manga_assets.py   ZIP → 墙分镜 + 漫画册页面 + 两份 data.js
 ├─ serve_site.py · start_site.bat · .nojekyll
@@ -133,7 +147,7 @@ qish-nest/
 │     └─ playlist.js          window.QISH_MUSIC（歌单）
 ├─ screenshots/               预览 JPG（黑白外壳 / 墙 / 梓 / 番剧 / 相册）
 ├─ model/                     SingleEye 模型、纹理与动作（沿用，未改）
-└─ vendor/                    Cubism Core / PixiJS / pixi-live2d-display（沿用，未改）
+└─ vendor/                    Cubism Core / PixiJS / pixi-live2d-display（沿用）＋ v8 的 supabase.min.js
 ```
 
 ## 漫画册与收音机（v7）
@@ -141,7 +155,46 @@ qish-nest/
 - **漫画册**：`window.QISH_MANGA.pages` 是按阅读顺序排好的 36 条 `{src, printed}`；`app.js` 只接受 `./assets/manga/page-NN.webp` 这一种路径，渲染成 `.manga-card`，点击后用原生 `<dialog>` 打开 `#manga-dialog`。阅读器一次只加载当前页，并在后台预取前后各两页；`←/→`、`PageUp/PageDown`、`Home/End`、`Esc`、点击左右 32% 区域、手机左右滑动都能翻页；顶部「适应宽度 / 整页显示」在有跨页大图和细小对白时切换；底部进度条可点任意位置跳页。打开阅读器时 `body.modal-open` 会顺手把收音机淡出，避免叠在画面上。
 - **收音机**：`window.QISH_MUSIC.tracks` 提供歌单，`app.js` 只接受 `./assets/music/*.m4a|mp3|ogg|wav|aac`。默认收成胶囊（唱片 + 曲名 + 播放 + 展开），点曲名或展开键变成完整控制台；歌单面板里可切歌、调音量、切循环 / 单曲 / 随机。音量、模式、当前曲目存在 `localStorage["qish-music-v1"]`，展开状态存在 `qish-music-v1-view`；`preload="none"`，不点播放不下载音频，也不会自动播放。文件缺失时提示一次并跳到下一首，连续失败到曲目数就停下。支持 `navigator.mediaSession`（锁屏 / 系统媒体键显示曲名）。
 
+## 账号、云同步与留言板（v8）
+
+这是全站唯一会联网写数据的功能，也是唯一一处「本机之外还有副本」的地方；相册照片仍然只存在本机、永不上传。
+
+**同一个账号体系**
+
+- 项目：`https://gmrzngjwwqftkwatrqcd.supabase.co`（用户旧站 QISH 小站的 Supabase 项目，anon key 已写进 `account.js`，可公开）。
+- 登录方式：邮箱 + 密码（`signInWithPassword`）；注册用 `signUp({ email, password, options: { data: { nickname } } })`，成功后把昵称 `upsert` 进 `public_user_list`（`user_id, nickname`）——和旧站 `auth.html` 的做法一致。
+- 会话：同一个 origin（`elibertoandres49-oss.github.io`）+ 同一个 storage key `qish-auth-v1`，所以两个站点的登录状态天然互通。
+
+**三张表**
+
+| 表 | 用途 | 策略（见 `supabase/account-setup.sql`） |
+| --- | --- | --- |
+| `public_user_list` | 公开昵称（旧站已有，未改动） | 沿用旧站规则 |
+| `public.qish_user_state` | `user_id` + `bangumi jsonb` + `manga jsonb` + `updated_at` | 开启 RLS，三条 `own` 策略：只能 select / insert / update 自己那一行 |
+| `public.qish_guestbook` | `id` + `user_id` + `nickname` + `content` + `created_at` | 开启 RLS：所有人可读，登录后可 insert（只能写自己的 `user_id`），只能 delete 自己的 |
+
+**同步规则（`account.js`）**
+
+1. 登录成功后 `pull`：读 `qish_user_state` 里自己那一行。
+2. 合并：番剧按 `id` 去重，重复的保留 `addedAt` 更大的；阅读进度取 `at` 更新的那一份。
+3. 写回本机 `localStorage`，然后直接调 `window.__QISH_BANGUMI__.reloadShelf()` 和 `window.__QISH_MANGA_READER__.setResume(i)` 让界面立刻变。
+4. 再 `push` 一次合并结果，保证两端一致。
+5. 之后本机每次改番剧架 / 翻页，都通过包一层的 `Storage.prototype.setItem` 捕获写入，1400 ms 防抖后上传——`app.js` 的业务代码没有为同步改过一行。
+
+**能改的地方**
+
+- 换项目：改 `account.js` 顶部的 `SUPABASE_URL` 与 `SUPABASE_ANON_KEY`，再把 `supabase/account-setup.sql` 在新项目里跑一遍。
+- 换表名：改 `account.js` 的 `STATE_TABLE` / `GUEST_TABLE`，同步改 SQL 文件里的表名与策略名。
+- 改留言长度：`MAX_CONTENT`（默认 500），`index.html` 里 `#gb-input` 的 `maxlength` 要一起改。
+- 改拉取条数：`MAX_MESSAGES`（默认 50）。
+
+**隐私边界**：云端只存番剧条的 id / 标题 / 封面链接 / 年份 / 话数与漫画页码，**不存照片、不存密码、不显示邮箱**；留言只公开昵称与内容。Supabase 的邮箱与密码本身由 Supabase Auth 管理，本站在浏览器里不落地明文。
+
 ## 验证摘要
+
+**v8（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：页面 0 异常；`site-version=qish-nest-v8`；导航 6 项；账号胶囊存在，登录态下有 `is-logged`、昵称与菜单；留言板面板改用 `z-index:2` 后**黑 / 白两套主题都不再透出背景墙**；未登录且云端不可达时显示「连不上 Supabase，检查一下网络或代理。」而不是空白；移动端 0 横向溢出，账号按钮 36 × 34、登录框 370 × 414。
+
+登录态与云同步因为**本机到 `*.supabase.co` 网络不通**，改用拦截 `vendor/supabase.min.js` 的假客户端做接线验证（不替代真实账号实测）：云端 1 部番剧 + 本机 1 部 → 合并后番剧架 2 部；云端进度第 12 页 vs 本机第 5 页 → 取较新的第 12 页，首屏按钮变「接着读 · 第 12 页」、`resume=11`；留言列表 2 条里只有自己的那条有删除按钮；发一条后变 3 条、输入框清空；改昵称保存后胶囊与留言身份同步更新；退出后胶囊回到「登录」、留言框禁用。
 
 **v7（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：控制台 0 error / 0 warning，页面 0 异常，0 失败请求。实测：`site-version=qish-nest-v7`；墙 **156 个 `#manga-wall img` 全部加载成功、7 行、`qish-manga-wall-v3`**；`#live-canvas` 计算 `filter = saturate(1.16) contrast(1.02)`（彩色）；漫画架 36 张缩略图全部加载、桌面 9 列；阅读器打开后页码 `01`、按 `→` 变 `02`、`Esc` 正常关闭；收音机默认 `data-mode=collapsed`（235 × 48 胶囊），收起状态下点播放能播（`currentTime` 前进）、曲长 150 s、展开后 336 × 72 且在视口内、歌单 3 首；移动端收起胶囊 235 × 48 位于左下、展开 374 px 不溢出，横向溢出 0。
 
@@ -174,7 +227,9 @@ v7 的浏览器验收脚本不随站点发布（在临时目录跑），只依�
 
 <https://elibertoandres49-oss.github.io/yoru-observatory/>（仓库名沿用 `yoru-observatory`）。
 
-服务器只需正常返回静态 `.html / .css / .js / .json / .moc3 / .png / .webp`；用户相册与 Bangumi 本机收藏不经过服务器，无需后端或数据库。
+服务器只需正常返回静态 `.html / .css / .js / .json / .moc3 / .png / .webp`；用户相册不经过服务器。番剧架与阅读进度、留言板走用户自己的 Supabase 项目（`gmrzngjwwqftkwatrqcd`），GitHub Pages 本身仍然没有任何后端代码。
+
+**上线三步**：① 在 Supabase SQL Editor 跑一次 `supabase/account-setup.sql`；② `git add -A && git commit && git push` 到 `main`；③ 打开线上地址，右上角登录一次，发一条留言确认能写能删。
 
 ## 说明
 

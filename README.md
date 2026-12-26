@@ -105,7 +105,7 @@ yoru-observatory/
 ├─ README.md
 ├─ NOTICES.md                 第三方组件、美术来源与隐私说明
 ├─ QA_REPORT.md               交付前浏览器验证摘要
-├─ qa-report.json             124 项自动检查的合并原始结果（两个测试套件）
+├─ qa-report.json             138 项自动检查的合并原始结果（本地两个套件 + 线上 HTTPS 冒烟）
 ├─ assets/
 │  ├─ figure-original.webp    原设定图全身手稿片段
 │  ├─ sketch-smile.webp       原设定图笑颜手稿片段
@@ -126,12 +126,13 @@ yoru-observatory/
 
 ## 验证摘要
 
-交付前用真实 Microsoft Edge（Headless，WebGL 2 / SwiftShader）在本地 HTTP 环境中执行了两个测试套件，共 **124 / 124 项自动检查全部通过**：
+交付前用真实 Microsoft Edge（Headless，WebGL 2 / SwiftShader）执行了两个本地 HTTP 测试套件，并在部署后对公开 HTTPS 地址执行了线上冒烟测试，共 **138 / 138 项自动检查全部通过**：
 
 | 套件 | 数量 | 覆盖 |
 | --- | --- | --- |
 | 回归 `yoru_observatory_qa.py` | **84 / 84** | Live2D 真实载入、单眼/右眼通道、整帧眨眼、待机轻摆与呼吸、光标跟随、观测台全部控件、移动端菜单与焦点、多档响应式、减少动态效果、无错误与无外链 |
 | 新功能 `yoru_v2_features_qa.py` | **40 / 40** | 纯黑/纯白背景精确色值、文字对比度、主题切换与记忆、相册空状态、文件选择器多选导入、拖放导入、格式校验、大图查看器、键盘循环、删除、刷新持久化、清空确认、移动端/320px 布局、隐私与网络 |
+| 线上冒烟 `yoru_live_smoke.py` | **14 / 14** | 最终 GitHub Pages HTTPS 地址返回 200、线上真实模型载入、纯白切换及刷新保留、线上导入两张照片并在刷新后保留、大图可看、清空生效、页面 / 模型 / 相册资源全部 200、无外链、移动端模型与主题正常 |
 
 关键实测：
 
@@ -141,6 +142,7 @@ yoru-observatory/
 - 删除一张后刷新页面仍有 2 张；清空后刷新为 0 张；拖放导入得到 `dropped-memory.jpg`；不支持的 `.txt` 被拒绝并显示本地提示。
 - 移动端 390 × 844 两列相册、320 × 640 紧凑头部、相册空状态装饰与文案不重叠、大图对话框完整落在视口内，均无横向溢出。
 - 页面与导入流程无外部网络请求（照片仅用 `blob:` 本地对象 URL）。
+- 线上 `https://elibertoandres49-oss.github.io/yoru-observatory/` 完成同等主题、相册导入 / 刷新持久化 / 大图 / 清空验证，全部资源与模型均为 200。
 
 详细记录见 [QA_REPORT.md](QA_REPORT.md)，逐项结果见 [qa-report.json](qa-report.json)。
 

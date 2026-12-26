@@ -1,10 +1,11 @@
 {
   "generated": "2026-12-26",
   "summary": {
-    "passed": 124,
-    "total": 124,
+    "passed": 138,
+    "total": 138,
     "failed": []
   },
+  "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "suites": {
     "regression_live2d_and_site": {
       "url": "http://127.0.0.1:50798/",
@@ -1501,6 +1502,439 @@
       ],
       "passed": 40,
       "total": 40,
+      "failed": []
+    },
+    "live_https_smoke": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "checks": [
+        {
+          "name": "public HTTPS page responds 200",
+          "pass": true,
+          "detail": 200
+        },
+        {
+          "name": "online site boots the real 928 × 2804 Live2D model from Pages",
+          "pass": true,
+          "detail": {
+            "title": "夜眸 Yoru · 一只眼睛，看见整个夜",
+            "version": "yoru-v2",
+            "theme": "dark",
+            "ready": true,
+            "origW": 928,
+            "origH": 2804,
+            "canvas": [
+              1292,
+              1644
+            ],
+            "galleryReady": true,
+            "photos": 0,
+            "galleryPersistent": true
+          }
+        },
+        {
+          "name": "online theme switch works and makes the page pure white",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "hero": "rgb(255, 255, 255)",
+            "gallery": "rgb(255, 255, 255)",
+            "stored": "light"
+          }
+        },
+        {
+          "name": "online theme choice persists after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "online photo wall starts empty and ready for the visitor",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "empty": true
+          }
+        },
+        {
+          "name": "online gallery imports, decodes and displays two photos",
+          "pass": true,
+          "detail": {
+            "count": "02",
+            "names": [
+              "window-light.png",
+              "night-walk.jpg"
+            ],
+            "imgs": [
+              true,
+              true
+            ],
+            "persistent": true
+          }
+        },
+        {
+          "name": "online theme + photos persist together in IndexedDB/localStorage after reload",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "count": "02",
+            "names": [
+              "window-light.png",
+              "night-walk.jpg"
+            ]
+          }
+        },
+        {
+          "name": "online lightbox opens with the imported photo at full resolution",
+          "pass": true,
+          "detail": {
+            "count": "01 / 02",
+            "title": "window-light.png",
+            "imgOk": true
+          }
+        },
+        {
+          "name": "online clear removes photos and persists",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "all online page/model/gallery resources return without HTTP errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "online page makes no unrelated external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "online desktop workflow has no page/console errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "online mobile page boots the Live2D model and keeps the theme switch inside 390px",
+          "pass": true,
+          "detail": {
+            "info": {
+              "sw": 390,
+              "iw": 390,
+              "theme": "dark",
+              "themeW": 83.78125,
+              "canvas": [
+                780,
+                1046
+              ]
+            },
+            "bad": []
+          }
+        },
+        {
+          "name": "online mobile theme switch works",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "errors": [],
+      "responses": [
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi-live2d-display-cubism4.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/styles.css",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/app.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/live2dcubismcore.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/figure-original.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.model3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_00.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.moc3",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_01.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_02.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_03.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.idle.motion3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/styles.css",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/live2dcubismcore.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi-live2d-display-cubism4.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/app.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/figure-original.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.model3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_00.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_01.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_02.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_03.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.moc3",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.idle.motion3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-think.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-smile.webp",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/c048a8ea-4eda-4c17-b500-f429ca265c7f",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/bc38c2b4-9ea6-486f-b5bb-f28373aa947e",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/b278078c-1378-4699-9e4c-51c79c815642",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/d1630d20-a908-4f5e-9898-db3663deb2f8",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/styles.css",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/live2dcubismcore.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi-live2d-display-cubism4.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/app.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/figure-original.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-smile.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-think.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.model3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_00.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_01.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_02.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_03.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.moc3",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.idle.motion3.json",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/7b5bfc04-1d73-418b-855e-ad35dd2dec68",
+          "status": 200
+        },
+        {
+          "url": "blob:https://elibertoandres49-oss.github.io/6ef233cf-43bc-40ce-8a30-84c48b9c81ad",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/styles.css",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/live2dcubismcore.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/vendor/pixi-live2d-display-cubism4.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/app.js",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/figure-original.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-smile.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/assets/sketch-think.webp",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.model3.json",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_00.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_01.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_02.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.4096/texture_03.png",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.moc3",
+          "status": 200
+        },
+        {
+          "url": "https://elibertoandres49-oss.github.io/yoru-observatory/model/SingleEye.idle.motion3.json",
+          "status": 200
+        }
+      ],
+      "external": [],
+      "http_status": 200,
+      "model_boot": {
+        "title": "夜眸 Yoru · 一只眼睛，看见整个夜",
+        "version": "yoru-v2",
+        "theme": "dark",
+        "ready": true,
+        "origW": 928,
+        "origH": 2804,
+        "canvas": [
+          1292,
+          1644
+        ],
+        "galleryReady": true,
+        "photos": 0,
+        "galleryPersistent": true
+      },
+      "screenshots": [
+        "live-hero-dark.png",
+        "live-hero-light.png",
+        "live-gallery-light.png",
+        "live-lightbox.png",
+        "live-mobile-light.png"
+      ],
+      "passed": 14,
+      "total": 14,
       "failed": []
     }
   }

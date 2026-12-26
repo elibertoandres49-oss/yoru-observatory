@@ -3,11 +3,12 @@
 - **验证日期**：2026-12-26
 - **验证对象**：`yoru-observatory/`（本地 loopback HTTP 服务；之后另做线上 HTTPS 冒烟验证）
 - **浏览器**：Microsoft Edge（Chromium，Headless），WebGL 2 via SwiftShader；Playwright 驱动
-- **结果**：**124 / 124 项自动检查通过**，`failed = []`
+- **结果**：**138 / 138 项自动检查通过**，`failed = []`
   - 回归套件 `yoru_observatory_qa.py`：**84 / 84**
   - 新功能套件 `yoru_v2_features_qa.py`：**40 / 40**
-- **合并原始数据**：[qa-report.json](qa-report.json)（`suites.regression_live2d_and_site` 与 `suites.v2_theme_and_gallery`）
-- **测试脚本位置**：上级工作区 `qa/yoru_observatory_qa.py`、`qa/yoru_v2_features_qa.py`
+  - 线上 HTTPS 冒烟 `yoru_live_smoke.py`：**14 / 14**（最终公开网址 `https://elibertoandres49-oss.github.io/yoru-observatory/`）
+- **合并原始数据**：[qa-report.json](qa-report.json)（`suites.regression_live2d_and_site`、`suites.v2_theme_and_gallery`、`suites.live_https_smoke`）
+- **测试脚本位置**：上级工作区 `qa/yoru_observatory_qa.py`、`qa/yoru_v2_features_qa.py`、`qa/yoru_live_smoke.py`
 
 ## 1. 新增：纯黑 / 纯白主题
 
@@ -77,7 +78,25 @@
 - 额外人工查看截图：1366×768、1180×800、920×768、1024×768 与 390×844 两套主题和相册状态。
 - 未在 Safari / Firefox 或真实手机上逐项人工验收；页面以 Chromium 系为主，其他现代浏览器按渐进增强处理。
 
-## 5. 复现
+## 5. 线上 HTTPS 部署验证
+
+在 GitHub Pages 构建完成（Pages 状态 `built`）后，用真实 Edge 打开公开网址 `https://elibertoandres49-oss.github.io/yoru-observatory/`，共 **14 / 14** 项通过：
+
+| 检查 | 实测 | 结果 |
+| --- | --- | --- |
+| 公开 HTTPS 页面 | HTTP 200；标题为“夜眸 Yoru · 一只眼睛，看见整个夜”；`site-version = yoru-v2` | 通过 |
+| 线上真实模型 | Cubism 模型 928 × 2804 在 1292 × 1644 PIXI 舞台载入成功；`galleryReady=true`，初始为空 | 通过 |
+| 线上主题切换 | 黑 → 白：首页与图片分区底色为 `rgb(255,255,255)`；刷新后仍为白 | 通过 |
+| 线上相册导入 | 通过文件输入导入 2 张图片，计数 `02`，缩略图解码成功，IndexedDB 可用 | 通过 |
+| 线上刷新持久化 | 刷新后主题仍为白、仍有 2 张照片，顺序不变 | 通过 |
+| 线上大图 | 打开第一张显示 `01 / 02`、`window-light.png`，图片完整解码 | 通过 |
+| 线上清空 | 确认清空后刷新，照片数量保持 0 | 通过 |
+| 线上资源与网络 | 页面、脚本、模型、贴图、相册等响应无 ≥ 400；无无关外部请求；无页面/控制台错误 | 通过 |
+| 线上移动端 | 390 × 844：模型 canvas 780 × 1046，无横向溢出，主题开关宽 83.8px 正常使用 | 通过 |
+
+线上冒烟原始结果保存在合并报告 `qa-report.json` 的 `suites.live_https_smoke` 中；对应截图为上级工作区 `qa/yoru_v2_qa/live-*.png`。
+
+## 6. 复现
 
 在工作区根目录运行：
 
@@ -86,9 +105,9 @@ python qa\yoru_observatory_qa.py
 python qa\yoru_v2_features_qa.py
 ```
 
-两个脚本都会自行启动随机回环端口的静态服务，并分别把结果与截图写入 `qa/yoru_final/`、`qa/yoru_v2_qa/`。交付副本里的 `qa-report.json` 是两份报告合并后的结果（`summary.passed = 124`、`summary.total = 124`）。
+前两个脚本会自行启动随机回环端口的静态服务，并分别把结果与截图写入 `qa/yoru_final/`、`qa/yoru_v2_qa/`；线上冒烟脚本直接访问公开网址，报告写入 `qa/yoru_v2_qa/live_url_report.json`。交付副本里的 `qa-report.json` 是三份报告合并后的结果（`summary.passed = 138`、`summary.total = 138`）。
 
-## 6. 范围说明
+## 7. 范围说明
 
 - 自动化与截图确认的是网站层功能、视觉布局与交互；不改变原模型交付中已声明的绑定边界（单眼、不做口型同步、不做独立甩发物理）。
 - 相册是**本地浏览器功能**，不提供服务器上传、跨设备同步、共享链接或云端备份；这与“照片不上传服务器”的隐私设计一致。

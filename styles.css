@@ -3540,3 +3540,15 @@ body.modal-open .music-dock { opacity: 0; visibility: hidden; pointer-events: no
 
 /* 空消息条不占位（否则弹窗里多一条空框） */
 .auth-msg:empty { display: none; }
+
+/* 登录 / 资料弹窗复用了相册灯箱的白色关闭键，在白纸主题下几乎看不见 */
+.auth-dialog .photo-dialog-close, #profile-dialog .photo-dialog-close {
+  border-color: var(--t-line-strong);
+  background: transparent;
+  color: var(--t-fg);
+}
+.auth-dialog .photo-dialog-close:hover, #profile-dialog .photo-dialog-close:hover {
+  border-color: var(--t-strong);
+  background: var(--t-fg);
+  color: var(--t-bg);
+}

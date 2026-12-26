@@ -4071,3 +4071,13 @@ body.modal-open .chat-dock { opacity: 0; visibility: hidden; pointer-events: non
 
 /* 消息从底部开始堆——像 QQ 那样，少的时候贴着输入框 */
 .chat-list > :first-child { margin-top: auto; }
+
+/* 没有人说话的时候不要留一大片空窗 */
+.chat-list:empty { height: 150px; min-height: 150px; }
+.chat-list-dock:empty { height: auto; min-height: 110px; }
+.chat-shell #chat-empty {
+  padding: 16px 15px 4px;
+  margin: 0;
+  text-align: center;
+  color: var(--t-muted);
+}

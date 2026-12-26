@@ -1,0 +1,45 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "SingleEye.moc3",
+    "Textures": [
+      "SingleEye.4096/texture_00.png",
+      "SingleEye.4096/texture_01.png",
+      "SingleEye.4096/texture_02.png",
+      "SingleEye.4096/texture_03.png"
+    ],
+    "DisplayInfo": "SingleEye.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "SingleEye.idle.motion3.json"
+        }
+      ],
+      "Blink": [
+        {
+          "File": "SingleEye.blink.motion3.json"
+        }
+      ],
+      "Nod": [
+        {
+          "File": "SingleEye.nod.motion3.json"
+        }
+      ],
+      "Shake": [
+        {
+          "File": "SingleEye.shake.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeROpen"
+      ]
+    }
+  ],
+  "Name": "夜眸 Yoru · 单眼魔物娘"
+}

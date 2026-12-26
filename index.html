@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000" id="theme-color-meta">
+  <meta name="color-scheme" content="dark light">
+  <meta name="site-version" content="yoru-v2">
+  <meta name="description" content="夜眸 Yoru 的角色展示站：一只眼睛，看见整个夜。与实时的 Live2D 夜眸对视，在纯黑与纯白之间自由切换，并把你的照片放进她的本地相册。">
+  <title>夜眸 Yoru · 一只眼睛，看见整个夜</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="夜眸 Yoru · 夜行观测站">
+  <meta property="og:title" content="夜眸 Yoru · 一只眼睛，看见整个夜">
+  <meta property="og:description" content="与实时的 Live2D 夜眸对视：她会跟随你的目光、轻轻眨眼，也会在夜色里慢慢呼吸。">
+  <meta property="og:image" content="./assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="夜眸 Yoru 的 Live2D 舞台首页封面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="夜眸 Yoru · 一只眼睛，看见整个夜">
+  <meta name="twitter:description" content="与实时的 Live2D 夜眸对视：她会跟随你的目光、轻轻眨眼，也会在夜色里慢慢呼吸。">
+  <meta name="twitter:image" content="./assets/og-cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d0c19'/%3E%3Cpath d='M32 8 56 51H8Z' fill='none' stroke='%23beaaff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='38' rx='10' ry='7' fill='%23f4edf9'/%3E%3Ccircle cx='32' cy='38' r='4.4' fill='%237e66d7'/%3E%3Ccircle cx='33.6' cy='36.4' r='1.4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem("yoru-theme");
+        if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      } catch (error) {}
+      root.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#stage" aria-label="夜眸 Yoru · 回到首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3.5 36.5 32H3.5L20 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10.5 25.8c3-4.5 6.2-6.7 9.5-6.7s6.5 2.2 9.5 6.7c-3 4.4-6.2 6.6-9.5 6.6s-6.5-2.2-9.5-6.6Z" fill="#0d0c19" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="20" cy="25.8" r="3.3" fill="currentColor"/>
+            <circle cx="21.3" cy="24.4" r="1.1" fill="#0d0c19"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>夜眸</strong>
+          <small>YORU · 夜行观测站</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#stage" data-nav="stage" class="is-active" aria-current="location"><i>01</i><span>舞台</span></a>
+        <a href="#profile" data-nav="profile"><i>02</i><span>档案</span></a>
+        <a href="#lab" data-nav="lab"><i>03</i><span>观测</span></a>
+        <a href="#notes" data-nav="notes"><i>04</i><span>手记</span></a>
+        <a href="#gallery" data-nav="gallery"><i>05</i><span>图片</span></a>
+      </nav>
+
+      <div class="header-tools">
+        <span class="header-live"><i aria-hidden="true"></i><span>LIVE 2D</span></span>
+        <div class="theme-switch" role="group" aria-label="切换页面背景颜色">
+          <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false" aria-label="纯白背景" title="切换到纯白背景">
+            <span class="theme-dot theme-dot-light" aria-hidden="true"></span><span>白</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="true" aria-label="纯黑背景" title="切换到纯黑背景">
+            <span class="theme-dot theme-dot-dark" aria-hidden="true"></span><span>黑</span>
+          </button>
+        </div>
+        <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+          <span class="sr-only">打开导航</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ───────────────────────── 01 · HERO / LIVE STAGE ───────────────────────── -->
+    <section class="hero" id="stage" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span>CHARACTER FILE</span><span class="k-diamond" aria-hidden="true"></span><span>NO. 001</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-name"><span class="cn">夜眸</span><span class="en" lang="en">Yoru</span></span>
+            <span class="hero-tagline">一只眼睛，<strong>看见整个夜。</strong></span>
+          </h1>
+
+          <p class="hero-role"><span aria-hidden="true"></span>单眼魔物娘 <i>/</i> MONO OCULUS</p>
+
+          <p class="hero-desc">
+            炭灰短发、酒红领结，和一只紫绿色的眼睛。她不太说话，却会用目光回答你——从左到右，从上到下，直到你停下脚步。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lab">
+              <span>与她对视</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn-secondary" id="hero-blink" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M2.8 12c2.6-4 5.8-6 9.2-6s6.6 2 9.2 6c-2.6 4-5.8 6-9.2 6s-6.6-2-9.2-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
+              <span>眨一下眼</span>
+            </button>
+          </div>
+
+          <dl class="hero-stats" aria-label="角色概要">
+            <div>
+              <dt>唯一眼位</dt>
+              <dd><strong>01</strong><span>只</span></dd>
+            </div>
+            <div>
+              <dt>独立图层</dt>
+              <dd><strong>13</strong><span>层</span></dd>
+            </div>
+            <div>
+              <dt>本地实时渲染</dt>
+              <dd><strong>100</strong><span>%</span></dd>
+            </div>
+          </dl>
+
+          <a class="hero-scroll" href="#profile" aria-label="向下滚动，翻开角色档案">
+            <span class="scroll-line" aria-hidden="true"><i></i></span>
+            <span>SCROLL TO OBSERVE</span>
+          </a>
+        </div>
+
+        <div class="hero-stage" id="model-stage" aria-label="夜眸 Yoru 的实时 Live2D 舞台">
+          <div class="stage-orbit" aria-hidden="true">
+            <svg viewBox="0 0 760 760" fill="none">
+              <defs>
+                <path id="orbit-text-path" d="M 380,380 m -327,0 a 327,327 0 1,1 654,0 a 327,327 0 1,1 -654,0"/>
+              </defs>
+              <circle cx="380" cy="380" r="350" class="orbit-hairline"/>
+              <circle cx="380" cy="380" r="327" class="orbit-copy-ring"/>
+              <circle cx="380" cy="380" r="280" class="orbit-faint"/>
+              <circle cx="380" cy="380" r="224" class="orbit-dash"/>
+              <text class="orbit-copy">
+                <textPath href="#orbit-text-path" startOffset="0" textLength="2040" lengthAdjust="spacing">YORU · MONO OCULUS · NOCTURNAL OBSERVATORY · ONE EYE, WHOLE NIGHT · YORU · NIGHT RESIDENT · </textPath>
+              </text>
+              <g class="orbit-ticks" stroke="currentColor" stroke-width="1">
+                <path d="M380 2v17M380 741v17M2 380h17M741 380h17"/>
+                <circle cx="380" cy="30" r="3.2" fill="currentColor" stroke="none"/>
+                <path d="m136 136 9 9M615 615l9 9M624 136l-9 9M145 615l-9 9" opacity=".55"/>
+              </g>
+              <path class="orbit-triangle" d="M84 510 122 574 46 574 84 510Z"/>
+            </svg>
+          </div>
+          <span class="stage-number" aria-hidden="true">01</span>
+
+          <svg class="stage-glyph glyph-a" viewBox="0 0 100 100" aria-hidden="true" fill="none">
+            <path d="M50 8 91 82H9L50 8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M50 41 66 69H34L50 41Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="stage-glyph glyph-b" viewBox="0 0 100 100" aria-hidden="true" fill="none">
+            <path d="M50 9 88 77H12L50 9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="ground-glow" aria-hidden="true"></div>
+          <div class="model-viewport" id="model-viewport" title="轻点舞台，夜眸会眨一下眼">
+            <canvas id="live-canvas" role="img" aria-label="夜眸 Yoru 的实时 Live2D 全身立绘。移动光标时，她会转动视线并轻微转头。"></canvas>
+          </div>
+
+          <div class="stage-topline" aria-hidden="true">
+            <span class="topline-id">YORU / OBSERVATION 001</span>
+            <span class="engine-tag"><i></i>LIVE2D CUBISM 5</span>
+          </div>
+          <div class="stage-rail" aria-hidden="true">MONO OCULUS — ONE EYE, WHOLE NIGHT</div>
+
+          <div class="eye-feed" aria-label="夜眸唯一右眼的实时放大画面">
+            <div class="eye-feed-disc">
+              <canvas id="mini-lens" width="460" height="460" aria-hidden="true"></canvas>
+            </div>
+            <div class="feed-label">
+              <span class="feed-dot" aria-hidden="true"></span>
+              <span><b>右眼实况</b><small>RIGHT EYE · LIVE</small></span>
+            </div>
+          </div>
+
+          <div class="stage-hint" id="stage-hint">
+            <span class="hint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m5.5 3 13.4 8.2-6.4 1.4-2.8 5.8L5.5 3Z" fill="currentColor"/></svg>
+            </span>
+            <span>移动光标，她会看向你</span>
+          </div>
+
+          <div class="model-loader" id="model-loader" role="status" aria-live="polite">
+            <div class="loader-iris" aria-hidden="true"><i></i></div>
+            <p>正在唤醒夜眸</p>
+            <small>LOADING LIVE2D MODEL</small>
+          </div>
+          <div class="model-error" id="model-error" role="alert" hidden>
+            <strong>夜眸还没有醒来</strong>
+            <p id="model-error-text">请通过站点自带的「start_site.bat」或本地 HTTP 服务打开页面。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- running strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>夜眸 <em>YORU</em></span><i>△</i><span>单眼魔物娘</span><i>△</i><span>ONE EYE, WHOLE NIGHT</span><i>△</i><span>LIVE2D CUBISM 5</span><i>△</i><span>NOCTURNAL OBSERVATORY</span><i>△</i><span>夜眸 <em>YORU</em></span><i>△</i><span>单眼魔物娘</span><i>△</i><span>ONE EYE, WHOLE NIGHT</span><i>△</i><span>LIVE2D CUBISM 5</span><i>△</i><span>NOCTURNAL OBSERVATORY</span><i>△</i>
+        </div>
+        <div class="marquee-group">
+          <span>夜眸 <em>YORU</em></span><i>△</i><span>单眼魔物娘</span><i>△</i><span>ONE EYE, WHOLE NIGHT</span><i>△</i><span>LIVE2D CUBISM 5</span><i>△</i><span>NOCTURNAL OBSERVATORY</span><i>△</i><span>夜眸 <em>YORU</em></span><i>△</i><span>单眼魔物娘</span><i>△</i><span>ONE EYE, WHOLE NIGHT</span><i>△</i><span>LIVE2D CUBISM 5</span><i>△</i><span>NOCTURNAL OBSERVATORY</span><i>△</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────────────────── 02 · PROFILE ───────────────────────── -->
+    <section class="paper profile" id="profile" aria-labelledby="profile-title" tabindex="-1">
+      <div class="container">
+        <div class="profile-grid">
+          <div class="profile-visual" data-reveal>
+            <span class="big-word" aria-hidden="true">YORU</span>
+
+            <figure class="dossier-card">
+              <span class="dossier-tape" aria-hidden="true"></span>
+              <div class="dossier-head"><span>夜行观测所 / FILE 001</span><span>ORIGINAL SKETCH</span></div>
+              <div class="dossier-figure">
+                <img src="./assets/figure-original.webp" alt="夜眸 Yoru 最初的全身角色手稿：炭灰短发、三角发夹、酒红领结与深色外套。" width="472" height="1402" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="dossier-foot">
+                <div><b>夜眸</b><span lang="en">YORU</span></div>
+                <span class="dossier-caption">初遇手稿 · 全身</span>
+              </figcaption>
+            </figure>
+
+            <aside class="dossier-data" aria-label="角色基础资料">
+              <small>FIELD RECORD / 001</small>
+              <dl>
+                <div><dt>NAME</dt><dd>夜眸 Yoru</dd></div>
+                <div><dt>CLASS</dt><dd>单眼魔物娘</dd></div>
+                <div><dt>EYE</dt><dd>仅右眼 · 01</dd></div>
+                <div><dt>MOTIF</dt><dd>三角 / 夜行</dd></div>
+              </dl>
+            </aside>
+
+            <div class="dossier-stamp" aria-hidden="true">
+              <svg viewBox="0 0 140 140" fill="none">
+                <defs><path id="stamp-path" d="M70,70 m -51,0 a 51,51 0 1,1 102,0 a 51,51 0 1,1 -102,0"/></defs>
+                <circle cx="70" cy="70" r="65" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="70" cy="70" r="61" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 4"/>
+                <circle cx="70" cy="70" r="38" stroke="currentColor" stroke-width="1"/>
+                <text fill="currentColor" font-size="8.4" font-family="Consolas, monospace" letter-spacing="1.7"><textPath href="#stamp-path" startOffset="0" textLength="320">NOCTURNAL OBSERVATORY · VERIFIED · YORU · </textPath></text>
+                <path d="M70 53 86 82H54L70 53Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="70" cy="74" r="4.2" fill="currentColor"/>
+                <path d="M60 75c4-1.8 15-1.8 20 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <p class="dossier-note">初遇的样子，<br>有点怕生。</p>
+          </div>
+
+          <div class="profile-copy">
+            <p class="kicker" data-reveal><span class="k-index">02</span><span>角色档案</span><span class="k-line" aria-hidden="true"></span><span class="k-en">PROFILE</span></p>
+            <h2 class="section-title" id="profile-title" data-reveal>一只眼睛，<br>装得下<span class="accent">整个夜。</span></h2>
+            <p class="lead" data-reveal>夜眸 Yoru，夜行观测所的第 <strong>001</strong> 号住民。她的特别之处很简单：整张脸上，只有一只眼睛。不是藏起来的另一只，而是从原画开始，就只画下了这一只。</p>
+
+            <div class="profile-points">
+              <article class="profile-point" data-reveal>
+                <span class="point-no" aria-hidden="true">01</span>
+                <div>
+                  <h3>一只眼，不是遗漏。</h3>
+                  <p>它被完整地画下、分层、绑定，成为整张脸上最安静、也最有存在感的焦点。紫与绿在虹膜里相遇，像把一小片极光藏进了夜里。</p>
+                </div>
+              </article>
+              <article class="profile-point" data-reveal style="--reveal-delay:.06s">
+                <span class="point-no" aria-hidden="true">02</span>
+                <div>
+                  <h3>把夜色穿在身上。</h3>
+                  <p>炭灰短发压住眉梢，三角发夹别在耳侧。酒红蝴蝶结、松垮的深色外套和过膝白袜，是她出门时的固定搭配。</p>
+                </div>
+              </article>
+              <article class="profile-point" data-reveal style="--reveal-delay:.12s">
+                <span class="point-no" aria-hidden="true">03</span>
+                <div>
+                  <h3>沉默，但不是静止。</h3>
+                  <p>她不太说话，却会用目光回答你。轻轻一眨，缓缓呼吸，连肩头和袖口都跟着重心轻轻摆动。</p>
+                </div>
+              </article>
+            </div>
+
+            <ul class="trait-list" aria-label="外观关键词" data-reveal>
+              <li>炭灰短发</li><li>三角发夹</li><li>酒红领结</li><li>松垮外套</li><li>过膝白袜</li><li>紫绿独眼</li>
+            </ul>
+
+            <div class="palette" data-reveal>
+              <div class="palette-head"><span>她身上的夜色</span><small>COLOR NOTES</small></div>
+              <ul class="palette-list" aria-label="角色配色">
+                <li><i style="--swatch:#11111e" aria-hidden="true"></i><span>夜墨</span><code>#11111E</code></li>
+                <li><i style="--swatch:#9b8adb" aria-hidden="true"></i><span>雾紫</span><code>#9B8ADB</code></li>
+                <li><i style="--swatch:#8e304e" aria-hidden="true"></i><span>酒红</span><code>#8E304E</code></li>
+                <li><i style="--swatch:#a8bf8a" aria-hidden="true"></i><span>苔绿</span><code>#A8BF8A</code></li>
+                <li><i style="--swatch:#f1ebdf" aria-hidden="true"></i><span>纸白</span><code>#F1EBDF</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 03 · GAZE LAB ───────────────────────── -->
+    <section class="lab" id="lab" aria-labelledby="lab-title" tabindex="-1">
+      <div class="container">
+        <header class="section-heading section-heading--light">
+          <div>
+            <p class="kicker" data-reveal><span class="k-index">03</span><span>观测实验</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GAZE LAB</span></p>
+            <h2 class="section-title" id="lab-title" data-reveal>你看向哪里，<br><span class="accent">她就看向哪里。</span></h2>
+          </div>
+          <p class="section-side-text" data-reveal>在舞台里，她会追随你的光标；在这里，你可以亲手调一调她的目光。左边是首页同一只右眼的实时放大画面，每一次眨眼都不会被错过。</p>
+        </header>
+
+        <div class="lab-console" data-reveal>
+          <div class="scope" aria-label="右眼实时观测画面">
+            <div class="scope-meta">
+              <span>RIGHT EYE / 01</span>
+              <span class="scope-live"><i aria-hidden="true"></i>LIVE FEED</span>
+            </div>
+            <div class="scope-stage">
+              <div class="scope-halo" aria-hidden="true"></div>
+              <div class="scope-ticks" aria-hidden="true"></div>
+              <div class="scope-lens">
+                <canvas id="lab-lens" width="960" height="960" aria-label="夜眸右眼的实时放大约束画面，会随控制台变化"></canvas>
+                <span class="scope-shine" aria-hidden="true"></span>
+              </div>
+              <span class="scope-bracket bracket-tl" aria-hidden="true"></span>
+              <span class="scope-bracket bracket-tr" aria-hidden="true"></span>
+              <span class="scope-bracket bracket-bl" aria-hidden="true"></span>
+              <span class="scope-bracket bracket-br" aria-hidden="true"></span>
+            </div>
+            <p class="scope-caption">实时画面 · 与首页舞台共享同一只眼睛</p>
+            <div class="telemetry" aria-label="视线数值">
+              <div><span>H / 水平视线</span><output id="tele-h">+0.00</output></div>
+              <div><span>V / 垂直视线</span><output id="tele-v">+0.00</output></div>
+            </div>
+          </div>
+
+          <div class="console-panel" aria-label="夜眸互动控制台">
+            <div class="console-head">
+              <div>
+                <span class="console-overline">CONTROL DECK</span>
+                <h3>互动驱动台</h3>
+              </div>
+              <span class="console-status" id="console-status"><i aria-hidden="true"></i><span id="console-status-text">正在连接</span></span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span class="label-text" id="eye-label">独眼开合</span>
+                <span class="control-sub">两帧完整画面 · 干净切换</span>
+              </div>
+              <div class="eye-segment" role="group" aria-labelledby="eye-label">
+                <button class="eye-option" type="button" data-set-eye="1" aria-pressed="true">
+                  <svg viewBox="0 0 38 26" fill="none" aria-hidden="true"><path d="M2.5 13c4.2-5.3 8.8-8 13.3-8 6 0 10.8 2.7 15.2 8-4.4 5.3-9.2 8-15.2 8-4.5 0-9.1-2.7-13.3-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.2" cy="13" r="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.2" cy="13" r="1.8" fill="currentColor"/></svg>
+                  <span><b>睁开</b><small>OPEN</small></span>
+                </button>
+                <button class="eye-option" type="button" data-set-eye="0" aria-pressed="false">
+                  <svg viewBox="0 0 38 26" fill="none" aria-hidden="true"><path d="M2.5 12.5c4.2 5.2 8.8 7.7 13.3 7.7 5.7 0 10.5-2.5 14.7-7.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7.6 16-2 3.4M14.2 19l-.7 3.8M21 18.8l.8 3.6M27.3 16.2l2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <span><b>闭合</b><small>CLOSED</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="gaze-x">目光 · 左右</label>
+                <output id="gaze-x-value" for="gaze-x">居中</output>
+              </div>
+              <input class="range" id="gaze-x" type="range" min="-100" max="100" step="1" value="0">
+              <div class="range-ticks" aria-hidden="true"><span>LEFT · 左</span><span>居中</span><span>右 · RIGHT</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="gaze-y">目光 · 上下</label>
+                <output id="gaze-y-value" for="gaze-y">居中</output>
+              </div>
+              <input class="range" id="gaze-y" type="range" min="-100" max="100" step="1" value="0">
+              <div class="range-ticks" aria-hidden="true"><span>DOWN · 下</span><span>居中</span><span>上 · UP</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="tilt">头部 · 倾斜</label>
+                <output id="tilt-value" for="tilt">0.0°</output>
+              </div>
+              <input class="range" id="tilt" type="range" min="-100" max="100" step="1" value="0">
+              <div class="range-ticks" aria-hidden="true"><span>−4.0°</span><span>回正</span><span>+4.0°</span></div>
+            </div>
+
+            <div class="console-actions">
+              <button class="btn btn-lilac" id="blink-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M2.8 12c2.6-4 5.8-6 9.2-6s6.6 2 9.2 6c-2.6 4-5.8 6-9.2 6s-6.6-2-9.2-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
+                <span>眨眼示范</span>
+              </button>
+              <button class="btn btn-outline-dark" id="reset-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 4.6v4.9h4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>复位姿态</span>
+              </button>
+            </div>
+
+            <div class="switch-row">
+              <label class="switch">
+                <input id="tracking" type="checkbox" checked>
+                <span class="switch-ui" aria-hidden="true"><i></i></span>
+                <span class="switch-copy"><b>光标跟随</b><small>移动即追随</small></span>
+              </label>
+              <label class="switch">
+                <input id="auto-blink" type="checkbox" checked>
+                <span class="switch-ui" aria-hidden="true"><i></i></span>
+                <span class="switch-copy"><b>自然眨眼</b><small>偶尔眨一下</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="motion-grid">
+          <article class="motion-card" data-reveal>
+            <div class="motion-top">
+              <span class="motion-num">01 / FOLLOW</span>
+              <svg class="motion-icon" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+                <circle cx="27" cy="27" r="17" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 4"/>
+                <path d="M10 27h34M27 10v34" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
+                <circle cx="27" cy="27" r="6.2" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="28.4" cy="25.6" r="2" fill="currentColor"/>
+                <path d="m40 12 4.8-1.5-1.5 4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 42c3.7-2 7.7-3 11.5-3 4.3 0 8.2.8 11.5 2.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+              </svg>
+            </div>
+            <h3>目光追随</h3>
+            <p>上下左右，四向追踪。光标走到哪里，那只紫绿色的眼睛就跟到哪里，连头也会微微偏向你。</p>
+            <div class="motion-meta"><span>GAZE TRACKING</span><i aria-hidden="true"></i><span>4 DIRECTIONS</span></div>
+          </article>
+
+          <article class="motion-card" data-reveal style="--reveal-delay:.08s">
+            <div class="motion-top">
+              <span class="motion-num">02 / BLINK</span>
+              <svg class="motion-icon" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+                <path d="M7 27c6.8 8.8 13.7 13.1 20.6 13.1 7.7 0 14.2-4.2 20.4-13.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="m12 34-3.6 5.3M20.4 38.8 19 45M28.5 39.2l1.2 5.6M37.8 37.2l3 4.8M44.4 31.6l4 3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M16.5 15.5 18 11l3.8 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="39" cy="12" r="1.6" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>轻轻一眨</h3>
+            <p>大约 0.36 秒的开合，是一场很短的日落。睁眼与闭眼各自保留完整画面，不把目光切成两半。</p>
+            <div class="motion-meta"><span>NATURAL BLINK</span><i aria-hidden="true"></i><span>2 CLEAN FRAMES</span></div>
+          </article>
+
+          <article class="motion-card" data-reveal style="--reveal-delay:.16s">
+            <div class="motion-top">
+              <span class="motion-num">03 / BREATHE</span>
+              <svg class="motion-icon" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+                <path d="M8 22c7-5.2 13.8-6.4 20.7-4 3.5 1.2 6.3 1.5 9.3.9 2.5-.5 5.2-.2 8 1.2M8 30c8.3-.5 15.2.8 20.5 3.4 3.2 1.6 6.3 2.3 9.1 2 3.1-.3 5.9-.1 8.4 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M14 14c5.5-2.7 11.4-2.7 17.3-.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+                <path d="M42 37.5 47 44H37l5-6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>呼吸与轻摆</h3>
+            <p>身体与袖口随重心缓缓左右摆动，像站在夜风里。即使你什么都不做，她也在安静地陪着你。</p>
+            <div class="motion-meta"><span>IDLE SWAY</span><i aria-hidden="true"></i><span>ALWAYS BREATHING</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 04 · FIELD NOTES ───────────────────────── -->
+    <section class="paper notes" id="notes" aria-labelledby="notes-title" tabindex="-1">
+      <div class="container">
+        <header class="section-heading">
+          <div>
+            <p class="kicker" data-reveal><span class="k-index">04</span><span>观察手记</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FIELD NOTES</span></p>
+            <h2 class="section-title" id="notes-title" data-reveal>镜头之外，<br>她还有<span class="accent">别的表情。</span></h2>
+          </div>
+          <p class="section-side-text" data-reveal>舞台上的她负责安静地注视，纸页里的她偶尔也会笑、会发呆。以下片段来自最初的设定手稿。</p>
+        </header>
+
+        <div class="note-list">
+          <figure class="note-row" data-reveal>
+            <div class="note-art">
+              <span class="note-sticker">SKETCH / 001</span>
+              <img src="./assets/sketch-smile.webp" alt="夜眸笑着比出剪刀手的设定手稿，露出小虎牙，酒红领结和三角发夹清晰可见。" width="518" height="718" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="note-copy">
+              <span class="note-index">FIELD NOTE · 001</span>
+              <h3>被逗笑的时候，<span>连发梢都轻快起来。</span></h3>
+              <p>手稿里的她，比舞台上多了一点俏皮。三角发夹别在耳侧，酒红领结被风掀起一点，连那颗小小的虎牙都藏不住。</p>
+              <div class="note-meta"><span>ORIGINAL SKETCH</span><span>EXPRESSION / SMILE</span></div>
+            </figcaption>
+          </figure>
+
+          <figure class="note-row note-row--reverse" data-reveal>
+            <div class="note-art">
+              <span class="note-sticker">SKETCH / 002</span>
+              <img src="./assets/sketch-think.webp" alt="夜眸托腮发呆的设定手稿，头顶有卷卷的问号涂鸦，旁边冒出一个思考气泡。" width="582" height="702" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="note-copy">
+              <span class="note-index">FIELD NOTE · 002</span>
+              <h3>托腮发呆的时候，<span>连问号都慢半拍。</span></h3>
+              <p>另一页手记里，她用手背托着脸，眼神飘到很远的地方。头顶的小问号和卷卷的涂鸦，替她把“在想什么”写在了空气里。</p>
+              <div class="note-meta"><span>ORIGINAL SKETCH</span><span>EXPRESSION / DAYDREAM</span></div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <blockquote class="observer-quote" data-reveal>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>世界那么大，<br>她只留一只眼睛来看。</p>
+          <footer><span>OBSERVER'S NOTE</span><span>— 夜行观测所 · 第 001 页</span></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 05 · PHOTO WALL ───────────────────────── -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="-1">
+      <div class="container">
+        <header class="section-heading gallery-heading">
+          <div>
+            <p class="kicker" data-reveal><span class="k-index">05</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">PHOTO WALL</span></p>
+            <h2 class="section-title" id="gallery-title" data-reveal>把喜欢的瞬间，<br><span class="accent">留在她的夜色里。</span></h2>
+          </div>
+          <p class="section-side-text" data-reveal>这是一面属于你的照片墙。导入自己的照片，和夜眸一起把这片夜色拼成一本独一无二的相册。</p>
+        </header>
+
+        <div class="gallery-shell" id="gallery-shell" data-reveal>
+          <div class="gallery-toolbar">
+            <div class="gallery-count-block">
+              <span class="gallery-count-label">MY PHOTO WALL</span>
+              <p class="gallery-count"><strong id="gallery-count">00</strong><span>张照片</span></p>
+            </div>
+            <div class="gallery-toolbar-actions">
+              <span class="gallery-local-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                仅保存在此浏览器
+              </span>
+              <button class="btn btn-gallery-add" id="gallery-add" type="button" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>添加照片</span>
+              </button>
+              <button class="btn btn-gallery-clear" id="gallery-clear" type="button" hidden>清空相册</button>
+            </div>
+          </div>
+
+          <div class="gallery-empty" id="gallery-empty">
+            <div class="gallery-drop" id="gallery-drop" aria-describedby="gallery-drop-desc">
+              <div class="drop-art" aria-hidden="true">
+                <div class="drop-photo drop-photo-a">
+                  <span class="drop-face"><span class="drop-cn">夜</span></span>
+                  <span class="drop-label">YORU / 001</span>
+                </div>
+                <div class="drop-photo drop-photo-b">
+                  <span class="drop-face">
+                    <svg viewBox="0 0 120 110" fill="none">
+                      <path d="M60 9 95 64H25L60 9Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                      <path d="M21 66c12-13 25-19 39-19s27 6 39 19c-12 13-25 19-39 19s-27-6-39-19Z" fill="#b9a2ff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                      <circle cx="60" cy="66" r="12" fill="#1a1427"/>
+                      <circle cx="64.5" cy="61.5" r="3.5" fill="#fff"/>
+                    </svg>
+                  </span>
+                  <span class="drop-label">ONLY EYE · 01</span>
+                </div>
+                <div class="drop-photo drop-photo-c">
+                  <span class="drop-face"><span class="drop-plus">+</span></span>
+                  <span class="drop-label">YOUR PHOTO</span>
+                </div>
+              </div>
+              <div class="drop-copy">
+                <span class="drop-overline">DROP YOUR MOMENTS HERE</span>
+                <h3>把照片拖到这里，<br>或点一下选择。</h3>
+                <p id="gallery-drop-desc">支持一次导入多张照片。点击任意一张即可放大查看，也可以随时删除或继续添加。</p>
+                <button class="btn btn-primary drop-pick" id="gallery-pick" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="8.7" cy="10" r="1.5" fill="currentColor"/><path d="m5 17 4.7-4.4 3.4 3 2.4-2 3.5 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>选择照片</span>
+                </button>
+                <small>JPG · PNG · WebP · GIF · AVIF · BMP <i>/</i> 单张不超过 20 MB</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-grid-wrap" id="gallery-grid-wrap" hidden>
+            <div class="gallery-grid" id="gallery-grid" role="list" aria-label="我的照片"></div>
+            <button class="gallery-add-tile" id="gallery-add-tile" type="button">
+              <span class="gallery-add-icon" aria-hidden="true">+</span>
+              <span>继续添加照片</span>
+              <small>也可以把照片直接拖进来</small>
+            </button>
+          </div>
+
+          <p class="gallery-privacy">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>你的照片只保存在当前浏览器的本地存储中，不会上传到服务器，也不会被其他人看到。清除浏览器数据后将不再保留。</span>
+          </p>
+          <div class="gallery-drop-overlay" aria-hidden="true"><span>松手，把照片放进相册</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── FINALE ───────────────────────── -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale-orbit" aria-hidden="true"></div>
+      <div class="container finale-inner">
+        <p class="kicker" data-reveal><span>LAST LOOK</span><span class="k-line" aria-hidden="true"></span><span>最后一眼</span></p>
+        <h2 id="finale-title" data-reveal>夜深了，<br><span>再看她一眼。</span></h2>
+        <p data-reveal>无论光标去往哪里，夜眸都会在这里，安静地看着你。</p>
+        <a class="btn btn-light" href="#stage" data-reveal>
+          <span>回到舞台</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 20V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#stage" aria-label="夜眸 Yoru · 回到首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 36.5 32H3.5L20 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 25.8c3-4.5 6.2-6.7 9.5-6.7s6.5 2.2 9.5 6.7c-3 4.4-6.2 6.6-9.5 6.6s-6.5-2.2-9.5-6.6Z" fill="#080812" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="25.8" r="3.3" fill="currentColor"/><circle cx="21.3" cy="24.4" r="1.1" fill="#080812"/></svg>
+            </span>
+            <span class="brand-copy"><strong>夜眸</strong><small>YORU · 夜行观测站</small></span>
+          </a>
+          <p>一只眼睛，也可以是一个宇宙。<br>这里收录夜眸 Yoru 的实时光影、角色档案、最初的手稿，以及你放进来的照片。</p>
+        </div>
+
+        <nav class="footer-col" aria-label="页脚导航">
+          <h3>EXPLORE / 逛一逛</h3>
+          <ul>
+            <li><a href="#stage">Live2D 舞台</a></li>
+            <li><a href="#profile">角色档案</a></li>
+            <li><a href="#lab">独眼观测台</a></li>
+            <li><a href="#notes">观察手记</a></li>
+            <li><a href="#gallery">我的图片分区</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h3>OBSERVED / 档案速览</h3>
+          <ul>
+            <li><span>唯一眼位 · 右眼</span></li>
+            <li><span>13 层独立画片</span></li>
+            <li><span>4 段动作文件</span></li>
+            <li><span>纯黑 / 纯白 · 自由切换</span></li>
+            <li><span>单页 · 全程离线</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-tech">
+          <h3>UNDER THE HOOD / 幕后</h3>
+          <p><strong>Live2D Cubism 5</strong> 驱动 .moc3 模型，<strong>PixiJS</strong> 完成实时舞台渲染。贴图与运行库全部随站点保存在本地，不请求任何外部字体、图片或追踪脚本。相册使用浏览器本地存储，照片不会上传。</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 夜行观测所 · YORU NOCTURNAL OBSERVATORY</span>
+        <span>PLEASE DO NOT STARE FOR TOO LONG — 但也欢迎再看一眼</span>
+      </div>
+    </div>
+  </footer>
+
+  <input class="sr-only" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp" multiple tabindex="-1" aria-hidden="true">
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <div class="photo-dialog-shell">
+      <div class="photo-dialog-top">
+        <span class="photo-dialog-count" id="photo-dialog-count">01 / 01</span>
+        <button class="photo-dialog-close" id="photo-dialog-close" type="button" aria-label="关闭大图">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="photo-dialog-stage">
+        <button class="photo-nav photo-nav-prev" id="photo-prev" type="button" aria-label="上一张照片">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <img id="photo-dialog-img" alt="">
+        <button class="photo-nav photo-nav-next" id="photo-next" type="button" aria-label="下一张照片">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="photo-dialog-meta">
+        <div class="photo-dialog-names">
+          <h3 id="photo-dialog-title">照片</h3>
+          <span id="photo-dialog-sub"></span>
+        </div>
+        <button class="photo-dialog-remove" id="photo-dialog-remove" type="button">从相册移除</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript><div class="noscript">此站点需要启用 JavaScript 才能载入 Live2D 模型、切换背景并使用图片分区。</div></noscript>
+
+  <script src="./vendor/live2dcubismcore.min.js"></script>
+  <script src="./vendor/pixi.min.js"></script>
+  <script src="./vendor/pixi-live2d-display-cubism4.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

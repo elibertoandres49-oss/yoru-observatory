@@ -1,0 +1,1463 @@
+{
+  "generated": "2026-12-26",
+  "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+  "site_version": "qish-blog-v1",
+  "summary": {
+    "passed": 134,
+    "total": 134,
+    "failed": []
+  },
+  "suites": {
+    "local_browser_qa": {
+      "url": "http://127.0.0.1:52813/",
+      "checks": [
+        {
+          "name": "new site boots as 'QISH 的放学后 · 个人博客' on the qish-blog-v1 build",
+          "pass": true,
+          "detail": "QISH 的放学后 · 个人博客"
+        },
+        {
+          "name": "real 928 × 2804 Live2D model runs as the only WebGL mascot",
+          "pass": true,
+          "detail": {
+            "origW": 928,
+            "origH": 2804,
+            "drawables": 13,
+            "canvasCount": 1,
+            "canvas": [
+              956,
+              1296
+            ]
+          }
+        },
+        {
+          "name": "hero headline and intro are about QISH and the blog",
+          "pass": true,
+          "detail": [
+            "QISH 的 ほうかご ★ 放学后 !",
+            "你好，我是 QISH。 一个喜欢动画、漫画、游戏和音乐的普通人。"
+          ]
+        },
+        {
+          "name": "梓 is presented only as a mascot label, with no former character-archive vocabulary",
+          "pass": true,
+          "detail": {
+            "mascot": "看板娘 梓",
+            "oldTerms": [],
+            "ziMentions": 3
+          }
+        },
+        {
+          "name": "navigation is the four personal-blog sections",
+          "pass": true,
+          "detail": [
+            "首页",
+            "关于我",
+            "日志",
+            "图片"
+          ]
+        },
+        {
+          "name": "blog gallery is ready and empty for a fresh visitor",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "default theme is pure black with correct controls/meta",
+          "pass": true,
+          "detail": {
+            "theme": "dark",
+            "white": "false",
+            "black": "true",
+            "meta": "#000000",
+            "stored": null
+          }
+        },
+        {
+          "name": "every major surface is exactly rgb(0, 0, 0) in black mode",
+          "pass": true,
+          "detail": {
+            "body": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".hero": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".about": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".journal": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".gallery": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".endcard": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".site-footer": [
+              "rgb(0, 0, 0)",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "key blog text has >= 4.5:1 contrast in black mode",
+          "pass": true,
+          "detail": [
+            {
+              "sel": ".hero-lead",
+              "ratio": 18.99
+            },
+            {
+              "sel": ".hero-desc",
+              "ratio": 10.69
+            },
+            {
+              "sel": ".section-side",
+              "ratio": 10.69
+            },
+            {
+              "sel": ".about-body > p:not(.about-lead):not(.about-sign)",
+              "ratio": 10.69
+            },
+            {
+              "sel": ".about-chapters p",
+              "ratio": 10.69
+            },
+            {
+              "sel": ".gallery-privacy",
+              "ratio": 6.67
+            },
+            {
+              "sel": ".footer-brand p",
+              "ratio": 10.69
+            },
+            {
+              "sel": ".footer-col a",
+              "ratio": 18.99
+            }
+          ]
+        },
+        {
+          "name": "moving the cursor right/up makes mascot 梓 look right/up and slightly tilt her head",
+          "pass": true,
+          "detail": {
+            "pointer": {
+              "x": 0.3118540445963542,
+              "y": 0.5534725952148437,
+              "active": true
+            },
+            "a": {
+              "eye": 0,
+              "gx": 0.0546561027644487,
+              "gy": 0.06382086484603228,
+              "hx": 1.0281732172430835,
+              "hy": 0.9037968167912893,
+              "hz": 0.27264776801182844,
+              "bx": 0.9185602886730232,
+              "by": 0.09648873421041351,
+              "bz": 1.3732389655989887,
+              "breath": 0.6823571773559765
+            }
+          }
+        },
+        {
+          "name": "moving the cursor left/down turns her gaze and head the other way",
+          "pass": true,
+          "detail": {
+            "eye": 1,
+            "gx": -0.05002198478612309,
+            "gy": -0.10288307375626278,
+            "hx": -1.3059438379795794,
+            "hy": -1.298265338109739,
+            "hz": -0.300769618415072,
+            "bx": -1.0066906355263132,
+            "by": 0.07726402786930868,
+            "bz": -1.549828775390441,
+            "breath": 0.7455675523035129
+          }
+        },
+        {
+          "name": "right-eye Cubism channels match the applied gaze (x/xr and y/yr pairs)",
+          "pass": true,
+          "detail": {
+            "eye": 1,
+            "bx": -0.051568228751420975,
+            "rx": -0.051568228751420975,
+            "by": -0.10356365144252777,
+            "ry": -0.10356365144252777,
+            "applied": {
+              "eye": 1,
+              "gx": -0.0515682268974641,
+              "gy": -0.10356365135793727,
+              "hx": -1.3337523791445567,
+              "hy": -1.263999220438788,
+              "hz": -0.34880255315457853,
+              "bx": -0.9786221872604135,
+              "by": 0.13294646908460392,
+              "bz": -1.4894036437069067,
+              "breath": 0.749729440933318
+            }
+          }
+        },
+        {
+          "name": "the '眨一下眼' mascot button runs a complete blink",
+          "pass": true,
+          "detail": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "clicking the mascot panel also triggers a clean two-frame blink",
+          "pass": true,
+          "detail": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "only right-eye channels are driven; no left-eye parameter is ever written",
+          "pass": true,
+          "detail": [
+            "ParamEyeROpen",
+            "ParamEyeBallX",
+            "ParamEyeBallY",
+            "ParamEyeBallRX",
+            "ParamEyeBallRY",
+            "ParamEyeRForm",
+            "ParamEyeRSmile",
+            "ParamAngleX",
+            "ParamAngleY",
+            "ParamAngleZ",
+            "ParamBodyAngleX",
+            "ParamBodyAngleY",
+            "ParamBodyAngleZ",
+            "ParamBreath"
+          ]
+        },
+        {
+          "name": "idle mascot sways both ways inside the validated range",
+          "pass": true,
+          "detail": [
+            -1.21,
+            1.55
+          ]
+        },
+        {
+          "name": "idle mascot also shifts weight horizontally and breathes",
+          "pass": true,
+          "detail": {
+            "bx": [
+              -0.56,
+              0.72
+            ],
+            "breath": [
+              0.46,
+              0.75
+            ]
+          }
+        },
+        {
+          "name": "white theme switch updates state, controls, meta and localStorage immediately",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "white": "true",
+            "black": "false",
+            "meta": "#ffffff",
+            "stored": "light",
+            "scheme": "light"
+          }
+        },
+        {
+          "name": "every major surface is exactly rgb(255, 255, 255) in white mode",
+          "pass": true,
+          "detail": {
+            "body": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".hero": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".about": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".journal": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".gallery": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".endcard": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".site-footer": [
+              "rgb(255, 255, 255)",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "key blog text has >= 4.5:1 contrast in white mode",
+          "pass": true,
+          "detail": [
+            {
+              "sel": ".hero-lead",
+              "ratio": 18.16
+            },
+            {
+              "sel": ".hero-desc",
+              "ratio": 7.64
+            },
+            {
+              "sel": ".section-side",
+              "ratio": 7.64
+            },
+            {
+              "sel": ".about-body > p:not(.about-lead):not(.about-sign)",
+              "ratio": 7.64
+            },
+            {
+              "sel": ".about-chapters p",
+              "ratio": 7.64
+            },
+            {
+              "sel": ".gallery-privacy",
+              "ratio": 5.27
+            },
+            {
+              "sel": ".footer-brand p",
+              "ratio": 7.64
+            },
+            {
+              "sel": ".footer-col a",
+              "ratio": 18.16
+            }
+          ]
+        },
+        {
+          "name": "theme can be switched freely deep inside the blog",
+          "pass": true,
+          "detail": [
+            [
+              "dark",
+              "rgb(0, 0, 0)"
+            ],
+            [
+              "light",
+              "rgb(255, 255, 255)"
+            ]
+          ]
+        },
+        {
+          "name": "white theme survives reload and is restored before reveal",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "white": "true",
+            "hero": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "name": "saved light theme is applied before first paint",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "hero": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "name": "About Me introduces QISH, his interests and known projects",
+          "pass": true,
+          "detail": "02\n关于我\nABOUT ME\n\n你好，\n我是 QISH。\n\n网名 QISH，口头禅 ovo。喜欢二次元，也喜欢把脑子里的小点子做成真的能点开的东西。\n\nQISH'S PROFILE\nFILE NO. 001\nQ\novo\nQISH\n\n二次元住民 / 业余开发者\n\n属性\n动画宅 · 游戏玩家\n喜欢\n动画 / 漫画 / 游"
+        },
+        {
+          "name": "About Me profile card is a compact author card, not a character profile",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "header link scrolls to 关于我 under the fixed header and marks it active",
+          "pass": true,
+          "detail": 80
+        },
+        {
+          "name": "header link scrolls to 日志 under the fixed header and marks it active",
+          "pass": true,
+          "detail": 80.0
+        },
+        {
+          "name": "header link scrolls to 图片 under the fixed header and marks it active",
+          "pass": true,
+          "detail": 78.1
+        },
+        {
+          "name": "the Journal contains four manga-panel post cards with titles, categories and read buttons",
+          "pass": true,
+          "detail": [
+            {
+              "title": "放学后，重新开张。",
+              "cat": "置顶 / 随笔",
+              "hasBtn": true
+            },
+            {
+              "title": "追番表，为什么总是越记越长？",
+              "cat": "动画 / 追番",
+              "hasBtn": true
+            },
+            {
+              "title": "做了一个四键音游，然后自己先玩上头了。",
+              "cat": "游戏 / 音游",
+              "hasBtn": true
+            },
+            {
+              "title": "聊天室、合成大千世，还有一堆小玩意。",
+              "cat": "CODE / 折腾",
+              "hasBtn": true
+            }
+          ]
+        },
+        {
+          "name": "post 1 opens in the QISH'S JOURNAL reading dialog with full text",
+          "pass": true,
+          "detail": {
+            "title": "放学后，重新开张。",
+            "meta": "2026.12.26 · 置顶 / 随笔 · 3 MIN READ",
+            "paras": 6
+          }
+        },
+        {
+          "name": "post 1 closes via Escape and returns focus to its read button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "focus": "post-open",
+            "isBtn": true
+          }
+        },
+        {
+          "name": "post 2 opens in the QISH'S JOURNAL reading dialog with full text",
+          "pass": true,
+          "detail": {
+            "title": "追番表，为什么总是越记越长？",
+            "meta": "2026.12.18 · 动画 / 追番 · 4 MIN READ",
+            "paras": 6
+          }
+        },
+        {
+          "name": "post 2 closes via close button and returns focus to its read button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "focus": "post-open",
+            "isBtn": true
+          }
+        },
+        {
+          "name": "post 3 opens in the QISH'S JOURNAL reading dialog with full text",
+          "pass": true,
+          "detail": {
+            "title": "做了一个四键音游，然后自己先玩上头了。",
+            "meta": "2026.12.09 · 游戏 / 音游 · 5 MIN READ",
+            "paras": 5
+          }
+        },
+        {
+          "name": "post 3 closes via backdrop click and returns focus to its read button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "focus": "post-open",
+            "isBtn": true
+          }
+        },
+        {
+          "name": "post 4 opens in the QISH'S JOURNAL reading dialog with full text",
+          "pass": true,
+          "detail": {
+            "title": "聊天室、合成大千世，还有一堆小玩意。",
+            "meta": "2026.11.28 · 折腾 / 项目 · 4 MIN READ",
+            "paras": 6
+          }
+        },
+        {
+          "name": "project post links to the existing QISH projects page",
+          "pass": true,
+          "detail": [
+            "https://elibertoandres49-oss.github.io/QISH.github.io/projects.html"
+          ]
+        },
+        {
+          "name": "post 4 closes via close button and returns focus to its read button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "focus": "post-open",
+            "isBtn": true
+          }
+        },
+        {
+          "name": "personal blog workflow makes no unrelated external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "blog reading workflow has no page/console errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "fresh visitor gets a designed empty Snapshots wall with no fake photos",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "emptyHidden": false,
+            "wrapHidden": true,
+            "addHidden": true,
+            "clearHidden": true,
+            "cards": 0,
+            "names": [],
+            "toast": "",
+            "toastVisible": false,
+            "persistent": true,
+            "photos": []
+          }
+        },
+        {
+          "name": "real '选择照片' chooser imports multiple photos into the local gallery",
+          "pass": true,
+          "detail": [
+            "sea-at-dusk.webp",
+            "window-light.png",
+            "night-walk.jpg"
+          ]
+        },
+        {
+          "name": "new photos keep real dimensions and decode as local blob thumbnails",
+          "pass": true,
+          "detail": [
+            [
+              1800,
+              1200
+            ],
+            [
+              1200,
+              1500
+            ],
+            [
+              1600,
+              1067
+            ]
+          ]
+        },
+        {
+          "name": "photos survive switching the blog from white to black",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "clicking a snapshot opens the modal lightbox with count, title and pixel size",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "count": "01 / 03",
+            "title": "sea-at-dusk.webp",
+            "sub": "1800 × 1200 px · 仅保存在此浏览器",
+            "focus": "photo-dialog-close",
+            "locked": true,
+            "single": false,
+            "imgOk": true
+          }
+        },
+        {
+          "name": "lightbox arrow keys/buttons cycle through photos and wrap around",
+          "pass": true,
+          "detail": [
+            [
+              "02 / 03",
+              "window-light.png"
+            ],
+            [
+              "03 / 03",
+              "night-walk.jpg"
+            ],
+            "01 / 03"
+          ]
+        },
+        {
+          "name": "Escape closes the lightbox and returns focus to its thumbnail",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "active": "photo-open"
+          }
+        },
+        {
+          "name": "removing a thumbnail updates count/order and shows a toast",
+          "pass": true,
+          "detail": [
+            "sea-at-dusk.webp",
+            "night-walk.jpg"
+          ]
+        },
+        {
+          "name": "photos persist in IndexedDB across full reload",
+          "pass": true,
+          "detail": [
+            "sea-at-dusk.webp",
+            "night-walk.jpg"
+          ]
+        },
+        {
+          "name": "reloaded photos decode again from stored blobs",
+          "pass": true,
+          "detail": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "removing from within the lightbox advances to the remaining photo and single-photo mode",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "count": "01 / 01",
+            "title": "night-walk.jpg",
+            "single": true,
+            "nextDisplay": "none"
+          }
+        },
+        {
+          "name": "toolbar '添加照片' opens a chooser and inserts the newest photo first",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "drag-and-drop overlay engages and dropping a file adds the photo",
+          "pass": true,
+          "detail": [
+            "dropped-memory.jpg",
+            "window-light.png",
+            "night-walk.jpg"
+          ]
+        },
+        {
+          "name": "unsupported files are rejected locally without partial import",
+          "pass": true,
+          "detail": "1 个文件不是支持的图片格式"
+        },
+        {
+          "name": "clear all (after confirm) returns to empty state and focuses its call to action",
+          "pass": true,
+          "detail": {
+            "info": {
+              "count": "00",
+              "emptyHidden": false,
+              "wrapHidden": true,
+              "addHidden": true,
+              "clearHidden": true,
+              "cards": 0,
+              "names": [],
+              "toast": "相册已清空",
+              "toastVisible": true,
+              "persistent": true,
+              "photos": []
+            },
+            "focus": "gallery-pick"
+          }
+        },
+        {
+          "name": "clearing snapshots persists after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "photo workflow makes no unrelated external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "snapshots workflow has no page/console errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1920 × 1080",
+          "pass": true,
+          "detail": 1920
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 1920 × 1080",
+          "pass": true,
+          "detail": {
+            "sw": 1920,
+            "iw": 1920,
+            "heroH": 1080,
+            "brandR": 437.453125,
+            "toolsL": 1599.1875,
+            "themeW": 94.8125,
+            "menuVisible": false,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "no page errors at 1920 × 1080",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1280 × 720",
+          "pass": true,
+          "detail": 1280
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 1280 × 720",
+          "pass": true,
+          "detail": {
+            "sw": 1280,
+            "iw": 1280,
+            "heroH": 750,
+            "brandR": 267.453125,
+            "toolsL": 1129.1875,
+            "themeW": 94.8125,
+            "menuVisible": false,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "no page errors at 1280 × 720",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1180 × 800",
+          "pass": true,
+          "detail": 1180
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 1180 × 800",
+          "pass": true,
+          "detail": {
+            "sw": 1180,
+            "iw": 1180,
+            "heroH": 800,
+            "brandR": 252.453125,
+            "toolsL": 1032.09375,
+            "themeW": 94.8125,
+            "menuVisible": false,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "no page errors at 1180 × 800",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1024 × 768",
+          "pass": true,
+          "detail": 1024
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 1024 × 768",
+          "pass": true,
+          "detail": {
+            "sw": 1024,
+            "iw": 1024,
+            "heroH": 768,
+            "brandR": 222.234375,
+            "toolsL": 887.109375,
+            "themeW": 90.8125,
+            "menuVisible": false,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "no page errors at 1024 × 768",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 920 × 768",
+          "pass": true,
+          "detail": 920
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 920 × 768",
+          "pass": true,
+          "detail": {
+            "sw": 920,
+            "iw": 920,
+            "heroH": 768,
+            "brandR": 217.546875,
+            "toolsL": 787.796875,
+            "themeW": 90.8125,
+            "menuVisible": false,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "no page errors at 920 × 768",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 768 × 1024",
+          "pass": true,
+          "detail": 768
+        },
+        {
+          "name": "header controls do not overlap and copy stays in its column at 768 × 1024",
+          "pass": true,
+          "detail": {
+            "sw": 768,
+            "iw": 768,
+            "heroH": 1344,
+            "brandR": 227.484375,
+            "toolsL": 588.640625,
+            "themeW": 94.8125,
+            "menuVisible": true,
+            "copyOverflow": 0
+          }
+        },
+        {
+          "name": "mobile menu button is available at 768 × 1024",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "no page errors at 768 × 1024",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "mobile 390 × 844 layout has no overflow and keeps brand/theme/menu in the header",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "brandR": 166.609375,
+            "toolsL": 240.21875,
+            "themeW": 85.78125,
+            "titleW": 354,
+            "copyW": 354,
+            "leadW": 354,
+            "stage": [
+              340,
+              502
+            ]
+          }
+        },
+        {
+          "name": "mobile hero title and lead fit inside the blog copy column",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "brandR": 166.609375,
+            "toolsL": 240.21875,
+            "themeW": 85.78125,
+            "titleW": 354,
+            "copyW": 354,
+            "leadW": 354,
+            "stage": [
+              340,
+              502
+            ]
+          }
+        },
+        {
+          "name": "mobile menu opens with visible navigation, moves focus to 首页 and locks scroll",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "expanded": "true",
+            "visibility": "visible",
+            "focus": "01首页",
+            "overflow": "hidden"
+          }
+        },
+        {
+          "name": "Escape closes mobile menu and returns focus to the menu button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "expanded": "false",
+            "focus": "menu-toggle"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu and lands at the right section",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile tap switches the blog to a pure white background",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile journal reading dialog fits the viewport and shows the full post",
+          "pass": true,
+          "detail": {
+            "l": 9.75,
+            "t": 66.0625,
+            "r": 380.25,
+            "b": 777.9375,
+            "vw": 390,
+            "vh": 844,
+            "title": "放学后，重新开张。",
+            "paras": 6,
+            "sw": 390
+          }
+        },
+        {
+          "name": "mobile reading dialog closes cleanly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile Snapshots renders two imported photos in a 2-column grid without overflow",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "count": 2,
+            "cards": [
+              {
+                "l": 30,
+                "r": 191,
+                "w": 161
+              },
+              {
+                "l": 200,
+                "r": 360,
+                "w": 161
+              }
+            ],
+            "names": [
+              "window-light.png",
+              "night-walk.jpg"
+            ],
+            "imgs": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "name": "mobile lightbox fits in the viewport and shows the imported photo at full resolution",
+          "pass": true,
+          "detail": {
+            "l": 7.796875,
+            "t": 145.515625,
+            "r": 382.1875,
+            "b": 698.484375,
+            "vw": 390,
+            "vh": 844,
+            "count": "01 / 02",
+            "title": "window-light.png",
+            "imgOk": true
+          }
+        },
+        {
+          "name": "mobile lightbox closes via its close button",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile workflow has no page/console errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "compact 320px phone keeps brand, theme toggle and menu inside the header with no overflow",
+          "pass": true,
+          "detail": {
+            "sw": 320,
+            "iw": 320,
+            "brandR": 166.609375,
+            "toolsL": 198,
+            "themeW": 58
+          }
+        },
+        {
+          "name": "compact 320px phone has no page errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "reduced-motion mode stops idle sway and breathing",
+          "pass": true,
+          "detail": {
+            "bx": 0,
+            "by": 0,
+            "bz": 0,
+            "breath": 0.46,
+            "reveals": 26,
+            "total": 26,
+            "marquee": "none"
+          }
+        },
+        {
+          "name": "reduced-motion mode shows all revealed content immediately",
+          "pass": true,
+          "detail": [
+            26,
+            26
+          ]
+        },
+        {
+          "name": "reduced-motion mode stops the marquee animation",
+          "pass": true,
+          "detail": "none"
+        },
+        {
+          "name": "reduced-motion mode disables pointer-follow motion",
+          "pass": true,
+          "detail": {
+            "eye": 1,
+            "gx": 0,
+            "gy": 0,
+            "hx": 0,
+            "hy": 0,
+            "hz": 0,
+            "bx": 0,
+            "by": 0,
+            "bz": 0,
+            "breath": 0.46
+          }
+        },
+        {
+          "name": "reduced-motion run has no page errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "initial page load and theme screenshot run had no unrelated external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "initial page load and theme run has no page/console errors or failed requests",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "errors": [],
+      "screenshots": [
+        "hero-dark.png",
+        "hero-light.png",
+        "journal-light.png",
+        "post-dialog-light.png",
+        "about-light.png",
+        "snapshots-empty-dark.png",
+        "snapshots-empty-light.png",
+        "snapshots-light.png",
+        "snapshots-dark.png",
+        "photo-lightbox.png",
+        "tablet-hero.png",
+        "mobile-hero-dark.png",
+        "mobile-menu.png",
+        "mobile-hero-light.png",
+        "mobile-post.png",
+        "mobile-snapshots-empty.png",
+        "mobile-snapshots-light.png",
+        "mobile-photo-lightbox.png",
+        "mobile-about-light.png",
+        "mobile-320-menu.png"
+      ],
+      "passed": 98,
+      "total": 98,
+      "failed": []
+    },
+    "live_https_smoke": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-26 17:49:31",
+      "checks": [
+        {
+          "name": "public HTTPS page returns 200 and is titled 'QISH 的放学后 · 个人博客'",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "title": "QISH 的放学后 · 个人博客"
+          }
+        },
+        {
+          "name": "public build marker is qish-blog-v1 and the hero is about QISH's after-school blog",
+          "pass": true,
+          "detail": [
+            "qish-blog-v1",
+            "QISH 的 ほうかご ★ 放学后 !"
+          ]
+        },
+        {
+          "name": "public model is the real 928 × 2804 Live2D mascot in one WebGL canvas",
+          "pass": true,
+          "detail": {
+            "origW": 928,
+            "origH": 2804,
+            "drawables": 13,
+            "canvasCount": 1
+          }
+        },
+        {
+          "name": "old Yoru character-archive identity is gone; 梓 remains a lightweight mascot mention",
+          "pass": true,
+          "detail": {
+            "old": [],
+            "zi": 3
+          }
+        },
+        {
+          "name": "public default theme is pure black on every major surface",
+          "pass": true,
+          "detail": {
+            "body": "rgb(0, 0, 0)",
+            "#home": "rgb(0, 0, 0)",
+            "#about": "rgb(0, 0, 0)",
+            "#journal": "rgb(0, 0, 0)",
+            "#gallery": "rgb(0, 0, 0)",
+            ".endcard": "rgb(0, 0, 0)",
+            ".site-footer": "rgb(0, 0, 0)"
+          }
+        },
+        {
+          "name": "public mascot follows the cursor right/up with gaze and head",
+          "pass": true,
+          "detail": {
+            "gx": 0.03,
+            "gy": 0.03,
+            "hx": 0.58,
+            "hy": 0.41
+          }
+        },
+        {
+          "name": "public mascot follows the cursor left/down as well",
+          "pass": true,
+          "detail": {
+            "gx": -0.03,
+            "gy": -0.07,
+            "hx": -0.72,
+            "hy": -1.06
+          }
+        },
+        {
+          "name": "public 梓 blink button makes a clean two-frame blink",
+          "pass": true,
+          "detail": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "public white theme switch makes every major surface rgb(255, 255, 255)",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "meta": "#ffffff",
+            "stored": "light"
+          }
+        },
+        {
+          "name": "public white theme persists across a full reload",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "hero": "rgb(255, 255, 255)",
+            "light": "true"
+          }
+        },
+        {
+          "name": "public blog shows four journal cards backed by full reading templates",
+          "pass": true,
+          "detail": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ]
+        },
+        {
+          "name": "public post 1 opens in the reading dialog with its date, full text and project link",
+          "pass": true,
+          "detail": {
+            "title": "放学后，重新开张。",
+            "paras": 6
+          }
+        },
+        {
+          "name": "public post 1 closes with Escape and returns focus to its own button",
+          "pass": true,
+          "detail": {
+            "locked": false,
+            "trigger": true,
+            "id": "p1"
+          }
+        },
+        {
+          "name": "public post 2 opens in the reading dialog with its date, full text and project link",
+          "pass": true,
+          "detail": {
+            "title": "追番表，为什么总是越记越长？",
+            "paras": 6
+          }
+        },
+        {
+          "name": "public post 2 closes with Escape and returns focus to its own button",
+          "pass": true,
+          "detail": {
+            "locked": false,
+            "trigger": true,
+            "id": "p2"
+          }
+        },
+        {
+          "name": "public post 3 opens in the reading dialog with its date, full text and project link",
+          "pass": true,
+          "detail": {
+            "title": "做了一个四键音游，然后自己先玩上头了。",
+            "paras": 5
+          }
+        },
+        {
+          "name": "public post 3 closes with Escape and returns focus to its own button",
+          "pass": true,
+          "detail": {
+            "locked": false,
+            "trigger": true,
+            "id": "p3"
+          }
+        },
+        {
+          "name": "public post 4 opens in the reading dialog with its date, full text and project link",
+          "pass": true,
+          "detail": {
+            "title": "聊天室、合成大千世，还有一堆小玩意。",
+            "paras": 6
+          }
+        },
+        {
+          "name": "public post 4 closes with Escape and returns focus to its own button",
+          "pass": true,
+          "detail": {
+            "locked": false,
+            "trigger": true,
+            "id": "p4"
+          }
+        },
+        {
+          "name": "public Snapshots starts empty with privacy-local IndexedDB available",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "cards": 0,
+            "names": [],
+            "empty": true,
+            "persistent": true,
+            "toast": "",
+            "thumbs": []
+          }
+        },
+        {
+          "name": "public gallery imports two images into local storage and decodes both thumbnails",
+          "pass": true,
+          "detail": {
+            "count": "02",
+            "names": [
+              "window-light.png",
+              "night-walk.jpg"
+            ],
+            "thumbs": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "name": "public photos and white theme both survive a full reload",
+          "pass": true,
+          "detail": {
+            "gallery": [
+              "window-light.png",
+              "night-walk.jpg"
+            ],
+            "theme": {
+              "theme": "light",
+              "white": "rgb(255, 255, 255)"
+            }
+          }
+        },
+        {
+          "name": "public lightbox opens with real photo, count and next/previous cycling",
+          "pass": true,
+          "detail": [
+            {
+              "count": "01 / 02",
+              "title": "window-light.png",
+              "img": true,
+              "focus": "photo-dialog-close"
+            },
+            {
+              "count": "02 / 02",
+              "title": "night-walk.jpg",
+              "img": true
+            }
+          ]
+        },
+        {
+          "name": "public lightbox closes with Escape and unlocks the page",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public clear-all (accepted confirm) returns to the designed empty state",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public cleared gallery stays empty after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public page, CSS, JS, Live2D model, textures and runtime all load with HTTP < 400 and no failures",
+          "pass": true,
+          "detail": {
+            "responses": 52,
+            "modelAndVendor": 40,
+            "failures": [],
+            "errors": []
+          }
+        },
+        {
+          "name": "public site makes no unrelated external requests (no CDN, fonts or tracking)",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "public mobile 390 × 844 loads model, fits width and keeps brand/tools/menu inside the header",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "brandR": 166.609375,
+            "toolsL": 240.21875,
+            "themeW": 85.78125,
+            "menu": "flex",
+            "titleW": 354,
+            "copyW": 354,
+            "modelReady": "true"
+          }
+        },
+        {
+          "name": "public mobile menu opens, moves focus into the nav and locks background scroll",
+          "pass": true,
+          "detail": {
+            "expanded": "true",
+            "focusIsNav": true,
+            "overflow": "hidden"
+          }
+        },
+        {
+          "name": "public mobile navigation closes the menu and theme switches to pure white",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public mobile reading dialog fits the viewport and shows the full QISH essay",
+          "pass": true,
+          "detail": {
+            "fits": true,
+            "title": "放学后，重新开张。",
+            "paras": 6
+          }
+        },
+        {
+          "name": "public mobile gallery imports two photos in a 2-column grid without overflow",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "cards": [
+              {
+                "l": 30,
+                "r": 191
+              },
+              {
+                "l": 200,
+                "r": 360
+              }
+            ],
+            "thumbs": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "name": "public mobile photo lightbox fits on-screen and displays the real image",
+          "pass": true,
+          "detail": {
+            "fits": true,
+            "count": "01 / 02",
+            "img": true
+          }
+        },
+        {
+          "name": "public mobile photo lightbox closes and returns to the gallery",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public mobile run has no console/page errors, failed requests or external requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": [],
+            "external": []
+          }
+        }
+      ],
+      "errors": [],
+      "screenshots": [
+        "live-hero-dark.png",
+        "live-hero-light.png",
+        "live-post-dialog.png",
+        "live-snapshots-light.png",
+        "live-mobile-hero.png",
+        "live-mobile-post.png",
+        "live-mobile-photo.png"
+      ],
+      "finished": "2026-12-26 17:50:07",
+      "passed": 36,
+      "total": 36,
+      "failed": []
+    }
+  },
+  "notes": [
+    "local_browser_qa: Microsoft Edge headless over a random loopback HTTP port, 98 checks.",
+    "live_https_smoke: Microsoft Edge headless against the public GitHub Pages HTTPS URL, 36 checks.",
+    "Coloured sample photos in previews are generated QA fixtures and are not preloaded in the site.",
+    "Initial live smoke run read lazy mobile thumbnails before scrolling; the test now scrolls and waits for decode."
+  ]
+}

@@ -1151,7 +1151,7 @@
     },
     "live_https_smoke": {
       "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
-      "started": "2026-12-26 18:36:44",
+      "started": "2026-12-26 18:44:19",
       "checks": [
         {
           "name": "public HTTPS page returns 200 and is titled 'QISHの窝 · 个人博客'",
@@ -1267,9 +1267,9 @@
           "pass": true,
           "detail": {
             "gx": 0.04,
-            "gy": 0.04,
-            "hx": 0.72,
-            "hy": 0.43
+            "gy": 0.03,
+            "hx": 0.68,
+            "hy": 0.39
           }
         },
         {
@@ -1277,8 +1277,8 @@
           "pass": true,
           "detail": {
             "gx": -0.03,
-            "gy": -0.08,
-            "hx": -0.79,
+            "gy": -0.07,
+            "hx": -0.78,
             "hy": -1.22
           }
         },
@@ -1550,7 +1550,7 @@
         "live-mobile-bangumi.png",
         "live-mobile-gallery.png"
       ],
-      "finished": "2026-12-26 18:37:42",
+      "finished": "2026-12-26 18:45:15",
       "passed": 37,
       "total": 37,
       "failed": []

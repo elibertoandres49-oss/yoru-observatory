@@ -784,6 +784,28 @@
     return sameDay ? hhmm : pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + " " + hhmm;
   }
 
+  /* 会话里的时间分隔条：今天只写时间，其它日子带日期 */
+  function formatChatStamp(iso) {
+    var date = iso ? new Date(iso) : null;
+    if (!date || isNaN(date.getTime())) return "";
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    var now = new Date();
+    var hhmm = pad(date.getHours()) + ":" + pad(date.getMinutes());
+    var sameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+    if (sameDay) return "今天 " + hhmm;
+    var sameYear = date.getFullYear() === now.getFullYear();
+    return (sameYear ? "" : date.getFullYear() + "-") + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + " " + hhmm;
+  }
+
+  function buildChatStamp(iso) {
+    var li = document.createElement("li");
+    li.className = "chat-time";
+    var chip = document.createElement("span");
+    chip.textContent = formatChatStamp(iso);
+    li.appendChild(chip);
+    return li;
+  }
+
   function maxChatId() {
     return (app.chat || []).reduce(function (max, item) { return Math.max(max, Number(item.id) || 0); }, 0);
   }
@@ -841,32 +863,33 @@
     var body = document.createElement("div");
     body.className = "chat-body";
 
+    /* 别人的消息留一行昵称（QQ 群聊的样子），自己的那行只放「撤回」；时间统一交给上面的分隔条 */
     var meta = document.createElement("div");
     meta.className = "chat-meta";
-    var who = document.createElement("strong");
-    who.textContent = name;
-    var profile = item.user_id && app.profiles[item.user_id];
-    if (profile && profile.bio) who.title = profile.bio;
-    var time = document.createElement("span");
-    time.textContent = formatClock(item.created_at);
-    meta.appendChild(who);
-    meta.appendChild(time);
-
     if (own) {
       var del = document.createElement("button");
       del.className = "chat-del";
       del.type = "button";
       del.textContent = "撤回";
       del.setAttribute("aria-label", "撤回这条消息");
+      del.title = formatClock(item.created_at);
       del.addEventListener("click", function () { deleteChat(item.id); });
       meta.appendChild(del);
+    } else {
+      var who = document.createElement("strong");
+      who.textContent = name;
+      var profile = item.user_id && app.profiles[item.user_id];
+      var clock = formatClock(item.created_at);
+      who.title = profile && profile.bio ? profile.bio : clock;
+      meta.appendChild(who);
     }
+    body.appendChild(meta);
 
     var text = document.createElement("p");
     text.className = "chat-text";
     text.textContent = String(item.content || "");
+    text.title = formatClock(item.created_at);
 
-    body.appendChild(meta);
     body.appendChild(text);
     li.appendChild(avatar);
     li.appendChild(body);
@@ -889,7 +912,14 @@
       if (!container) return;
       var nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 72;
       container.replaceChildren();
-      list.forEach(function (item) { container.appendChild(buildChatItem(item)); });
+      var lastAt = 0;
+      list.forEach(function (item) {
+        var at = item.created_at ? new Date(item.created_at).getTime() : 0;
+        /* 隔了 5 分钟以上就插一条时间分隔，跟 QQ 的会话一样 */
+        if (at && (!lastAt || at - lastAt > 5 * 60 * 1000)) container.appendChild(buildChatStamp(item.created_at));
+        if (at) lastAt = at;
+        container.appendChild(buildChatItem(item));
+      });
       if (nearBottom || list.length <= 1) container.scrollTop = container.scrollHeight;
     });
 

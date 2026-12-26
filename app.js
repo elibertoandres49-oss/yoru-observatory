@@ -659,125 +659,24 @@
     var wall = $("#manga-wall");
     var rowsRoot = $("#wall-rows");
     if (!wall || !rowsRoot) return;
-
-    var symbols = [
-      `<symbol id="wall-art-eye" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-          <path d="M16 50 86 30M12 86l72-20M15 129l74-28M304 40l-72 25M306 86l-78 13M302 139l-76-16"/>
-          <path d="M32 24v150M288 24v150" stroke-dasharray="2 9"/>
-        </g>
-        <path d="M50 104C98 45 222 40 276 100 222 149 105 159 50 104Z" fill="var(--t-bg)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="166" cy="99" r="42" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="5"/>
-        <circle cx="166" cy="99" r="18" fill="currentColor"/>
-        <path d="M143 66c10-8 23-11 35-10" fill="none" stroke="var(--t-bg)" stroke-width="6" stroke-linecap="round"/>
-        <path d="M55 92 42 77M276 92l14-17M86 57l-9-15M237 54l10-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-        <path d="M224 129c26-3 47 1 63 12-25 1-47-2-67-8 9-2 1-4 4-4Z" fill="currentColor" fill-opacity=".24"/>
-      </symbol>`,
-      `<symbol id="wall-art-rooftop" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <circle cx="252" cy="55" r="33" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/>
-        <path d="M14 154 58 131l32 10 42-56 42 37 38-17 41 31 30-14 25 24v38H14Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M40 170v-29M57 170v-22M268 170v-35M284 170v-25" fill="none" stroke="currentColor" stroke-width="3"/>
-        <path d="M84 66c7-8 12-8 19 0-7-8-12-8-19 0Zm28-11c7-8 12-8 19 0-7-8-12-8-19 0Zm-77 34c7-8 12-8 19 0-7-8-12-8-19 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <rect x="22" y="26" width="148" height="46" rx="15" fill="var(--t-bg)" stroke="currentColor" stroke-width="3"/>
-        <text x="96" y="57" text-anchor="middle" font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-size="23" font-weight="900" fill="currentColor">放課後!</text>
-        <path d="M83 73v11M106 73l-2 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <g fill="currentColor"><circle cx="291" cy="119" r="3"/><circle cx="28" cy="119" r="2.5"/><circle cx="178" cy="33" r="2.4"/></g>
-      </symbol>`,
-      `<symbol id="wall-art-impact" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-          <path d="M20 24 92 66M14 96h76M24 170l69-37M297 23l-69 43M305 94h-78M299 172l-73-40M158 14v40M77 20l24 37M244 20l-24 38M28 118l43 7M292 118l-48 8"/>
-        </g>
-        <path d="M160 34 181 80 230 65 203 106 246 138 193 137 183 183 152 142 110 176 121 127 76 119 119 95 103 51 141 77Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <text x="158" y="128" text-anchor="middle" font-family="'Noto Sans JP','Yu Gothic',sans-serif" font-size="43" font-weight="900" fill="var(--t-bg)" stroke="currentColor" stroke-width="2" paint-order="stroke" letter-spacing="-2">ドン!!</text>
-        <g fill="currentColor"><circle cx="40" cy="148" r="4"/><circle cx="282" cy="48" r="4"/><circle cx="271" cy="161" r="3"/></g>
-      </symbol>`,
-      `<symbol id="wall-art-voices" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 50h284M18 152h284" stroke-dasharray="3 8"/></g>
-        <g stroke="currentColor" stroke-width="3" fill="var(--t-bg)" stroke-linejoin="round">
-          <rect x="22" y="22" width="132" height="54" rx="20"/><path d="M44 74v18l22-18"/>
-          <rect x="164" y="38" width="134" height="52" rx="19"/><path d="M257 88v16l-19-16"/>
-          <rect x="51" y="112" width="162" height="58" rx="21"/><path d="M84 168v18l24-18"/>
-        </g>
-        <g font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-weight="900" fill="currentColor">
-          <text x="88" y="59" text-anchor="middle" font-size="25">おかえり!</text>
-          <text x="231" y="73" text-anchor="middle" font-size="25">ただいま</text>
-          <text x="132" y="149" text-anchor="middle" font-size="28">QISHの窝?</text>
-        </g>
-        <path d="M264 118c1.8 12 7 18 19 21-12 3-17.2 9-19 21-1.8-12-7-18-19-21 12-3 17.2-9 19-21Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
-        <g fill="currentColor"><circle cx="37" cy="111" r="4"/><circle cx="285" cy="180" r="4"/></g>
-      </symbol>`,
-      `<symbol id="wall-art-cat" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <path d="M64 78 58 22l51 35c19-7 39-7 58 0l49-35-5 56c20 18 31 41 31 66 0 38-52 52-105 52-62 0-108-19-108-55 0-24 13-46 35-63Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M86 150c17 10 43 15 72 15s58-6 77-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 8"/>
-        <g fill="var(--t-bg)" stroke="currentColor" stroke-width="4"><ellipse cx="117" cy="110" rx="21" ry="25"/><ellipse cx="201" cy="110" rx="21" ry="25"/></g>
-        <g fill="currentColor"><ellipse cx="121" cy="112" rx="7" ry="16"/><ellipse cx="197" cy="112" rx="7" ry="16"/></g>
-        <path d="m154 133 6-5 6 5-6 7Z" fill="currentColor"/>
-        <path d="M160 140c-1 8-9 12-18 8M160 140c1 8 9 12 18 8M119 145l-38-7M117 154l-38 7M198 145l37-8M200 154l36 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-        <rect x="21" y="24" width="83" height="31" rx="12" fill="var(--t-bg)" stroke="currentColor" stroke-width="2.5"/>
-        <text x="63" y="46" text-anchor="middle" font-family="'Noto Sans JP','Noto Sans SC',sans-serif" font-size="17" font-weight="900" fill="currentColor">にゃー</text>
-        <path d="M270 31c1.6 11 6 16 17 19-11 2.6-15.4 7.6-17 19-1.6-11.4-6-16.4-17-19 11-3 15.4-8 17-19Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2.5"/>
-      </symbol>`,
-      `<symbol id="wall-art-snack" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g stroke="currentColor" stroke-width="4" fill="var(--t-bg)" stroke-linejoin="round">
-          <path d="M63 65h55l9 93c1 9-4 15-14 15H70c-10 0-15-6-14-15l7-93Z"/>
-          <path d="M63 65c7-20 48-20 55 0" fill="none"/>
-          <rect x="65" y="96" width="53" height="42" rx="4" fill="currentColor" fill-opacity=".16"/>
-        </g>
-        <text x="91" y="126" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="900" fill="currentColor">牛奶</text>
-        <path d="M68 83h48M69 158h50" fill="none" stroke="currentColor" stroke-width="2"/>
-        <g stroke="currentColor" stroke-width="4" stroke-linejoin="round">
-          <path d="M154 153 215 61l59 92c6 10-1 19-13 19h-93c-12 0-19-9-14-19Z" fill="currentColor" fill-opacity=".16"/>
-          <path d="M190 178v-24h49c0 14-4 23-15 24h-34Z" fill="currentColor" fill-opacity=".28"/>
-        </g>
-        <rect x="199" y="144" width="32" height="15" rx="3" fill="var(--t-bg)" stroke="currentColor" stroke-width="2"/>
-        <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M148 82c7-9 13-9 20 0-7-9-13-9-20 0Zm123-18c7-9 13-9 20 0-7-9-13-9-20 0ZM279 94v18M270 103h18"/></g>
-        <g fill="currentColor"><circle cx="149" cy="51" r="4"/><circle cx="268" cy="147" r="4"/><circle cx="130" cy="116" r="3"/></g>
-        <rect x="245" y="26" width="53" height="27" rx="9" fill="var(--t-bg)" stroke="currentColor" stroke-width="2.5"/>
-        <text x="271" y="45" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="currentColor" letter-spacing="1">SNACK!</text>
-      </symbol>`,
-      `<symbol id="wall-art-ribbon" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 31h280M20 170h280" stroke-dasharray="3 8"/></g>
-        <path d="M160 98C127 51 53 31 40 80c-12 43 48 69 109 37-15 33-27 44-41 57 37-6 52-24 58-47 12 28 35 41 62 46-11-17-22-37-27-58 39 20 75 16 82-24 4-34-49-38-123 7Z" fill="currentColor" fill-opacity=".17" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M46 65c12-10 32 3 49 19M261 64c-16 20-45 30-73 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="160" cy="110" r="18" fill="var(--t-bg)" stroke="currentColor" stroke-width="4"/>
-        <g fill="currentColor"><path d="M160 24c1.6 10 6.4 15 17 18-11 2.6-15.4 8-17 18-1.6-10.5-6-15.4-17-18 11-2.6 15.4-7.4 17-18Z"/><path d="M281 96c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z"/><path d="M27 119c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z"/><circle cx="222" cy="24" r="3"/><circle cx="65" cy="158" r="3"/></g>
-        <text x="295" y="160" text-anchor="end" font-family="'Noto Sans JP',sans-serif" font-size="13" font-weight="900" fill="currentColor">キラキラ</text>
-      </symbol>`,
-      `<symbol id="wall-art-masthead" viewBox="0 0 320 200">
-        <rect x="8" y="10" width="304" height="180" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
-        <g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M24 26h272M24 174h272"/></g>
-        <text x="160" y="99" text-anchor="middle" font-family="'Noto Sans SC','Noto Sans JP',sans-serif" font-size="48" font-weight="900" fill="currentColor" letter-spacing="-1">QISHの窝</text>
-        <text x="160" y="130" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="currentColor" letter-spacing="3">STAY COZY · VOL.02</text>
-        <path d="M37 151c1.4 8 5 12 14 15-9 2-12.6 6-14 15-1.4-9-5-13-14-15 9-2.6 12.6-6.4 14-15Z" fill="currentColor" fill-opacity=".3"/>
-        <path d="M274 32 278 42l11 1-8.4 7.2 2.3 10.8-9.9-5.8-9.9 5.8 2.3-10.8L257 43l11-1 6-10Z" fill="currentColor" fill-opacity=".3"/>
-        <g fill="currentColor"><circle cx="37" cy="41" r="3"/><circle cx="281" cy="151" r="3"/></g>
-      </symbol>`
-    ];
-
-    var artIds = ["eye", "rooftop", "impact", "voices", "cat", "snack", "ribbon", "masthead"];
-    var rowDefs = [
-      { arts: [0, 1, 2, 4, 6, 3, 5, 7], widths: [1.65, 1.28, 1.5, 1.32, 1.48, 1.68, 1.3, 1.82], dur: "106s", dir: "normal", offset: -40 },
-      { arts: [3, 7, 0, 5, 1, 6, 2, 4], widths: [1.42, 1.72, 1.3, 1.56, 1.65, 1.38, 1.52, 1.3], dur: "84s", dir: "reverse", offset: -180 },
-      { arts: [5, 2, 4, 1, 7, 0, 6, 3], widths: [1.56, 1.32, 1.7, 1.42, 1.38, 1.58, 1.3, 1.68], dur: "120s", dir: "normal", offset: -100 },
-      { arts: [1, 6, 3, 0, 5, 2, 7, 4], widths: [1.38, 1.58, 1.32, 1.68, 1.36, 1.56, 1.68, 1.3], dur: "92s", dir: "reverse", offset: -240 },
-      { arts: [6, 0, 5, 7, 2, 4, 3, 1], widths: [1.6, 1.42, 1.34, 1.66, 1.48, 1.56, 1.32, 1.74], dur: "126s", dir: "normal", offset: -60 },
-      { arts: [4, 3, 7, 2, 6, 1, 0, 5], widths: [1.36, 1.55, 1.68, 1.38, 1.42, 1.6, 1.7, 1.32], dur: "98s", dir: "reverse", offset: -200 }
-    ];
-
-    var markup = '<svg class="wall-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">' + symbols.join("") + "</svg>";
-    rowDefs.forEach(function (row, rowIndex) {
-      markup += '<div class="wall-row"><div class="wall-track" style="--wall-dur:' + row.dur + ';--wall-direction:' + row.dir + ';--wall-offset:' + row.offset + 'px">';
+    var config = window.QISH_MANGA_WALL;
+    if (!config || !Array.isArray(config.images) || !Array.isArray(config.rows)) {
+      rowsRoot.replaceChildren();
+      return;
+    }
+    var markup = "";
+    config.rows.forEach(function (row, rowIndex) {
+      if (!row || !Array.isArray(row.images) || !row.images.length) return;
+      var duration = Math.max(30, Number(row.dur) || 100);
+      var direction = row.direction === "reverse" ? "reverse" : "normal";
+      var offset = Number(row.offset) || 0;
+      markup += '<div class="wall-row" data-wall-row="' + (rowIndex + 1) + '"><div class="wall-track" style="--wall-dur:' + duration + 's;--wall-direction:' + direction + ';--wall-offset:' + offset + 'px">';
       for (var repeat = 0; repeat < 2; repeat += 1) {
         markup += '<div class="wall-group">';
-        row.arts.forEach(function (artIndex, column) {
-          markup += '<div class="wall-panel" style="--wall-w:' + row.widths[column] + '"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false"><use href="#wall-art-' + artIds[artIndex] + '"></use></svg></div>';
+        row.images.forEach(function (imageIndex) {
+          var src = config.images[imageIndex];
+          if (typeof src !== "string" || !/^\.\/assets\/manga-wall\/wall-\d{2}\.webp$/.test(src)) return;
+          markup += '<div class="wall-panel" data-wall-index="' + (Number(imageIndex) + 1) + '"><img src="' + src + '" alt="" draggable="false" decoding="async"></div>';
         });
         markup += "</div>";
       }
@@ -785,6 +684,7 @@
     });
     rowsRoot.innerHTML = markup;
     wall.dataset.wallReady = "true";
+    wall.dataset.wallVersion = config.version || "";
   }
 
   /* ======================================================================

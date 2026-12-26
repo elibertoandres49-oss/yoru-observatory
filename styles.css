@@ -136,8 +136,8 @@ img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 ::selection { background: var(--t-selection-bg); color: #fff8ef; }
 :focus-visible { outline: 3px solid var(--t-focus); outline-offset: 3px; }
-.post-card :focus-visible, .profile-card :focus-visible, .post-dialog :focus-visible, .photo-dialog :focus-visible { outline-color: #075c8a; }
-.post-dialog :focus-visible, .photo-dialog :focus-visible { outline-color: #ffd84d; }
+.profile-card :focus-visible, .photo-dialog :focus-visible { outline-color: #075c8a; }
+.photo-dialog :focus-visible { outline-color: #ffd84d; }
 
 .sr-only {
   position: absolute !important;
@@ -895,7 +895,7 @@ section[id] { scroll-margin-top: var(--header-h); }
    SHARED SECTION HEADINGS
    ========================================================================== */
 
-.about, .journal, .gallery {
+.about, .gallery {
   position: relative;
   padding: clamp(88px, 9vw, 128px) 0 clamp(90px, 9vw, 124px);
   background: var(--t-bg);
@@ -1715,7 +1715,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .doodle-a { left: -12px; }
   .doodle-b { right: -14px; }
   .doodle-c { left: -20px; }
-  .post-card--wide { gap: 18px; padding-inline: 24px; }
 }
 
 @media (max-width: 1100px) and (min-width: 901px) {
@@ -1754,17 +1753,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .chapter-no { font-size: 25px; }
   .about-chapters h3 { font-size: 16.5px; }
   .about-chapters p { font-size: 12.8px; line-height: 1.82; }
-  .post-grid { gap: 15px; }
-  .post-card { padding: 22px; border-radius: 19px; box-shadow: 5px 5px 0 var(--t-card-shadow); }
-  .post-card--featured { min-height: 480px; }
-  .post-card--side { min-height: 230px; }
-  .post-card--featured .post-copy h3 { font-size: clamp(34px, 4vw, 44px); }
-  .post-card--side .post-copy h3 { font-size: 20px; }
-  .post-card--side .post-copy p { font-size: 11.5px; }
-  .post-card--wide { grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; }
-  .post-card--wide .post-open { grid-column: 2; justify-self: start; }
-  .post-card--wide .post-copy h3 { font-size: 21px; }
-  .post-card--wide .post-copy p { font-size: 12px; }
   .footer-main { gap: 28px; }
   .gallery-drop { grid-template-columns: minmax(205px, 0.7fr) minmax(0, 1fr); gap: 20px; padding-inline: 22px; }
   .drop-art { width: 285px; height: 274px; transform: scale(0.88); }
@@ -1826,7 +1814,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   .section-head { grid-template-columns: 1fr; align-items: start; gap: 18px; margin-bottom: 36px; }
   .section-side { justify-self: start; max-width: 560px; margin: 0; }
   .section-title { font-size: clamp(38px, 6.8vw, 54px); }
-  .about, .journal, .gallery { padding: 78px 0 82px; }
+  .about, .gallery { padding: 78px 0 82px; }
   .about::before { display: none; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .profile-card { width: min(100%, 485px); margin: 8px 0 0; justify-self: start; }
@@ -1836,25 +1824,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .about-chapters h3 { font-size: 18px; }
   .about-chapters p { font-size: 13.5px; }
 
-  .post-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "featured" "side1" "side2" "wide";
-    gap: 16px;
-  }
-  .post-card { padding: clamp(21px, 4.4vw, 30px); }
-  .post-card--featured { min-height: 0; }
-  .post-card--featured .post-copy h3 { font-size: clamp(38px, 6.6vw, 52px); }
-  .post-card--featured .post-bottom { margin-top: 26px; }
-  .post-card--side { min-height: 0; }
-  .post-card--side .post-copy h3 { font-size: clamp(21px, 3.2vw, 26px); }
-  .post-card--side .post-copy p { font-size: 13px; }
-  .post-card--side .post-bottom { margin-top: 22px; }
-  .post-card--wide { display: grid; grid-template-columns: 1fr; align-items: start; gap: 14px; padding: 23px; }
-  .post-side-number { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 0 12px; border-right: 0; border-bottom: 1.5px dashed rgba(22, 18, 30, 0.32); }
-  .post-side-number small { writing-mode: horizontal-tb; }
-  .post-card--wide .post-copy h3 { font-size: clamp(22px, 3.5vw, 28px); }
-  .post-card--wide .post-copy p { font-size: 13px; }
-  .post-card--wide .post-open { grid-column: auto; justify-self: start; margin-top: 5px; }
 
   .gallery-shell { border-radius: 22px; box-shadow: 5px 5px 0 var(--t-accent); }
   .gallery-drop {
@@ -1932,7 +1901,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 
   .marquee-group { height: 40px; font-size: 12px; letter-spacing: 0.035em; }
   .marquee-group i { margin: 0 0.85em; font-size: 9px; }
-  .about, .journal, .gallery { padding: 66px 0 70px; }
+  .about, .gallery { padding: 66px 0 70px; }
   .section-head { gap: 15px; margin-bottom: 31px; }
   .kicker { margin-bottom: 16px; gap: 8px; font-size: 9px; }
   .k-num { min-width: 29px; height: 23px; font-size: 13px; }
@@ -1965,27 +1934,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .about-sign { margin-top: 18px; font-size: 17px; }
   .about-sign span { font-size: 17px; }
 
-  .post-grid { gap: 13px; }
-  .post-card { padding: 20px 17px 18px; border-radius: 18px; box-shadow: 4px 4px 0 var(--t-card-shadow); }
-  .post-card:hover { box-shadow: 6px 6px 0 var(--t-card-shadow); }
-  .post-card--featured .post-copy h3 { font-size: clamp(33px, 9vw, 44px); line-height: 1.24; }
-  .post-card--featured .post-copy p { margin-top: 11px; font-size: 12.8px; line-height: 1.85; }
-  .post-card--featured .post-bottom { margin-top: 22px; padding-top: 16px; }
-  .post-card--side .post-copy h3 { font-size: 21px; }
-  .post-card--side .post-copy p { font-size: 12.3px; }
-  .post-card--side .post-bottom { margin-top: 19px; padding-top: 16px; }
-  .post-copy time { font-size: 8px; }
-  .post-cat { height: 25px; padding: 0 8px; font-size: 9px; }
-  .post-no { font-size: 42px; }
-  .post-card--side .post-no, .post-card--wide .post-no { width: 38px; height: 38px; font-size: 19px; }
-  .post-open { min-height: 35px; padding-inline: 11px; font-size: 10.5px; }
-  .post-read { font-size: 7.2px; }
-  .post-card--wide { padding: 20px 17px 18px; gap: 13px; }
-  .post-side-number { padding-bottom: 10px; }
-  .post-card--wide .post-copy h3 { font-size: 22px; }
-  .post-card--wide .post-copy p { font-size: 12.5px; }
-  .post-watermark { font-size: 133px; right: 3px; bottom: -10px; }
-  .journal-end { margin-top: 27px; font-size: 11.5px; gap: 7px; }
 
   .gallery-shell { padding: 8px; border-radius: 20px; box-shadow: 4px 4px 0 var(--t-accent); }
   .gallery-toolbar { padding: 7px 4px 12px; gap: 10px; }
@@ -2014,18 +1962,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .gallery-privacy { margin: 12px 3px 1px; font-size: 9.5px; line-height: 1.75; }
   .gallery-drop-overlay span { font-size: 18px; padding: 8px 13px; }
 
-  .post-dialog { width: 95vw; max-height: 92vh; border-radius: 17px; box-shadow: 5px 5px 0 var(--t-pink); }
-  .post-dialog-shell { max-height: 92vh; }
-  .post-dialog-top { padding: 9px 10px 9px 15px; }
-  .post-dialog-kicker { font-size: 14px; }
-  .post-dialog-close { width: 34px; height: 34px; }
-  .post-dialog-scroll { padding: 20px 17px 24px; }
-  .post-dialog-meta { font-size: 7.7px; line-height: 1.6; }
-  .post-dialog-title { margin-top: 9px; font-size: clamp(25px, 7.3vw, 33px); line-height: 1.35; }
-  .post-dialog-body { margin-top: 18px; font-size: 14.5px; line-height: 1.98; }
-  .post-dialog-body .post-lead-p { font-size: 16.5px; line-height: 1.75; }
-  .post-dialog-body .post-sign-p { font-size: 19px; }
-  .post-dialog-end { margin-top: 22px; }
 
   .photo-dialog { width: 96vw; max-height: 94vh; border-radius: 17px; box-shadow: 5px 5px 0 var(--pop-pink); }
   .photo-dialog-shell { max-height: 94vh; }
@@ -2076,8 +2012,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .profile-avatar > span { font-size: 46px; }
   .profile-avatar i { right: -15px; }
   .drop-art { transform: scale(0.72); height: 216px; margin: -20px 0 4px; }
-  .post-card { padding-inline: 15px; }
-  .post-dialog { width: 96vw; }
 }
 
 @media (max-width: 360px) {
@@ -2087,7 +2021,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .hero-actions .btn { font-size: 11.8px; }
   .btn-pop { box-shadow: 3px 3px 0 var(--t-pink); }
   .gallery-toolbar .btn { padding-inline: 9px; font-size: 10px; }
-  .post-open { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

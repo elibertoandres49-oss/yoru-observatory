@@ -1,0 +1,1566 @@
+{
+  "generated": "2026-12-26",
+  "site_version": "qish-nest-v2",
+  "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+  "summary": {
+    "passed": 134,
+    "total": 134,
+    "failed": []
+  },
+  "suites": {
+    "local_browser_qa": {
+      "url": "http://127.0.0.1:49694/",
+      "checks": [
+        {
+          "name": "site boots as QISHの窝 · 个人博客 on the qish-nest-v2 build",
+          "pass": true,
+          "detail": [
+            "QISHの窝 · 个人博客",
+            "qish-nest-v2",
+            "QISHの窝"
+          ]
+        },
+        {
+          "name": "hero is centred on the new QISHの窝 name and QISH's own introduction",
+          "pass": true,
+          "detail": [
+            "QISH の 窝 ★ !",
+            "你好，我是 QISH。 这里是我的二次元小窝。"
+          ]
+        },
+        {
+          "name": "the journal section is completely removed from the page, nav and DOM",
+          "pass": true,
+          "detail": [
+            [
+              "home",
+              "about",
+              "bangumi",
+              "gallery"
+            ],
+            [
+              "首页",
+              "关于我",
+              "番剧",
+              "图片"
+            ],
+            false,
+            0
+          ]
+        },
+        {
+          "name": "the new brand is used throughout and 梓 remains a light mascot presence",
+          "pass": true,
+          "detail": {
+            "QISHの窝 mentions": 12,
+            "梓 mentions": 3
+          }
+        },
+        {
+          "name": "real 928 × 2804 Live2D model is still the only WebGL canvas",
+          "pass": true,
+          "detail": {
+            "w": 928,
+            "h": 2804,
+            "drawables": 13,
+            "canvases": 1,
+            "ready": true
+          }
+        },
+        {
+          "name": "flowing manga wall is decorative, built with 6 rows / 96 original panels and looping pairs",
+          "pass": true,
+          "detail": {
+            "aria": "true",
+            "rows": 6,
+            "tracks": 6,
+            "panels": 96,
+            "groups": 12,
+            "animation": "wall-drift",
+            "states": [
+              "running",
+              "running",
+              "running",
+              "running",
+              "running",
+              "running"
+            ],
+            "dirs": [
+              "normal",
+              "reverse",
+              "normal",
+              "reverse",
+              "normal",
+              "reverse"
+            ],
+            "pointer": "none",
+            "color": "rgba(255, 255, 255, 0.17)",
+            "groupDiffs": [
+              0.0001220703125,
+              0.0001220703125,
+              0,
+              0.0001220703125,
+              0.0001220703125,
+              0
+            ],
+            "groupPanels": [
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "name": "manga wall rows alternate direction and are all animating",
+          "pass": true,
+          "detail": [
+            "normal",
+            "reverse",
+            "normal",
+            "reverse",
+            "normal",
+            "reverse"
+          ]
+        },
+        {
+          "name": "manga wall actually drifts over time (all rows change transform)",
+          "pass": true,
+          "detail": {
+            "rowsMoved": 6,
+            "sample": "matrix(1, 0, 0, 1, -79.6195, 0)"
+          }
+        },
+        {
+          "name": "default wall ink is translucent white monochrome on black",
+          "pass": true,
+          "detail": "rgba(255, 255, 255, 0.17)"
+        },
+        {
+          "name": "default theme is black with correct theme controls",
+          "pass": true,
+          "detail": {
+            "theme": "dark",
+            "white": "false",
+            "black": "true",
+            "meta": "#000000",
+            "stored": null
+          }
+        },
+        {
+          "name": "all seven major surfaces keep exact rgb(0, 0, 0) pure base backgrounds in dark mode",
+          "pass": true,
+          "detail": {
+            "body": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#home": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#about": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#bangumi": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#gallery": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".endcard": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".site-footer": [
+              "rgb(0, 0, 0)",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "key text remains >= 4.5:1 even over the translucent manga wall ink in dark mode",
+          "pass": true,
+          "detail": [
+            {
+              "sel": ".hero-lead",
+              "base": "18.99",
+              "overWall": 12.74
+            },
+            {
+              "sel": ".hero-desc",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": "#about .section-side",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": "#about .about-lead",
+              "base": "21.00",
+              "overWall": 14.09
+            },
+            {
+              "sel": "#about .about-body > p:not(.about-lead):not(.about-sign)",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": "#about .about-chapters p",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": "#bangumi .section-side",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": "#gallery .gallery-privacy",
+              "base": "10.69",
+              "overWall": 7.17
+            },
+            {
+              "sel": ".footer-brand p",
+              "base": "10.69",
+              "overWall": 7.17
+            }
+          ]
+        },
+        {
+          "name": "white theme switches controls, meta, storage and wall ink together",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "white": "true",
+            "black": "false",
+            "meta": "#ffffff",
+            "stored": "light",
+            "wall": "rgba(17, 13, 26, 0.12)"
+          }
+        },
+        {
+          "name": "all seven major surfaces keep exact rgb(255, 255, 255) pure base backgrounds in light mode",
+          "pass": true,
+          "detail": {
+            "body": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            "#home": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            "#about": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            "#bangumi": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            "#gallery": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".endcard": [
+              "rgb(255, 255, 255)",
+              "none"
+            ],
+            ".site-footer": [
+              "rgb(255, 255, 255)",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "key text remains >= 4.5:1 even over the translucent manga wall ink in light mode",
+          "pass": true,
+          "detail": [
+            {
+              "sel": ".hero-lead",
+              "base": "18.16",
+              "overWall": 14.04
+            },
+            {
+              "sel": ".hero-desc",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": "#about .section-side",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": "#about .about-lead",
+              "base": "20.03",
+              "overWall": 15.49
+            },
+            {
+              "sel": "#about .about-body > p:not(.about-lead):not(.about-sign)",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": "#about .about-chapters p",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": "#bangumi .section-side",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": "#gallery .gallery-privacy",
+              "base": "7.64",
+              "overWall": 5.91
+            },
+            {
+              "sel": ".footer-brand p",
+              "base": "7.64",
+              "overWall": 5.91
+            }
+          ]
+        },
+        {
+          "name": "theme can be switched deep in the blog and wall ink follows instantly",
+          "pass": true,
+          "detail": [
+            [
+              "dark",
+              "rgb(0, 0, 0)",
+              "rgba(255, 255, 255, 0.17)"
+            ],
+            [
+              "light",
+              "rgb(255, 255, 255)",
+              "rgba(17, 13, 26, 0.12)"
+            ]
+          ]
+        },
+        {
+          "name": "梓 still turns gaze/head right-up toward the cursor",
+          "pass": true,
+          "detail": {
+            "gx": 0.04,
+            "gy": 0.03,
+            "hx": 0.51,
+            "hy": 0.44
+          }
+        },
+        {
+          "name": "梓 still turns gaze/head left-down toward the cursor",
+          "pass": true,
+          "detail": {
+            "gx": -0.04,
+            "gy": -0.09,
+            "hx": -1.02,
+            "hy": -1.14
+          }
+        },
+        {
+          "name": "right-eye channels match the applied gaze; no left-eye channel is written",
+          "pass": true,
+          "detail": {
+            "eye": 1,
+            "bx": -0.04589235037565231,
+            "rx": -0.04589235037565231,
+            "by": -0.09868007153272629,
+            "ry": -0.09868007153272629,
+            "applied": {
+              "eye": 1,
+              "gx": -0.04589235076832219,
+              "gy": -0.09868006847872292,
+              "hx": -1.220483923716961,
+              "hy": -1.3067629983424114,
+              "hz": -0.22415591865371048,
+              "bx": -0.963799771697013,
+              "by": -0.009916414116046822,
+              "bz": -1.457494276869031,
+              "breath": 0.716389360307264
+            }
+          }
+        },
+        {
+          "name": "public '眨一下眼' button still runs a clean two-frame blink",
+          "pass": true,
+          "detail": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "mascot idle sway and breathing remain alive on the new wall background",
+          "pass": true,
+          "detail": {
+            "bz": [
+              -1.22,
+              1.55
+            ],
+            "bx": [
+              -0.57,
+              0.72
+            ],
+            "breath": [
+              0.46,
+              0.75
+            ]
+          }
+        },
+        {
+          "name": "white theme + wall ink persist after a full reload",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "hero": "rgb(255, 255, 255)",
+            "wall": "rgba(17, 13, 26, 0.12)"
+          }
+        },
+        {
+          "name": "initial load made no unrelated external requests before any Bangumi interaction",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "desktop theme / Live2D run has no page errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "Bangumi shelf starts empty with a manga TV empty state, hidden grid/actions and zero external requests",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "empty": true,
+            "gridHidden": true,
+            "actionsHidden": true
+          }
+        },
+        {
+          "name": "Bangumi quick search returns real anime results with live source note",
+          "pass": true,
+          "detail": {
+            "first": [
+              {
+                "id": "328609",
+                "title": "孤独摇滚！"
+              },
+              {
+                "id": "537409",
+                "title": "孤独摇滚！第二季"
+              },
+              {
+                "id": "718086",
+                "title": "电影 孤独摇滚！星之足迹"
+              }
+            ],
+            "note": "找到 19 部动画 · 正在看第 1–12 部",
+            "total": 19
+          }
+        },
+        {
+          "name": "Bangumi result cards have valid subject links, real covers and an add-to-shelf button",
+          "pass": true,
+          "detail": [
+            {
+              "id": "328609",
+              "href": "https://bgm.tv/subject/328609",
+              "title": "孤独摇滚！",
+              "add": "＋ 收藏"
+            },
+            {
+              "id": "537409",
+              "href": "https://bgm.tv/subject/537409",
+              "title": "孤独摇滚！第二季",
+              "add": "＋ 收藏"
+            }
+          ]
+        },
+        {
+          "name": "clicking『＋ 收藏』adds the Bangumi subject to the local shelf and persists it",
+          "pass": true,
+          "detail": {
+            "count": "01",
+            "names": [
+              "孤独摇滚！"
+            ],
+            "button": {
+              "pressed": "true",
+              "text": "★ 已收藏",
+              "cls": "anime-add is-added"
+            }
+          }
+        },
+        {
+          "name": "a second favorite is inserted at the front of the shelf (newest first)",
+          "pass": true,
+          "detail": [
+            "孤独摇滚！第二季",
+            "孤独摇滚！"
+          ]
+        },
+        {
+          "name": "removing a shelf card updates count, localStorage and matching search button",
+          "pass": true,
+          "detail": {
+            "names": [
+              "孤独摇滚！"
+            ],
+            "button": {
+              "pressed": "false",
+              "text": "＋ 收藏",
+              "cls": "anime-add"
+            }
+          }
+        },
+        {
+          "name": "manual Bangumi search replaces results with relevant anime titles",
+          "pass": true,
+          "detail": [
+            {
+              "id": "10380",
+              "title": "命运石之门"
+            },
+            {
+              "id": "23119",
+              "title": "命运石之门 负荷领域的既视感"
+            },
+            {
+              "id": "115660",
+              "title": "命运石之门 聪明睿智的认知计算"
+            }
+          ]
+        },
+        {
+          "name": "search result paging button is offered for more than one page",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "『再翻一批』asks Bangumi for the next 12 subjects and reports the correct range",
+          "pass": true,
+          "detail": "找到 52 部动画 · 正在看第 13–24 部"
+        },
+        {
+          "name": "Bangumi favorites and dark theme persist in localStorage after reload; search resets",
+          "pass": true,
+          "detail": {
+            "count": "01",
+            "names": [
+              "孤独摇滚！"
+            ],
+            "theme": "dark"
+          }
+        },
+        {
+          "name": "persisted shelf thumbnails still decode from Bangumi cover URLs after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "clearing the local Bangumi shelf removes stored favorites and restores the empty TV state",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "empty": true,
+            "gridHidden": true,
+            "actionsHidden": true
+          }
+        },
+        {
+          "name": "cleared Bangumi shelf stays empty after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "empty Bangumi search is rejected locally with a prompt, without a network request",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Bangumi workflow only calls Bangumi API / cover domains, with successful HTTP statuses and no failures",
+          "pass": true,
+          "detail": {
+            "other": [],
+            "failures": [],
+            "apiCalls": 3
+          }
+        },
+        {
+          "name": "Bangumi workflow has no page/console errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "Snapshots starts empty with privacy-local IndexedDB available",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "cards": 0,
+            "names": [],
+            "empty": true,
+            "wrapHidden": true,
+            "persistent": true,
+            "toast": "",
+            "thumbs": []
+          }
+        },
+        {
+          "name": "Snapshots still imports three local photos in newest-first order and decodes thumbnails",
+          "pass": true,
+          "detail": [
+            "sea-at-dusk.webp",
+            "window-light.png",
+            "night-walk.jpg"
+          ]
+        },
+        {
+          "name": "Snapshots lightbox still opens with count, real title, dimensions and focus on close",
+          "pass": true,
+          "detail": {
+            "count": "01 / 03",
+            "title": "sea-at-dusk.webp",
+            "sub": "1800 × 1200 px · 仅保存在此浏览器",
+            "focus": "photo-dialog-close",
+            "locked": true,
+            "img": true
+          }
+        },
+        {
+          "name": "Snapshots arrow keys and next button still cycle and wrap",
+          "pass": true,
+          "detail": [
+            "window-light.png",
+            "night-walk.jpg",
+            "01 / 03"
+          ]
+        },
+        {
+          "name": "Snapshots Esc closes the lightbox and returns focus to its thumbnail",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "locked": false,
+            "focus": "photo-open"
+          }
+        },
+        {
+          "name": "Snapshots deleting a thumbnail updates count and toast",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Snapshots photos and white theme persist after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Snapshots deleting from the lightbox advances to the final photo in single-photo mode",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "count": "01 / 01",
+            "title": "night-walk.jpg",
+            "cls": "photo-dialog is-single"
+          }
+        },
+        {
+          "name": "Snapshots rejects a .txt file without partial import",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Snapshots clear-all restores empty state and focus to its pick button",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Snapshots empty state persists after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Snapshots workflow has no page errors or failed requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1920 × 1080 with the flowing wall behind",
+          "pass": true,
+          "detail": 1920
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 1920 × 1080",
+          "pass": true,
+          "detail": {
+            "sw": 1920,
+            "iw": 1920,
+            "heroH": 1080,
+            "brandR": 432.75,
+            "toolsL": 1599.1875,
+            "themeW": 94.8125,
+            "menu": false,
+            "copyOverflow": 0,
+            "titleR": 948,
+            "copyR": 948,
+            "titleW": 694,
+            "copyW": 694,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "no page errors at 1920 × 1080",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1280 × 720 with the flowing wall behind",
+          "pass": true,
+          "detail": 1280
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 1280 × 720",
+          "pass": true,
+          "detail": {
+            "sw": 1280,
+            "iw": 1280,
+            "heroH": 750,
+            "brandR": 262.75,
+            "toolsL": 1129.1875,
+            "themeW": 94.8125,
+            "menu": false,
+            "copyOverflow": 0,
+            "titleR": 631,
+            "copyR": 631,
+            "titleW": 574,
+            "copyW": 574,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "no page errors at 1280 × 720",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1180 × 800 with the flowing wall behind",
+          "pass": true,
+          "detail": 1180
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 1180 × 800",
+          "pass": true,
+          "detail": {
+            "sw": 1180,
+            "iw": 1180,
+            "heroH": 800,
+            "brandR": 248.09375,
+            "toolsL": 1032.09375,
+            "themeW": 94.8125,
+            "menu": false,
+            "copyOverflow": 0,
+            "titleR": 582,
+            "copyR": 582,
+            "titleW": 529,
+            "copyW": 529,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "no page errors at 1180 × 800",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 1024 × 768 with the flowing wall behind",
+          "pass": true,
+          "detail": 1024
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 1024 × 768",
+          "pass": true,
+          "detail": {
+            "sw": 1024,
+            "iw": 1024,
+            "heroH": 768,
+            "brandR": 218.4375,
+            "toolsL": 887.109375,
+            "themeW": 90.8125,
+            "menu": false,
+            "copyOverflow": 0,
+            "titleR": 511,
+            "copyR": 511,
+            "titleW": 470,
+            "copyW": 470,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "no page errors at 1024 × 768",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 920 × 768 with the flowing wall behind",
+          "pass": true,
+          "detail": 920
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 920 × 768",
+          "pass": true,
+          "detail": {
+            "sw": 920,
+            "iw": 920,
+            "heroH": 768,
+            "brandR": 213.75,
+            "toolsL": 787.796875,
+            "themeW": 90.8125,
+            "menu": false,
+            "copyOverflow": 0,
+            "titleR": 457,
+            "copyR": 457,
+            "titleW": 420,
+            "copyW": 420,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "no page errors at 920 × 768",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 768 × 1024 with the flowing wall behind",
+          "pass": true,
+          "detail": 768
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 768 × 1024",
+          "pass": true,
+          "detail": {
+            "sw": 768,
+            "iw": 768,
+            "heroH": 1274,
+            "brandR": 223.203125,
+            "toolsL": 588.640625,
+            "themeW": 94.8125,
+            "menu": true,
+            "copyOverflow": 0,
+            "titleR": 711,
+            "copyR": 711,
+            "titleW": 680,
+            "copyW": 680,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "mobile menu control is present at 768 × 1024",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "no page errors at 768 × 1024",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 600 × 900 with the flowing wall behind",
+          "pass": true,
+          "detail": 600
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 600 × 900",
+          "pass": true,
+          "detail": {
+            "sw": 600,
+            "iw": 600,
+            "heroH": 1145,
+            "brandR": 130.234375,
+            "toolsL": 450.21875,
+            "themeW": 85.78125,
+            "menu": true,
+            "copyOverflow": 0,
+            "titleR": 582,
+            "copyR": 582,
+            "titleW": 564,
+            "copyW": 564,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "mobile menu control is present at 600 × 900",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "no page errors at 600 × 900",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no horizontal overflow at 320 × 640 with the flowing wall behind",
+          "pass": true,
+          "detail": 320
+        },
+        {
+          "name": "header stays non-overlapping and the new QISHの窝 title fits its column at 320 × 640",
+          "pass": true,
+          "detail": {
+            "sw": 320,
+            "iw": 320,
+            "heroH": 1011,
+            "brandR": 130.234375,
+            "toolsL": 198,
+            "themeW": 58,
+            "menu": true,
+            "copyOverflow": 0,
+            "titleR": 305,
+            "copyR": 305,
+            "titleW": 290,
+            "copyW": 290,
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "mobile menu control is present at 320 × 640",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "no page errors at 320 × 640",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "mobile 390 × 844: no overflow, header controls fit and the new title stays in the copy column",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "brandR": 130.234375,
+            "toolsL": 240.21875,
+            "themeW": 85.78125,
+            "titleW": 354,
+            "copyW": 354,
+            "stage": [
+              340,
+              502
+            ],
+            "wall": 96
+          }
+        },
+        {
+          "name": "mobile menu opens with four sections only, moves focus into nav and locks scroll",
+          "pass": true,
+          "detail": {
+            "expanded": "true",
+            "focusIsNav": true,
+            "overflow": "hidden",
+            "navText": "01 首页 02 关于我 03 番剧 04 图片"
+          }
+        },
+        {
+          "name": "mobile menu Escape closes and returns focus to the menu button",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "focus": "menu-toggle"
+          }
+        },
+        {
+          "name": "mobile nav『番剧』scrolls to the new Bangumi shelf under the header",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile theme switch still makes the base background pure white",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile Bangumi search returns anime cards in a 2-column grid without overflow",
+          "pass": true,
+          "detail": {
+            "n": 12,
+            "cols": true,
+            "sw": 390,
+            "iw": 390,
+            "first": "命运石之门",
+            "moreHidden": false
+          }
+        },
+        {
+          "name": "mobile tapping a Bangumi『收藏』button fills the shelf and count",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile Snapshots still imports two photos in a 2-column grid and decodes them",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "cards": [
+              30,
+              200
+            ],
+            "thumbs": true
+          }
+        },
+        {
+          "name": "mobile lightbox with wall background still fits and decodes the image",
+          "pass": true,
+          "detail": {
+            "fits": true,
+            "count": "01 / 02",
+            "img": true
+          }
+        },
+        {
+          "name": "mobile photo lightbox closes cleanly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "mobile workflow only makes Bangumi API/cover external requests and has no errors",
+          "pass": true,
+          "detail": {
+            "external": [
+              "https://api.bgm.tv/v0/search/subjects?limit=12&offset=0",
+              "https://lain.bgm.tv/r/400/pic/cover/l/a9/79/10380_YwP4R.jpg",
+              "https://lain.bgm.tv/r/400/pic/cover/l/b2/b8/23119_9qxMO.jpg",
+              "https://lain.bgm.tv/r/400/pic/cover/l/71/98/115660_QBb6z.jpg",
+              "https://lain.bgm.tv/r/400/pic/cover/l/f6/91/129807_9VAi4.jpg",
+              "https://lain.bgm.tv/r/400/pic/cover/l/0b/aa/358565_iCKzs.jpg"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "name": "compact 320px phone keeps header and the new title inside the viewport",
+          "pass": true,
+          "detail": {
+            "sw": 320,
+            "iw": 320,
+            "brandR": 130.234375,
+            "toolsL": 198,
+            "themeW": 58,
+            "titleW": 290,
+            "copyW": 290
+          }
+        },
+        {
+          "name": "compact 320px phone menu opens cleanly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "reduced-motion stops idle sway/breathing and the marquee",
+          "pass": true,
+          "detail": {
+            "bx": 0,
+            "by": 0,
+            "bz": 0,
+            "breath": 0.46,
+            "reveals": 22,
+            "total": 22,
+            "marquee": "none",
+            "wall": [
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "wallPanels": 96
+          }
+        },
+        {
+          "name": "reduced-motion freezes the flowing manga wall but keeps it rendered",
+          "pass": true,
+          "detail": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        },
+        {
+          "name": "reduced-motion makes all revealed content visible immediately",
+          "pass": true,
+          "detail": [
+            22,
+            22
+          ]
+        },
+        {
+          "name": "reduced-motion disables pointer-follow motion",
+          "pass": true,
+          "detail": {
+            "eye": 1,
+            "gx": 0,
+            "gy": 0,
+            "hx": 0,
+            "hy": 0,
+            "hz": 0,
+            "bx": 0,
+            "by": 0,
+            "bz": 0,
+            "breath": 0.46
+          }
+        },
+        {
+          "name": "reduced-motion run has no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "errors": [],
+      "screenshots": [
+        "hero-dark.png",
+        "hero-light.png",
+        "about-light.png",
+        "bangumi-empty-light.png",
+        "bangumi-results-light.png",
+        "bangumi-shelf-one-light.png",
+        "bangumi-results-light-p2.png",
+        "bangumi-shelf-one-dark.png",
+        "gallery-empty-dark.png",
+        "gallery-photos-dark.png",
+        "gallery-photos-light.png",
+        "tablet-hero-dark.png",
+        "mobile-320-hero.png",
+        "mobile-hero-dark.png",
+        "mobile-hero-light.png",
+        "mobile-bangumi-empty-light.png",
+        "mobile-bangumi-results-light.png",
+        "mobile-bangumi-shelf-light.png",
+        "mobile-gallery-light.png"
+      ],
+      "passed": 97,
+      "total": 97,
+      "failed": []
+    },
+    "live_https_smoke": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-26 18:36:44",
+      "checks": [
+        {
+          "name": "public HTTPS page returns 200 and is titled 'QISHの窝 · 个人博客'",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "title": "QISHの窝 · 个人博客"
+          }
+        },
+        {
+          "name": "public build is qish-nest-v2 with the renamed QISHの窝 brand and hero",
+          "pass": true,
+          "detail": [
+            "qish-nest-v2",
+            "QISHの窝",
+            "QISH の 窝 ★ !"
+          ]
+        },
+        {
+          "name": "journal is removed online: four sections only and no journal DOM or nav item",
+          "pass": true,
+          "detail": [
+            [
+              "home",
+              "about",
+              "bangumi",
+              "gallery"
+            ],
+            [
+              "首页",
+              "关于我",
+              "番剧",
+              "图片"
+            ]
+          ]
+        },
+        {
+          "name": "public flowing manga wall has 6 rows / 96 original panels and all rows animate",
+          "pass": true,
+          "detail": {
+            "rows": 6,
+            "tracks": 6,
+            "panels": 96,
+            "aria": "true",
+            "anim": "wall-drift",
+            "states": [
+              "running",
+              "running",
+              "running",
+              "running",
+              "running",
+              "running"
+            ],
+            "ink": "rgba(255, 255, 255, 0.17)"
+          }
+        },
+        {
+          "name": "public manga wall is really flowing (all six rows move over time)",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public Live2D remains the real 928 × 2804 model in a single WebGL canvas",
+          "pass": true,
+          "detail": {
+            "origW": 928,
+            "origH": 2804,
+            "drawables": 13,
+            "canvases": 1
+          }
+        },
+        {
+          "name": "public default black theme keeps pure base colours on all seven surfaces",
+          "pass": true,
+          "detail": {
+            "body": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#home": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#about": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#bangumi": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            "#gallery": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".endcard": [
+              "rgb(0, 0, 0)",
+              "none"
+            ],
+            ".site-footer": [
+              "rgb(0, 0, 0)",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "public first load makes no external request before Bangumi is used",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "public 梓 follows the cursor right/up with gaze and head",
+          "pass": true,
+          "detail": {
+            "gx": 0.04,
+            "gy": 0.04,
+            "hx": 0.72,
+            "hy": 0.43
+          }
+        },
+        {
+          "name": "public 梓 follows the cursor left/down",
+          "pass": true,
+          "detail": {
+            "gx": -0.03,
+            "gy": -0.08,
+            "hx": -0.79,
+            "hy": -1.22
+          }
+        },
+        {
+          "name": "public 梓 blink button makes a clean two-frame blink",
+          "pass": true,
+          "detail": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "public white theme turns every base surface rgb(255, 255, 255) and flips wall ink to dark",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "meta": "#ffffff",
+            "stored": "light",
+            "wall": "rgba(17, 13, 26, 0.12)"
+          }
+        },
+        {
+          "name": "public white theme and light wall ink persist across reload",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "home": "rgb(255, 255, 255)",
+            "wall": "rgba(17, 13, 26, 0.12)"
+          }
+        },
+        {
+          "name": "public Bangumi shelf starts empty with the TV empty state",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "empty": true
+          }
+        },
+        {
+          "name": "public quick Bangumi search returns real anime results and an API note",
+          "pass": true,
+          "detail": {
+            "first": [
+              {
+                "id": "328609",
+                "title": "孤独摇滚！"
+              },
+              {
+                "id": "537409",
+                "title": "孤独摇滚！第二季"
+              }
+            ],
+            "note": "找到 19 部动画 · 正在看第 1–12 部"
+          }
+        },
+        {
+          "name": "public Bangumi result covers decode from lain.bgm.tv and cards link to subject pages",
+          "pass": true,
+          "detail": [
+            {
+              "src": "https://lain.bgm.tv/r/400/pic/cover/l/e2/e7/328609_2EHLJ.jpg",
+              "nw": 400
+            },
+            {
+              "src": "https://lain.bgm.tv/r/400/pic/cover/l/5b/9a/537409_w8wy0.jpg",
+              "nw": 400
+            }
+          ]
+        },
+        {
+          "name": "public『＋ 收藏』adds a Bangumi subject to the local shelf and localStorage",
+          "pass": true,
+          "detail": {
+            "count": "01",
+            "names": [
+              "孤独摇滚！"
+            ]
+          }
+        },
+        {
+          "name": "public Bangumi favorite survives reload and search state resets",
+          "pass": true,
+          "detail": {
+            "count": "01",
+            "names": [
+              "孤独摇滚！"
+            ]
+          }
+        },
+        {
+          "name": "public clearing the Bangumi shelf restores the empty state and removes storage",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public cleared Bangumi shelf stays empty after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public Snapshots starts empty again",
+          "pass": true,
+          "detail": {
+            "count": "00",
+            "cards": 0,
+            "names": [],
+            "empty": true,
+            "thumbs": []
+          }
+        },
+        {
+          "name": "public gallery imports two photos, decodes local thumbnails and keeps newest first",
+          "pass": true,
+          "detail": {
+            "count": "02",
+            "cards": 2,
+            "names": [
+              "window-light.png",
+              "night-walk.jpg"
+            ],
+            "empty": false,
+            "thumbs": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "name": "public photos persist across reload in IndexedDB",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public photo lightbox opens with real image, count and arrow-key cycling",
+          "pass": true,
+          "detail": [
+            {
+              "count": "01 / 02",
+              "title": "window-light.png",
+              "img": true,
+              "focus": "photo-dialog-close"
+            },
+            {
+              "count": "02 / 02",
+              "title": "night-walk.jpg"
+            }
+          ]
+        },
+        {
+          "name": "public photo lightbox closes with Escape",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public clear-all restores the empty Snapshots state",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public cleared Snapshots stays empty after reload",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public page, model, vendor and photo requests all return HTTP < 400 with no failures or page errors",
+          "pass": true,
+          "detail": {
+            "localResponses": 78,
+            "modelVendor": 60,
+            "failures": [],
+            "errors": []
+          }
+        },
+        {
+          "name": "public external requests are only Bangumi API/covers, all with successful HTTP status",
+          "pass": true,
+          "detail": {
+            "external": 13,
+            "apiAndCovers": 13,
+            "bad": []
+          }
+        },
+        {
+          "name": "public mobile 390 × 844: QISHの窝 hero fits, wall is present and model is ready",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "brandR": 130.234375,
+            "toolsL": 240.21875,
+            "menu": "flex",
+            "titleW": 354,
+            "copyW": 354,
+            "wall": 96,
+            "model": "true"
+          }
+        },
+        {
+          "name": "public mobile menu opens with focus inside nav, locks scroll and has no 日志 item",
+          "pass": true,
+          "detail": {
+            "expanded": "true",
+            "focusIsNav": true,
+            "overflow": "hidden",
+            "nav": "01 首页 02 关于我 03 番剧 04 图片"
+          }
+        },
+        {
+          "name": "public mobile nav opens the Bangumi shelf and theme switches to pure white",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public mobile Bangumi search returns two columns of relevant cards without overflow",
+          "pass": true,
+          "detail": {
+            "n": 12,
+            "twoCols": true,
+            "first": "命运石之门",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "public mobile tapping a Bangumi favorite fills the shelf",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "public mobile Snapshots imports two photos in a decoded 2-column grid without overflow",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "lefts": [
+              30,
+              200
+            ],
+            "thumbs": true
+          }
+        },
+        {
+          "name": "public mobile photo lightbox fits the viewport and shows the image",
+          "pass": true,
+          "detail": {
+            "fits": true,
+            "count": "01 / 02",
+            "img": true
+          }
+        },
+        {
+          "name": "public mobile run only requests Bangumi API/covers externally, with no failures/page errors",
+          "pass": true,
+          "detail": {
+            "badExternal": [],
+            "failures": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "screenshots": [
+        "live-hero-dark.png",
+        "live-hero-light.png",
+        "live-bangumi-results.png",
+        "live-bangumi-shelf.png",
+        "live-gallery-light.png",
+        "live-mobile-hero.png",
+        "live-mobile-bangumi.png",
+        "live-mobile-gallery.png"
+      ],
+      "finished": "2026-12-26 18:37:42",
+      "passed": 37,
+      "total": 37,
+      "failed": []
+    }
+  },
+  "notes": [
+    "local_browser_qa: Microsoft Edge headless, loopback HTTP server, 97 checks.",
+    "live_https_smoke: Microsoft Edge headless against GitHub Pages HTTPS, 37 checks.",
+    "Bangumi requests observed during QA go only to api.bgm.tv and lain.bgm.tv after a user search; statuses were HTTP 200.",
+    "Preview covers and saved shelf entries in screenshots are QA examples searched live from Bangumi and are not preloaded in a visitor's browser.",
+    "Coloured sample photos in previews are generated QA fixtures and are not preloaded in the site."
+  ]
+}

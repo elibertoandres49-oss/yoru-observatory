@@ -31,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "bangumi", "gallery", "manga", "guestbook"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "gallery", "manga", "guestbook", "chat"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

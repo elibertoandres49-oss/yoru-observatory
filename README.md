@@ -26,7 +26,17 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 这次改了什么（v8 更新）
+## 这次改了什么（v9 更新）
+
+- **资料能改了**：登录后点右上角昵称 →「我的资料」，可以改**昵称**、写 **80 字以内的简介**、点头像「换图」上传自己的头像。头像先在浏览器里居中裁成方图、缩到 **160 × 160**、压成 WebP（质量 0.82；超过 90 KB 再降到 128 px），然后存进 Supabase 的 `qish_profile`；昵称仍写回旧站的 `public_user_list`，所以和 QISH 小站里显示的是同一个名字。三项各自独立保存，某一项失败只提示那一项。
+- **头像到处都认**：聊天、留言板、顶栏胶囊都读同一份头像；本机还会缓存一份（`localStorage["qish-profile-v1"]`），刷新时先出缓存再校正，不会闪一下字母占位。
+- **新增 07 · 聊天室**：一句一条、最长 300 字，公开可见，自己的消息右下角有「撤回」；未登录能看不能发，点输入区直接弹登录框。默认 **8 秒轮询**（页面不可见时暂停），如果 Supabase 项目开了 Realtime 就自动切成「直接推送」。
+- **右下角悬浮入口**：一颗墨块气泡，点开是和 07 区块同一份聊天记录的小窗，关掉时有未读数字徽标；在手机上它会挪到收音机上方，不互相遮挡。
+- **导航与版本**：导航新增 `07 聊天`（共 7 项），`site-version` 升到 `qish-nest-v9`。
+
+> ⚠️ **v9 上线前还要再跑一次建表脚本**：`supabase/v9-profile-chat.sql`（Supabase 控制台 → SQL Editor → 整段粘贴 → Run）。它会建 `qish_profile` 与 `qish_chat` 两张表和对应策略；没跑之前头像 / 简介保存和聊天都会提示「云端表还没建」。
+
+## 之前改了什么（v8 更新）
 
 - **账号系统（与 QISH 小站同一个 Supabase 项目）**：右上角多了一颗账号胶囊，未登录显示「访」，登录后显示昵称首字与昵称。用的是旧站 `QISH.github.io` 的同一个项目 `gmrzngjwwqftkwatrqcd`、同一个 `auth.html` 注册流程、同一个 localStorage 键 `qish-auth-v1`——**在旧站注册过的邮箱，这里直接登录即可**，反之亦然。
 - **云同步番剧架 + 阅读进度**：登录后自动 pull 云端 → 与本机数据合并 → 写回本机 → 刷新界面 → 再 push 合并结果。番剧按 `id` 合并（重复的取 `addedAt` 更大的那条），阅读进度按 `at` 取新。之后在本机继续收藏 / 翻页，会在 1400 ms 防抖后自动上传；资料弹窗里也有「上传本机 / 拉回云端」两个手动按钮。
@@ -78,7 +88,7 @@
 - **对比度**：9 组关键正文在纯底上的最低对比度为 **12.29:1（黑）/ 9.74:1（白）**；把墙图的“最坏情况满墨”按各自 opacity 叠到底色上，最低仍为 **7.82:1（黑）/ 5.76:1（白）**。辅助文字带有主题底色光晕。
 - **自动化核查**：本地 QA 遍历全部样式表 `cssText`，没有任何非中性 RGB / hex；检查梓画布仍为灰度，而 Bangumi 封面、相册缩略图 / 大图的计算 `filter` 为 `none`（已恢复原色）。
 
-## 页面结构（v4 信息架构 + v7 漫画册 + v8 留言板）
+## 页面结构（v4 信息架构 + v7 漫画册 + v8 留言板 + v9 聊天室）
 
 | 区块 | 内容 | 预览 |
 | --- | --- | --- |
@@ -87,7 +97,8 @@
 | **03 番剧架 · BANGUMI SHELF** | 本机收藏架（`00` 起；空状态是写着「空」的黑白漫画电视）+ Bangumi 多条件搜索台：关键词可留空，类型 / 年份 / 最低评分 / 排序 / 标签筛选；每页 12 部，显示「第 x / 共 y 页」，有页码、首页 / 末页与跳页。**番剧封面已恢复原色**。 | [空状态](screenshots/bangumi-empty-light.jpg) · [搜索](screenshots/bangumi-search-light.jpg) · [收藏 · 白](screenshots/bangumi-shelf-light.jpg) · [收藏 · 黑](screenshots/bangumi-shelf-dark.jpg) |
 | **04 图片分区 · SNAPSHOTS** | 本地相册功能完整保留：多选 / 拖拽导入、缩略图、大图灯箱、方向键循环、删除、清空、IndexedDB 持久化；**照片按原色显示**（v6 已去掉相册的灰度滤镜）。 | [空状态](screenshots/gallery-empty-light.jpg) · [白](screenshots/gallery-light.jpg) · [黑](screenshots/gallery-dark.jpg) · [大图](screenshots/photo-lightbox.jpg) |
 | **05 漫画册 · MANGA READER** | 36 页书架（懒加载缩略图）+ 全屏阅览器：方向键 / 点击 / 滑动翻页、`Home` / `End`、`Esc` 退出、适应宽度切换、进度条跳页、前后页预加载。页面就是背景墙的素材来源。 | v7 新增，见 `screenshots/` 与本地运行 |
-| **06 留言板 · GUESTBOOK** | 登录后可发 500 字留言（公开可见、只存昵称不存邮箱），自己的留言可删；带「刷新留言」、条数统计和当前身份提示。登录 / 注册与「我的资料 / 云端同步」用原生 `<dialog>` 弹出，黑白墨块按钮，与全站风格一致。 | v8 新增，见本地运行 |
+| **06 留言板 · GUESTBOOK** | 登录后可发 500 字留言（公开可见、只存昵称不存邮箱），自己的留言可删；带「刷新留言」、条数统计和当前身份提示。**v9 起留言头像是资料里那张图**。登录 / 注册与「我的资料 / 云端同步」用原生 `<dialog>` 弹出，黑白墨块按钮，与全站风格一致。 | v8 新增，见本地运行 |
+| **07 聊天室 · CHAT ROOM** | 「茶室的门，一直开着。」一句一条、最多 300 字，公开可见，自己的可以撤回；显示条数、当前身份与「直接推送 / 轮询中」状态，可手动刷新。右下角还有一颗悬浮气泡，打开同一个聊天室的小窗。 | [区块 · 黑](screenshots/v9-chat-dark.jpg) · [区块 · 白](screenshots/v9-chat-light.jpg) · [悬浮窗](screenshots/v9-dock-dark.jpg) · [资料](screenshots/v9-profile-dark.jpg) · [手机](screenshots/v9-mobile-chat.jpg) |
 | **本回完 · 页尾** | 「窝里见。」结束卡；四项导航、社交链接、关于本站、web badges；页脚与结束卡同样已灰阶化。 | [页尾](screenshots/endcard-light.jpg) |
 
 ## Bangumi 番剧架：多条件搜索 + 真实分页（v6）
@@ -124,12 +135,13 @@
 
 ```text
 qish-nest/
-├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 漫画册与收音机；v8 账号胶囊、留言板、两个 dialog）
-├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 / v8 区块在文件末尾
-├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 漫画阅览与收音机；v8 阅读进度钩子
-├─ account.js                 v8 账号、云同步、留言板（暴露 window.__QISH_ACCOUNT__）
+├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 漫画册与收音机；v8 账号胶囊、留言板；v9 聊天室与悬浮窗、资料弹窗头像 / 简介）
+├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 / v8 / v9 区块在文件末尾
+├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 漫画阅览与收音机；v8 阅读进度钩子；v9 聊天区块挂载
+├─ account.js                 v8 账号、云同步、留言板；v9 资料 / 头像、聊天室与悬浮窗（暴露 window.__QISH_ACCOUNT__）
 ├─ supabase/
-│  └─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（上线前跑一次）
+│  ├─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（v8 上线前跑一次）
+│  └─ v9-profile-chat.sql     建 qish_profile / qish_chat 与 RLS 策略，可选开 Realtime（v9 上线前再跑一次）
 ├─ tools/
 │  └─ build_manga_assets.py   ZIP → 墙分镜 + 漫画册页面 + 两份 data.js
 ├─ serve_site.py · start_site.bat · .nojekyll
@@ -190,7 +202,43 @@ qish-nest/
 
 **隐私边界**：云端只存番剧条的 id / 标题 / 封面链接 / 年份 / 话数与漫画页码，**不存照片、不存密码、不显示邮箱**；留言只公开昵称与内容。Supabase 的邮箱与密码本身由 Supabase Auth 管理，本站在浏览器里不落地明文。
 
+## 资料、头像与聊天室（v9）
+
+**两张新表**（`supabase/v9-profile-chat.sql`，需手动跑一次）
+
+| 表 | 字段 | 策略 |
+| --- | --- | --- |
+| `public.qish_profile` | `user_id` pk、`bio`（≤ 80 字）、`avatar`（WebP data URL）、`updated_at` | 所有人可 select；insert / update 仅自己那一行 |
+| `public.qish_chat` | `id` identity、`user_id`、`nickname`（1–24）、`content`（1–300）、`created_at` + 索引 | 所有人可读；登录后可 insert（只能写自己的 `user_id`）；只能 delete 自己的 |
+
+昵称没有在 `qish_profile` 里重复存一份：它仍然写在旧站的 `public_user_list`，这样 QISH 小站和这里是同一个名字。脚本最后有一句可选的 `alter publication supabase_realtime add table public.qish_chat`，包在 `do $$ … exception … $$` 里，项目没开 Realtime 也不会报错——失败就退回轮询。
+
+**头像怎么处理**
+
+1. 点「换图」选一张图（`accept="image/*"`），`shrinkImage()` 用 canvas 居中裁成正方形 → 缩到 160 × 160 → `toDataURL("image/webp", 0.82)`；浏览器不支持 WebP 就退 jpeg，字符数超过 90 KB 再降到 128 px / 0.78。
+2. 结果先放在 `app.pendingAvatar`，只有点「保存资料」才写云端——所以选错了只要不保存就行。
+3. 保存是**三段独立容错**：昵称 upsert 到 `public_user_list`、`bio` / `avatar` upsert 到 `qish_profile`，失败的那一项单独拼一句中文提示，不会因为一处失败把整次保存回滚。
+4. 读的时候并行拉昵称与 `qish_profile`；聊天 / 留言列表用一次 `.in("user_id", ids)` 批量取他人资料。本机缓存（`qish-profile-v1`）保证刷新时头像先出来。
+
+**聊天室怎么跑**
+
+- 数据只拉最近 `MAX_CHAT = 60` 条，按 `created_at` 升序显示；发送成功后本地插入并清空输入框。
+- 实时性：默认 `setInterval` **8 秒**拉一次新数据，`document.hidden` 时跳过；初始化客户端时会尝试 `sb.channel(...).on("postgres_changes"…)`，订阅成功就把状态牌切成「直接推送」并停掉轮询。
+- 同一个 `app.chat` 同时喂给区块 `#chat-list` 和悬浮窗 `#chat-dock-list`，撤回、未读、条数统计都共用一套逻辑；悬浮窗关闭时新消息累加 `chatUnread`，气泡上出现数字徽标，打开就清零。
+- 登录态才有输入框；未登录时整块输入区可点，直接弹登录框。Enter 发送、Shift+Enter 换行，输入法 composing 时不误发。
+
+**能改的地方**
+
+- 拉取条数 / 轮询间隔 / 字数上限：`account.js` 的 `MAX_CHAT`、`CHAT_POLL`、`MAX_CHAT_CONTENT`、`MAX_BIO`、`AVATAR_SIZE`；`index.html` 里 `#chat-input` 与 `#profile-bio` 的 `maxlength` 要一起改。
+- 关掉悬浮入口：删 `index.html` 的 `<aside class="chat-dock" id="chat-dock">` 整块即可，区块里的聊天不受影响（`account.js` 对缺失节点全部做了空值判断）。
+
+**隐私边界（v9 补充）**：头像与聊天内容同样存在用户自己的 Supabase 项目里，**公开可见**；聊天只存昵称、头像和正文，不存邮箱。相册照片依旧只在本机 IndexedDB，永不上传。
+
 ## 验证摘要
+
+**v9（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 / 390 × 844）**：真实登录 + 真实写入**在本机无法端到端验证**（这台机器到 `*.supabase.co` 的请求会被代理返回 HTTP 404，不是干净的超时），所以分两轮：①**无网络冒烟**——`site-version=qish-nest-v9`、导航 7 项、0 console error / 0 pageerror、0 失败请求，移动端 390 px 0 横向溢出，气泡 44 × 44 在收音机上方（`overlap=false`），悬浮窗 374 × 370 打开后不压气泡也不压收音机；②**假客户端全链路**（拦截 `vendor/supabase.min.js`，不替代真实账号实测）——登录态 `is-logged`、聊天室 3 条（自己的 1 条带「撤回」）、状态牌「直接推送」；悬浮窗发一条后 4 条且输入框清空、最后一条文本正确；区块发一条 → 5 条；撤回最新 → 4 条；模拟新消息 → 未读 1、气泡徽标显示「1」，打开后归零隐藏；选图后 `pendingAvatar` 为 `data:image/webp;base64…`，填昵称「窝里的QISH」+ 13 字简介 → 保存提示「资料已保存，聊天和留言里的头像也一起换了。」，胶囊与聊天头像换成 data URL、昵称同步，依次推 `public_user_list`、`qish_profile`；未登录时聊天可读不可发，点输入区弹出登录框。0 console error / 0 pageerror / 0 失败请求。
+
+已知限制：真实头像上传到云端、真实聊天写入 / 撤回 / RLS 判定只能在线上由你实测一次；`public_user_list` 是否允许 upsert 自己那一行沿用旧站行为，未在真实环境复核。
 
 **v8（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：页面 0 异常；`site-version=qish-nest-v8`；导航 6 项；账号胶囊存在，登录态下有 `is-logged`、昵称与菜单；留言板面板改用 `z-index:2` 后**黑 / 白两套主题都不再透出背景墙**；未登录且云端不可达时显示「连不上 Supabase，检查一下网络或代理。」而不是空白；移动端 0 横向溢出，账号按钮 36 × 34、登录框 370 × 414。
 
@@ -229,7 +277,7 @@ v7 的浏览器验收脚本不随站点发布（在临时目录跑），只依�
 
 服务器只需正常返回静态 `.html / .css / .js / .json / .moc3 / .png / .webp`；用户相册不经过服务器。番剧架与阅读进度、留言板走用户自己的 Supabase 项目（`gmrzngjwwqftkwatrqcd`），GitHub Pages 本身仍然没有任何后端代码。
 
-**上线三步**：① 在 Supabase SQL Editor 跑一次 `supabase/account-setup.sql`；② `git add -A && git commit && git push` 到 `main`；③ 打开线上地址，右上角登录一次，发一条留言确认能写能删。
+**上线三步**：① 在 Supabase SQL Editor 跑一次 `supabase/account-setup.sql`（v8）与 `supabase/v9-profile-chat.sql`（v9）；② `git add -A && git commit && git push` 到 `main`；③ 打开线上地址，右上角登录一次，改一次资料、发一条聊天、删掉它，确认读写和撤回都正常。
 
 ## 说明
 

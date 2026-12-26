@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v8">
+  <meta name="site-version" content="qish-nest-v9">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -63,6 +63,7 @@
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
         <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
         <a href="#guestbook" data-nav="guestbook"><i>06</i><span>留言</span></a>
+        <a href="#chat" data-nav="chat"><i>07</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -566,8 +567,55 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── END CARD ───────────────────────── -->
-    <section class="endcard" aria-labelledby="end-title">
+    <!-- ───────────────────────── 07 · CHAT ROOM ───────────────────────── -->
+    <section class="chatroom" id="chat" aria-labelledby="chat-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
+          </div>
+          <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
+        </header>
+
+        <div class="chat-shell" data-reveal>
+          <div class="chat-head">
+            <div class="chat-head-info">
+              <span class="gb-small-label">LIVE CHAT <i>·</i> 窝内茶室</span>
+              <p class="gb-title-line"><strong id="chat-count">00</strong><span>句</span><i aria-hidden="true">✦</i><span id="chat-state">客人</span></p>
+            </div>
+            <div class="chat-head-tools">
+              <span class="chat-live" id="chat-live" data-live="off" aria-live="polite">轮询中</span>
+              <button class="gb-refresh" id="chat-refresh" type="button">刷新</button>
+            </div>
+          </div>
+
+          <ol class="chat-list" id="chat-list" aria-live="polite" aria-label="聊天记录"></ol>
+          <p class="gb-empty" id="chat-empty" hidden>还没有人说话，你可以先打个招呼。</p>
+
+          <form class="chat-form" id="chat-form" autocomplete="off" novalidate>
+            <label class="chat-input-wrap">
+              <span class="sr-only">聊天内容</span>
+              <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+            </label>
+            <div class="chat-form-foot">
+              <p class="gb-hint" id="chat-hint">登录后才能说话。</p>
+              <div class="chat-form-actions">
+                <span class="chat-remain" id="chat-remain">300</span>
+                <button class="btn btn-pop gb-submit" id="chat-send" type="submit" disabled><span>说出去</span></button>
+              </div>
+            </div>
+          </form>
+
+          <p class="gb-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>聊天记录同样存在 QISH 的 Supabase 项目里，公开可见；只显示昵称与头像，不显示邮箱。这里不归档、不长期保存，右上角只拉最近 60 句。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── END CARD ───────────────────────── -->    <section class="endcard" aria-labelledby="end-title">
       <div class="container endcard-inner">
         <span class="endcard-kicker" data-reveal>— 本回完 —</span>
         <h2 id="end-title" data-reveal>窝里见<span class="end-dot">。</span></h2>
@@ -746,16 +794,26 @@
       </div>
 
       <div class="profile-head">
-        <span class="profile-badge" id="profile-badge" aria-hidden="true">Q</span>
+        <button class="profile-avatar-btn" id="profile-avatar-btn" type="button" aria-label="换一张头像">
+          <span class="profile-badge" id="profile-badge" aria-hidden="true">Q</span>
+          <span class="profile-avatar-hint" aria-hidden="true">换图</span>
+        </button>
         <div class="profile-head-text">
           <strong id="profile-name">未登录</strong>
           <span id="profile-mail">本机访客</span>
+          <span class="profile-bio-view" id="profile-bio-view" hidden></span>
         </div>
+        <input class="profile-file" id="profile-avatar-file" type="file" accept="image/*" hidden>
       </div>
 
       <label class="auth-field">
         <span>昵称</span>
         <input id="profile-nickname" type="text" maxlength="20" placeholder="1—20 个字">
+      </label>
+
+      <label class="auth-field">
+        <span>简介 <i class="field-count" id="profile-bio-count">0 / 80</i></span>
+        <textarea id="profile-bio" class="profile-bio-input" rows="2" maxlength="80" placeholder="一句话介绍自己，会出现在头像旁和聊天里"></textarea>
       </label>
 
       <div class="profile-sync">
@@ -765,12 +823,12 @@
       </div>
 
       <div class="auth-actions">
-        <button class="btn btn-pop" id="profile-save" type="button"><span>保存昵称</span></button>
+        <button class="btn btn-pop" id="profile-save" type="button"><span>保存资料</span></button>
         <button class="btn btn-outline" id="profile-push" type="button">上传本机</button>
         <button class="btn btn-outline" id="profile-pull" type="button">拉回云端</button>
       </div>
       <p class="auth-msg" id="profile-msg" role="status" aria-live="polite"></p>
-      <p class="auth-note">云端只存番剧 id / 标题 / 封面链接与漫画页码，不存照片、不存密码、不存邮箱。</p>
+      <p class="auth-note">头像会缩到 160 × 160 再上传，和昵称、简介一起公开显示；云端只存番剧 id / 标题 / 封面链接与漫画页码，不存相册照片、不存密码、不存邮箱。</p>
     </div>
   </dialog>
 
@@ -831,6 +889,32 @@
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- floating chat dock -->
+  <aside class="chat-dock" id="chat-dock" data-open="false" aria-label="窝内茶室（聊天）">
+    <button class="chat-bubble" id="chat-bubble" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="打开窝内茶室">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4V5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10.2h8M8 13.4h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="chat-bubble-badge" id="chat-bubble-badge" hidden>0</span>
+    </button>
+
+    <div class="chat-panel" id="chat-panel" hidden>
+      <div class="chat-panel-head">
+        <span class="chat-panel-title">NEST CHAT <i>·</i> 窝内茶室</span>
+        <button class="music-panel-close" id="chat-panel-close" type="button" aria-label="收起聊天">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ol class="chat-list chat-list-dock" id="chat-dock-list" aria-live="polite" aria-label="聊天记录"></ol>
+      <p class="gb-empty chat-dock-empty" id="chat-dock-empty" hidden>还没人说话，来打个招呼。</p>
+      <form class="chat-panel-form" id="chat-dock-form" autocomplete="off" novalidate>
+        <textarea class="chat-input chat-input-dock" id="chat-dock-input" rows="1" maxlength="300" placeholder="说点什么…"></textarea>
+        <button class="music-btn chat-dock-send" id="chat-dock-send" type="submit" aria-label="发送" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="chat-panel-note" id="chat-panel-note">登录后才能说话。</p>
+    </div>
+  </aside>
 
   <noscript><div class="noscript">此站点需要启用 JavaScript 才能载入看板娘、切换背景、浏览番剧架与相册。</div></noscript>
 

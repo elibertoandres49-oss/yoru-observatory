@@ -2588,3 +2588,180 @@ html[data-theme="dark"] .bgm-empty {
 #live-canvas { filter: grayscale(1) contrast(1.06); }
 .anime-poster img { filter: grayscale(1) contrast(1.08); }
 .photo-open img, #photo-dialog-img { filter: grayscale(1) contrast(1.04); }
+
+/* ==========================================================================
+   v6 · Bangumi-like multi-filter search + true page count / pagination
+   Photos and anime covers are deliberately back in their original colours;
+   only the site chrome stays black / white / gray.
+   ========================================================================== */
+.anime-poster img { filter: none; }
+.photo-open img, #photo-dialog-img { filter: none; }
+
+.bgm-search-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+  margin-top: 17px;
+}
+.bgm-search-main { display: flex; flex-wrap: wrap; align-items: stretch; gap: 9px; }
+.bgm-search-main .bgm-input-wrap { flex: 1 1 260px; }
+.bgm-search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px 11px;
+}
+.bgm-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.bgm-filter > span {
+  padding-left: 2px;
+  color: #5a5a5a;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.bgm-filter select, .bgm-filter input[type="text"] {
+  height: 38px;
+  min-width: 0;
+  padding: 0 30px 0 11px;
+  border: 2px solid var(--ink-fixed);
+  border-radius: 4px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 11px 8px;
+  color: var(--ink-fixed);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.18);
+  cursor: pointer;
+}
+.bgm-filter select option { color: #141414; background: #ffffff; }
+.bgm-filter input[type="text"] {
+  background-image: none;
+  padding-right: 11px;
+  font-weight: 500;
+  cursor: text;
+}
+.bgm-filter input[type="text"]::placeholder { color: #777777; opacity: 1; }
+.bgm-filter--tags { flex: 1 1 190px; min-width: 150px; }
+.bgm-filter--tags input[type="text"] { width: 100%; }
+.bgm-filter-reset {
+  align-self: flex-end;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink-fixed);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink-fixed);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.18);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.bgm-filter-reset:hover { background: var(--ink-fixed); color: #ffffff; transform: translate(-1px, -1px); }
+.bgm-filter select:focus-visible, .bgm-filter input:focus-visible, .bgm-filter-reset:focus-visible,
+.bgm-page-nav:focus-visible, .bgm-page-number:focus-visible, .bgm-page-go:focus-visible, .bgm-page-jump input:focus-visible {
+  outline-color: #141414;
+}
+
+.bgm-results { scroll-margin-top: calc(var(--header-h) + 22px); }
+.bgm-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 4px 3px;
+  border-top: 1.5px dashed rgba(20, 20, 20, 0.42);
+  color: var(--ink-fixed);
+}
+.bgm-page-summary {
+  margin: 0;
+  color: #292929;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.bgm-page-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.bgm-page-numbers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+.bgm-page-nav, .bgm-page-number, .bgm-page-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 33px;
+  padding: 0 10px;
+  border: 1.5px solid var(--ink-fixed);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink-fixed);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.bgm-page-number { min-width: 33px; padding-inline: 7px; }
+.bgm-page-nav:hover:not(:disabled), .bgm-page-number:hover:not(.is-current), .bgm-page-go:hover { background: var(--ink-fixed); color: #ffffff; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.25); }
+.bgm-page-nav:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+.bgm-page-number.is-current { background: var(--ink-fixed); color: #ffffff; border-color: var(--ink-fixed); cursor: default; box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.25); }
+.bgm-page-gap { padding: 0 2px; color: #555555; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+.bgm-page-jump { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0; color: #505050; font-size: 10.5px; font-weight: 600; line-height: 1.5; }
+.bgm-page-jump input[type="number"] {
+  width: 68px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1.5px solid var(--ink-fixed);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink-fixed);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.bgm-page-jump .bgm-page-go { min-height: 32px; padding-inline: 12px; box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.2); }
+
+@media (max-width: 600px) {
+  .bgm-search-form { margin-top: 13px; gap: 10px; }
+  .bgm-search-main .bgm-input-wrap { flex-basis: 100%; }
+  .bgm-search-main .btn-pop { width: 100%; }
+  .bgm-search-filters { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 9px 10px; }
+  .bgm-filter { width: 100%; }
+  .bgm-filter select, .bgm-filter input[type="text"] { width: 100%; height: 40px; font-size: 11px; }
+  .bgm-filter--tags { grid-column: 1 / -1; }
+  .bgm-filter-reset { grid-column: 1 / -1; width: 100%; min-height: 36px; }
+  .bgm-pagination { gap: 9px; margin-top: 14px; padding-top: 12px; }
+  .bgm-page-summary { font-size: 11px; }
+  .bgm-page-controls { gap: 5px; }
+  .bgm-page-nav, .bgm-page-number, .bgm-page-go { min-height: 32px; padding-inline: 8px; font-size: 9.5px; }
+  .bgm-page-number { min-width: 31px; padding-inline: 5px; }
+}

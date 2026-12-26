@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v3">
+  <meta name="site-version" content="qish-nest-v4">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、Bangumi 番剧收藏架、动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -245,7 +245,7 @@
             <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧架</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF</span></p>
             <h2 class="section-title" id="bangumi-title" data-reveal>把喜欢的番，<br><span class="hl hl-pink">搬进窝里。</span></h2>
           </div>
-          <p class="section-side" data-reveal>番剧资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。搜一部番、点一下收藏，它就会留在这台浏览器里的番剧架上。</p>
+            <p class="section-side" data-reveal>番剧资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。搜番名，或按类型、年份、评分、标签筛选，翻页找番；点一下收藏，它就会留在这台浏览器里的番剧架上。</p>
         </header>
 
         <div class="bgm-shell" id="bangumi-app" data-reveal>
@@ -286,7 +286,7 @@
             <div class="bgm-empty-copy">
               <span class="bgm-small-label">YOUR SHELF IS WAITING</span>
               <h3>架子还空着。</h3>
-              <p>在下面搜一部喜欢的番，点一下「收藏」，它就会出现在这里。搭一面只属于自己的番剧架吧。</p>
+              <p>在下面搜番名，或按类型、年份、评分、标签筛选。找到喜欢的番点一下「收藏」，它就会出现在这里。搭一面只属于自己的番剧架吧。</p>
               <div class="bgm-quick" aria-label="快捷搜索">
                 <span>试试搜：</span>
                 <button type="button" data-bgm-query="孤独摇滚">孤独摇滚</button>
@@ -319,16 +319,72 @@
               <span class="bgm-powered">POWERED BY <b>Bangumi</b></span>
             </div>
             <form class="bgm-search-form" id="bgm-search-form" role="search">
-              <label class="sr-only" for="bgm-search-input">搜索 Bangumi 番剧</label>
-              <div class="bgm-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="m15.4 15.4 4.3 4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-                <input id="bgm-search-input" type="search" name="keyword" placeholder="输入番名，例如：孤独摇滚" autocomplete="off" maxlength="80" aria-describedby="bgm-search-note">
+              <div class="bgm-search-main">
+                <label class="sr-only" for="bgm-search-input">搜索 Bangumi 番剧关键词（可以留空，仅使用筛选）</label>
+                <div class="bgm-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="m15.4 15.4 4.3 4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                  <input id="bgm-search-input" type="search" name="keyword" placeholder="番名 / 别名 / 关键词（可留空）" autocomplete="off" maxlength="80" aria-describedby="bgm-search-note">
+                </div>
+                <button class="btn btn-pop bgm-search-btn" id="bgm-search-btn" type="submit"><span>搜索 Bangumi</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
-              <button class="btn btn-pop bgm-search-btn" id="bgm-search-btn" type="submit"><span>搜索 Bangumi</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="bgm-search-filters" role="group" aria-label="Bangumi 搜索筛选与排序">
+                <label class="bgm-filter" for="bgm-filter-kind"><span>类型</span>
+                  <select id="bgm-filter-kind">
+                    <option value="">全部动画</option>
+                    <option value="TV">TV</option>
+                    <option value="剧场版">剧场版</option>
+                    <option value="OVA">OVA</option>
+                    <option value="OAD">OAD</option>
+                    <option value="WEB">WEB</option>
+                    <option value="动态漫画">动态漫画</option>
+                  </select>
+                </label>
+                <label class="bgm-filter" for="bgm-filter-year"><span>年份</span>
+                  <select id="bgm-filter-year"><option value="">全部年份</option></select>
+                </label>
+                <label class="bgm-filter" for="bgm-filter-rating"><span>最低评分</span>
+                  <select id="bgm-filter-rating">
+                    <option value="">不限评分</option>
+                    <option value="9">9.0 分以上</option>
+                    <option value="8.5">8.5 分以上</option>
+                    <option value="8">8.0 分以上</option>
+                    <option value="7.5">7.5 分以上</option>
+                    <option value="7">7.0 分以上</option>
+                    <option value="6">6.0 分以上</option>
+                  </select>
+                </label>
+                <label class="bgm-filter" for="bgm-filter-sort"><span>排序</span>
+                  <select id="bgm-filter-sort">
+                    <option value="match">相关度优先</option>
+                    <option value="heat">热度优先</option>
+                    <option value="rank">排名优先</option>
+                    <option value="score">评分优先</option>
+                  </select>
+                </label>
+                <label class="bgm-filter bgm-filter--tags" for="bgm-filter-tags"><span>标签</span>
+                  <input id="bgm-filter-tags" type="text" placeholder="如：恋爱、校园（可留空）" autocomplete="off" maxlength="80">
+                </label>
+                <button class="bgm-filter-reset" id="bgm-filter-reset" type="button">重置筛选</button>
+              </div>
             </form>
-            <p class="bgm-search-note" id="bgm-search-note" role="status" aria-live="polite">动画条目来自 Bangumi，搜原名也可以。</p>
+            <p class="bgm-search-note" id="bgm-search-note" role="status" aria-live="polite">关键词可留空；按类型、年份、最低评分或标签筛选，像 Bangumi 一样找番。数据来自 Bangumi 动画检索。</p>
             <div class="bgm-results" id="bgm-results" role="list" aria-label="Bangumi 搜索结果"></div>
-            <div class="bgm-more-row" id="bgm-more-row" hidden><button class="btn bgm-more" id="bgm-more" type="button">再翻一批 <span aria-hidden="true">→</span></button></div>
+            <div class="bgm-pagination" id="bgm-pagination" aria-label="搜索结果分页" hidden>
+              <p class="bgm-page-summary" id="bgm-page-summary"></p>
+              <div class="bgm-page-controls">
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="first" aria-label="第一页">« 首页</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="prev" aria-label="上一页">‹ 上一页</button>
+                <span class="bgm-page-numbers" id="bgm-page-numbers"></span>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="next" aria-label="下一页">下一页 ›</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="last" aria-label="最后一页">末页 »</button>
+              </div>
+              <form class="bgm-page-jump" id="bgm-page-jump">
+                <label for="bgm-page-input">跳到第</label>
+                <input id="bgm-page-input" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="要跳到的页码">
+                <span>页</span>
+                <button class="btn bgm-page-go" id="bgm-page-go" type="submit"><span>前往</span></button>
+              </form>
+            </div>
           </div>
         </div>
       </div>

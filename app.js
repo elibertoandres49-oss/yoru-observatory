@@ -716,18 +716,29 @@
   var bgmSearchButton = $("#bgm-search-btn");
   var bgmSearchNote = $("#bgm-search-note");
   var bgmResults = $("#bgm-results");
-  var bgmMoreRow = $("#bgm-more-row");
-  var bgmMore = $("#bgm-more");
+  var bgmPagination = $("#bgm-pagination");
+  var bgmPageSummary = $("#bgm-page-summary");
+  var bgmPageNumbers = $("#bgm-page-numbers");
+  var bgmPageJump = $("#bgm-page-jump");
+  var bgmPageInput = $("#bgm-page-input");
+  var bgmFilterKind = $("#bgm-filter-kind");
+  var bgmFilterYear = $("#bgm-filter-year");
+  var bgmFilterRating = $("#bgm-filter-rating");
+  var bgmFilterSort = $("#bgm-filter-sort");
+  var bgmFilterTags = $("#bgm-filter-tags");
+  var bgmFilterReset = $("#bgm-filter-reset");
 
   var bgmState = {
     shelf: [],
     shelfVisible: 15,
     searchResults: [],
     searchQuery: "",
-    searchOffset: 0,
+    searchPage: 1,
+    searchPageCount: 1,
     searchTotal: 0,
     searchSeq: 0,
-    searching: false
+    searching: false,
+    lastParams: null
   };
 
   function bgmText(value, max) {
@@ -954,14 +965,70 @@
     bgmShelfMoreWrap.hidden = total <= limit;
     bgmShelfProgress.textContent = "已摆 " + limit + " / " + total + " 部";
   }
+  function bgmPageList(current, totalPages) {
+    if (totalPages <= 7) {
+      var all = [];
+      for (var n = 1; n <= totalPages; n += 1) all.push(n);
+      return all;
+    }
+    var start = Math.max(2, current - 1);
+    var end = Math.min(totalPages - 1, current + 1);
+    if (current <= 2) end = Math.min(totalPages - 1, 4);
+    if (current >= totalPages - 1) start = Math.max(2, totalPages - 3);
+    var items = [1];
+    if (start > 2) items.push(null);
+    for (var page = start; page <= end; page += 1) items.push(page);
+    if (end < totalPages - 1) items.push(null);
+    items.push(totalPages);
+    return items;
+  }
+  function bgmRenderPagination() {
+    var total = bgmState.searchTotal;
+    var pages = bgmState.searchPageCount;
+    var page = bgmState.searchPage;
+    if (!total || !bgmState.searchResults.length) {
+      bgmPagination.hidden = true;
+      return;
+    }
+    bgmPagination.hidden = false;
+    bgmPageSummary.textContent = "第 " + page + " / 共 " + pages + " 页 · 每页 " + BGM_SEARCH_LIMIT + " 部";
+    bgmPageNumbers.replaceChildren();
+    bgmPageList(page, pages).forEach(function (number) {
+      if (number === null) {
+        var gap = document.createElement("span");
+        gap.className = "bgm-page-gap";
+        gap.setAttribute("aria-hidden", "true");
+        gap.textContent = "…";
+        bgmPageNumbers.appendChild(gap);
+        return;
+      }
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "bgm-page-number";
+      button.setAttribute("data-bgm-page", String(number));
+      button.setAttribute("aria-label", "第 " + number + " 页");
+      button.textContent = String(number);
+      if (number === page) {
+        button.classList.add("is-current");
+        button.setAttribute("aria-current", "page");
+      }
+      bgmPageNumbers.appendChild(button);
+    });
+    $$("[data-bgm-page-nav]", bgmPagination).forEach(function (button) {
+      var mode = button.getAttribute("data-bgm-page-nav");
+      button.disabled = (mode === "first" || mode === "prev") ? page <= 1 : page >= pages;
+    });
+    bgmPageJump.hidden = pages <= 1;
+    bgmPageInput.max = String(pages);
+    bgmPageInput.value = String(page);
+  }
   function bgmRenderResults() {
     bgmResults.replaceChildren();
     bgmState.searchResults.forEach(function (item) {
       bgmResults.appendChild(bgmBuildCard(item, "result"));
     });
     bgmRefreshAddButtons();
-    var end = bgmState.searchOffset + bgmState.searchResults.length;
-    bgmMoreRow.hidden = !(bgmState.searchResults.length > 0 && end < bgmState.searchTotal && end < 60);
+    bgmRenderPagination();
   }
   function bgmErrorText(error) {
     if (error && Number(error.status) === 404) return "没有找到这个 Bangumi 用户名";
@@ -994,23 +1061,81 @@
     var label = bgmSearchButton.querySelector("span");
     if (label) label.textContent = busy ? "翻目录中…" : "搜索 Bangumi";
   }
-  async function bgmRunSearch(keyword, offset) {
-    var query = bgmText(keyword, 80);
-    if (!query) {
-      bgmSearchNote.textContent = "先输入一部番的名字，再搜索。";
+  function bgmInitFilters() {
+    var currentYear = new Date().getFullYear();
+    if (currentYear > 2100 || currentYear < 2000) currentYear = 2026;
+    for (var year = currentYear; year >= 2010; year -= 1) {
+      var option = document.createElement("option");
+      option.value = String(year);
+      option.textContent = year + " 年";
+      bgmFilterYear.appendChild(option);
+    }
+    var older = document.createElement("option");
+    older.value = "older";
+    older.textContent = "2009 年及以前";
+    bgmFilterYear.appendChild(older);
+  }
+  function bgmResetFilterControls() {
+    bgmFilterKind.value = "";
+    bgmFilterYear.value = "";
+    bgmFilterRating.value = "";
+    bgmFilterSort.value = "match";
+    bgmFilterTags.value = "";
+  }
+  function bgmCollectParams() {
+    var keyword = bgmText(bgmSearchInput.value, 80);
+    var kind = bgmFilterKind.value;
+    var year = bgmFilterYear.value;
+    var rating = bgmFilterRating.value;
+    var sort = bgmFilterSort.value;
+    var rawTags = bgmFilterTags.value.split(/[,，、;；\s]+/).map(function (tag) { return bgmText(tag, 30); }).filter(Boolean);
+    var tags = [];
+    rawTags.forEach(function (tag) { if (tags.indexOf(tag) < 0 && tags.length < 8) tags.push(tag); });
+    var filter = { type: [2], nsfw: false };
+    var tagFilter = [];
+    if (kind) tagFilter.push(kind);
+    tags.forEach(function (tag) { if (tagFilter.indexOf(tag) < 0) tagFilter.push(tag); });
+    if (tagFilter.length) filter.tag = tagFilter;
+    if (year === "older") filter.air_date = ["<2010-01-01"];
+    else if (/^\d{4}$/.test(year)) filter.air_date = [">=" + year + "-01-01", "<" + (Number(year) + 1) + "-01-01"];
+    if (rating) filter.rating = [">=" + rating];
+    if (["match", "heat", "rank", "score"].indexOf(sort) < 0) sort = "match";
+    return {
+      keyword: keyword,
+      sort: sort,
+      filter: filter,
+      hasCriteria: !!(keyword || kind || year || rating || tags.length)
+    };
+  }
+  function bgmGoToPage(pageNumber) {
+    if (bgmState.searching || !bgmState.lastParams) return;
+    var pages = Math.max(1, bgmState.searchPageCount);
+    var target = Math.max(1, Math.min(pages, Math.floor(Number(pageNumber) || 1)));
+    if (target === bgmState.searchPage) return;
+    bgmRunSearch(bgmState.lastParams, target);
+    window.requestAnimationFrame(function () {
+      var top = bgmResults.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 900 ? 88 : 100);
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+  async function bgmRunSearch(params, pageNumber) {
+    if (!params || !params.hasCriteria) {
+      bgmSearchNote.textContent = "输入关键词，或至少选择类型 / 年份 / 最低评分 / 标签中的一项，再搜一次。";
       bgmSearchInput.focus();
       return;
     }
+    var requestedPage = Math.max(1, Math.floor(Number(pageNumber) || 1));
+    var offset = (requestedPage - 1) * BGM_SEARCH_LIMIT;
     bgmState.searchSeq += 1;
     var seq = bgmState.searchSeq;
     bgmSearchBusy(true);
-    bgmMoreRow.hidden = true;
+    bgmPagination.hidden = true;
     bgmSearchNote.textContent = "正在翻 Bangumi 的番剧目录…";
     try {
       var data = await bgmFetch(BGM_API + "/v0/search/subjects?limit=" + BGM_SEARCH_LIMIT + "&offset=" + offset, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ keyword: query, sort: "match", filter: { type: [2], nsfw: false } })
+        body: JSON.stringify({ keyword: params.keyword, sort: params.sort, filter: params.filter })
       });
       if (seq !== bgmState.searchSeq) return;
       var rows = Array.isArray(data && data.data) ? data.data : [];
@@ -1020,23 +1145,33 @@
         var item = bgmFromSubject(subject, { status: 0, rate: 0, from: "local" });
         if (item) items.push(item);
       });
+      var total = Number(data && data.total) || items.length;
+      var pages = Math.max(1, Math.ceil(total / BGM_SEARCH_LIMIT));
+      if (total > 0 && requestedPage > pages) {
+        bgmRunSearch(params, pages);
+        return;
+      }
       bgmState.searchResults = items;
-      bgmState.searchQuery = query;
-      bgmState.searchOffset = offset;
-      bgmState.searchTotal = Number(data && data.total) || items.length;
+      bgmState.searchQuery = params.keyword;
+      bgmState.searchPage = requestedPage;
+      bgmState.searchTotal = total;
+      bgmState.searchPageCount = pages;
+      bgmState.lastParams = params;
       if (!items.length) {
         bgmResults.replaceChildren();
-        bgmMoreRow.hidden = true;
-        bgmSearchNote.textContent = "没有找到匹配的动画，换个名字试试？";
+        bgmPagination.hidden = true;
+        bgmSearchNote.textContent = total > 0 ? "这一页没有可显示的动画，换一页或调整条件试试。" : "没有找到符合条件的动画，换个关键词或放宽筛选试试。";
       } else {
-        bgmSearchNote.textContent = "找到 " + bgmState.searchTotal + " 部动画 · 正在看第 " + (offset + 1) + "–" + (offset + items.length) + " 部";
+        bgmSearchNote.textContent = "找到 " + total.toLocaleString("zh-CN") + " 部动画 · 第 " + requestedPage + " / " + pages + " 页 · 共 " + pages + " 页";
         bgmRenderResults();
       }
     } catch (error) {
       if (seq !== bgmState.searchSeq) return;
       bgmState.searchResults = [];
+      bgmState.searchTotal = 0;
+      bgmState.lastParams = null;
       bgmResults.replaceChildren();
-      bgmMoreRow.hidden = true;
+      bgmPagination.hidden = true;
       bgmSearchNote.textContent = bgmErrorText(error) + "。";
       showToast("Bangumi 搜索没有成功：" + bgmErrorText(error), true);
     } finally {
@@ -1082,13 +1217,40 @@
     }
     return null;
   }
+  bgmInitFilters();
   bgmSearchForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    bgmRunSearch(bgmSearchInput.value, 0);
+    bgmRunSearch(bgmCollectParams(), 1);
   });
-  bgmMore.addEventListener("click", function () {
-    if (bgmState.searching) return;
-    bgmRunSearch(bgmState.searchQuery, bgmState.searchOffset + BGM_SEARCH_LIMIT);
+  bgmFilterReset.addEventListener("click", function () {
+    bgmResetFilterControls();
+    bgmSearchNote.textContent = "筛选已重置。输入关键词，或选择条件重新搜索。";
+  });
+  bgmPagination.addEventListener("click", function (event) {
+    var numberButton = event.target.closest ? event.target.closest("[data-bgm-page]") : null;
+    if (numberButton) {
+      bgmGoToPage(parseInt(numberButton.getAttribute("data-bgm-page"), 10));
+      return;
+    }
+    var navButton = event.target.closest ? event.target.closest("[data-bgm-page-nav]") : null;
+    if (!navButton || navButton.disabled) return;
+    var mode = navButton.getAttribute("data-bgm-page-nav");
+    if (mode === "first") bgmGoToPage(1);
+    else if (mode === "last") bgmGoToPage(bgmState.searchPageCount);
+    else if (mode === "prev") bgmGoToPage(bgmState.searchPage - 1);
+    else bgmGoToPage(bgmState.searchPage + 1);
+  });
+  bgmPageJump.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (bgmState.searching || !bgmState.lastParams) return;
+    var wanted = parseInt(bgmPageInput.value, 10);
+    var pages = Math.max(1, bgmState.searchPageCount);
+    if (!Number.isFinite(wanted) || wanted < 1 || wanted > pages) {
+      bgmSearchNote.textContent = "请输入 1 到 " + pages + " 之间的页码。";
+      bgmPageInput.focus();
+      return;
+    }
+    bgmGoToPage(wanted);
   });
   bgmResults.addEventListener("click", function (event) {
     var button = event.target.closest ? event.target.closest("[data-bgm-add]") : null;
@@ -1117,8 +1279,9 @@
     var quick = event.target.closest ? event.target.closest("[data-bgm-query]") : null;
     if (!quick) return;
     var query = quick.getAttribute("data-bgm-query");
+    bgmResetFilterControls();
     bgmSearchInput.value = query;
-    bgmRunSearch(query, 0);
+    bgmRunSearch(bgmCollectParams(), 1);
     if (bgmSearchForm.scrollIntoView) bgmSearchForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   });
 
@@ -1130,6 +1293,9 @@
     get searchResults() { return bgmState.searchResults.map(function (item) { return { id: item.id, title: item.title }; }); },
     get searchQuery() { return bgmState.searchQuery; },
     get searchTotal() { return bgmState.searchTotal; },
+    get searchPage() { return bgmState.searchPage; },
+    get searchPageCount() { return bgmState.searchPageCount; },
+    get lastParams() { return bgmState.lastParams ? JSON.parse(JSON.stringify(bgmState.lastParams)) : null; },
     get searching() { return bgmState.searching; }
   };
 

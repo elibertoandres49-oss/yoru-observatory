@@ -1197,7 +1197,7 @@
     },
     "live_https_smoke": {
       "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
-      "started": "2026-12-26 19:11:07",
+      "started": "2026-12-26 19:19:15",
       "checks": [
         {
           "name": "public HTTPS page returns 200 and is titled 'QISHの窝 · 个人博客'",
@@ -1235,7 +1235,7 @@
           ]
         },
         {
-          "name": "public flowing manga wall has 6 rows / 96 original panels and all rows animate",
+          "name": "public flowing manga wall has 6 rows / 96 supplied-page panels and all rows animate",
           "pass": true,
           "detail": {
             "rows": 6,
@@ -1348,7 +1348,7 @@
           "detail": {
             "gx": -0.03,
             "gy": -0.07,
-            "hx": -0.78,
+            "hx": -0.79,
             "hy": -1.21
           }
         },
@@ -1624,7 +1624,7 @@
         "live-mobile-bangumi.png",
         "live-mobile-gallery.png"
       ],
-      "finished": "2026-12-26 19:12:06",
+      "finished": "2026-12-26 19:20:13",
       "passed": 39,
       "total": 39,
       "failed": []

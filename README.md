@@ -33,7 +33,7 @@
 - **修复翻页与菜单**：移动菜单打开时按 `→` 不再翻页到菜单背后；点导航后菜单会正确关闭并把 `aria-expanded` 改回 `false`。调整窗口宽度不会再让导航高亮跳到「聊天」。
 - **修复末两页地址栏**：`本回完` 使用 `#endcard`、页脚使用 `#footer`，切到这两页后刷新仍停留在原页，并自动获得页面焦点。
 - **翻页箭头改成贴边的细页签**：不再盖住首屏标题 / 正文；1440–861px 实测零重叠。Bangumi 搜索翻页重绘后，键盘焦点会落在新的页数摘要上。
-- **构建标记**：`site-version = qish-nest-v10.1`。v10.1 修复回归本地 **19 / 19** 项通过；测试脚本 `qa/qish_nest_v10_1_qa.py`（修复后新增）覆盖以上所有问题，结果写入 `qa-report.json` 的 `v10_1_fix_regression`。
+- **构建标记**：`site-version = qish-nest-v10.1`。v10.1 修复回归本地 **19 / 19**、公开 HTTPS **19 / 19**（合计 **38 / 38**）通过；测试脚本 `qa/qish_nest_v10_1_qa.py` 覆盖以上所有问题，结果写入 `qa-report.json` 的 `v10_1_fix_regression` 与 `v10_1_public_fix_regression`。
 
 ## v10 更新（上一版）：左右翻页 · 新番时间表 · 原画按钮
 
@@ -262,7 +262,7 @@ qish-nest/
 
 ## 验证摘要
 
-**v10.1 修复回归（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10.1`，**19 / 19 项通过**——新番表不再出现假 `WEB` 标签、封面 / 链接均为 https；旧 v10 日历缓存也能正确迁移显示；漫画阅读器 `Space` 关闭按钮 / 方向键不重复翻页；`PageDown` 先滚内页再翻页；resize 后导航高亮不跳「聊天」；手机菜单打开时按 → 不翻页、点导航后 `aria-expanded=false`；末两页 `#endcard` / `#footer` 刷新保持；搜索翻页后焦点落在 `bgm-page-summary`；翻页页签在 1440 / 1024 / 940 / 861px 与标题 / 导语零重叠。逐项数据见 `qa-report.json` 的 `v10_1_fix_regression`。脚本为 `qa/qish_nest_v10_1_qa.py`。首屏模型 / vendor 约 6.7MB 的体积优化这一轮未动（需要另行取舍 Live2D 加载策略）。
+**v10.1 修复回归（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10.1`，**本地 19 / 19、公开 HTTPS 19 / 19 项通过**（合计 **38 / 38**）——新番表不再出现假 `WEB` 标签、封面 / 链接均为 https；旧 v10 日历缓存也能正确迁移显示；漫画阅读器 `Space` 关闭按钮 / 方向键不重复翻页；`PageDown` 先滚内页再翻页；resize 后导航高亮不跳「聊天」；手机菜单打开时按 → 不翻页、点导航后 `aria-expanded=false`；末两页 `#endcard` / `#footer` 刷新保持；搜索翻页后焦点落在 `bgm-page-summary`；翻页页签在 1440 / 1024 / 940 / 861px 与标题 / 导语零重叠。逐项数据见 `qa-report.json` 的 `v10_1_fix_regression`（本地）与 `v10_1_public_fix_regression`（线上）。脚本为 `qa/qish_nest_v10_1_qa.py`。首屏模型 / vendor 约 6.7MB 的体积优化这一轮未动（需要另行取舍 Live2D 加载策略）。
 
 **v10（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10`，**34 / 34 项自动断言通过**（修复前记录）（`failed = []`）。要点：10 页顺序 `home / about / bangumi / schedule / gallery / manga / guestbook / chat / endcard / site-footer`，每页高度都等于视口 900，`html` / `body` 计算值 `clip`（彻底禁止整页滚动）；导航 8 项编号连续；首页左箭头 `aria-disabled=true`、页码 `01/10`；逐页翻完后页码 `01/10 → 10/10` 与导航高亮同步，末两页不高亮任何导航项；方向键、鼠标左右拖、`#chat` 深链都能正确落页（hash 同步）；新番表七 tab 条数 `14 / 10 / 12 / 12 / 14 / 25 / 27`，默认选中今天（周日 27 条），条目链到 `bgm.tv`，点 tab 换日并重算条数，缓存七天数与原数据一致；聊天页一屏 `scrollHeight == clientHeight == 900`、输入条 bottom 848，悬浮气泡在该页自动收起、离开恢复；`sakuga-button` 已 upgrade、圆角 999px、字体跟站内，按下时 `transform = matrix(1.106, 0, 0, 0.645, 0, 0)`（压扁）、松开回到 `none`，主 CTA 实心墨块，暗色 `--sk-ink:#ffffff` / `--sk-card:#000000`，亮色翻成 `#080808` / `#ffffff` 且副按钮字为深墨；canvas 存在、暗色 `filter: invert(1)` 且有实际像素；桌面与手机 0 pageerror / 0 console error / 0 失败请求；手机 390 px 箭头隐藏、页码保留、CTA 在视口内、新番表 7 tab 可用、聊天页 `fit=true`。逐项数据见 [qa-report.json](qa-report.json) 的 `v10_deck_calendar_sakuga`。原始脚本 `qish_v10_qa.py` 在临时目录，不随站点发布。
 

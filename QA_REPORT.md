@@ -3,7 +3,7 @@
 ## v10.1 修复验收（2026-12-27）
 
 - **范围**：v10 横向 10 页 deck 的修复回归，桌面 1440×900 与手机 390×844（Microsoft Edge / Playwright）。
-- **结果**：`site-version=qish-nest-v10.1`，本地 **19 / 19 通过**，`failed = []`；脚本 `qa/qish_nest_v10_1_qa.py`，逐项见 `qa-report.json` → `v10_1_fix_regression`。
+- **结果**：`site-version=qish-nest-v10.1`，本地 **19 / 19**、公开 HTTPS（同一脚本对 <https://elibertoandres49-oss.github.io/yoru-observatory/> 再跑）**19 / 19**，合计 **38 / 38 通过**，`failed = []`。脚本 `qa/qish_nest_v10_1_qa.py`；逐项见 `qa-report.json` → `v10_1_fix_regression` / `v10_1_public_fix_regression`。
 - **已修并实测**：
   1. 新番表不再把全部条目显示为 `WEB`；行内只留首播日期（旧 v10 缓存也验证不会再显示 `WEB`）。
   2. 新番封面、条目链接统一 `https://`；本地导航不再发出 `http://lain.bgm.tv` 的图片请求。

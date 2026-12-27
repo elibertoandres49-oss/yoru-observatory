@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-27",
-  "site_version": "qish-nest-v4",
+  "site_version": "qish-nest-v10.1",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 153,
-    "total": 153,
+    "passed": 38,
+    "total": 38,
     "failed": []
   },
   "suites": {
@@ -2207,17 +2207,547 @@
           "detail": []
         }
       ]
+    },
+    "v10_1_fix_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-27 14:49:41",
+      "checks": [
+        {
+          "name": "v10.1 build marker, ten slides and initial page counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.1",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "schedule",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 462
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "schedule no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "schedule covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/test7.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-home-1440.png",
+        "qa\\review_v10\\fixed-schedule-1440.png"
+      ],
+      "passed": 19,
+      "total": 19,
+      "finished": "2026-12-27 14:50:20"
+    },
+    "v10_1_public_fix_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-27 14:56:57",
+      "checks": [
+        {
+          "name": "v10.1 build marker, ten slides and initial page counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.1",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "schedule",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 462
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "schedule no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "schedule covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/test7.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 19,
+      "total": 19,
+      "finished": "2026-12-27 14:57:37"
     }
   },
   "notes": [
-    "local_browser_qa: Microsoft Edge headless, loopback HTTP server, 110 checks.",
-    "live_https_smoke: Microsoft Edge headless against GitHub Pages HTTPS, 43 checks.",
-    "Manga wall: 48 grayscale panel crops prepared from the user-supplied 36-page ZIP, arranged as 96 img panels in six flowing rows; the old vector wall symbols were removed.",
-    "UI chrome remains neutral black / white / gray; the manga wall and the Live2D canvas are grayscale, while Bangumi covers and imported photo previews are displayed in their original colours (computed filter: none).",
-    "v6 search: keyword may be empty; optional type tag, year, minimum rating, sort and free-form tags are sent as Bangumi filter.tag / air_date / rating and sort. Each page requests 12 items with offset and displays the real total page count (第 x / 共 y 页), with first / previous / page numbers / next / last and jump-to-page controls. The old 60-item '再翻一批' cap was removed.",
-    "Bangumi requests observed during QA go only to api.bgm.tv and lain.bgm.tv after a user search; statuses were HTTP 200.",
-    "Preview covers and saved shelf entries in screenshots are QA examples searched live from Bangumi and are not preloaded in a visitor's browser.",
-    "Coloured sample photos in previews are generated QA fixtures and are shown in their original colours; they are not preloaded in the site."
+    "Current build: qish-nest-v10.1. The top-level summary covers ONLY the v10.1 fix regression: local 19/19 + public HTTPS 19/19 = 38/38.",
+    "v10.1 fixes verified: no fake TV/WEB labels in the schedule; schedule cover/link URLs https; Space on the manga close button closes; slider ArrowRight advances once; PageDown scrolls inside a long page before flipping; resize keeps nav highlight; mobile menu ignores arrow keys while open and closes with aria-expanded=false; #endcard / #footer persist on refresh; search pagination restores focus; edge pager tabs overlap no hero text at 861-1440px.",
+    "Historical suites retained without being re-counted: local_browser_qa (110) and live_https_smoke (43) are the v6 archived baseline; v10_deck_calendar_sakuga (34) is the pre-fix v10 record. They do not represent a full rerun on v10.1.",
+    "Current site structure: v10 horizontal deck (home/about/bangumi/schedule/gallery/manga/guestbook/chat/endcard/footer), manga wall v3 (156 image nodes), original-colour manga covers/gallery photos/Live2D, Supabase account/chat/guestbook, Bangumi calendar cache, local gallery and music.",
+    "QA script for this release: qa/qish_nest_v10_1_qa.py. Its local report is qa/review_v10/v10_1_report.json and its public report is qa/review_v10/v10_1_public_report.json.",
+    "QA did not log in, write chat/guestbook data, or change cloud data. Anonymous read paths (chat/guestbook/schedule) were exercised during the review; this fix regression focused on UI bugs and did not rerun the full v7-v10 feature matrix.",
+    "Not addressed in v10.1: first-load ~6.7 MB (Live2D model ~3.7 MB plus vendor), and moderation/rate limits for public chat/guestbook."
   ],
-  "latest_site_version": "qish-nest-v10"
+  "latest_site_version": "qish-nest-v10.1"
 }

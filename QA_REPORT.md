@@ -2,7 +2,7 @@
 
 ## v10.8 角色立绘 + 开卡动画 + 品质层次验收（2026-12-27）
 
-- **结果**：`site-version=qish-nest-v10.8`，本地 **90 / 90 通过**，`failed = []`；脚本 `qa/qish_nest_v10_8_qa.py`，逐项见 `qa-report.json` 的 `v10_8_regression`（公开 HTTPS 见发布后补充的 `v10_8_public_regression`）。
+- **结果**：`site-version=qish-nest-v10.8`，本地 **90 / 90**、公开 HTTPS **90 / 90**（合计 **180 / 180**）通过，`failed = []`；脚本 `qa/qish_nest_v10_8_qa.py`，逐项见 `qa-report.json` 的 `v10_8_regression` / `v10_8_public_regression`。
 - **角色立绘**：在 1440×900 下，第一次开出的 N 卡「穗村千夏」的 `img.gacha-art-img.currentSrc=https://ani-img1.linxy.dev/33535.webp`，`naturalWidth=207 / naturalHeight=577`，`referrerPolicy=no-referrer`，`alt="穗村千夏 的角色立绘"`，卡面 art 容器在揭示动画中约 315px 高（静止后约 285–289）。强制 UR 的「我妻由乃」对应 `https://ani-img2.linxy.dev/671.webp`，291×288。十连 10 张全部带 `img.gacha-art-img` 且 naturalWidth>0（强制同卡时同一 URL）；图鉴 3 张迷你卡 3 张图都加载（149×87 的缩略区）；详情 dialog 再显示同图，大窗 boxH=285，品质「极稀有」。图床 URL 均以 `https://ani-img` 开头、`.webp` 结尾、`referrerPolicy=no-referrer`。
 - **开卡动画（实测 animationName，不是只看 CSS）**：
   - 点击 `#gacha-pack` 后 180ms：`#gacha-pack-wrap.is-ripping` 为 true，`#gacha-pack` 的 `animationName` 含 `gacha-rip`，`#gacha-pack-wrap::before` 的 `animationName` 含 `gacha-fx-spin`，然后 `opened` 才变 1。

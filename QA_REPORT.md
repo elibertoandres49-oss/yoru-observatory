@@ -1,5 +1,14 @@
 # QA 报告 · QISHの窝
 
+## v10.3 合并布局 + 桌宠 + 身体动效验收（2026-12-27）
+
+- **范围**：03 番剧架 + 新番时间表合并、9 页 deck / 7 项导航、页内标签与键盘切换、左下角常驻桌宠（四姿势 / 对白 / 爱心 / 手机布局）、Live2D 身体跟随二次加强；桌面 1440×900、手机 390×844、`prefers-reduced-motion: reduce`；Microsoft Edge / Playwright。
+- **结果**：`site-version=qish-nest-v10.3`，本地 **39 / 39 通过**，`failed = []`；脚本 `qa/qish_nest_v10_3_qa.py`，逐项见 `qa-report.json` 的 `v10_3_regression`（公开 HTTPS 结果见本轮发布后的 `v10_3_public_regression`）。
+- **合并与排版**：首页到页脚顺序 `home / about / bangumi / gallery / manga / guestbook / chat / endcard / footer`（9 项）；顶部导航 7 项 `home/about/bangumi/gallery/manga/guestbook/chat`，页码 `01 / 09`；默认 03 页标签为 `shelf`，`#bangumi-pane-schedule` 隐藏且 `#sched-list` 条目为 0；点击「新番时间表」后 `shelfHidden=true / schedHidden=false / aria-selected=true / scrollTop=0`，加载 27 条当日放送；`←` 从 schedule 回 shelf 并把焦点放到 `bangumi-tab-shelf`，`→` 再回 schedule；点击「我的番剧架」恢复 shelf；隐藏标签数据懒加载，旧 v10 日历缓存仍能显示首播日期与 https 封面 / 链接。
+- **桌宠**：初始 `wave`，`position:fixed`、`left:23px / bottom:22px / 宽118px / z470`、位于 `#main-content` 之外；实测 9 个页面中每页均 `visibility:visible / opacity:1`、坐标不变；点击后 `wave→cat→question→sleep→wave`，点击当次 `pose=cat / speaking=true / 对白含“猫猫” / heart≥1 / bubble visible`；键盘 Enter 逐步切换四姿势；切到聊天页仍保持 `cat` 与可见。手机 390×844：宠物 `left 8 / top 685 / 108×83?`（实测矩形 78×83）与收音机 dock、聊天气泡、页码均不重叠。`reduce` 模式下宠物可见、点击换姿势 / 出对白、动画 `animation-name:none`、爱心 0。
+- **身体动效**：`app.js` body 目标 `bx 2.2→4.4 / by 0.85→1.5 / bz −0.9→−1.8`，待机振幅 `0.72→1.15 / 0.26→0.38 / 1.55→2.35`；实测右上角 `gx 0.245, gy 0.306, hx 4.155, hy 4.894, bx 3.307, by 1.749`；左下角 `gx −0.431, gy −0.333, hx −7.538, hy −4.781, bz 4.117, bx −3.173, by −1.499`；早期样本与稳定值不同（仍缓动）。
+- **保留回归**：v10.1 的 19 项修复（日程标签去掉假 WEB、https、漫画 Space / 进度条方向键、PageDown 先滚内页、resize 导航高亮、手机菜单、endcard/footer hash、Bangumi 翻页焦点、页签无遮挡）与 v10.2 的鼠标墨点 / 拖尾环 / 点击扩散 / 减弱动效 / 指针最终和全部保留在同一次 39 项里通过。
+
 ## v10.2 动效验收（2026-12-27）
 
 - **范围**：Live2D 梓的鼠标跟随强化、鼠标移动 / 点击反馈、缓动与 rAF 逻辑；桌面 1440×900、手机 390×844、以及 `prefers-reduced-motion: reduce`。

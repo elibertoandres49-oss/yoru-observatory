@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.2">
+  <meta name="site-version" content="qish-nest-v10.3">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -61,11 +61,10 @@
         <a href="#home" data-nav="home" class="is-active" aria-current="location"><i>01</i><span>首页</span></a>
         <a href="#about" data-nav="about"><i>02</i><span>关于我</span></a>
         <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
-        <a href="#schedule" data-nav="schedule"><i>04</i><span>新番表</span></a>
-        <a href="#gallery" data-nav="gallery"><i>05</i><span>图片</span></a>
-        <a href="#manga" data-nav="manga"><i>06</i><span>漫画</span></a>
-        <a href="#guestbook" data-nav="guestbook"><i>07</i><span>留言</span></a>
-        <a href="#chat" data-nav="chat"><i>08</i><span>聊天</span></a>
+        <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
+        <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>06</i><span>留言</span></a>
+        <a href="#chat" data-nav="chat"><i>07</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -254,14 +253,26 @@
     <!-- ───────────────────────── 03 · BANGUMI SHELF ───────────────────────── -->
     <section class="bangumi" id="bangumi" aria-labelledby="bangumi-title" tabindex="-1">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head bangumi-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧架</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF</span></p>
-            <h2 class="section-title" id="bangumi-title" data-reveal>把喜欢的番，<br><span class="hl hl-pink">搬进窝里。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF + AIRING NOW</span></p>
+            <h2 class="section-title" id="bangumi-title" data-reveal>想看的番，<br><span class="hl hl-pink">都放在这一页。</span></h2>
           </div>
-            <p class="section-side" data-reveal>番剧资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。搜番名，或按类型、年份、评分、标签筛选，翻页找番；点一下收藏，它就会留在这台浏览器里的番剧架上。</p>
+          <p class="section-side" data-reveal>我的番剧架和这一季的新番表，现在在同一页。搜索、筛选、收藏，或按星期看看今天该追哪几部。资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。</p>
         </header>
 
+        <div class="bangumi-tabs" role="tablist" aria-label="番剧分区">
+          <button class="bangumi-tab is-active" id="bangumi-tab-shelf" type="button" role="tab" aria-selected="true" aria-controls="bangumi-pane-shelf" data-bgm-tab="shelf">
+            <span class="bangumi-tab-num">01</span>
+            <span class="bangumi-tab-label"><strong>我的番剧架</strong><small>SEARCH · FAVORITES</small></span>
+          </button>
+          <button class="bangumi-tab" id="bangumi-tab-schedule" type="button" role="tab" aria-selected="false" aria-controls="bangumi-pane-schedule" data-bgm-tab="schedule" tabindex="-1">
+            <span class="bangumi-tab-num">02</span>
+            <span class="bangumi-tab-label"><strong>新番时间表</strong><small>AIRING THIS WEEK</small></span>
+          </button>
+        </div>
+
+      <div class="bangumi-pane is-active" id="bangumi-pane-shelf" role="tabpanel" aria-labelledby="bangumi-tab-shelf">
         <div class="bgm-shell" id="bangumi-app" data-reveal>
           <div class="bgm-head">
             <div class="bgm-count-block">
@@ -402,40 +413,38 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ───────────────────────── 04 · AIRING NOW / WEEKLY SCHEDULE ───────────────────────── -->
-    <section class="schedule" id="schedule" aria-labelledby="schedule-title" tabindex="-1">
-      <div class="container">
-        <header class="section-head">
+      <div class="bangumi-pane" id="bangumi-pane-schedule" role="tabpanel" aria-labelledby="bangumi-tab-schedule" hidden>
+        <div class="bangumi-pane-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">04</span><span>新番表</span><span class="k-line" aria-hidden="true"></span><span class="k-en">AIRING NOW</span></p>
-            <h2 class="section-title" id="schedule-title" data-reveal>这一季，<br><span class="hl">哪天有得看。</span></h2>
+            <span class="bgm-small-label">AIRING NOW · WEEKLY CALENDAR</span>
+            <h3 id="schedule-title">这一季，哪天有得看。</h3>
           </div>
-          <p class="section-side" data-reveal>按星期一…星期日排的放送表，数据来自 Bangumi 的公开日历。点上面任一天翻那一日的片单，片子点进 Bangumi 自己看简介。具体几点开播以官方公告为准，这里只负责「今天该追哪几部」。</p>
-        </header>
-
-        <div class="sched-shell" data-reveal>
-          <div class="sched-bar">
-            <div class="sched-tabs" id="sched-tabs" role="tablist" aria-label="按星期看放送表"></div>
-            <p class="sched-meta"><strong id="sched-count">00</strong><span>部</span><i aria-hidden="true">✦</i><span id="sched-state">等加载</span></p>
-          </div>
-          <ol class="sched-list" id="sched-list" aria-live="polite"></ol>
-          <p class="gb-empty" id="sched-empty" hidden>这一天暂时没有排片，换一天看看。</p>
-          <p class="gb-note">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>放送信息来自 Bangumi 的每日放送接口，封面、番名与资料版权归各自权利人。本机只缓存 6 小时，不转存、不改图。</span>
-          </p>
+          <p class="bangumi-pane-side">按星期一…星期日排的放送表，数据来自 Bangumi 的公开日历。点上面任一天翻那一日的片单，片子点进 Bangumi 自己看简介。具体几点开播以官方公告为准，这里只负责「今天该追哪几部」。</p>
         </div>
+          <div class="sched-shell" data-reveal>
+            <div class="sched-bar">
+              <div class="sched-tabs" id="sched-tabs" role="tablist" aria-label="按星期看放送表"></div>
+              <p class="sched-meta"><strong id="sched-count">00</strong><span>部</span><i aria-hidden="true">✦</i><span id="sched-state">等加载</span></p>
+            </div>
+            <ol class="sched-list" id="sched-list" aria-live="polite"></ol>
+            <p class="gb-empty" id="sched-empty" hidden>这一天暂时没有排片，换一天看看。</p>
+            <p class="gb-note">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>放送信息来自 Bangumi 的每日放送接口，封面、番名与资料版权归各自权利人。本机只缓存 6 小时，不转存、不改图。</span>
+            </p>
+          </div>
+      </div>
+
       </div>
     </section>
 
-    <!-- ───────────────────────── 05 · SNAPSHOTS / PHOTO WALL ───────────────────────── -->
+    <!-- ───────────────────────── 04 · SNAPSHOTS / PHOTO WALL ───────────────────────── -->
     <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">05</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
+            <p class="kicker" data-reveal><span class="k-num">04</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
             <h2 class="section-title" id="gallery-title" data-reveal>把喜欢的瞬间，<br><span class="hl">贴在这里。</span></h2>
           </div>
           <p class="section-side" data-reveal>这里是我的图片分区。把想留住的生活切片拖进来，拼成一本只属于你的放学后相册。照片只保存在你的浏览器里，不会上传。</p>
@@ -514,12 +523,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 06 · MANGA READER ───────────────────────── -->
+    <!-- ───────────────────────── 05 · MANGA READER ───────────────────────── -->
     <section class="manga" id="manga" aria-labelledby="manga-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>漫画册</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
+            <p class="kicker" data-reveal><span class="k-num">05</span><span>漫画册</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
             <h2 class="section-title" id="manga-title" data-reveal>墙上那本漫画，<br><span class="hl">一页页翻。</span></h2>
           </div>
           <p class="section-side" data-reveal>背景墙上流动的分镜，原本就是从这本漫画里裁下来的。现在它也上了书架：点开任意一页进入阅览，方向键或点左右两侧翻页，按 Esc 回窝。</p>
@@ -554,7 +563,7 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
           </div>
           <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
@@ -595,7 +604,7 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">08</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
           </div>
           <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
@@ -865,6 +874,14 @@
     </div>
   </dialog>
 
+  <!-- v10.3 · persistent desk pet 梓 (lives outside the pager so every page keeps it) -->
+  <aside class="desk-pet" id="desk-pet" data-pose="wave" aria-label="网站桌宠 梓">
+    <button class="desk-pet-btn" id="desk-pet-btn" type="button" aria-label="桌宠梓：点一下和她互动" title="点一下，和梓互动">
+      <img class="desk-pet-art" id="desk-pet-art" src="./assets/desk-pet/wave.webp" width="220" height="300" alt="" draggable="false" decoding="async">
+    </button>
+    <p class="desk-pet-bubble" id="desk-pet-bubble" role="status" aria-live="polite"></p>
+  </aside>
+
   <!-- monochrome nest radio -->
   <aside class="music-dock" id="music-dock" data-mode="collapsed" aria-label="窝内收音机">
     <div class="music-panel" id="music-panel" hidden>
@@ -1013,5 +1030,6 @@
   </script>
   <script src="./pager.js"></script>
 <script src="./cursor.js"></script>
+<script src="./desk-pet.js"></script>
 </body>
 </html>

@@ -26,7 +26,20 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10.2 动效版，2026-12-27）
+## 最新（v10.3 合并版，2026-12-27）
+
+![v10.3 · 03 番剧窝：我的番剧架 / 新番时间表 两个标签页 + 左下角常驻桌宠](screenshots/v10_3-merged-shelf.jpg)
+
+![v10.3 · 同一个 03 页面里的新番时间表标签](screenshots/v10_3-merged-schedule.jpg)
+
+![v10.3 · 点一下桌宠：换一只抱猫姿势，冒出一句对白和爱心](screenshots/v10_3-desk-pet.jpg)
+
+- **03 番剧 = 我的番剧架 + 新番时间表，合并成同一页**：导航从 8 项收为 7 项（`首页 / 关于我 / 番剧 / 图片 / 漫画 / 留言 / 聊天`），整站 deck 从 10 页变 **9 页**（`01 / 09`）。页内新增一个 `role=tablist` 的 **01 我的番剧架 / 02 新番时间表** 标签条；点标签只切换同一个 03 页里的面板并回到页顶，不再跳到另一页。默认仍是番剧架；**新番表第一次被点开时才懒加载数据**，之后保留已选星期。标签支持 `←` `→` `Home` `End`（WAI-ARIA tabs 语义），隐藏面板用 `hidden`；重编号后 gallery / manga / guestbook / chat 的页章变成 04 / 05 / 06 / 07。
+- **身体动效再加强**：身体左右跟随目标 `bx` 从 `2.2` 提到 **4.4**，前后 `by` 从 `0.85` 提到 **1.5**，扭转 `bz` 从 `−0.9` 提到 **−1.8**，上限放宽到 `±6.4 / ±3.2 / ±5.8`；待机的 bodyWave 摆幅也从 `0.72 / 0.26 / 1.55` 提到 **1.15 / 0.38 / 2.35**。实测右上角 `bx≈3.31, by≈1.75`，左下角 `bx≈−3.17, by≈−1.50, bz≈4.12`（v10.2 约为 ±1.7 / ±1.1），头、眼、身体仍分开缓动；指针离开首页仍释放跟随。
+- **左下角常驻桌宠「梓」**：新增 `desk-pet.js` 与 `assets/desk-pet/` 四张从你提供的角色设定图裁出、去白底的小人（`wave / cat / question / sleep`，透明 WebP，其中包含爱心、问号、摸鱼小表情）。它放在 `#main-content` 之外的 `position:fixed; left/bottom` 左下角（桌面 118px、手机 78–84px，移动端在收起收音机上方），所以**按方向键、点导航、滑屏翻页时它一直在**；只有打开照片 / 漫画 / 登录 / 资料弹窗（`body.modal-open`）时才淡出。点按 / 触屏 / Enter 都能互动：切换姿势、弹短对白、浮现爱心并轻微弹跳；`aria-live` 提示对白；`prefers-reduced-motion` 下保留点击换姿势与对白，但去掉呼吸 / 弹跳 / 爱心。桌宠图片全部来自用户给的参考图，不新增第三方外链（素材说明见 NOTICES）。
+- **回归**：`qish-nest-v10.3`；`qa/qish_nest_v10_3_qa.py` 共 **39 项**：9 页顺序、7 项导航、合并标签 / 懒加载 / 键盘切换、9 页桌宠常驻、换姿势 / 语音气泡 / 爱心 / 手机位置均通过；v10.2 的 Live2D、鼠标圈、v10.1 的 19 项修复也全部保留通过。
+
+## v10.2 动效版（2026-12-27）
 
 ![v10.2 · 鼠标墨点 / 拖尾圆环与点击扩散（截图停在点击瞬间）](screenshots/v10_2-pointer-fx.jpg)
 
@@ -175,6 +188,7 @@ qish-nest/
 ├─ account.js                 v8 账号、云同步、留言板；v9 资料 / 头像、聊天室与悬浮窗（暴露 window.__QISH_ACCOUNT__）
 ├─ pager.js                   v10 横向 10 页 deck、键盘 / 滑动 / hash 与 v10.1 导航菜单修复
 ├─ cursor.js                  v10.2 鼠标墨点、拖尾圆环、悬停放大与点击扩散环
+├─ desk-pet.js                v10.3 常驻左下角桌宠：四姿势切换、对白、弹跳与爱心
 ├─ supabase/
 │  ├─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（v8 上线前跑一次）
 │  └─ v9-profile-chat.sql     建 qish_profile / qish_chat 与 RLS 策略，可选开 Realtime（v9 上线前再跑一次）
@@ -190,6 +204,7 @@ qish-nest/
 │  ├─ manga/
 │  │  ├─ page-01.webp … page-36.webp   漫画册 36 页（原 800px 宽，Q74）
 │  │  └─ manga-data.js        window.QISH_MANGA（标题 / 话数 / 页序）
+│  ├─ desk-pet/                 wave / cat / question / sleep 四张透明桌宠 WebP（从用户角色设定图裁切）
 │  └─ music/
 │     ├─ track-01.m4a … track-03.m4a   示例纯器乐（可替换）
 │     └─ playlist.js          window.QISH_MUSIC（歌单）

@@ -28,6 +28,8 @@
 - 本版 `assets/` 包含 `og-cover.jpg`（1200 × 750 黑白封面）、`manga-wall/` 与 `manga/` 的用户素材裁切、以及 `music/` 的示例音频；之前版本的手稿 / 旧立绘不在本站内。`screenshots/` 全部是本版运行画面的预览。
 - 原始模型、贴图与相关素材的权利属于原权利人；本项目不对这些美术 / 模型素材授予任何新许可。
 
+- **v10.3 桌宠图**：`assets/desk-pet/wave.webp`、`cat.webp`、`question.webp`、`sleep.webp` 四张透明小图是从用户提供的「梓」角色表情设定图（1440 × 906 的参考图）裁切、去白底并缩成 WebP 的展示用 chibi 图，不是本项目原创美术；角色 / 插画权利属于原权利人。它们只按用户要求用于网站左下角桌宠的换姿势展示，随站点文件一并提供；若需另作他用，请先确认原图授权。
+
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

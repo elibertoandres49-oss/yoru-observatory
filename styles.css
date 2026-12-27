@@ -4663,3 +4663,217 @@ html.pager-on #main-content > .site-footer > .container { z-index: 2; }
 @media (hover: none) and (pointer: coarse) {
   .cursor-fx { display: none !important; }
 }
+
+
+/* ==========================================================================
+   v10.3 · 番剧架 + 新番时间表 merged into one 03 page
+   ========================================================================== */
+.bangumi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 2px 0 16px;
+}
+.bangumi-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 7px 17px 7px 11px;
+  border: 2px solid var(--t-strong);
+  border-radius: 4px;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  box-shadow: 3px 3px 0 var(--t-line-strong);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s ease, color 0.18s ease;
+}
+.bangumi-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--t-line-strong); }
+.bangumi-tab:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--t-line-strong); }
+.bangumi-tab:focus-visible { outline: 2px solid var(--t-strong); outline-offset: 3px; }
+.bangumi-tab[aria-selected="true"] {
+  background: var(--t-strong);
+  color: var(--t-bg);
+  box-shadow: 4px 4px 0 var(--t-pink);
+}
+.bangumi-tab-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.55;
+}
+.bangumi-tab[aria-selected="true"] .bangumi-tab-num { opacity: 1; }
+.bangumi-tab-label { display: flex; flex-direction: column; gap: 2px; }
+.bangumi-tab-label strong { font-family: var(--font-sans); font-size: 13px; font-weight: 800; line-height: 1.2; letter-spacing: 0.02em; }
+.bangumi-tab-label small { font-family: var(--font-mono); font-size: 8px; font-weight: 700; line-height: 1.3; letter-spacing: 0.07em; opacity: 0.65; }
+.bangumi-pane[hidden] { display: none !important; }
+.bangumi-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 9px 30px;
+  margin: 2px 2px 12px;
+}
+.bangumi-pane-head .bgm-small-label { display: block; }
+.bangumi-pane-head h3 {
+  margin: 4px 0 0;
+  color: var(--t-strong);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.bangumi-pane-side {
+  max-width: 560px;
+  margin: 0;
+  color: var(--t-fg);
+  font-size: 12px;
+  line-height: 1.7;
+  text-shadow: 0 0 6px var(--t-bg), 0 0 2px var(--t-bg);
+}
+.bangumi #schedule-title { text-wrap: balance; }
+@media (max-width: 600px) {
+  .bangumi-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+  .bangumi-tab { min-height: 50px; padding: 6px 8px; gap: 6px; }
+  .bangumi-tab:hover { transform: none; box-shadow: 3px 3px 0 var(--t-line-strong); }
+  .bangumi-tab-num { font-size: 17px; }
+  .bangumi-tab-label strong { font-size: 11px; }
+  .bangumi-tab-label small { font-size: 7px; letter-spacing: 0.035em; }
+  .bangumi-pane-head { flex-direction: column; align-items: flex-start; gap: 7px; margin-bottom: 10px; }
+  .bangumi-pane-head h3 { font-size: clamp(22px, 7vw, 31px); }
+  .bangumi-pane-side { font-size: 11px; line-height: 1.65; }
+}
+
+
+/* ==========================================================================
+   v10.3 · persistent desk pet 梓 — bottom-left on every page
+   It sits outside #main-content, so the deck transform / inert state never
+   affects it. On phones it floats just above the collapsed radio dock.
+   ========================================================================== */
+.desk-pet {
+  position: fixed;
+  left: clamp(10px, 1.6vw, 24px);
+  bottom: clamp(12px, 1.8vw, 22px);
+  z-index: 470;
+  width: clamp(88px, 8.4vw, 118px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.desk-pet-btn {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk-pet-btn::before {
+  content: "";
+  position: absolute;
+  inset: 4% 1% 1%;
+  z-index: 0;
+  border: 2px solid var(--t-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #ffffff 0 62%, #e9e8ec 100%);
+  box-shadow: 4px 4px 0 var(--t-line-strong);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.desk-pet-btn:hover::before { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--t-line-strong); }
+.desk-pet-btn:active::before { transform: translate(1px, 1px) scale(0.96); box-shadow: 1px 1px 0 var(--t-line-strong); }
+.desk-pet-btn:focus-visible { outline: 2px solid var(--t-strong); outline-offset: 4px; }
+.desk-pet-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 88%;
+  height: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12));
+  transform-origin: 50% 100%;
+  animation: desk-pet-bob 3.8s ease-in-out infinite;
+}
+@keyframes desk-pet-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-3px) rotate(1.2deg); }
+}
+@keyframes desk-pet-hop {
+  0% { transform: translateY(0) scale(1) rotate(0); }
+  25% { transform: translateY(-7px) scale(1.05, 0.95) rotate(-4deg); }
+  55% { transform: translateY(0) scale(0.95, 1.05) rotate(0); }
+  78% { transform: translateY(-3px) scale(1.02, 0.98) rotate(3deg); }
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+.desk-pet.is-bouncing .desk-pet-art { animation: desk-pet-hop 0.58s cubic-bezier(0.22, 0.61, 0.36, 1) 1; }
+.desk-pet-bubble {
+  position: absolute;
+  left: 76%;
+  bottom: calc(100% - 22px);
+  z-index: 3;
+  width: max-content;
+  max-width: min(220px, 56vw);
+  margin: 0;
+  padding: 8px 10px;
+  border: 2px solid var(--t-strong);
+  border-radius: 10px 10px 10px 2px;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  box-shadow: 3px 3px 0 var(--t-line-strong);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  pointer-events: none;
+}
+.desk-pet-bubble.is-speaking { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s; }
+.desk-pet-heart {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  z-index: 4;
+  color: var(--t-strong);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 0 var(--t-bg);
+  animation: desk-pet-heart 0.9s cubic-bezier(0.16, 0.75, 0.24, 1) forwards;
+}
+@keyframes desk-pet-heart {
+  0% { transform: translate(0, 0) scale(0.55) rotate(-8deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--dx, 8px), -48px) scale(1.1) rotate(var(--rot, 8deg)); opacity: 0; }
+}
+body.modal-open .desk-pet { opacity: 0; visibility: hidden; pointer-events: none; }
+body.modal-open .desk-pet-btn { pointer-events: none; }
+@media (max-width: 900px) {
+  /* keep the bottom-left pet clear of the collapsed radio dock underneath it */
+  .desk-pet { left: 8px; bottom: 76px; width: 84px; }
+  .desk-pet-bubble { left: 82%; max-width: min(184px, 50vw); font-size: 10px; padding: 7px 9px; }
+  .desk-pet-heart { font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .desk-pet { width: 78px; bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-pet-art, .desk-pet.is-bouncing .desk-pet-art { animation: none !important; }
+  .desk-pet-heart { display: none !important; }
+}

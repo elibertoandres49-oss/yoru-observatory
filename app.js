@@ -31,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "bangumi", "schedule", "gallery", "manga", "guestbook", "chat"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "gallery", "manga", "guestbook", "chat"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1397,9 +1397,9 @@
     cur.hx += (px * 7.4 - cur.hx) * followHead;
     cur.hy += (py * 4.8 - cur.hy) * followHead;
     cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
-    cur.bx += (px * 2.2 - cur.bx) * followBody;
-    cur.by += (py * 0.85 - cur.by) * followBody;
-    cur.bz += (-px * 0.9 - cur.bz) * followBody;
+    cur.bx += (px * 4.4 - cur.bx) * followBody;
+    cur.by += (py * 1.5 - cur.by) * followBody;
+    cur.bz += (-px * 1.8 - cur.bz) * followBody;
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1427,9 +1427,9 @@
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(cur.bx + bodyWave * 0.72, -4.2, 4.2);
-    var appliedBy = clamp(cur.by + soft * 0.26, -2.4, 2.4);
-    var appliedBz = clamp(cur.bz + bodyWave * 1.55, -4.2, 4.2);
+    var appliedBx = clamp(cur.bx + bodyWave * 1.15, -6.4, 6.4);
+    var appliedBy = clamp(cur.by + soft * 0.38, -3.2, 3.2);
+    var appliedBz = clamp(cur.bz + bodyWave * 2.35, -5.8, 5.8);
     var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);
@@ -2458,9 +2458,51 @@
     schedLoad(false);
   }
 
-  document.addEventListener("qish:page", function (event) {
-    if (event.detail && event.detail.id === "schedule") schedInit();
+  /* v10.3: 番剧架 / 新番时间表 are two tabs in the same 03 page.
+     Schedule data stays lazy: it only starts loading the first time its tab is shown. */
+  var bangumiTabButtons = $$(".bangumi-tab[data-bgm-tab]");
+  var bangumiTablist = $(".bangumi-tabs");
+  var bangumiPaneShelf = $("#bangumi-pane-shelf");
+  var bangumiPaneSchedule = $("#bangumi-pane-schedule");
+  var bangumiSlide = $("#bangumi");
+  var bangumiActiveTab = "shelf";
+
+  function showBangumiTab(name, focusTab) {
+    var next = name === "schedule" ? "schedule" : "shelf";
+    bangumiActiveTab = next;
+    bangumiTabButtons.forEach(function (button) {
+      var on = button.getAttribute("data-bgm-tab") === next;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-selected", String(on));
+      button.tabIndex = on ? 0 : -1;
+      if (on && focusTab) button.focus({ preventScroll: true });
+    });
+    if (bangumiPaneShelf) bangumiPaneShelf.hidden = next !== "shelf";
+    if (bangumiPaneSchedule) bangumiPaneSchedule.hidden = next !== "schedule";
+    if (bangumiSlide) bangumiSlide.scrollTop = 0;
+    if (next === "schedule") schedInit();
+  }
+  bangumiTabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      showBangumiTab(button.getAttribute("data-bgm-tab"));
+    });
   });
+  if (bangumiTablist) {
+    bangumiTablist.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "Home" && event.key !== "End") return;
+      var current = bangumiTabButtons.indexOf(document.activeElement);
+      if (current < 0 || !bangumiTabButtons.length) return;
+      event.preventDefault();
+      var next = event.key === "Home" ? 0 : event.key === "End" ? bangumiTabButtons.length - 1
+        : (current + (event.key === "ArrowRight" ? 1 : -1) + bangumiTabButtons.length) % bangumiTabButtons.length;
+      showBangumiTab(bangumiTabButtons[next].getAttribute("data-bgm-tab"), true);
+    });
+  }
+  showBangumiTab("shelf");
+  window.__QISH_BANGUMI_TABS__ = {
+    get active() { return bangumiActiveTab; },
+    show: function (name) { showBangumiTab(name); }
+  };
 
   /* ---------- expose small read-only QA / embedding hooks ---------- */
   window.__QISH_BLOG__ = {

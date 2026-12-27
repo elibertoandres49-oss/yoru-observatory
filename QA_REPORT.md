@@ -1,5 +1,15 @@
 # QA 报告 · QISHの窝
 
+## v10.2 动效验收（2026-12-27）
+
+- **范围**：Live2D 梓的鼠标跟随强化、鼠标移动 / 点击反馈、缓动与 rAF 逻辑；桌面 1440×900、手机 390×844、以及 `prefers-reduced-motion: reduce`。
+- **结果**：`site-version=qish-nest-v10.2`，本地 **28 / 28 通过**，`failed = []`；脚本 `qa/qish_nest_v10_2_qa.py`，逐项见 `qa-report.json` 的 `v10_2_motion_regression`（修复前 v10.1 的 19 项也仍在同一次回归中全部通过）。
+- **Live2D 实测**：鼠标右上角 → applied `gx=0.267, gy=0.323, hx=4.61, hy=4.73, hz=0.50, bx=1.74, by=0.74`；左下角 → `gx=−0.402, gy=−0.323, hx=−7.24, hy=−4.95, hz=−3.53, bx=−2.06, by=−1.10`。方向反转清楚；从右上跳到左下后 70ms 的 `gx=−0.301 / hx=−3.60` 仍与 850ms 后的 `gx=−0.402 / hx=−7.24` 有明显差距，证明是缓动而非瞬移。
+- **鼠标效果实测**：`#cursor-fx` 在鼠标移动后出现，`pointer-events:none`、z=2147482000、透明度 1；拖动后 55ms 圆环仍落后墨点 361px 的欧氏分量之和，约 0.65s 后回到目标 0.5px 内；经过导航链接时 `is-link` 出现，离开消失；`mouse.down()` 后 `is-down=true` 且出现 1 枚 `.cursor-click` 扩散环，松开后 `is-down=false`，0.9s 后扩散环为 0；页面未误翻。
+- **减弱动效**：`prefers-reduced-motion: reduce` 的独立上下文中鼠标移动 / 按下后无 `#cursor-fx`、无 `.cursor-click`，`state.applied.gx/hx` 为 0。移动端菜单 / 键盘 / 翻页等 v10.1 的 19 项回归也继续通过。
+- **实现**：`app.js` 的注视 / 头部 / 身体分别以 `rate 13 / 8 / 6` 的 `1 − exp(−dt·rate)` 逐帧缓动；`cursor.js` 用 `requestAnimationFrame` 合并 pointermove，圆环追平后自动停止；动画仅改 `transform` / `opacity`；离开首页释放指针跟随；触屏与 reduced-motion 不启用特效。
+- **未在本轮处理**：首屏约 6.7MB 的 Live2D / vendor 加载体积与公开留言 / 聊天频控仍属后续可选优化。
+
 ## v10.1 修复验收（2026-12-27）
 
 - **范围**：v10 横向 10 页 deck 的修复回归，桌面 1440×900 与手机 390×844（Microsoft Edge / Playwright）。

@@ -26,7 +26,16 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10.1 修复版，2026-12-27）
+## 最新（v10.2 动效版，2026-12-27）
+
+![v10.2 · 鼠标墨点 / 拖尾圆环与点击扩散（截图停在点击瞬间）](screenshots/v10_2-pointer-fx.jpg)
+
+- **梓的跟随更明显**：注视目标约翻倍（`gx: 0.19 → 0.42`、`gy: 0.15 → 0.32`），头部左右约 `3.8 → 7.4`、上下约 `2.2 → 4.8`，并给头部加入随指针的轻微歪头；身体也随左右 / 上下方向倾斜（`ParamBodyAngleX/Y/Z` 都有平滑目标）；指针归一化范围略收，让同样的移动产生更明显的反馈。实测右上角 `gx≈0.27 / gy≈0.32 / hx≈4.6 / hy≈4.7 / bx≈1.7`，左下角 `gx≈−0.40 / hx≈−7.2 / bx≈−2.1`，方向反转清楚。
+- **新增鼠标墨点 + 拖尾圆环**（`cursor.js`）：白底黑描边的小墨点精准跟手，外围细圆环以时间常数约 45ms 的缓动跟随，形成漂亮的拖尾；悬停按钮 / 链接时圆环从 30px 放到 40px，按下缩到 22px，并掉下一枚 0.44 秒的点击扩散环；原生鼠标指针保留，效果层 `pointer-events:none`，z-index 在 Sakuga 画布之下，不挡任何点击。手机触屏与 `prefers-reduced-motion` 下完全不启用。
+- **更丝滑的逻辑**：注视、头部、身体分别用不同速度的、基于帧间隔 `dt` 的指数缓动（`1 − exp(−dt·rate)`），翻页指针的 rAF 更新先合并再算一次；圆环只在移动时用 `requestAnimationFrame` 插值，追平后自动停止，不常驻空转；所有动画只改 `transform` / `opacity`，不触发布局；离开首页时释放 Live2D 的指针跟随，回到首页后自动恢复；`prefers-reduced-motion` 下全部回正到静止。
+- **构建标记**：`site-version = qish-nest-v10.2`；本地 / 公开回归与新增动效断言共 28 项（见 `qa/qish_nest_v10_2_qa.py` 与 `qa-report.json` 的 `v10_2_motion_regression` / `v10_2_public_motion_regression`）。
+
+## v10.1 修复版（2026-12-27）
 
 - **修复新番表全部显示 `WEB`**：Bangumi `/calendar` 的 `type` 只是条目类型（动画均为 2），不能代表 TV/WEB；v10.1 不再显示这列假的类型，只保留真实的首播日期。封面与条目链接统一转成 `https://`，旧缓存里的 `http://` 与旧 `type` 也不会再显示。
 - **修复键盘操作**：漫画阅览器中 `Space` 现在会激活当前焦点按钮，不会再“翻到下一页”；方向键在进度条上只前进一页，不再因为事件冒泡重复翻页。`PageDown` / `PageUp` 会先滚动当前长页，滚到顶 / 底后才切换页面。
@@ -162,8 +171,10 @@
 qish-nest/
 ├─ index.html                 单页结构与内联 SVG（黑白外壳；v7 漫画册与收音机；v8 账号胶囊、留言板；v9 聊天室与悬浮窗、资料弹窗头像 / 简介）
 ├─ styles.css                 黑白主题、单色 UI、网点 / 方角 / 响应式；v7 / v8 / v9 区块在文件末尾
-├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 漫画阅览与收音机；v8 阅读进度钩子；v9 聊天区块挂载
+├─ app.js                     漫画墙、Bangumi 番剧架、相册、Live2D；v7 漫画阅览与收音机；v8 阅读进度钩子；v9 聊天区块挂载；v10.2 梓跟随幅度 / 缓动
 ├─ account.js                 v8 账号、云同步、留言板；v9 资料 / 头像、聊天室与悬浮窗（暴露 window.__QISH_ACCOUNT__）
+├─ pager.js                   v10 横向 10 页 deck、键盘 / 滑动 / hash 与 v10.1 导航菜单修复
+├─ cursor.js                  v10.2 鼠标墨点、拖尾圆环、悬停放大与点击扩散环
 ├─ supabase/
 │  ├─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（v8 上线前跑一次）
 │  └─ v9-profile-chat.sql     建 qish_profile / qish_chat 与 RLS 策略，可选开 Realtime（v9 上线前再跑一次）

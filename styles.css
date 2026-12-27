@@ -4574,3 +4574,92 @@ html.pager-on #main-content > .site-footer > .container { z-index: 2; }
   .pager-btn { width: 28px; height: 52px; margin-top: -26px; }
   .pager-btn svg { width: 16px; height: 16px; }
 }
+
+
+/* ==========================================================================
+   v10.2 · pointer ink dot + trailing ring + click pop
+   Two-tone (white ink with black keyline) so it stays visible on both themes
+   and on photographs / the manga wall. Native cursor remains visible.
+   ========================================================================== */
+.cursor-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.cursor-fx.is-on { opacity: 1; }
+.cursor-fx-dot, .cursor-fx-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  will-change: transform;
+}
+.cursor-fx-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border: 1px solid #111111;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.82);
+  opacity: 0.92;
+}
+.cursor-fx-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(10, 10, 10, 0.82), inset 0 0 0 1px rgba(10, 10, 10, 0.46);
+  opacity: 0.72;
+  transition: width 0.2s cubic-bezier(0.22, 0.61, 0.36, 1), height 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    margin 0.2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease, border-width 0.2s ease;
+}
+.cursor-fx.is-link .cursor-fx-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  opacity: 0.95;
+}
+.cursor-fx.is-down .cursor-fx-ring {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-width: 2px;
+  opacity: 1;
+}
+.cursor-click {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1.5px rgba(10, 10, 10, 0.8), inset 0 0 0 1px rgba(10, 10, 10, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  animation: qish-cursor-pop 0.44s cubic-bezier(0.16, 0.75, 0.24, 1) forwards;
+}
+.cursor-click::after {
+  content: "";
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #111111;
+}
+@keyframes qish-cursor-pop {
+  0% { transform: translate3d(var(--cx), var(--cy), 0) scale(0.42); opacity: 0.95; }
+  58% { opacity: 0.72; }
+  100% { transform: translate3d(var(--cx), var(--cy), 0) scale(2.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-fx { display: none !important; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .cursor-fx { display: none !important; }
+}

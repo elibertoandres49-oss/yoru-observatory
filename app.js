@@ -1338,7 +1338,7 @@
     baseW: 928,
     baseH: 2804,
     fitScale: 1,
-    current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0 },
+    current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
     pointer: { x: 0, y: 0, active: false },
     blinkAt: -1,
     nextBlink: performance.now() + 2600,
@@ -1386,13 +1386,20 @@
     var pulse = state.blinkAt >= 0 ? blinkPulse(now) : 1;
     var appliedEye = pulse >= 0.5 ? 1 : 0;
 
-    var follow = lerpFactor(dt, 11);
+    /* v10.2: more visible follow, with separate frame-time smoothing for
+       eyes, head and body so the motion settles naturally instead of snapping. */
+    var followEye = lerpFactor(dt, 13);
+    var followHead = lerpFactor(dt, 8);
+    var followBody = lerpFactor(dt, 6);
     var cur = state.current;
-    cur.gx += (px * 0.19 - cur.gx) * follow;
-    cur.gy += (py * 0.15 - cur.gy) * follow;
-    cur.hx += (px * 3.8 - cur.hx) * follow;
-    cur.hy += (py * 2.2 - cur.hy) * follow;
-    cur.hz += (-px * py * 0.7 - cur.hz) * follow;
+    cur.gx += (px * 0.42 - cur.gx) * followEye;
+    cur.gy += (py * 0.32 - cur.gy) * followEye;
+    cur.hx += (px * 7.4 - cur.hx) * followHead;
+    cur.hy += (py * 4.8 - cur.hy) * followHead;
+    cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
+    cur.bx += (px * 2.2 - cur.bx) * followBody;
+    cur.by += (py * 0.85 - cur.by) * followBody;
+    cur.bz += (-px * 0.9 - cur.bz) * followBody;
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1404,8 +1411,8 @@
     var set = function (id, value) { core.setParameterValueById(id, value); };
     set("ParamEyeROpen", appliedEye);
 
-    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.40, 0.40);
-    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.38, 0.38);
+    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.55, 0.55);
+    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.46, 0.46);
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
     set("ParamEyeBallRX", appliedGx);
@@ -1413,16 +1420,16 @@
     set("ParamEyeRForm", 0);
     set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(cur.hx + sway * 0.22, -5.2, 5.2);
-    var appliedHy = clamp(cur.hy + soft * 0.16, -4, 4);
-    var appliedHz = clamp(cur.hz + sway * 0.38, -5.2, 5.2);
+    var appliedHx = clamp(cur.hx + sway * 0.22, -9.5, 9.5);
+    var appliedHy = clamp(cur.hy + soft * 0.16, -7, 7);
+    var appliedHz = clamp(cur.hz + sway * 0.38, -7, 7);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = px * 0.9 + bodyWave * 0.72;
-    var appliedBy = soft * 0.26;
-    var appliedBz = bodyWave * 1.55;
+    var appliedBx = clamp(cur.bx + bodyWave * 0.72, -4.2, 4.2);
+    var appliedBy = clamp(cur.by + soft * 0.26, -2.4, 2.4);
+    var appliedBz = clamp(cur.bz + bodyWave * 1.55, -4.2, 4.2);
     var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);
@@ -1456,14 +1463,14 @@
     var target = pendingPointer;
     pendingPointer = null;
     var rect = heroStage.getBoundingClientRect();
-    if (rect.bottom < window.innerHeight * 0.1 || rect.top > window.innerHeight * 0.9) {
+    if (rect.right <= 0 || rect.left >= window.innerWidth || rect.bottom < window.innerHeight * 0.1 || rect.top > window.innerHeight * 0.9) {
       state.pointer.active = false;
       return;
     }
     var cx = rect.left + rect.width * 0.5;
     var cy = rect.top + rect.height * 0.5;
-    var halfW = Math.max(window.innerWidth * 0.5, rect.width * 0.5, 240);
-    var halfH = Math.max(window.innerHeight * 0.5, rect.height * 0.5, 300);
+    var halfW = Math.max(window.innerWidth * 0.42, rect.width * 0.5, 240);
+    var halfH = Math.max(window.innerHeight * 0.42, rect.height * 0.5, 300);
     state.pointer.x = clamp((target.x - cx) / halfW, -1, 1);
     state.pointer.y = -clamp((target.y - cy) / halfH, -1, 1);
     state.pointer.active = true;
@@ -1476,6 +1483,9 @@
   }, { passive: true });
   document.documentElement.addEventListener("mouseleave", function () { state.pointer.active = false; });
   window.addEventListener("blur", function () { state.pointer.active = false; });
+  document.addEventListener("qish:page", function (event) {
+    if (event.detail && event.detail.id !== "home") state.pointer.active = false;
+  });
 
   mascotBlinkButton.addEventListener("click", function () { triggerBlink(mascotBlinkButton); });
   heroStage.addEventListener("click", function (event) {

@@ -1,5 +1,17 @@
 # QA 报告 · QISHの窝
 
+## v10.5 音游窝：音游安利所 + 我的音游履历 + 音游电台验收（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.5`，本地 **69 / 69 通过**，`failed = []`；脚本 `qa/qish_nest_v10_5_qa.py`，逐项见 `qa-report.json` 的 `v10_5_regression`（公开 HTTPS 见发布后补充的 `v10_5_public_regression`）。
+- **新页面 / 编号**：`#main-content` 的 10 个直接子项顺序为 `home / about / bangumi / gallery / manga / rhythm / guestbook / chat / endcard / footer`，8 个导航项为 `home / about / bangumi / gallery / manga / rhythm / guestbook / chat`；初始 `01/10`，`#rhythm` 页为 `06/10`；README 的「留言 / 聊天」章号分别为 07 / 08；桌宠在十页每页同坐标可见。v10.1–v10.4 的既有回归与桌宠 9→10 页常驻也在此次通过。
+- **音游安利所**：`window.__QISH_RHYTHM__.games.length=13`，`#rhythm-grid` 初始 13 卡、`#rhythm-results` 初始 3 卡、电台 3 行；13 个官网链接均为 https + `target=_blank` + `rel=noopener`，2026-12-27 用 HEAD 逐项核对均返回 200（Phigros→TapTap 官方页，其他→官网 / Steam）。三问选 `phone / push / some` 的结果为 `phigros / cytus2 / rotaeno`，状态文案含「手机 · 认真推分 · 3 款」；「随便摇一款」结果恰好 1 张并报告随机名；PC 过滤剩 5 张（`Muse Dash / DEEMO / osu! / Rhythm Doctor / 冰与火之舞`），aria-pressed 同步；重置回 13 张。
+- **音游电台**：音游页 3 个行按钮依次绑定本地 `assets/music/track-01.m4a … track-03.m4a`，标题为 `窗边的晚自习 / 翻页的午后 / 星屑与八音盒`。点击第一行后 `window.__QISH_MUSIC__.playing=true / index=0 / #music-dock[data-mode=expanded]`，标题与状态行均显示《窗边的晚自习》；「从第一首开播」也走同一本地收音机；同曲再次触发通过 `selectAndOpen` 的同曲守卫恢复播放而非重新加载，避免产生 aborted audio 请求。电台文案明确「不是任何商业音游的曲目」。
+- **我的音游履历（数据结构）**：`encodeProfileBio('节奏测试','preset:grid',[…])` 以 `QISH_PROFILE_V2` JSON 存入 `bio`；`decode` 回读 `bio`、`cover`、`rhythm`；空游戏名被丢弃、非法状态回落为 `playing`、rank 限 28 / note 限 44；15 条截到 12 条；旧纯文本返回 `{bio:'旧简介',cover:''}`。没有新增 SQL / 列。
+- **编辑器（mock 登录态，无云端写）**：页面内把只读 getters 临时改为测试 user / 1 条演示履历；`qish:account` 后履历卡显示 1 条并显示「编辑我的音游履历」。打开 dialog 后 `modal-open=true`、草稿 1 条；点「编辑」正确回填 `Phigros / 13.42 / playing` 且按钮变「保存修改」；改 13.50 后加第二条 `Arcaea / want / 未来 PTT 11 / Grievous Lady / 等有能力再挑战`；点「保存履历」将 2 条草稿原样交给 mock 的 `saveRhythm`，dialog 关闭、modal 解除、历史卡渲染 2 条并显示「正在玩 1 / 想玩 1」。无 pageerror / failed request。
+- **公开主页显示（route 回放，无云端写）**：用 Playwright 路由拦截 `qish_profile?select=bio…`，回放含 `bio/cover/rhythm` 的 envelope，再点真实聊天的头像；`#person-dialog` 显示高亮 `cover=dusk`、简介「主页简介（回放）」、「音游履历 · RHYTHM LOG」2 条（Phigros 正在玩 / Arcaea 想玩），与 2 条公开足迹共存；这验证了解码 → 个人主页渲染通路，但不代表已做真实账号写入。未登录点履历编辑会打开登录 dialog，文案「登录后才能保存音游履历。」。
+- **手机 / 可访问性**：390×844 时 `#rhythm` 的 `scrollWidth ≤ clientWidth`、根文档无横向溢出、音游卡单列、13 卡/3 结果仍在，finder / 编辑按钮都在屏内；推荐器使用真正的 radio + fieldset/legend，筛选用 `aria-pressed`，状态用 `aria-live`；未登录编辑回退到登录框；`prefers-reduced-motion` 下音游卡与推荐 chip 的过渡停用。
+- **未做 / 明确限制**：未创建真实账号或写云端，因此真实登录后的 `saveRhythm` 数据库 upsert、跨设备读取仍需登录后人工确认；未做推荐算法个性化学习，推荐是固定标签打分；游戏官网 / 价格随官方变动；未增加新音频，只是复用已有三首本地 AI 示例器乐。
+
 ## v10.4 个人主页 + 自定义封面 + 桌宠 / 身体增强验收（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.4`，本地 **50 / 50**、公开 HTTPS **50 / 50**（合计 **100 / 100**）通过，`failed = []`；脚本 `qa/qish_nest_v10_4_qa.py`，逐项见 `qa-report.json` 的 `v10_4_regression` / `v10_4_public_regression`。

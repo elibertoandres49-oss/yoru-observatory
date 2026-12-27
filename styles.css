@@ -5068,3 +5068,197 @@ button.chat-avatar:focus-visible, button.gb-item-badge:focus-visible { outline: 
 @media (prefers-reduced-motion: reduce) {
   button.chat-avatar, button.gb-item-badge, .cover-preset, .person-panel { transition: none !important; }
 }
+
+
+/* ==========================================================================
+   v10.5 · 音游窝：音游安利所 / 我的音游履历 / 音游电台
+   ========================================================================== */
+.rhythm {
+  position: relative;
+  padding: clamp(88px, 9vw, 128px) 0 clamp(90px, 9vw, 124px);
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+.rhythm .container { position: relative; z-index: 2; }
+.rhythm .section-side { text-wrap: pretty; }
+.rhythm-top { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr); gap: 18px; align-items: start; }
+.rhythm-panel {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 2.5px solid var(--t-strong);
+  border-radius: 4px;
+  background: var(--t-bg);
+  box-shadow: 6px 6px 0 var(--t-pink);
+}
+.rhythm-small-label { display: block; color: var(--t-soft); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; line-height: 1.4; letter-spacing: 0.14em; }
+.rhythm-small-label i { padding: 0 4px; font-style: normal; opacity: 0.55; }
+.rhythm-panel-head h3 { margin: 8px 0 8px; color: var(--t-strong); font-family: var(--font-display); font-size: clamp(27px, 3.3vw, 39px); font-weight: 900; line-height: 1.08; letter-spacing: -0.01em; }
+.rhythm-panel-head p { max-width: 610px; margin: 0; color: var(--t-muted); font-size: 11.5px; line-height: 1.85; }
+
+.rhythm-finder-form { display: grid; gap: 13px; margin-top: 17px; }
+.rhythm-question { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rhythm-question legend { display: flex; align-items: center; gap: 7px; margin: 0 0 7px; padding: 0; color: var(--t-fg); font-family: var(--font-sans); font-size: 11px; font-weight: 800; letter-spacing: 0.03em; }
+.rhythm-question legend span { display: inline-grid; place-items: center; min-width: 21px; height: 18px; padding: 0 5px; border: 1.5px solid var(--t-strong); border-radius: 3px; color: var(--t-strong); font-family: var(--font-mono); font-size: 8px; font-weight: 700; line-height: 1; }
+.rhythm-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rhythm-chip { position: relative; display: inline-flex; cursor: pointer; }
+.rhythm-chip input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.rhythm-chip > span { display: inline-flex; align-items: center; min-height: 29px; padding: 4px 11px; border: 1.5px solid var(--t-line-strong); border-radius: 999px; background: transparent; color: var(--t-muted); font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; line-height: 1.3; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease; }
+.rhythm-chip:hover > span { border-color: var(--t-strong); color: var(--t-fg); }
+.rhythm-chip input:checked + span { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
+.rhythm-chip input:focus-visible + span { outline: 2px solid var(--t-focus); outline-offset: 3px; }
+.rhythm-chip input:active + span { transform: translateY(1px); }
+.rhythm-finder-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.rhythm-finder-actions .btn { justify-content: center; }
+.rhythm-finder-status { min-height: 1.5em; margin: 11px 0 5px; color: var(--t-soft); font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 1.6; letter-spacing: 0.02em; }
+.rhythm-results { display: grid; gap: 9px; }
+.rhythm-results:empty { display: none; }
+
+.rhythm-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 13px 13px 10px; border: 1.5px solid var(--t-line-strong); border-radius: 4px; background: var(--t-surface); box-shadow: 3px 3px 0 var(--t-line); transition: transform 0.18s var(--ease), box-shadow 0.18s ease; }
+.rhythm-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--t-pink); }
+.rhythm-card.is-result { border-color: var(--t-strong); background: var(--t-bg); box-shadow: 3px 3px 0 var(--t-pink); }
+.rhythm-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rhythm-card-no { color: var(--t-soft); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.13em; }
+.rhythm-card-level { flex: none; padding: 2px 6px; border: 1.5px solid var(--t-line-strong); border-radius: 4px; color: var(--t-muted); font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.02em; }
+.rhythm-card-level[data-level="1"] { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
+.rhythm-card-level[data-level="3"] { border-color: var(--t-strong); border-style: double; color: var(--t-strong); }
+.rhythm-card-name { margin: 1px 0 0; color: var(--t-strong); font-family: var(--font-display); font-size: clamp(20px, 2vw, 25px); font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.rhythm-card-by { margin: 0; color: var(--t-soft); font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; line-height: 1.55; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.rhythm-card-desc { flex: 1; margin: 3px 0 4px; color: var(--t-muted); font-size: 11.5px; line-height: 1.75; text-wrap: pretty; }
+.rhythm-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.rhythm-tags span { padding: 2px 5px; border: 1px solid var(--t-line); border-radius: 3px; color: var(--t-muted); font-family: var(--font-mono); font-size: 8px; font-weight: 600; line-height: 1.45; }
+.rhythm-tags .rhythm-tag-price { border-style: dashed; border-color: var(--t-line-strong); color: var(--t-fg); }
+.rhythm-reason { margin: 2px 0; padding: 3px 6px; border-left: 3px solid var(--t-strong); background: var(--t-surface-2); color: var(--t-fg); font-size: 9px; font-weight: 700; line-height: 1.6; }
+.rhythm-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding-top: 7px; border-top: 1.5px dashed var(--t-line); }
+.rhythm-card-index { color: var(--t-soft); font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.04em; }
+.rhythm-card-link { flex: none; color: var(--t-fg); font-size: 10px; font-weight: 800; line-height: 1.5; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.rhythm-card-link:hover { text-decoration-style: wavy; }
+.rhythm-card-link:focus-visible, .rhythm-filter-btn:focus-visible, .rhythm-radio-play:focus-visible, .rhythm-draft-btn:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
+
+.rhythm-history { display: flex; flex-direction: column; }
+.rhythm-history-summary { margin-top: 15px; }
+.rhythm-history-empty { margin: 0; padding: 12px 13px; border: 1.5px dashed var(--t-line-strong); border-radius: 4px; color: var(--t-muted); font-size: 11.5px; line-height: 1.85; }
+.rhythm-history-counts { display: flex; flex-wrap: wrap; gap: 5px; }
+.rhythm-history-count { padding: 3px 8px; border: 1.5px solid var(--t-line-strong); border-radius: 999px; color: var(--t-fg); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; }
+.rhythm-history-count[data-status="playing"] { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
+.rhythm-history-headline { margin: 8px 0 0; color: var(--t-soft); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.03em; }
+.rhythm-history-list { display: grid; gap: 8px; margin-top: 10px; max-height: 360px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
+.rhythm-history-item { padding: 8px 10px; border: 1.5px solid var(--t-line); border-left: 3px solid var(--t-strong); border-radius: 3px; background: var(--t-surface); }
+.rhythm-history-item[data-status="playing"] { border-left-color: var(--t-strong); }
+.rhythm-history-item[data-status="want"] { border-left-style: dashed; }
+.rhythm-history-item[data-status="retired"] { opacity: 0.68; }
+.rhythm-history-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rhythm-history-top strong { color: var(--t-fg); font-family: var(--font-sans); font-size: 12px; font-weight: 900; overflow-wrap: anywhere; }
+.rhythm-history-status { flex: none; padding: 2px 5px; border: 1px solid var(--t-line-strong); border-radius: 3px; color: var(--t-muted); font-family: var(--font-mono); font-size: 8px; font-weight: 700; }
+.rhythm-history-meta, .rhythm-history-memo { margin: 4px 0 0; color: var(--t-muted); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.rhythm-history-memo { color: var(--t-fg); }
+.rhythm-history-actions { margin-top: auto; padding-top: 14px; }
+.rhythm-history-actions .btn, .rhythm-history-actions .btn span { width: 100%; justify-content: center; text-align: center; }
+.rhythm-history-note { margin-top: 12px; color: var(--t-soft); font-size: 9px; line-height: 1.7; }
+
+.rhythm-radio { margin-top: 20px; }
+.rhythm-radio-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.rhythm-radio-head > div { min-width: 0; }
+.rhythm-radio-head .btn { flex: none; white-space: nowrap; }
+.rhythm-radio-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin: 17px 0 0; padding: 0; list-style: none; }
+.rhythm-radio-item { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 14px 14px 12px; border: 1.5px solid var(--t-line-strong); border-radius: 4px; background: var(--t-surface); }
+.rhythm-radio-no { color: var(--t-strong); font-family: var(--font-display); font-size: 33px; font-weight: 900; line-height: 0.95; }
+.rhythm-radio-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rhythm-radio-role { align-self: flex-start; margin-bottom: 2px; padding: 2px 6px; border: 1.5px solid var(--t-strong); border-radius: 3px; color: var(--t-fg); font-family: var(--font-mono); font-size: 8px; font-weight: 700; }
+.rhythm-radio-title { color: var(--t-strong); font-family: var(--font-sans); font-size: 15px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.rhythm-radio-artist { color: var(--t-soft); font-family: var(--font-mono); font-size: 8.5px; line-height: 1.5; }
+.rhythm-radio-blurb { margin: 4px 0 0; color: var(--t-muted); font-size: 10.5px; line-height: 1.7; }
+.rhythm-radio-play { align-self: flex-start; margin-top: auto; padding: 5px 10px; border: 1.5px solid var(--t-strong); border-radius: 999px; background: var(--t-bg); color: var(--t-fg); font-family: var(--font-sans); font-size: 10px; font-weight: 800; cursor: pointer; }
+.rhythm-radio-play:hover { background: var(--t-strong); color: var(--t-bg); }
+.rhythm-radio-empty { grid-column: 1 / -1; margin: 0; color: var(--t-muted); font-size: 11.5px; }
+.rhythm-radio-status { min-height: 1.4em; margin: 8px 0 0; color: var(--t-soft); font-family: var(--font-mono); font-size: 9px; line-height: 1.6; }
+
+.rhythm-library { margin-top: 20px; }
+.rhythm-library-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 18px; }
+.rhythm-library-head h3 { margin: 7px 0 0; color: var(--t-strong); font-family: var(--font-display); font-size: clamp(25px, 3vw, 36px); font-weight: 900; line-height: 1.1; }
+.rhythm-filter { display: flex; flex-wrap: wrap; gap: 5px; }
+.rhythm-filter-btn { padding: 5px 11px; border: 1.5px solid var(--t-line-strong); border-radius: 999px; background: transparent; color: var(--t-fg); font-family: var(--font-sans); font-size: 10px; font-weight: 800; cursor: pointer; }
+.rhythm-filter-btn:hover { border-color: var(--t-strong); }
+.rhythm-filter-btn[aria-pressed="true"] { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
+.rhythm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; align-items: stretch; margin-top: 16px; }
+.rhythm-library-note { margin: 14px 0 0; color: var(--t-soft); font-size: 9px; line-height: 1.75; }
+
+/* public rhythm log on the v10.4 personal homepage */
+.person-rhythm { margin-top: 19px; padding-top: 13px; border-top: 2px dashed var(--t-line-strong); }
+.person-rhythm h4 { margin: 0 0 8px; color: var(--t-soft); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; }
+.person-rhythm h4 i { padding: 0 3px; font-style: normal; opacity: 0.6; }
+.person-rhythm-list { display: grid; gap: 7px; }
+.person-rhythm-item { padding: 8px 10px; border: 1.5px solid var(--t-line); border-left: 3px solid var(--t-strong); border-radius: 4px; background: var(--t-surface); }
+.person-rhythm-item[data-status="want"] { border-left-style: dashed; }
+.person-rhythm-item[data-status="retired"] { opacity: 0.66; }
+.person-rhythm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.person-rhythm-top strong { color: var(--t-fg); font-family: var(--font-sans); font-size: 12px; font-weight: 900; overflow-wrap: anywhere; }
+.person-rhythm-status { flex: none; padding: 2px 5px; border: 1px solid var(--t-line-strong); border-radius: 3px; color: var(--t-muted); font-family: var(--font-mono); font-size: 8px; font-weight: 700; }
+.person-rhythm-meta, .person-rhythm-note { margin: 4px 0 0; color: var(--t-muted); font-size: 10.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.person-rhythm-note { color: var(--t-fg); }
+
+/* rhythm history editor reuses the auth-dialog visual language */
+.rhythm-history-dialog { width: min(580px, calc(100vw - 28px)); max-width: 580px; }
+.rhythm-history-dialog .auth-shell { max-height: calc(100vh - 30px); }
+.rhythm-history-dialog .auth-field select { height: 42px; padding: 0 10px; border: 2px solid var(--t-strong); border-radius: 3px; background: var(--t-surface); color: var(--t-fg); font-family: var(--font-sans); font-size: 13px; }
+.rhythm-history-dialog .auth-field select:focus { outline: none; box-shadow: 3px 3px 0 var(--t-strong); }
+.rhythm-dialog-hint { margin: 0 0 10px; color: var(--t-muted); font-size: 10.5px; line-height: 1.75; }
+.rhythm-draft { max-height: 240px; overflow-y: auto; margin: 0 0 11px; padding-right: 2px; scrollbar-width: thin; }
+.rhythm-draft-empty { margin: 0; padding: 10px 11px; border: 1.5px dashed var(--t-line-strong); border-radius: 3px; color: var(--t-soft); font-size: 11px; line-height: 1.7; }
+.rhythm-draft-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.rhythm-draft-item { padding: 8px 10px; border: 1.5px solid var(--t-line); border-left: 3px solid var(--t-strong); border-radius: 3px; background: var(--t-surface); }
+.rhythm-draft-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rhythm-draft-top strong { font-size: 12.5px; }
+.rhythm-draft-status { color: var(--t-soft); font-family: var(--font-mono); font-size: 8px; font-weight: 700; }
+.rhythm-draft-meta, .rhythm-draft-note { margin: 4px 0 0; color: var(--t-muted); font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.rhythm-draft-note { color: var(--t-fg); }
+.rhythm-draft-actions { display: flex; gap: 6px; margin-top: 7px; }
+.rhythm-draft-btn { padding: 2px 8px; border: 1.5px solid var(--t-line-strong); border-radius: 999px; background: transparent; color: var(--t-fg); font-family: var(--font-sans); font-size: 9px; font-weight: 700; cursor: pointer; }
+.rhythm-draft-btn:hover { border-color: var(--t-strong); background: var(--t-surface-2); }
+.rhythm-entry-form { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--t-line-strong); }
+.rhythm-entry-two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.rhythm-entry-actions, .rhythm-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rhythm-dialog-actions { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--t-line-strong); }
+.rhythm-dialog-actions .btn { flex: 1 1 auto; justify-content: center; }
+.rhythm-entry-actions .btn { flex: 1 1 auto; justify-content: center; }
+.rhythm-dialog-msg { margin: 10px 0 0; padding: 8px 10px; border: 2px solid var(--t-line-strong); border-radius: 3px; color: var(--t-fg); font-size: 10.5px; line-height: 1.7; }
+.rhythm-dialog-msg[hidden] { display: none; }
+.rhythm-dialog-msg[data-tone="error"] { border-style: dashed; }
+.rhythm-dialog-msg[data-tone="ok"] { background: var(--t-surface-2); }
+
+@media (max-width: 1150px) {
+  .rhythm-top { grid-template-columns: 1fr 1fr; }
+  .rhythm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .rhythm-top { grid-template-columns: 1fr; }
+  .rhythm-radio-list { grid-template-columns: 1fr; }
+  .rhythm-radio-item { display: grid; grid-template-columns: auto 1fr; column-gap: 13px; align-items: start; }
+  .rhythm-radio-no { grid-row: 1 / span 2; }
+  .rhythm-radio-main { grid-column: 2; }
+  .rhythm-radio-play { grid-column: 2; justify-self: start; }
+  .rhythm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .rhythm-top { gap: 14px; }
+  .rhythm-panel { padding: 16px; box-shadow: 4px 4px 0 var(--t-pink); }
+  .rhythm-panel-head h3 { font-size: 27px; }
+  .rhythm-radio-head { align-items: flex-start; flex-direction: column; }
+  .rhythm-radio-head .btn { width: 100%; justify-content: center; }
+  .rhythm-entry-two { grid-template-columns: 1fr; }
+  .rhythm-grid { grid-template-columns: 1fr; }
+  .rhythm-card-name { font-size: 23px; }
+  .rhythm-library-head { align-items: flex-start; }
+  .rhythm-history-dialog .auth-shell { padding: 16px; }
+}
+@media (max-width: 420px) {
+  .rhythm-panel { padding: 13px; }
+  .rhythm-chip > span { padding: 4px 9px; font-size: 10px; }
+  .rhythm-finder-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .rhythm-radio-item { padding: 12px; }
+  .rhythm-card { padding: 12px 11px 9px; }
+  .rhythm-card-foot { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhythm-card, .rhythm-chip > span { transition: none; }
+  .rhythm-card:hover { transform: none; }
+}

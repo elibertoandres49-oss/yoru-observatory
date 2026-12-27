@@ -49,6 +49,7 @@
     bio: "",
     avatar: "",
     cover: "",
+    rhythm: [],
     pendingAvatar: null,
     pendingCover: null,
     profiles: {},
@@ -71,7 +72,10 @@
   };
 
   var els = {};
-  var personState = { userId: "", name: "", bio: "", avatar: "", cover: "", self: false, loading: false, trigger: null };
+  var personState = { userId: "", name: "", bio: "", avatar: "", cover: "", rhythm: [], self: false, loading: false, trigger: null };
+  var RHYTHM_STATUSES = ["playing", "want", "retired"];
+  var RHYTHM_STATUS_LABELS = { playing: "正在玩", want: "想玩", retired: "已退坑" };
+  var RHYTHM_MAX_ENTRIES = 12;
 
   /* ---------------------------------------------------------------- utils */
 
@@ -112,17 +116,43 @@
   function coverForDisplay(value) {
     return cleanCover(value) || "preset:ink";
   }
-  function encodeProfileBio(bio, cover) {
+  function cleanRhythm(value) {
+    var list = Array.isArray(value) ? value : [];
+    var out = [];
+    for (var i = 0; i < list.length && out.length < RHYTHM_MAX_ENTRIES; i += 1) {
+      var row = list[i];
+      if (!row || typeof row !== "object") continue;
+      var game = String(row.game || "").trim().slice(0, 28);
+      if (!game) continue;
+      out.push({
+        game: game,
+        status: RHYTHM_STATUSES.indexOf(row.status) >= 0 ? row.status : "playing",
+        rank: String(row.rank || "").trim().slice(0, 28),
+        favorite: String(row.favorite || "").trim().slice(0, 28),
+        note: String(row.note || "").trim().slice(0, 44)
+      });
+    }
+    return out;
+  }
+  function encodeProfileBio(bio, cover, rhythm) {
     var safeCover = cleanCover(cover);
-    if (!safeCover) return String(bio || "");
-    return PROFILE_BIO_PREFIX + JSON.stringify({ bio: String(bio || ""), cover: safeCover });
+    var safeRhythm = cleanRhythm(rhythm);
+    if (!safeCover && !safeRhythm.length) return String(bio || "");
+    var payload = { bio: String(bio || ""), cover: safeCover };
+    if (safeRhythm.length) payload.rhythm = safeRhythm;
+    return PROFILE_BIO_PREFIX + JSON.stringify(payload);
   }
   function decodeProfileBio(raw) {
     var text = String(raw == null ? "" : raw);
     if (text.indexOf(PROFILE_BIO_PREFIX) === 0) {
       try {
         var parsed = JSON.parse(text.slice(PROFILE_BIO_PREFIX.length));
-        if (parsed && typeof parsed === "object") return { bio: String(parsed.bio || "").slice(0, MAX_BIO), cover: cleanCover(parsed.cover) };
+        if (parsed && typeof parsed === "object") {
+          var out = { bio: String(parsed.bio || "").slice(0, MAX_BIO), cover: cleanCover(parsed.cover) };
+          var rhythm = cleanRhythm(parsed.rhythm);
+          if (rhythm.length) out.rhythm = rhythm;
+          return out;
+        }
       } catch (error) { /* fall through to plain text */ }
     }
     return { bio: text, cover: "" };
@@ -175,6 +205,7 @@
       bio: patch.bio != null ? patch.bio : (current.bio || ""),
       avatar: patch.avatar != null ? patch.avatar : (current.avatar || ""),
       cover: patch.cover != null ? patch.cover : (current.cover || ""),
+      rhythm: patch.rhythm != null ? cleanRhythm(patch.rhythm) : cleanRhythm(current.rhythm || []),
       at: Date.now()
     };
     try { localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(next)); } catch (error) { /* private mode */ }
@@ -187,6 +218,7 @@
     app.bio = cache.bio || "";
     app.avatar = cache.avatar || "";
     app.cover = cleanCover(cache.cover || "");
+    app.rhythm = cleanRhythm(cache.rhythm || []);
     app.profile = { nickname: cache.nickname || "" };
   }
 
@@ -200,11 +232,11 @@
       var res = await app.sb.from(BIO_TABLE).select("user_id, avatar").in("user_id", missing);
       if (!res.error && Array.isArray(res.data)) {
         res.data.forEach(function (row) {
-          app.profiles[row.user_id] = { bio: "", avatar: row.avatar || "", cover: "", nickname: "" };
+          app.profiles[row.user_id] = { bio: "", avatar: row.avatar || "", cover: "", rhythm: [], nickname: "" };
         });
       }
       missing.forEach(function (id) {
-        if (!app.profiles[id]) app.profiles[id] = { bio: "", avatar: "", cover: "", nickname: "" };
+        if (!app.profiles[id]) app.profiles[id] = { bio: "", avatar: "", cover: "", rhythm: [], nickname: "" };
       });
       return true;
     } catch (error) { return false; }
@@ -405,7 +437,7 @@
   }
 
   function lockBody(on) {
-    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog", "#person-dialog"].some(function (sel) {
+    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog", "#person-dialog", "#rhythm-history-dialog"].some(function (sel) {
       var el = $(sel);
       return el && el.open;
     });
@@ -443,6 +475,7 @@
     app.bio = "";
     app.avatar = "";
     app.cover = "";
+    app.rhythm = [];
     app.pendingAvatar = null;
     app.pendingCover = null;
     renderAccount();
@@ -468,25 +501,28 @@
       var decoded = decodeProfileBio(extra.bio);
       app.bio = decoded.bio;
       app.cover = decoded.cover;
+      app.rhythm = cleanRhythm(decoded.rhythm || []);
       app.avatar = String(extra.avatar || "");
     }
-    if (app.user && (app.bio || app.avatar || app.cover)) {
-      app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, nickname: nickname };
+    if (app.user && (app.bio || app.avatar || app.cover || app.rhythm.length)) {
+      app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm, nickname: nickname };
     }
-    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover });
+    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm });
     return { nickname: nickname };
   }
 
   async function loadPersonProfile(userId) {
     var client = app.sb || initClient();
     if (!client) return app.profiles[userId] || null;
-    var entry = app.profiles[userId] || { bio: "", avatar: "", cover: "", nickname: "" };
+    var entry = app.profiles[userId] || { bio: "", avatar: "", cover: "", rhythm: [], nickname: "" };
+    if (!Array.isArray(entry.rhythm)) entry.rhythm = [];
     try {
       var ext = await client.from(BIO_TABLE).select("bio, avatar").eq("user_id", userId).maybeSingle();
       if (!ext.error && ext.data) {
         var decoded = decodeProfileBio(ext.data.bio);
         entry.bio = decoded.bio;
         entry.cover = decoded.cover;
+        entry.rhythm = cleanRhythm(decoded.rhythm || []);
         entry.avatar = String(ext.data.avatar || entry.avatar || "");
       }
       var nickRes = await client.from(PROFILE_TABLE).select("nickname").eq("user_id", userId).maybeSingle();
@@ -603,6 +639,7 @@
     renderSyncInfo();
     renderProfileDialog();
     renderGuestbookState();
+    try { window.dispatchEvent(new CustomEvent("qish:account")); } catch (error) { /* older browsers */ }
   }
 
   function renderSyncInfo() {
@@ -853,6 +890,42 @@
         els.personRecentList.appendChild(li);
       });
     }
+
+    /* v10.5 · public rhythm-game history (same profile envelope as cover) */
+    var rhythmRows = cleanRhythm(personState.rhythm || []);
+    if (els.personRhythm) els.personRhythm.hidden = rhythmRows.length === 0;
+    if (els.personRhythmList) {
+      els.personRhythmList.replaceChildren();
+      rhythmRows.forEach(function (entry) {
+        var item = document.createElement("article");
+        item.className = "person-rhythm-item";
+        item.dataset.status = entry.status;
+        var top = document.createElement("div");
+        top.className = "person-rhythm-top";
+        var game = document.createElement("strong");
+        game.textContent = entry.game;
+        var badge = document.createElement("span");
+        badge.className = "person-rhythm-status";
+        badge.textContent = RHYTHM_STATUS_LABELS[entry.status] || "正在玩";
+        top.appendChild(game); top.appendChild(badge); item.appendChild(top);
+        var detail = [];
+        if (entry.rank) detail.push("成绩：" + entry.rank);
+        if (entry.favorite) detail.push("最爱：" + entry.favorite);
+        if (detail.length) {
+          var meta = document.createElement("p");
+          meta.className = "person-rhythm-meta";
+          meta.textContent = detail.join("  ·  ");
+          item.appendChild(meta);
+        }
+        if (entry.note) {
+          var note = document.createElement("p");
+          note.className = "person-rhythm-note";
+          note.textContent = entry.note;
+          item.appendChild(note);
+        }
+        els.personRhythmList.appendChild(item);
+      });
+    }
   }
 
   async function openPersonPage(userId, fallbackName) {
@@ -861,13 +934,14 @@
     closeMenu();
     if (document.activeElement && document.activeElement.focus) personState.trigger = document.activeElement;
     var self = !!(app.user && app.user.id === userId);
-    var known = self ? { nickname: nickOf(app.user, app.profile), bio: app.bio, avatar: app.avatar, cover: app.cover } : (app.profiles[userId] || {});
+    var known = self ? { nickname: nickOf(app.user, app.profile), bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm } : (app.profiles[userId] || {});
     personState = {
       userId: userId,
       name: String(known.nickname || fallbackName || "窝内成员").slice(0, 24),
       bio: String(known.bio || ""),
       avatar: String(known.avatar || ""),
       cover: cleanCover(known.cover || ""),
+      rhythm: cleanRhythm(known.rhythm || []),
       self: self,
       loading: !self,
       trigger: personState.trigger || null
@@ -888,6 +962,7 @@
       personState.bio = String(entry.bio || "");
       personState.avatar = String(entry.avatar || "");
       personState.cover = cleanCover(entry.cover || "");
+      personState.rhythm = cleanRhythm(entry.rhythm || []);
     }
     personState.loading = false;
     if (els.personDialog && els.personDialog.open) renderPersonPage();
@@ -921,7 +996,7 @@
     try {
       var extRes = await app.sb.from(BIO_TABLE).upsert({
         user_id: app.user.id,
-        bio: encodeProfileBio(bio, cover),
+        bio: encodeProfileBio(bio, cover, app.rhythm),
         avatar: avatar || null,
         updated_at: new Date().toISOString()
       }, { onConflict: "user_id" });
@@ -936,14 +1011,14 @@
       }
     } catch (error) { problems.push("简介 / 头像 / 背景：" + friendly(error)); }
 
-    if (app.user) app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, nickname: nickname };
-    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover });
+    if (app.user) app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm, nickname: nickname };
+    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm });
     renderAccount();
     renderProfileDialog();
     renderChat();
     renderGuestbook();
     if (els.personDialog && els.personDialog.open && personState.userId === app.user.id) {
-      personState.name = nickname; personState.bio = app.bio; personState.avatar = app.avatar; personState.cover = app.cover;
+      personState.name = nickname; personState.bio = app.bio; personState.avatar = app.avatar; personState.cover = app.cover; personState.rhythm = app.rhythm.slice();
       renderPersonPage();
     }
     if (els.profileSave) {
@@ -1008,6 +1083,36 @@
     app.pendingCover = "";
     renderProfileDialog();
     setProfileMessage("已恢复默认墨纹主页背景，点「保存资料」后生效。", "ok");
+  }
+
+  /* v10.5 · public rhythm history is stored in the same qish_profile.bio
+     envelope as the bio + cover, so no extra table / SQL is required. */
+  async function saveRhythm(entries) {
+    if (!app.sb || !app.user) return { ok: false, reason: "anon" };
+    var clean = cleanRhythm(entries);
+    try {
+      var res = await app.sb.from(BIO_TABLE).upsert({
+        user_id: app.user.id,
+        bio: encodeProfileBio(app.bio, app.cover, clean),
+        avatar: app.avatar || null,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (res.error) return { ok: false, error: friendly(res.error) };
+      app.rhythm = clean;
+      var nickname = nickOf(app.user, app.profile);
+      app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: clean, nickname: nickname };
+      writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: clean });
+      renderAccount();
+      renderChat();
+      renderGuestbook();
+      if (els.personDialog && els.personDialog.open && personState.userId === app.user.id) {
+        personState.rhythm = clean.slice();
+        renderPersonPage();
+      }
+      return { ok: true, count: clean.length };
+    } catch (error) {
+      return { ok: false, error: friendly(error) };
+    }
   }
 
   function setProfileMessage(message, tone) {
@@ -1551,6 +1656,8 @@
     els.personHomeNote = $("#person-home-note");
     els.personRecent = $("#person-recent");
     els.personRecentList = $("#person-recent-list");
+    els.personRhythm = $("#person-rhythm");
+    els.personRhythmList = $("#person-rhythm-list");
     els.personEdit = $("#person-edit");
     els.personClose = $("#person-close");
     els.personCloseX = $("#person-close-x");
@@ -1808,9 +1915,10 @@
     get bio() { return app.bio || ""; },
     get avatar() { return app.avatar || ""; },
     get cover() { return app.cover || ""; },
+    get rhythm() { return cleanRhythm(app.rhythm); },
     get pendingAvatar() { return app.pendingAvatar; },
     get pendingCover() { return app.pendingCover; },
-    get person() { return { userId: personState.userId, name: personState.name, bio: personState.bio, avatar: personState.avatar, cover: personState.cover, self: personState.self, loading: personState.loading }; },
+    get person() { return { userId: personState.userId, name: personState.name, bio: personState.bio, avatar: personState.avatar, cover: personState.cover, rhythm: cleanRhythm(personState.rhythm || []), self: personState.self, loading: personState.loading }; },
     get guestbook() { return app.guestbook.slice(); },
     get guestState() { return app.guestState; },
     get chat() { return app.chat.slice(); },
@@ -1828,6 +1936,7 @@
     reloadChat: function () { return loadChat(true); },
     sendChat: function (text) { return sendChat(text, false); },
     saveProfile: saveProfile,
+    saveRhythm: saveRhythm,
     push: function () { return pushState(false); },
     pull: function () { return pullState(); }
   };

@@ -2135,7 +2135,17 @@
       pause: function () { audio.pause(); },
       next: function () { stepTrack(1, false); },
       prev: function () { stepTrack(-1, false); },
-      select: function (index) { setTrack(index, true); }
+      select: function (index) { setTrack(index, true); },
+      open: function () { setView("expanded"); },
+      selectAndOpen: function (index) {
+        setView("expanded");
+        var target = ((Number(index) % tracks.length) + tracks.length) % tracks.length;
+        if (player.loaded && player.index === target) {
+          if (audio.paused) playCurrent();
+          return;
+        }
+        setTrack(target, true);
+      }
     };
   }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.4">
+  <meta name="site-version" content="qish-nest-v10.5">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -63,8 +63,9 @@
         <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
         <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
-        <a href="#guestbook" data-nav="guestbook"><i>06</i><span>留言</span></a>
-        <a href="#chat" data-nav="chat"><i>07</i><span>聊天</span></a>
+        <a href="#rhythm" data-nav="rhythm"><i>06</i><span>音游</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>07</i><span>留言</span></a>
+        <a href="#chat" data-nav="chat"><i>08</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -233,7 +234,7 @@
                 <span class="chapter-no" aria-hidden="true">02</span>
                 <div>
                   <h3>游戏与音乐</h3>
-                  <p>手速不一定跟得上，但很爱玩音游和那些能随手打开的小游戏。Rhythm 4K 就是某天突然想做，于是真的做出来了。</p>
+                  <p>手速不一定跟得上，但很爱玩音游和那些能随手打开的小游戏。Rhythm 4K 就是某天突然想做，于是真的做出来了。<a class="inline-link" href="#rhythm">去 06 音游窝坐一会儿 →</a></p>
                 </div>
               </article>
               <article data-reveal style="--reveal-delay:.12s">
@@ -559,12 +560,114 @@
       </div>
     </section>
 
+
+    <!-- ───────────────────────── 06 · RHYTHM GAME HUB ───────────────────────── -->
+    <section class="rhythm" id="rhythm" aria-labelledby="rhythm-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head rhythm-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME RECOMMENDER + RADIO</span></p>
+            <h2 class="section-title" id="rhythm-title" data-reveal>手速可以练，<br><span class="hl hl-pink">快乐现在就有。</span></h2>
+          </div>
+          <p class="section-side" data-reveal>这里是我的音游小客厅：按设备、心情和手速挑一款安利；登录后记下你的音游履历，它会出现在你的个人主页；累了就去「音游电台」听两首热身。所有推荐都是私心整理，平台、曲包和价格请以官方为准。</p>
+        </header>
+
+        <div class="rhythm-top">
+          <section class="rhythm-panel rhythm-finder" aria-labelledby="rhythm-finder-title">
+            <header class="rhythm-panel-head">
+              <span class="rhythm-small-label">FIND YOUR BEAT <i>·</i> 音游安利所</span>
+              <h3 id="rhythm-finder-title">今天，打点什么？</h3>
+              <p>选三样，我来从 13 款里挑 3 款。没有所谓最强，只有更适合今天的你。</p>
+            </header>
+            <form class="rhythm-finder-form" id="rhythm-finder-form">
+              <fieldset class="rhythm-question">
+                <legend><span>01</span> 在哪里打？</legend>
+                <div class="rhythm-chip-row">
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="any" checked><span>都能玩</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="phone"><span>手机</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="pc"><span>PC</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="arcade"><span>街机</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="rhythm-question">
+                <legend><span>02</span> 今天想怎么玩？</legend>
+                <div class="rhythm-chip-row">
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="relax" checked><span>放松一下</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="push"><span>认真推分</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="story"><span>看剧情听歌</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="social"><span>找人一起玩</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="rhythm-question">
+                <legend><span>03</span> 你的经验？</legend>
+                <div class="rhythm-chip-row">
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="newbie" checked><span>刚入坑</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="some"><span>会一点</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="veteran"><span>老玩家</span></label>
+                </div>
+              </fieldset>
+            </form>
+            <div class="rhythm-finder-actions">
+              <button class="btn btn-pop" id="rhythm-recommend" type="submit" form="rhythm-finder-form"><span>给我推荐</span></button>
+              <button class="btn btn-outline" id="rhythm-random" type="button">随便摇一款</button>
+            </div>
+            <p class="rhythm-finder-status" id="rhythm-finder-status" role="status" aria-live="polite"></p>
+            <div class="rhythm-results" id="rhythm-results" aria-live="polite"></div>
+          </section>
+
+          <aside class="rhythm-panel rhythm-history" aria-labelledby="rhythm-history-title">
+            <header class="rhythm-panel-head">
+              <span class="rhythm-small-label">MY RHYTHM LOG <i>·</i> 我的音游履历</span>
+              <h3 id="rhythm-history-title">我的音游成绩单</h3>
+              <p>玩过什么、现在卡在哪、最爱的曲子——记在这里，也会出现在你的个人主页上。</p>
+            </header>
+            <div class="rhythm-history-summary" id="rhythm-history-summary"></div>
+            <div class="rhythm-history-list" id="rhythm-history-list"></div>
+            <div class="rhythm-history-actions">
+              <button class="btn btn-pop" id="rhythm-history-edit" type="button"><span>编辑我的音游履历</span></button>
+            </div>
+            <p class="rhythm-history-note">履历只保存游戏名、状态、段位/成绩、最爱曲目与一句短评，公开在你的个人主页；和简介一起存在现有云端资料里。</p>
+          </aside>
+        </div>
+
+        <section class="rhythm-panel rhythm-radio" aria-labelledby="rhythm-radio-title">
+          <header class="rhythm-panel-head rhythm-radio-head">
+            <div>
+              <span class="rhythm-small-label">RHYTHM RADIO <i>·</i> 音游电台</span>
+              <h3 id="rhythm-radio-title">打累了，先把耳朵交给梓。</h3>
+              <p>从窝内收音机借来三首原创示例器乐，当作热身、换气和收尾。它们不是任何商业音游的曲目；想听游戏原曲，请从安利所卡片的官网入口去听正版。</p>
+            </div>
+            <button class="btn btn-outline" id="rhythm-radio-playall" type="button">从第一首开播</button>
+          </header>
+          <ol class="rhythm-radio-list" id="rhythm-radio-list" aria-label="音游电台练习曲"></ol>
+          <p class="rhythm-radio-status" id="rhythm-radio-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="rhythm-panel rhythm-library" aria-labelledby="rhythm-library-title">
+          <header class="rhythm-library-head">
+            <div>
+              <span class="rhythm-small-label">THE SHELF <i>·</i> 全部安利</span>
+              <h3 id="rhythm-library-title">13 款音游，慢慢挑。</h3>
+            </div>
+            <div class="rhythm-filter" id="rhythm-library-filter" role="group" aria-label="按设备筛选音游">
+              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="all" aria-pressed="true">全部</button>
+              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="phone" aria-pressed="false">手机</button>
+              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="pc" aria-pressed="false">PC</button>
+              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="arcade" aria-pressed="false">街机</button>
+            </div>
+          </header>
+          <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游推荐列表"></div>
+          <p class="rhythm-library-note">以上是窝的私心安利，不是排行榜；游戏名、画面与音乐等权利归各自公司 / 作者所有，官网链接仅作指路，价格和运营状态以官方为准。</p>
+        </section>
+      </div>
+    </section>
+
     <!-- ───────────────────────── 07 · GUESTBOOK ───────────────────────── -->
     <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
           </div>
           <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
@@ -605,7 +708,7 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">08</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
           </div>
           <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
@@ -920,12 +1023,71 @@
           <h4>最近的公开足迹</h4>
           <ul id="person-recent-list"></ul>
         </section>
+        <section class="person-rhythm" id="person-rhythm" hidden>
+          <h4>音游履历 <i>·</i> RHYTHM LOG</h4>
+          <div class="person-rhythm-list" id="person-rhythm-list"></div>
+        </section>
         <div class="person-actions">
           <button class="btn btn-pop" id="person-edit" type="button" hidden>编辑我的主页</button>
           <button class="btn btn-outline" id="person-close" type="button">收起</button>
         </div>
       </div>
     </article>
+  </dialog>
+
+  <!-- v10.5 · rhythm-game history editor (profile envelope, public on the homepage) -->
+  <dialog class="auth-dialog rhythm-history-dialog" id="rhythm-history-dialog" aria-labelledby="rhythm-history-dialog-title">
+    <div class="auth-shell">
+      <div class="auth-top">
+        <div class="auth-meta">
+          <span class="auth-kicker">RHYTHM LOG <i>·</i> 我的音游履历</span>
+          <h3 id="rhythm-history-dialog-title">记下你打过的歌。</h3>
+        </div>
+        <button class="photo-dialog-close" id="rhythm-history-close" type="button" aria-label="关闭音游履历编辑">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="rhythm-dialog-hint">最多 12 条。每一条都会公开显示在你的个人主页，访客点头像就能看到。</p>
+      <div class="rhythm-draft" id="rhythm-history-draft" aria-live="polite"></div>
+      <form class="rhythm-entry-form" id="rhythm-history-form" novalidate>
+        <label class="auth-field">
+          <span>游戏 <i class="field-count" id="rhythm-entry-game-count">0 / 28</i></span>
+          <input id="rhythm-entry-game" type="text" maxlength="28" list="rhythm-game-options" placeholder="从安利所里选，或直接打游戏名" autocomplete="off" required>
+          <datalist id="rhythm-game-options"></datalist>
+        </label>
+        <label class="auth-field">
+          <span>状态</span>
+          <select id="rhythm-entry-status">
+            <option value="playing">正在玩</option>
+            <option value="want">想玩</option>
+            <option value="retired">已退坑</option>
+          </select>
+        </label>
+        <div class="rhythm-entry-two">
+          <label class="auth-field">
+            <span>段位 / 成绩 <i class="field-count">可留空</i></span>
+            <input id="rhythm-entry-rank" type="text" maxlength="28" placeholder="如：PTT 12.34 / 某谱 FC" autocomplete="off">
+          </label>
+          <label class="auth-field">
+            <span>最爱曲目 <i class="field-count">可留空</i></span>
+            <input id="rhythm-entry-favorite" type="text" maxlength="28" placeholder="如：某首曲子" autocomplete="off">
+          </label>
+        </div>
+        <label class="auth-field">
+          <span>一句短评 <i class="field-count">可留空</i></span>
+          <input id="rhythm-entry-note" type="text" maxlength="44" placeholder="吐槽、安利或今天的手感" autocomplete="off">
+        </label>
+        <div class="rhythm-entry-actions">
+          <button class="btn btn-pop" id="rhythm-entry-submit" type="submit"><span>添加到履历</span></button>
+          <button class="btn btn-outline" id="rhythm-entry-cancel" type="button" hidden>取消编辑</button>
+        </div>
+      </form>
+      <p class="rhythm-dialog-msg" id="rhythm-history-msg" role="status" aria-live="polite"></p>
+      <div class="rhythm-dialog-actions">
+        <button class="btn btn-pop" id="rhythm-history-save" type="button"><span>保存履历</span></button>
+        <button class="btn btn-outline" id="rhythm-history-cancel" type="button">先不改</button>
+      </div>
+    </div>
   </dialog>
 
   <!-- v10.3 · persistent desk pet 梓 (lives outside the pager so every page keeps it) -->
@@ -1030,7 +1192,9 @@
   <script src="./assets/music/playlist.js"></script>
   <script src="./vendor/supabase.min.js"></script>
   <script src="./app.js"></script>
+  <script src="./rhythm-data.js"></script>
   <script src="./account.js"></script>
+  <script src="./rhythm.js"></script>
   <script src="./vendor/sakuga-vfx/button.js"></script>
   <script>
     // sakuga-vfx 默认是纸白 + 薰衣草紫 + 粉；这里把特效和控件都压成站点黑白，

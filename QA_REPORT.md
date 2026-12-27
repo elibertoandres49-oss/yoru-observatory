@@ -2,7 +2,7 @@
 
 ## v10.5 音游窝：音游安利所 + 我的音游履历 + 音游电台验收（2026-12-27）
 
-- **结果**：`site-version=qish-nest-v10.5`，本地 **69 / 69 通过**，`failed = []`；脚本 `qa/qish_nest_v10_5_qa.py`，逐项见 `qa-report.json` 的 `v10_5_regression`（公开 HTTPS 见发布后补充的 `v10_5_public_regression`）。
+- **结果**：`site-version=qish-nest-v10.5`，本地 **69 / 69**、公开 HTTPS **69 / 69**（合计 **138 / 138**）通过，`failed = []`；脚本 `qa/qish_nest_v10_5_qa.py`，逐项见 `qa-report.json` 的 `v10_5_regression` / `v10_5_public_regression`。
 - **新页面 / 编号**：`#main-content` 的 10 个直接子项顺序为 `home / about / bangumi / gallery / manga / rhythm / guestbook / chat / endcard / footer`，8 个导航项为 `home / about / bangumi / gallery / manga / rhythm / guestbook / chat`；初始 `01/10`，`#rhythm` 页为 `06/10`；README 的「留言 / 聊天」章号分别为 07 / 08；桌宠在十页每页同坐标可见。v10.1–v10.4 的既有回归与桌宠 9→10 页常驻也在此次通过。
 - **音游安利所**：`window.__QISH_RHYTHM__.games.length=13`，`#rhythm-grid` 初始 13 卡、`#rhythm-results` 初始 3 卡、电台 3 行；13 个官网链接均为 https + `target=_blank` + `rel=noopener`，2026-12-27 用 HEAD 逐项核对均返回 200（Phigros→TapTap 官方页，其他→官网 / Steam）。三问选 `phone / push / some` 的结果为 `phigros / cytus2 / rotaeno`，状态文案含「手机 · 认真推分 · 3 款」；「随便摇一款」结果恰好 1 张并报告随机名；PC 过滤剩 5 张（`Muse Dash / DEEMO / osu! / Rhythm Doctor / 冰与火之舞`），aria-pressed 同步；重置回 13 张。
 - **音游电台**：音游页 3 个行按钮依次绑定本地 `assets/music/track-01.m4a … track-03.m4a`，标题为 `窗边的晚自习 / 翻页的午后 / 星屑与八音盒`。点击第一行后 `window.__QISH_MUSIC__.playing=true / index=0 / #music-dock[data-mode=expanded]`，标题与状态行均显示《窗边的晚自习》；「从第一首开播」也走同一本地收音机；同曲再次触发通过 `selectAndOpen` 的同曲守卫恢复播放而非重新加载，避免产生 aborted audio 请求。电台文案明确「不是任何商业音游的曲目」。

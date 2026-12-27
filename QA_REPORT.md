@@ -2,7 +2,7 @@
 
 ## v10.7 音游页只留种类 + 四万分之一文字抽卡验收（2026-12-27）
 
-- **结果**：`site-version=qish-nest-v10.7`，本地 **81 / 81 通过**，`failed = []`；脚本 `qa/qish_nest_v10_7_qa.py`，逐项见 `qa-report.json` 的 `v10_7_regression`（公开 HTTPS 见发布后补充的 `v10_7_public_regression`）。
+- **结果**：`site-version=qish-nest-v10.7`，本地 **81 / 81**、公开 HTTPS **81 / 81**（合计 **162 / 162**）通过，`failed = []`；脚本 `qa/qish_nest_v10_7_qa.py`，逐项见 `qa-report.json` 的 `v10_7_regression` / `v10_7_public_regression`。
 - **06 页只留种类**：`window.__QISH_RHYTHM__` 的键排序后仅 `["games", "kindFilter", "radio"]`；`.rhythm-finder`、`#rhythm-recommend`、`#rhythm-results`、`#rhythm-library-filter`、`#rhythm-random` 均不存在；`input[name=rhythm-kind]` 也不存在，只有书单的 `[data-rhythm-kind-filter]` 十个按钮。页面文字不含「音游安利所」「给我推荐」，不包含「随便摇一款」。九类筛选数量仍为 falling 20 / touch 12 / circular 5 / keys 11 / percussion 1 / onekey 2 / story 18 / community 5 / experiment 10；重置后 50 / 50。卡片带设备、价格、官网等原有信息，只是不再参与推荐或设备筛选。履历 / 音游电台 / 个人主页回归全部通过。
 - **新 07 页 / 导航**：slides 顺序 `home / about / bangumi / gallery / manga / rhythm / gacha / guestbook / chat / endcard / footer`（11）；导航 `home … rhythm / gacha / guestbook / chat`（9）；初始 `01/11`，抽卡页 `07/11`。留言 / 聊天 kicker 为 08 / 09；桌宠在 11 页每页同坐标可见。更新后的原 QA 页面索引（聊天现为 8、留言 7、endcard 9、footer 10）也全部通过。
 - **抽卡数据**：`assets/gacha/cards.json` 来自 ani.linxy.dev 公开卡池（2026-12-27 读取），含 **41,899 个角色 / 2,728 部作品 / 120 张 UR / 750 SSR / 2,989 SR / 9,143 R / 28,897 N**；`gacha.js` 只在 07 页被打开时 fetch，首屏不加载。页面明示卡面、六维数值、排版为本站自制，未搬运立绘；卡池源数据保存于 `assets/gacha/cards.json`。

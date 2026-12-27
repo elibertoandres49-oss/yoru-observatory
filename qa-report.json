@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-27",
-  "site_version": "qish-nest-v10.2",
+  "site_version": "qish-nest-v10.3",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 56,
-    "total": 56,
+    "passed": 78,
+    "total": 78,
     "failed": []
   },
   "suites": {
@@ -3501,16 +3501,1276 @@
       "passed": 28,
       "total": 28,
       "finished": "2026-12-27 15:27:36"
+    },
+    "v10_3_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-27 16:12:15",
+      "checks": [
+        {
+          "name": "v10.3 build marker, nine slides, seven nav items and 01/09 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.3",
+            "total": 9,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/09",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all nine pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.253,
+              "gy": 0.306,
+              "hx": 4.158,
+              "hy": 4.925,
+              "hz": -0.229,
+              "bx": 2.154,
+              "by": 1.838,
+              "bz": -1.78
+            },
+            "target": {
+              "bx": 2.521,
+              "by": 1.465,
+              "bz": -1.031
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.3 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.424,
+              "gy": -0.334,
+              "hx": -7.589,
+              "hy": -4.645,
+              "hz": -4.161,
+              "bx": -3.589,
+              "by": -1.175,
+              "bz": 3.267
+            },
+            "target": {
+              "bx": -4.323,
+              "by": -1.457,
+              "bz": 1.768
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.317,
+            "end_gx": -0.424,
+            "mid_hx": -4.02,
+            "end_hx": -7.59
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 1085.8
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 521
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 9,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 7,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 8,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 8,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/09",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            }
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-home-1440-v10_3.png",
+        "qa\\review_v10\\fixed-deskpet-click-v10_3.png",
+        "qa\\review_v10\\fixed-schedule-1440-v10_3.png"
+      ],
+      "passed": 39,
+      "total": 39,
+      "finished": "2026-12-27 16:13:44"
+    },
+    "v10_3_public_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-27 16:13:48",
+      "checks": [
+        {
+          "name": "v10.3 build marker, nine slides, seven nav items and 01/09 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.3",
+            "total": 9,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/09",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all nine pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.264,
+              "gy": 0.311,
+              "hx": 4.336,
+              "hy": 4.724,
+              "hz": 0.08,
+              "bx": 1.568,
+              "by": 1.361,
+              "bz": -2.978
+            },
+            "target": {
+              "bx": 2.521,
+              "by": 1.465,
+              "bz": -1.031
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.3 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.412,
+              "gy": -0.332,
+              "hx": -7.505,
+              "hy": -4.668,
+              "hz": -4.016,
+              "bx": -5.383,
+              "by": -1.23,
+              "bz": -0.397
+            },
+            "target": {
+              "bx": -4.323,
+              "by": -1.457,
+              "bz": 1.768
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.306,
+            "end_gx": -0.412,
+            "mid_hx": -3.87,
+            "end_hx": -7.51
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 1085.8
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/09"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 529
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 9,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 7,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 8,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 8,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/09",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            }
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 39,
+      "total": 39,
+      "finished": "2026-12-27 16:14:57"
     }
   },
   "notes": [
-    "Current build: qish-nest-v10.2. The top-level summary covers ONLY the v10.2 regression + motion QA: local 28/28 + public HTTPS 28/28 = 56/56.",
-    "v10.2 motion verified: stronger Live2D gaze/head/body follow (e.g. right/up gx 0.267, hx 4.61, bx 1.74; left/down gx -0.402, hx -7.24, bx -2.06), time-smoothed settle (mid sample differs from final), mouse ink dot + trailing ring with settle, hover ring expansion, pressed ring + one-shot click pop, and no pointer FX / Live2D follow under prefers-reduced-motion.",
-    "v10.2 logic: per-layer delta-time exponential easing (rates 13/8/6), rAF-coalesced pointer motion; transform/opacity only; trailing ring stops its rAF once settled; pointer follow releases while the home slide is offscreen.",
-    "v10.1 fixes also re-pass in the same 28 checks: schedule no fake TV/WEB and HTTPS covers/links, manga Space/slider keyboard fixes, PageDown scrolls before flip, resize nav stays put, mobile menu arrow/aria fix, #endcard/#footer persistence, search pagination focus, edge pager tabs clear hero text from 861-1440px.",
-    "Historical suites retained without being re-counted: local_browser_qa (v6 110), live_https_smoke (v6 43), v10_deck_calendar_sakuga (pre-fix v10 34), v10_1_fix_regression / v10_1_public_fix_regression (v10.1 38). They are archived baselines, not a rerun on v10.2.",
-    "QA script for this release: qa/qish_nest_v10_2_qa.py. Local report: qa/review_v10/v10_2_report.json; public report: qa/review_v10/v10_2_public_report.json.",
-    "Not addressed: first-load size (~6.7 MB, Live2D model ~3.7 MB plus vendor); moderation/rate limits for public chat/guestbook. QA did not log in or write cloud chat/guestbook data."
+    "Current build: qish-nest-v10.3. The top-level summary covers ONLY the v10.3 regression: local 39/39 + public HTTPS 39/39 = 78/78.",
+    "v10.3: 03 番剧 is one merged page with two WAI-ARIA tabs (我的番剧架 / 新番时间表); one nav item removed, deck is 9 pages (01/09) and remaining numbering is 04-07; schedule is lazy until first tab open, arrows/Home/End switch tabs, pane switch resets scroll. New schedule rows still carry only real 首播 dates and https assets.",
+    "v10.3 desk pet: fixed bottom-left outside the deck transform; four transparent chibi WebPs (wave / cat / question / sleep) cropped from the user-provided character sheet in assets/desk-pet/. Visible at identical left/bottom coordinates across all 9 pages; click/tap/Enter cycles poses with aria-live speech bubble, hearts and bounce; mobile 390x844 stays above radio dock and clears chat bubble / page counter; hidden only while modal-open; reduced-motion removes bob/hop/hearts while keeping click dialogue.",
+    "v10.3 body motion: Live2D body targets bx 2.2->4.4, by 0.85->1.5, bz -0.9->-1.8; idle bodyWave 1.15 / 0.38 / 2.35; limits ±6.4 / ±3.2 / ±5.8. Tests assert body target and direction; public small difference is idle bodyWave phase, hence target state is also asserted.",
+    "v10.1 fixes and v10.2 pointer/Live2D motion are all included in the same 39-check pass; public and local results both 39/39. Test script: qa/qish_nest_v10_3_qa.py; reports qa/review_v10/v10_3_report.json and v10_3_public_report.json.",
+    "Historical suites kept for archive, not re-counted: v6 local/live 153, v10 34, v10.1 38, v10.2 56.",
+    "Not addressed: first-load ~6.7 MB (Live2D model ~3.7 MB plus vendor); moderation/rate limits for public chat/guestbook. QA did not log in or write cloud chat/guestbook data."
   ],
-  "latest_site_version": "qish-nest-v10.2"
+  "latest_site_version": "qish-nest-v10.3"
 }

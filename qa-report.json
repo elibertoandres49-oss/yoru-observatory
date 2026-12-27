@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-27",
-  "site_version": "qish-nest-v10.8",
+  "site_version": "qish-nest-v10.9",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 180,
-    "total": 180,
+    "passed": 194,
+    "total": 194,
     "failed": []
   },
   "suites": {
@@ -18184,16 +18184,3911 @@
       "passed": 90,
       "total": 90,
       "finished": "2026-12-27 20:02:45"
+    },
+    "v10_9_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-27 20:40:11",
+      "checks": [
+        {
+          "name": "v10.9 build marker, eleven slides, nine nav items and 01/11 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.9",
+            "total": 11,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/11",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all eleven pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 9,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 10,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 8,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "desk pet gently leans toward the cursor and the tilt is rAF-smoothed through GPU-friendly CSS vars",
+          "pass": true,
+          "detail": {
+            "right": {
+              "tilt": {
+                "x": 3.5378411444102764,
+                "y": -2.1588341091037786,
+                "r": 3.144747683920246
+              },
+              "tx": 3.54,
+              "rot": 3.14
+            },
+            "left": {
+              "tilt": {
+                "x": -0.8364591017559955,
+                "y": -2.1995426882605402,
+                "r": -0.7435192015608849
+              },
+              "tx": -0.84,
+              "rot": -0.74
+            }
+          }
+        },
+        {
+          "name": "desk pet can nap quietly and wakes on hover with a wave and a short line",
+          "pass": true,
+          "detail": {
+            "nap": {
+              "asleep": true,
+              "pose": "sleep",
+              "cls": "desk-pet is-asleep",
+              "label": "桌宠梓正在打盹：点一下叫醒她"
+            },
+            "wake": {
+              "asleep": false,
+              "pose": "wave",
+              "message": "唔…我醒啦！",
+              "speaking": true
+            }
+          }
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.234,
+              "gy": 0.31,
+              "hx": 4.3,
+              "hy": 4.608,
+              "hz": 0.041,
+              "bx": 4.368,
+              "by": 1.37,
+              "bz": 0.878
+            },
+            "target": {
+              "bx": 3.259,
+              "by": 1.888,
+              "bz": -1.377
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.4 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.438,
+              "gy": -0.325,
+              "hx": -7.288,
+              "hy": -4.904,
+              "hz": -3.629,
+              "bx": -5.168,
+              "by": -2.352,
+              "bz": 3.55
+            },
+            "target": {
+              "bx": -5.725,
+              "by": -1.908,
+              "bz": 2.418
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.335,
+            "end_gx": -0.438,
+            "mid_hx": -3.81,
+            "end_hx": -7.29
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 1085.8
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 534
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 11,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "06 音游窝 is the sixth of eleven slides and keeps only the 50-game library + nine-kind filter (recommender removed)",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "active": "rhythm",
+            "total": 11,
+            "count": "06/11",
+            "games": 50,
+            "grid": 50,
+            "radio": 3,
+            "radioTitles": [
+              "窗边的晚自习",
+              "翻页的午后",
+              "星屑与八音盒"
+            ],
+            "titles": [
+              "Phigros",
+              "Arcaea",
+              "Muse Dash",
+              "Cytus II",
+              "DEEMO",
+              "Rotaeno",
+              "初音未来：缤纷舞台",
+              "maimai DX",
+              "CHUNITHM",
+              "太鼓之达人",
+              "osu!",
+              "Rhythm Doctor",
+              "冰与火之舞",
+              "Aeclis",
+              "Anoawa",
+              "Asterhythm",
+              "BanG Dream! Girls Band Party!",
+              "BanG Dream! Our Notes",
+              "Beatmania IIDX Ultimate Mobile",
+              "Berry Melody",
+              "Bleap",
+              "ChainBeeT",
+              "Cytoid",
+              "Cytus",
+              "DanceRail3",
+              "D4DJ Groovy Mix",
+              "DEEMO II",
+              "Dynamix",
+              "ELLIA",
+              "Hexa Hysteria",
+              "hololive Dreams",
+              "jubeat",
+              "KALPA",
+              "Lanota",
+              "Liminality",
+              "Lyrica",
+              "Milthm",
+              "NOISZ STARLIVHT",
+              "osu!droid",
+              "OverRapid",
+              "Paradigm: Reboot",
+              "Phira",
+              "Pianista",
+              "polytone",
+              "Protocol:hyperspace Diver",
+              "RAVON",
+              "Rhythm Hive",
+              "Rizline",
+              "TAKUMI³",
+              "VOEZ"
+            ],
+            "linksOk": true,
+            "kindFilterCount": 10,
+            "kindQuestionCount": 0,
+            "hasFinder": false,
+            "hasRecommend": false,
+            "hasResults": false,
+            "hasDeviceFilter": false,
+            "hasRandom": false,
+            "hasRandomText": false,
+            "api": [
+              "games",
+              "kindFilter",
+              "radio"
+            ],
+            "excluded": [
+              "Heaven Burns Red",
+              "Phigros: Glaciaxion World"
+            ],
+            "countText": "当前显示 50 / 50 款",
+            "title": "50 款音游，按玩法挑。",
+            "noRecommendCopy": true
+          }
+        },
+        {
+          "name": "rhythm history round-trips in the existing profile envelope, filters empty games, clamps fields and caps at 12",
+          "pass": true,
+          "detail": {
+            "prefix": true,
+            "bio": "节奏测试",
+            "cover": "preset:grid",
+            "rhythm": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.42",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "",
+                "favorite": "Grievous Lady",
+                "note": ""
+              },
+              {
+                "game": "坏状态",
+                "status": "playing",
+                "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "favorite": "y",
+                "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              }
+            ],
+            "count": 3,
+            "last": {
+              "game": "坏状态",
+              "status": "playing",
+              "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "favorite": "y",
+              "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            },
+            "long": 12,
+            "legacy": {
+              "bio": "旧简介",
+              "cover": ""
+            }
+          }
+        },
+        {
+          "name": "玩法类型 filter covers all nine gameplay kinds with exact counts and matching cards",
+          "pass": true,
+          "detail": {
+            "falling": {
+              "count": 20,
+              "kinds": [
+                "falling",
+                "falling",
+                "falling story",
+                "falling",
+                "falling community",
+                "falling",
+                "falling story",
+                "falling story",
+                "keys falling",
+                "falling story",
+                "falling",
+                "falling story",
+                "falling keys",
+                "falling story",
+                "falling experiment",
+                "community falling",
+                "falling experiment",
+                "falling",
+                "falling story",
+                "falling keys"
+              ],
+              "pressed": [
+                "falling"
+              ],
+              "filter": "falling",
+              "countText": "当前显示 20 / 50 款"
+            },
+            "touch": {
+              "count": 12,
+              "kinds": [
+                "touch experiment",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch story",
+                "touch",
+                "touch experiment",
+                "touch story"
+              ],
+              "pressed": [
+                "touch"
+              ],
+              "filter": "touch",
+              "countText": "当前显示 12 / 50 款"
+            },
+            "circular": {
+              "count": 5,
+              "kinds": [
+                "circular experiment",
+                "circular keys",
+                "circular story",
+                "circular story",
+                "circular experiment"
+              ],
+              "pressed": [
+                "circular"
+              ],
+              "filter": "circular",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "keys": {
+              "count": 11,
+              "kinds": [
+                "circular keys",
+                "keys",
+                "community keys",
+                "keys falling",
+                "keys",
+                "falling keys",
+                "keys",
+                "community keys",
+                "keys",
+                "keys",
+                "falling keys"
+              ],
+              "pressed": [
+                "keys"
+              ],
+              "filter": "keys",
+              "countText": "当前显示 11 / 50 款"
+            },
+            "percussion": {
+              "count": 1,
+              "kinds": [
+                "percussion"
+              ],
+              "pressed": [
+                "percussion"
+              ],
+              "filter": "percussion",
+              "countText": "当前显示 1 / 50 款"
+            },
+            "onekey": {
+              "count": 2,
+              "kinds": [
+                "onekey story",
+                "onekey experiment"
+              ],
+              "pressed": [
+                "onekey"
+              ],
+              "filter": "onekey",
+              "countText": "当前显示 2 / 50 款"
+            },
+            "story": {
+              "count": 18,
+              "kinds": [
+                "touch story",
+                "touch story",
+                "falling story",
+                "onekey story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "touch story",
+                "touch story",
+                "circular story",
+                "story",
+                "circular story",
+                "touch story",
+                "falling story",
+                "experiment story",
+                "falling story",
+                "touch story"
+              ],
+              "pressed": [
+                "story"
+              ],
+              "filter": "story",
+              "countText": "当前显示 18 / 50 款"
+            },
+            "community": {
+              "count": 5,
+              "kinds": [
+                "community keys",
+                "falling community",
+                "community",
+                "community keys",
+                "community falling"
+              ],
+              "pressed": [
+                "community"
+              ],
+              "filter": "community",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "experiment": {
+              "count": 10,
+              "kinds": [
+                "touch experiment",
+                "circular experiment",
+                "onekey experiment",
+                "touch experiment",
+                "touch experiment",
+                "circular experiment",
+                "experiment story",
+                "falling experiment",
+                "falling experiment",
+                "touch experiment"
+              ],
+              "pressed": [
+                "experiment"
+              ],
+              "filter": "experiment",
+              "countText": "当前显示 10 / 50 款"
+            }
+          }
+        },
+        {
+          "name": "resetting the only remaining filter restores all 50 game cards; no device filter exists anymore",
+          "pass": true,
+          "detail": {
+            "count": 50,
+            "countText": "当前显示 50 / 50 款",
+            "kindFilter": "any",
+            "deviceButtons": 0
+          }
+        },
+        {
+          "name": "音游电台 row sends the first local track to NEST RADIO and expands the player in place",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "title": "窗边的晚自习",
+            "mode": "expanded",
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "从第一首开播 also starts playback through the same local radio",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "logged-out rhythm history shows a login prompt and an edit button that invites login",
+          "pass": true,
+          "detail": {
+            "summary": "登录后，你的音游履历会公开挂在个人主页上，访客点头像就能看到。",
+            "label": "登录后填写我的履历",
+            "items": 0
+          }
+        },
+        {
+          "name": "clicking the rhythm-history edit button while logged out opens the existing login dialog",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "msg": "登录后才能保存音游履历。"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 9,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 10,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 10,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "profile cover codec round-trips preset covers inside qish_profile.bio, keeps legacy bios, and rejects unsafe values",
+          "pass": true,
+          "detail": {
+            "encodedPrefix": true,
+            "roundtrip": {
+              "bio": "hello <b>",
+              "cover": "preset:dusk"
+            },
+            "legacy": {
+              "bio": "old plain bio",
+              "cover": ""
+            },
+            "badCover": "",
+            "dataOk": "data:image/webp;base64,AAAA",
+            "badOk": "",
+            "display": "preset:ink"
+          }
+        },
+        {
+          "name": "uploading a cover crops it to 960×320 WebP, stays under the size cap, and renders as custom / preset preview",
+          "pass": true,
+          "detail": {
+            "prefix": "data:image/webp;base64,UklGRrxOA",
+            "len": 26911,
+            "custom": {
+              "cover": "custom",
+              "bg": true
+            },
+            "dusk": "dusk",
+            "back": "ink"
+          }
+        },
+        {
+          "name": "profile editor exposes four cover presets and a validated wide-image upload control",
+          "pass": true,
+          "detail": {
+            "preview": "ink",
+            "presets": [
+              "ink=true",
+              "paper=false",
+              "grid=false",
+              "dusk=false"
+            ],
+            "uploadDisabled": true,
+            "fileAccept": "image/*",
+            "dialogExists": true,
+            "personDialogExists": true
+          }
+        },
+        {
+          "name": "chat sender avatars are real buttons carrying their profile user id and an accessible label",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "tag": "BUTTON",
+            "label": "查看 1369310673 的个人主页",
+            "user": "a9bd58d9-a93e-4a75-8c65-a67aeee51b96",
+            "name": "1369310673"
+          }
+        },
+        {
+          "name": "clicking a chat sender's avatar opens a QQ-style homepage with cover, avatar, name, bio, recent footprints and no edit button",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "name": "1369310673",
+            "bio": "这个人还没有写简介。",
+            "nameMatches": true,
+            "cover": "ink",
+            "coverBg": "radial-gradient(rgba(255, 255, 255, 0.24",
+            "avatarHas": true,
+            "avatarBg": "url(\"data:image/webp;base64,Uk",
+            "recentCount": 2,
+            "recentHidden": false,
+            "editHidden": true,
+            "self": false,
+            "petVisibility": "hidden"
+          }
+        },
+        {
+          "name": "closing the homepage clears the dialog / body lock and the desk pet returns",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "pet": "visible",
+            "active": "chat-avatar chat-avatar-btn has-avatar"
+          }
+        },
+        {
+          "name": "guestbook sender avatars open the same personal homepage",
+          "pass": true,
+          "detail": {
+            "avatar": {
+              "count": 1,
+              "tag": "BUTTON",
+              "label": "查看 1369310673 的个人主页"
+            },
+            "person": {
+              "open": true,
+              "name": "1369310673",
+              "cover": "ink"
+            }
+          }
+        },
+        {
+          "name": "Escape closes the personal homepage and releases the modal lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "logged-in rhythm history renders saved entries and the edit button",
+          "pass": true,
+          "detail": {
+            "summary": "正在玩 1想玩 0已退坑 0Phigros",
+            "items": 1,
+            "first": "Phigros\n正在玩\n\n成绩：13.42 · 最爱：Spasmodic\n\n读谱练习中",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "editing a logged-in rhythm history opens the dedicated dialog with the draft list",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "drafts": 1,
+            "title": "记下你打过的歌。"
+          }
+        },
+        {
+          "name": "pressing 编辑 fills the existing entry into the form and reveals 保存修改",
+          "pass": true,
+          "detail": {
+            "game": "Phigros",
+            "rank": "13.42",
+            "status": "playing",
+            "submit": "保存修改",
+            "cancelHidden": false
+          }
+        },
+        {
+          "name": "editing and adding draft entries updates the local list without saving yet",
+          "pass": true,
+          "detail": {
+            "drafts": 2,
+            "text": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中\n\n编辑\n删除",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战\n\n编辑\n删除"
+            ],
+            "msg": "已加入「Arcaea」，点「保存履历」后才会公开。"
+          }
+        },
+        {
+          "name": "保存履历 sends the two draft entries to the account layer, closes the dialog and renders the refreshed public log",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "saved": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.50",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "未来 PTT 11",
+                "favorite": "Grievous Lady",
+                "note": "等有能力再挑战"
+              }
+            ],
+            "history": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战"
+            ],
+            "summary": "正在玩 1想玩 1已退坑 0Phigros 等 2 款",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "rhythm history editor run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "public personal homepage shows the sender's rhythm history decoded from the existing profile envelope",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "bio": "主页简介（回放）",
+            "cover": "dusk",
+            "hidden": false,
+            "count": 2,
+            "items": [
+              "Phigros\n正在玩\n\n成绩：试跑 13.50 · 最爱：Spasmodic\n\n在读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT · 最爱：Grievous Lady\n\n想尝试立体轨道"
+            ],
+            "recent": 2
+          }
+        },
+        {
+          "name": "public rhythm-profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "07 抽卡 starts with 10 base packs (×10), a fresh v2 save, click-or-drag hint and no secondary buttons before the first pack",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "active": "gacha",
+            "totalPages": 11,
+            "count": "07/11",
+            "state": {
+              "version": 2,
+              "opened": 0,
+              "packs": 10,
+              "lastRefill": 1798375300160,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0
+            },
+            "total": 41899,
+            "totalText": "41,899",
+            "hint": "41,899 张角色卡已就位。点击卡包，或按住向右拖动封口。",
+            "tabs": [
+              "开卡包=true",
+              "图鉴=false",
+              "收藏=false"
+            ],
+            "packVisible": true,
+            "revealHidden": true,
+            "tenHidden": true,
+            "sectionTitle": "四万分之一，下一张会是谁？",
+            "packsText": "10",
+            "packCount": "×10",
+            "packTimer": "卡包已满 · 每 2 分钟补 1 包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "allHidden": true,
+            "tenButtonHidden": true,
+            "hasOpenOne": false
+          }
+        },
+        {
+          "name": "the pack visibly rips: the pack shakes/fades with the gacha-rip animation while the aura spins before the card appears",
+          "pass": true,
+          "detail": {
+            "ripping": true,
+            "anim": "gacha-rip",
+            "aura": "gacha-fx-spin"
+          }
+        },
+        {
+          "name": "first pack opens with the guaranteed N card, NEW badge, six stats and updated counters",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "glyph": "穗",
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packHidden": true,
+            "favLabel": "♡ 收藏"
+          }
+        },
+        {
+          "name": "the reveal plays a real animation: flipped card, flash, pulsing ring and tier pop; N · 普通 quality is shown",
+          "pass": true,
+          "detail": {
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "cardAnim": "gacha-card-flip",
+            "fxTierAnim": "gacha-tier-pop",
+            "flashAnim": "gacha-flash-bang",
+            "ringAnim": "gacha-ring-pulse"
+          }
+        },
+        {
+          "name": "the revealed card now displays real character art from ani-img host (no-referrer) in a large art window with descriptive alt",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img1.linxy.dev/33535.webp",
+            "w": 207,
+            "h": 577,
+            "alt": "穗村千夏 的角色立绘",
+            "referrer": "no-referrer",
+            "tierClass": "gacha-card tier-N",
+            "artH": 291,
+            "artCount": 1
+          }
+        },
+        {
+          "name": "clicking ♡ 收藏 on the revealed card toggles the saved favorite and topbar count",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "button": "♥ 已收藏",
+            "pressed": "true",
+            "top": "1"
+          }
+        },
+        {
+          "name": "下一包 returns to the pack stack (not another draw): ×9 remains, 全开 appears after the first pack, 基础包十连 stays hidden below 10 packs",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "packHidden": false,
+            "count": "×9",
+            "top": "9",
+            "allHidden": false,
+            "allText": "全开",
+            "tenHidden": true,
+            "hint": "再点卡包接着开；也可以直接全开。",
+            "timer": "距下一包 01:59 · 最多 10 包",
+            "revealHidden": true
+          }
+        },
+        {
+          "name": "dragging the seal to the right shows live tear progress (--tear / progress bar) and does not open yet",
+          "pass": true,
+          "detail": {
+            "pulling": true,
+            "tear": 0.389,
+            "progress": "39%",
+            "opened": 1
+          }
+        },
+        {
+          "name": "dragging right 110px tears the pack and opens a UR: second pull is a tier-UR inverted card with NEW, consuming one more pack (packs=8)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 2,
+              "packs": 8,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "collectedText": "2"
+          }
+        },
+        {
+          "name": "UR reveal escalates the quality: UR · 极稀有 label, tier-UR card, huge UR tier watermark and stronger rays",
+          "pass": true,
+          "detail": {
+            "revealClass": "gacha-reveal is-revealing",
+            "dataTier": "UR",
+            "fxTier": "UR",
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.224971",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "the UR card shows its character art (different host bucket) and the still-active UR frame",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img2.linxy.dev/671.webp",
+            "w": 291,
+            "h": 288,
+            "tier": "UR"
+          }
+        },
+        {
+          "name": "drawing the same UR again becomes a duplicate ×2 with no NEW stamp, increments the duplicate counter and leaves packs=7",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 3,
+              "packs": 7,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1
+            },
+            "tier": "UR",
+            "status": "重复卡 ×2 · UR 极稀有「我妻由乃」已经拥有，重复计数 +1。",
+            "newBadge": 0,
+            "owned": "已拥有 ×2",
+            "dupText": "1"
+          }
+        },
+        {
+          "name": "全开 is available at 7 packs while 基础包十连 remains unavailable below 10 packs",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 3,
+              "packs": 7,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1
+            },
+            "allHidden": false,
+            "allDisabled": false,
+            "tenHidden": true,
+            "count": "×7"
+          }
+        },
+        {
+          "name": "全开 consumes all 7 held packs in one go, renders 7 ten-cards with a live rarity summary and hides the single-pack view",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 10,
+              "packs": 0,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "count": 7,
+            "cards": 7,
+            "status": "全开 7 包：NEW 1 张 · 重复 6 张 · 最高 N 普通。",
+            "title": "全开 7 包，看看出了什么。",
+            "openedText": "10",
+            "collectedText": "3",
+            "dupText": "7",
+            "packsText": "0",
+            "packHidden": true,
+            "revealHidden": true,
+            "tiers": [
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N"
+            ]
+          }
+        },
+        {
+          "name": "after 全开 exhausts the stack the all-open / ten buttons hide and 再来十连 is disabled",
+          "pass": true,
+          "detail": {
+            "allHidden": true,
+            "tenHidden": true,
+            "tenNextDisabled": true
+          }
+        },
+        {
+          "name": "全开 also animates: the results enter staggered with gacha-ten-in and every card has an art image",
+          "pass": true,
+          "detail": {
+            "cls": "gacha-ten is-revealing",
+            "anim": "gacha-ten-in",
+            "delay": "0.055s",
+            "arts": 7
+          }
+        },
+        {
+          "name": "all 7 全开 cards display character thumbnails after loading (same art for the forced N duplicates)",
+          "pass": true,
+          "detail": {
+            "count": 7,
+            "ok": 7,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/89072.webp"
+            ],
+            "boxes": [
+              "245x85",
+              "248x86"
+            ]
+          }
+        },
+        {
+          "name": "图鉴 tab lists the three collected cards with six rarity filters, counts and no empty-state text",
+          "pass": true,
+          "detail": {
+            "hidden": false,
+            "openHidden": true,
+            "minis": 3,
+            "count": "已收集 3 / 41,899",
+            "rarityButtons": 6,
+            "pressed": [
+              "all"
+            ],
+            "moreHidden": true,
+            "emptyHidden": true
+          }
+        },
+        {
+          "name": "图鉴 mini-cards show the character art thumbnails (three images loaded)",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "ok": 3,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/671.webp",
+              "https://ani-img1.linxy.dev/33535.webp"
+            ],
+            "boxes": [
+              "149x87",
+              "149x87",
+              "149x87"
+            ]
+          }
+        },
+        {
+          "name": "筛选 UR in 图鉴 shows only this UR card and keeps the rarity button counts in sync",
+          "pass": true,
+          "detail": {
+            "minis": 1,
+            "names": [
+              "我妻由乃"
+            ],
+            "count": "已收集 3 / 41,899 · UR 1 张",
+            "pressed": [
+              "UR"
+            ],
+            "urLabel": "1",
+            "ssrLabel": "0"
+          }
+        },
+        {
+          "name": "clicking a 图鉴 mini-card opens the detail dialog with its full paper card, six stats and current owned count",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "name": "我妻由乃",
+            "tier": "UR",
+            "stats": 6,
+            "modal": true,
+            "owned": "已拥有 ×2",
+            "fav": "♡ 收藏"
+          }
+        },
+        {
+          "name": "the detail dialog repeats the loaded character art in its big art window with the UR quality label",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img2.linxy.dev/671.webp",
+            "w": 291,
+            "h": 288,
+            "alt": "我妻由乃 的角色立绘",
+            "boxH": 285,
+            "quality": "极稀有"
+          }
+        },
+        {
+          "name": "Escape closes the gacha detail and releases the modal body lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "收藏 tab shows the one favorited revealed card",
+          "pass": true,
+          "detail": {
+            "hidden": false,
+            "minis": 1,
+            "names": [
+              "穗村千夏"
+            ],
+            "count": "收藏 1 张",
+            "emptyHidden": true
+          }
+        },
+        {
+          "name": "localStorage restores opened / collected / duplicate / favorite state after a reload on #gacha",
+          "pass": true,
+          "detail": {
+            "before": {
+              "version": 2,
+              "opened": 10,
+              "packs": 0,
+              "lastRefill": 1798375304354,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "after": {
+              "i": 6,
+              "hash": "#gacha",
+              "count": "07/11",
+              "state": {
+                "version": 2,
+                "opened": 10,
+                "packs": 0,
+                "lastRefill": 1798375304354,
+                "cards": {
+                  "671": 2,
+                  "33535": 1,
+                  "89072": 7
+                },
+                "order": [
+                  "33535",
+                  "671",
+                  "89072"
+                ],
+                "fav": [
+                  "33535"
+                ],
+                "duplicates": 7
+              }
+            }
+          }
+        },
+        {
+          "name": "with 10 packs after the first draw 基础包十连 appears beside 全开",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 10,
+              "packs": 10,
+              "lastRefill": 1798375320200,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "tenHidden": false,
+            "allHidden": false,
+            "count": "×10"
+          }
+        },
+        {
+          "name": "基础包十连 consumes exactly 10 packs and shows 10 UR cards (forced random) with NEW / duplicate counts and a live summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 20,
+              "packs": 0,
+              "lastRefill": 1798375325257,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17
+            },
+            "count": 10,
+            "title": "基础包十连，看看出了什么。",
+            "status": "基础包十连 10 包：NEW 0 张 · 重复 10 张 · 最高 UR 极稀有。",
+            "packsText": "0",
+            "packCount": "×0"
+          }
+        },
+        {
+          "name": "2-minute supply: after the timer elapses one base pack is added on load (max 10), 全开 reappears and 十连 stays hidden below 10",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 20,
+              "packs": 1,
+              "lastRefill": 1798375324979,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17
+            },
+            "count": "×1",
+            "timer": "距下一包 01:56 · 最多 10 包",
+            "allHidden": false,
+            "tenHidden": true,
+            "packDisabled": false
+          }
+        },
+        {
+          "name": "gacha run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "mobile 06 音游窝 fits 390px: single-column cards, kind-only filter and no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "columns": 1,
+            "cardW": 324,
+            "cardL": 33,
+            "cardR": 357,
+            "editL": 33,
+            "editR": 357,
+            "filterL": 33,
+            "filterR": 357,
+            "grid": 50,
+            "kinds": 10
+          }
+        },
+        {
+          "name": "mobile 07 抽卡 fits 390px: page shell, tabs and the 226px pack stay inside the viewport with no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "pack": {
+              "l": 77,
+              "t": 492,
+              "r": 313,
+              "b": 852,
+              "w": 236,
+              "h": 359
+            },
+            "shellL": 18,
+            "shellR": 372,
+            "tabsL": 20,
+            "tabsR": 370,
+            "tabs": 3,
+            "packText": "窝内卡包",
+            "ready": true,
+            "total": 41899
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/11",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings, pet tilt / naps and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            },
+            "petTilt": {
+              "x": 0,
+              "y": 0,
+              "r": 0
+            },
+            "petAsleep": false
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-home-1440-v10_9.png",
+        "qa\\review_v10\\fixed-deskpet-click-v10_9.png",
+        "qa\\review_v10\\fixed-schedule-1440-v10_9.png",
+        "qa\\review_v10\\fixed-rhythm-hub-v10_9.png",
+        "qa\\review_v10\\fixed-rhythm-history-editor-v10_9.png",
+        "qa\\review_v10\\fixed-rhythm-public-profile-v10_9.png",
+        "qa\\review_v10\\fixed-gacha-pack-v10_9.png",
+        "qa\\review_v10\\fixed-gacha-reveal-v10_9.png",
+        "qa\\review_v10\\fixed-gacha-ur-v10_9.png",
+        "qa\\review_v10\\fixed-gacha-ten-v10_9.png",
+        "qa\\review_v10\\fixed-rhythm-mobile-v10_9.png",
+        "qa\\review_v10\\fixed-gacha-mobile-v10_9.png"
+      ],
+      "passed": 97,
+      "total": 97,
+      "finished": "2026-12-27 20:42:29"
+    },
+    "v10_9_public_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-27 20:53:09",
+      "checks": [
+        {
+          "name": "v10.9 build marker, eleven slides, nine nav items and 01/11 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.9",
+            "total": 11,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/11",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all eleven pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 9,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 10,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 8,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "desk pet gently leans toward the cursor and the tilt is rAF-smoothed through GPU-friendly CSS vars",
+          "pass": true,
+          "detail": {
+            "right": {
+              "tilt": {
+                "x": 3.5603657638033996,
+                "y": -2.173751469077979,
+                "r": 3.1647695678252443
+              },
+              "tx": 3.56,
+              "rot": 3.16
+            },
+            "left": {
+              "tilt": {
+                "x": -0.8812031837559909,
+                "y": -2.1998140709216925,
+                "r": -0.7832917188942142
+              },
+              "tx": -0.88,
+              "rot": -0.78
+            }
+          }
+        },
+        {
+          "name": "desk pet can nap quietly and wakes on hover with a wave and a short line",
+          "pass": true,
+          "detail": {
+            "nap": {
+              "asleep": true,
+              "pose": "sleep",
+              "cls": "desk-pet is-asleep",
+              "label": "桌宠梓正在打盹：点一下叫醒她"
+            },
+            "wake": {
+              "asleep": false,
+              "pose": "wave",
+              "message": "唔…我醒啦！",
+              "speaking": true
+            }
+          }
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.24,
+              "gy": 0.307,
+              "hx": 4.223,
+              "hy": 4.799,
+              "hz": -0.19,
+              "bx": 4.967,
+              "by": 1.95,
+              "bz": 1.695
+            },
+            "target": {
+              "bx": 3.422,
+              "by": 1.94,
+              "bz": -1.446
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.4 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.435,
+              "gy": -0.33,
+              "hx": -7.451,
+              "hy": -4.889,
+              "hz": -3.923,
+              "bx": -4.416,
+              "by": -2.324,
+              "bz": 5.012
+            },
+            "target": {
+              "bx": -5.697,
+              "by": -1.894,
+              "bz": 2.407
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.33,
+            "end_gx": -0.435,
+            "mid_hx": -3.96,
+            "end_hx": -7.45
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 361.4
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/11"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 306
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 11,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "06 音游窝 is the sixth of eleven slides and keeps only the 50-game library + nine-kind filter (recommender removed)",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "active": "rhythm",
+            "total": 11,
+            "count": "06/11",
+            "games": 50,
+            "grid": 50,
+            "radio": 3,
+            "radioTitles": [
+              "窗边的晚自习",
+              "翻页的午后",
+              "星屑与八音盒"
+            ],
+            "titles": [
+              "Phigros",
+              "Arcaea",
+              "Muse Dash",
+              "Cytus II",
+              "DEEMO",
+              "Rotaeno",
+              "初音未来：缤纷舞台",
+              "maimai DX",
+              "CHUNITHM",
+              "太鼓之达人",
+              "osu!",
+              "Rhythm Doctor",
+              "冰与火之舞",
+              "Aeclis",
+              "Anoawa",
+              "Asterhythm",
+              "BanG Dream! Girls Band Party!",
+              "BanG Dream! Our Notes",
+              "Beatmania IIDX Ultimate Mobile",
+              "Berry Melody",
+              "Bleap",
+              "ChainBeeT",
+              "Cytoid",
+              "Cytus",
+              "DanceRail3",
+              "D4DJ Groovy Mix",
+              "DEEMO II",
+              "Dynamix",
+              "ELLIA",
+              "Hexa Hysteria",
+              "hololive Dreams",
+              "jubeat",
+              "KALPA",
+              "Lanota",
+              "Liminality",
+              "Lyrica",
+              "Milthm",
+              "NOISZ STARLIVHT",
+              "osu!droid",
+              "OverRapid",
+              "Paradigm: Reboot",
+              "Phira",
+              "Pianista",
+              "polytone",
+              "Protocol:hyperspace Diver",
+              "RAVON",
+              "Rhythm Hive",
+              "Rizline",
+              "TAKUMI³",
+              "VOEZ"
+            ],
+            "linksOk": true,
+            "kindFilterCount": 10,
+            "kindQuestionCount": 0,
+            "hasFinder": false,
+            "hasRecommend": false,
+            "hasResults": false,
+            "hasDeviceFilter": false,
+            "hasRandom": false,
+            "hasRandomText": false,
+            "api": [
+              "games",
+              "kindFilter",
+              "radio"
+            ],
+            "excluded": [
+              "Heaven Burns Red",
+              "Phigros: Glaciaxion World"
+            ],
+            "countText": "当前显示 50 / 50 款",
+            "title": "50 款音游，按玩法挑。",
+            "noRecommendCopy": true
+          }
+        },
+        {
+          "name": "rhythm history round-trips in the existing profile envelope, filters empty games, clamps fields and caps at 12",
+          "pass": true,
+          "detail": {
+            "prefix": true,
+            "bio": "节奏测试",
+            "cover": "preset:grid",
+            "rhythm": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.42",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "",
+                "favorite": "Grievous Lady",
+                "note": ""
+              },
+              {
+                "game": "坏状态",
+                "status": "playing",
+                "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "favorite": "y",
+                "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              }
+            ],
+            "count": 3,
+            "last": {
+              "game": "坏状态",
+              "status": "playing",
+              "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "favorite": "y",
+              "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            },
+            "long": 12,
+            "legacy": {
+              "bio": "旧简介",
+              "cover": ""
+            }
+          }
+        },
+        {
+          "name": "玩法类型 filter covers all nine gameplay kinds with exact counts and matching cards",
+          "pass": true,
+          "detail": {
+            "falling": {
+              "count": 20,
+              "kinds": [
+                "falling",
+                "falling",
+                "falling story",
+                "falling",
+                "falling community",
+                "falling",
+                "falling story",
+                "falling story",
+                "keys falling",
+                "falling story",
+                "falling",
+                "falling story",
+                "falling keys",
+                "falling story",
+                "falling experiment",
+                "community falling",
+                "falling experiment",
+                "falling",
+                "falling story",
+                "falling keys"
+              ],
+              "pressed": [
+                "falling"
+              ],
+              "filter": "falling",
+              "countText": "当前显示 20 / 50 款"
+            },
+            "touch": {
+              "count": 12,
+              "kinds": [
+                "touch experiment",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch story",
+                "touch",
+                "touch experiment",
+                "touch story"
+              ],
+              "pressed": [
+                "touch"
+              ],
+              "filter": "touch",
+              "countText": "当前显示 12 / 50 款"
+            },
+            "circular": {
+              "count": 5,
+              "kinds": [
+                "circular experiment",
+                "circular keys",
+                "circular story",
+                "circular story",
+                "circular experiment"
+              ],
+              "pressed": [
+                "circular"
+              ],
+              "filter": "circular",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "keys": {
+              "count": 11,
+              "kinds": [
+                "circular keys",
+                "keys",
+                "community keys",
+                "keys falling",
+                "keys",
+                "falling keys",
+                "keys",
+                "community keys",
+                "keys",
+                "keys",
+                "falling keys"
+              ],
+              "pressed": [
+                "keys"
+              ],
+              "filter": "keys",
+              "countText": "当前显示 11 / 50 款"
+            },
+            "percussion": {
+              "count": 1,
+              "kinds": [
+                "percussion"
+              ],
+              "pressed": [
+                "percussion"
+              ],
+              "filter": "percussion",
+              "countText": "当前显示 1 / 50 款"
+            },
+            "onekey": {
+              "count": 2,
+              "kinds": [
+                "onekey story",
+                "onekey experiment"
+              ],
+              "pressed": [
+                "onekey"
+              ],
+              "filter": "onekey",
+              "countText": "当前显示 2 / 50 款"
+            },
+            "story": {
+              "count": 18,
+              "kinds": [
+                "touch story",
+                "touch story",
+                "falling story",
+                "onekey story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "touch story",
+                "touch story",
+                "circular story",
+                "story",
+                "circular story",
+                "touch story",
+                "falling story",
+                "experiment story",
+                "falling story",
+                "touch story"
+              ],
+              "pressed": [
+                "story"
+              ],
+              "filter": "story",
+              "countText": "当前显示 18 / 50 款"
+            },
+            "community": {
+              "count": 5,
+              "kinds": [
+                "community keys",
+                "falling community",
+                "community",
+                "community keys",
+                "community falling"
+              ],
+              "pressed": [
+                "community"
+              ],
+              "filter": "community",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "experiment": {
+              "count": 10,
+              "kinds": [
+                "touch experiment",
+                "circular experiment",
+                "onekey experiment",
+                "touch experiment",
+                "touch experiment",
+                "circular experiment",
+                "experiment story",
+                "falling experiment",
+                "falling experiment",
+                "touch experiment"
+              ],
+              "pressed": [
+                "experiment"
+              ],
+              "filter": "experiment",
+              "countText": "当前显示 10 / 50 款"
+            }
+          }
+        },
+        {
+          "name": "resetting the only remaining filter restores all 50 game cards; no device filter exists anymore",
+          "pass": true,
+          "detail": {
+            "count": 50,
+            "countText": "当前显示 50 / 50 款",
+            "kindFilter": "any",
+            "deviceButtons": 0
+          }
+        },
+        {
+          "name": "音游电台 row sends the first local track to NEST RADIO and expands the player in place",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "title": "窗边的晚自习",
+            "mode": "expanded",
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "从第一首开播 also starts playback through the same local radio",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "logged-out rhythm history shows a login prompt and an edit button that invites login",
+          "pass": true,
+          "detail": {
+            "summary": "登录后，你的音游履历会公开挂在个人主页上，访客点头像就能看到。",
+            "label": "登录后填写我的履历",
+            "items": 0
+          }
+        },
+        {
+          "name": "clicking the rhythm-history edit button while logged out opens the existing login dialog",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "msg": "登录后才能保存音游履历。"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 9,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 10,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 10,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "profile cover codec round-trips preset covers inside qish_profile.bio, keeps legacy bios, and rejects unsafe values",
+          "pass": true,
+          "detail": {
+            "encodedPrefix": true,
+            "roundtrip": {
+              "bio": "hello <b>",
+              "cover": "preset:dusk"
+            },
+            "legacy": {
+              "bio": "old plain bio",
+              "cover": ""
+            },
+            "badCover": "",
+            "dataOk": "data:image/webp;base64,AAAA",
+            "badOk": "",
+            "display": "preset:ink"
+          }
+        },
+        {
+          "name": "uploading a cover crops it to 960×320 WebP, stays under the size cap, and renders as custom / preset preview",
+          "pass": true,
+          "detail": {
+            "prefix": "data:image/webp;base64,UklGRrxOA",
+            "len": 26911,
+            "custom": {
+              "cover": "custom",
+              "bg": true
+            },
+            "dusk": "dusk",
+            "back": "ink"
+          }
+        },
+        {
+          "name": "profile editor exposes four cover presets and a validated wide-image upload control",
+          "pass": true,
+          "detail": {
+            "preview": "ink",
+            "presets": [
+              "ink=true",
+              "paper=false",
+              "grid=false",
+              "dusk=false"
+            ],
+            "uploadDisabled": true,
+            "fileAccept": "image/*",
+            "dialogExists": true,
+            "personDialogExists": true
+          }
+        },
+        {
+          "name": "chat sender avatars are real buttons carrying their profile user id and an accessible label",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "tag": "BUTTON",
+            "label": "查看 1369310673 的个人主页",
+            "user": "a9bd58d9-a93e-4a75-8c65-a67aeee51b96",
+            "name": "1369310673"
+          }
+        },
+        {
+          "name": "clicking a chat sender's avatar opens a QQ-style homepage with cover, avatar, name, bio, recent footprints and no edit button",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "name": "1369310673",
+            "bio": "这个人还没有写简介。",
+            "nameMatches": true,
+            "cover": "ink",
+            "coverBg": "radial-gradient(rgba(255, 255, 255, 0.24",
+            "avatarHas": true,
+            "avatarBg": "url(\"data:image/webp;base64,Uk",
+            "recentCount": 2,
+            "recentHidden": false,
+            "editHidden": true,
+            "self": false,
+            "petVisibility": "hidden"
+          }
+        },
+        {
+          "name": "closing the homepage clears the dialog / body lock and the desk pet returns",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "pet": "visible",
+            "active": "chat-avatar chat-avatar-btn has-avatar"
+          }
+        },
+        {
+          "name": "guestbook sender avatars open the same personal homepage",
+          "pass": true,
+          "detail": {
+            "avatar": {
+              "count": 1,
+              "tag": "BUTTON",
+              "label": "查看 1369310673 的个人主页"
+            },
+            "person": {
+              "open": true,
+              "name": "1369310673",
+              "cover": "ink"
+            }
+          }
+        },
+        {
+          "name": "Escape closes the personal homepage and releases the modal lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "logged-in rhythm history renders saved entries and the edit button",
+          "pass": true,
+          "detail": {
+            "summary": "正在玩 1想玩 0已退坑 0Phigros",
+            "items": 1,
+            "first": "Phigros\n正在玩\n\n成绩：13.42 · 最爱：Spasmodic\n\n读谱练习中",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "editing a logged-in rhythm history opens the dedicated dialog with the draft list",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "drafts": 1,
+            "title": "记下你打过的歌。"
+          }
+        },
+        {
+          "name": "pressing 编辑 fills the existing entry into the form and reveals 保存修改",
+          "pass": true,
+          "detail": {
+            "game": "Phigros",
+            "rank": "13.42",
+            "status": "playing",
+            "submit": "保存修改",
+            "cancelHidden": false
+          }
+        },
+        {
+          "name": "editing and adding draft entries updates the local list without saving yet",
+          "pass": true,
+          "detail": {
+            "drafts": 2,
+            "text": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中\n\n编辑\n删除",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战\n\n编辑\n删除"
+            ],
+            "msg": "已加入「Arcaea」，点「保存履历」后才会公开。"
+          }
+        },
+        {
+          "name": "保存履历 sends the two draft entries to the account layer, closes the dialog and renders the refreshed public log",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "saved": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.50",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "未来 PTT 11",
+                "favorite": "Grievous Lady",
+                "note": "等有能力再挑战"
+              }
+            ],
+            "history": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战"
+            ],
+            "summary": "正在玩 1想玩 1已退坑 0Phigros 等 2 款",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "rhythm history editor run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "public personal homepage shows the sender's rhythm history decoded from the existing profile envelope",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "bio": "主页简介（回放）",
+            "cover": "dusk",
+            "hidden": false,
+            "count": 2,
+            "items": [
+              "Phigros\n正在玩\n\n成绩：试跑 13.50 · 最爱：Spasmodic\n\n在读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT · 最爱：Grievous Lady\n\n想尝试立体轨道"
+            ],
+            "recent": 2
+          }
+        },
+        {
+          "name": "public rhythm-profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "07 抽卡 starts with 10 base packs (×10), a fresh v2 save, click-or-drag hint and no secondary buttons before the first pack",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "active": "gacha",
+            "totalPages": 11,
+            "count": "07/11",
+            "state": {
+              "version": 2,
+              "opened": 0,
+              "packs": 10,
+              "lastRefill": 1798376083697,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0
+            },
+            "total": 41899,
+            "totalText": "41,899",
+            "hint": "41,899 张角色卡已就位。点击卡包，或按住向右拖动封口。",
+            "tabs": [
+              "开卡包=true",
+              "图鉴=false",
+              "收藏=false"
+            ],
+            "packVisible": true,
+            "revealHidden": true,
+            "tenHidden": true,
+            "sectionTitle": "四万分之一，下一张会是谁？",
+            "packsText": "10",
+            "packCount": "×10",
+            "packTimer": "卡包已满 · 每 2 分钟补 1 包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "allHidden": true,
+            "tenButtonHidden": true,
+            "hasOpenOne": false
+          }
+        },
+        {
+          "name": "the pack visibly rips: the pack shakes/fades with the gacha-rip animation while the aura spins before the card appears",
+          "pass": true,
+          "detail": {
+            "ripping": true,
+            "anim": "gacha-rip",
+            "aura": "gacha-fx-spin"
+          }
+        },
+        {
+          "name": "first pack opens with the guaranteed N card, NEW badge, six stats and updated counters",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "glyph": "穗",
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packHidden": true,
+            "favLabel": "♡ 收藏"
+          }
+        },
+        {
+          "name": "the reveal plays a real animation: flipped card, flash, pulsing ring and tier pop; N · 普通 quality is shown",
+          "pass": true,
+          "detail": {
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "cardAnim": "gacha-card-flip",
+            "fxTierAnim": "gacha-tier-pop",
+            "flashAnim": "gacha-flash-bang",
+            "ringAnim": "gacha-ring-pulse"
+          }
+        },
+        {
+          "name": "the revealed card now displays real character art from ani-img host (no-referrer) in a large art window with descriptive alt",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img1.linxy.dev/33535.webp",
+            "w": 207,
+            "h": 577,
+            "alt": "穗村千夏 的角色立绘",
+            "referrer": "no-referrer",
+            "tierClass": "gacha-card tier-N",
+            "artH": 298,
+            "artCount": 1
+          }
+        },
+        {
+          "name": "clicking ♡ 收藏 on the revealed card toggles the saved favorite and topbar count",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "button": "♥ 已收藏",
+            "pressed": "true",
+            "top": "1"
+          }
+        },
+        {
+          "name": "下一包 returns to the pack stack (not another draw): ×9 remains, 全开 appears after the first pack, 基础包十连 stays hidden below 10 packs",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 1,
+              "packs": 9,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "packHidden": false,
+            "count": "×9",
+            "top": "9",
+            "allHidden": false,
+            "allText": "全开",
+            "tenHidden": true,
+            "hint": "再点卡包接着开；也可以直接全开。",
+            "timer": "距下一包 01:59 · 最多 10 包",
+            "revealHidden": true
+          }
+        },
+        {
+          "name": "dragging the seal to the right shows live tear progress (--tear / progress bar) and does not open yet",
+          "pass": true,
+          "detail": {
+            "pulling": true,
+            "tear": 0.389,
+            "progress": "39%",
+            "opened": 1
+          }
+        },
+        {
+          "name": "dragging right 110px tears the pack and opens a UR: second pull is a tier-UR inverted card with NEW, consuming one more pack (packs=8)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 2,
+              "packs": 8,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "collectedText": "2"
+          }
+        },
+        {
+          "name": "UR reveal escalates the quality: UR · 极稀有 label, tier-UR card, huge UR tier watermark and stronger rays",
+          "pass": true,
+          "detail": {
+            "revealClass": "gacha-reveal is-revealing",
+            "dataTier": "UR",
+            "fxTier": "UR",
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.243242",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "the UR card shows its character art (different host bucket) and the still-active UR frame",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img2.linxy.dev/671.webp",
+            "w": 291,
+            "h": 288,
+            "tier": "UR"
+          }
+        },
+        {
+          "name": "drawing the same UR again becomes a duplicate ×2 with no NEW stamp, increments the duplicate counter and leaves packs=7",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 3,
+              "packs": 7,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1
+            },
+            "tier": "UR",
+            "status": "重复卡 ×2 · UR 极稀有「我妻由乃」已经拥有，重复计数 +1。",
+            "newBadge": 0,
+            "owned": "已拥有 ×2",
+            "dupText": "1"
+          }
+        },
+        {
+          "name": "全开 is available at 7 packs while 基础包十连 remains unavailable below 10 packs",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 3,
+              "packs": 7,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1
+            },
+            "allHidden": false,
+            "allDisabled": false,
+            "tenHidden": true,
+            "count": "×7"
+          }
+        },
+        {
+          "name": "全开 consumes all 7 held packs in one go, renders 7 ten-cards with a live rarity summary and hides the single-pack view",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 10,
+              "packs": 0,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "count": 7,
+            "cards": 7,
+            "status": "全开 7 包：NEW 1 张 · 重复 6 张 · 最高 N 普通。",
+            "title": "全开 7 包，看看出了什么。",
+            "openedText": "10",
+            "collectedText": "3",
+            "dupText": "7",
+            "packsText": "0",
+            "packHidden": true,
+            "revealHidden": true,
+            "tiers": [
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N"
+            ]
+          }
+        },
+        {
+          "name": "after 全开 exhausts the stack the all-open / ten buttons hide and 再来十连 is disabled",
+          "pass": true,
+          "detail": {
+            "allHidden": true,
+            "tenHidden": true,
+            "tenNextDisabled": true
+          }
+        },
+        {
+          "name": "全开 also animates: the results enter staggered with gacha-ten-in and every card has an art image",
+          "pass": true,
+          "detail": {
+            "cls": "gacha-ten is-revealing",
+            "anim": "gacha-ten-in",
+            "delay": "0.055s",
+            "arts": 7
+          }
+        },
+        {
+          "name": "all 7 全开 cards display character thumbnails after loading (same art for the forced N duplicates)",
+          "pass": true,
+          "detail": {
+            "count": 7,
+            "ok": 7,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/89072.webp"
+            ],
+            "boxes": [
+              "250x88",
+              "251x89"
+            ]
+          }
+        },
+        {
+          "name": "图鉴 tab lists the three collected cards with six rarity filters, counts and no empty-state text",
+          "pass": true,
+          "detail": {
+            "hidden": false,
+            "openHidden": true,
+            "minis": 3,
+            "count": "已收集 3 / 41,899",
+            "rarityButtons": 6,
+            "pressed": [
+              "all"
+            ],
+            "moreHidden": true,
+            "emptyHidden": true
+          }
+        },
+        {
+          "name": "图鉴 mini-cards show the character art thumbnails (three images loaded)",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "ok": 3,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/671.webp",
+              "https://ani-img1.linxy.dev/33535.webp"
+            ],
+            "boxes": [
+              "149x87",
+              "149x87",
+              "149x87"
+            ]
+          }
+        },
+        {
+          "name": "筛选 UR in 图鉴 shows only this UR card and keeps the rarity button counts in sync",
+          "pass": true,
+          "detail": {
+            "minis": 1,
+            "names": [
+              "我妻由乃"
+            ],
+            "count": "已收集 3 / 41,899 · UR 1 张",
+            "pressed": [
+              "UR"
+            ],
+            "urLabel": "1",
+            "ssrLabel": "0"
+          }
+        },
+        {
+          "name": "clicking a 图鉴 mini-card opens the detail dialog with its full paper card, six stats and current owned count",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "name": "我妻由乃",
+            "tier": "UR",
+            "stats": 6,
+            "modal": true,
+            "owned": "已拥有 ×2",
+            "fav": "♡ 收藏"
+          }
+        },
+        {
+          "name": "the detail dialog repeats the loaded character art in its big art window with the UR quality label",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img2.linxy.dev/671.webp",
+            "w": 291,
+            "h": 288,
+            "alt": "我妻由乃 的角色立绘",
+            "boxH": 285,
+            "quality": "极稀有"
+          }
+        },
+        {
+          "name": "Escape closes the gacha detail and releases the modal body lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "收藏 tab shows the one favorited revealed card",
+          "pass": true,
+          "detail": {
+            "hidden": false,
+            "minis": 1,
+            "names": [
+              "穗村千夏"
+            ],
+            "count": "收藏 1 张",
+            "emptyHidden": true
+          }
+        },
+        {
+          "name": "localStorage restores opened / collected / duplicate / favorite state after a reload on #gacha",
+          "pass": true,
+          "detail": {
+            "before": {
+              "version": 2,
+              "opened": 10,
+              "packs": 0,
+              "lastRefill": 1798376088152,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "after": {
+              "i": 6,
+              "hash": "#gacha",
+              "count": "07/11",
+              "state": {
+                "version": 2,
+                "opened": 10,
+                "packs": 0,
+                "lastRefill": 1798376088152,
+                "cards": {
+                  "671": 2,
+                  "33535": 1,
+                  "89072": 7
+                },
+                "order": [
+                  "33535",
+                  "671",
+                  "89072"
+                ],
+                "fav": [
+                  "33535"
+                ],
+                "duplicates": 7
+              }
+            }
+          }
+        },
+        {
+          "name": "with 10 packs after the first draw 基础包十连 appears beside 全开",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 10,
+              "packs": 10,
+              "lastRefill": 1798376101777,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7
+            },
+            "tenHidden": false,
+            "allHidden": false,
+            "count": "×10"
+          }
+        },
+        {
+          "name": "基础包十连 consumes exactly 10 packs and shows 10 UR cards (forced random) with NEW / duplicate counts and a live summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 20,
+              "packs": 0,
+              "lastRefill": 1798376106608,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17
+            },
+            "count": 10,
+            "title": "基础包十连，看看出了什么。",
+            "status": "基础包十连 10 包：NEW 0 张 · 重复 10 张 · 最高 UR 极稀有。",
+            "packsText": "0",
+            "packCount": "×0"
+          }
+        },
+        {
+          "name": "2-minute supply: after the timer elapses one base pack is added on load (max 10), 全开 reappears and 十连 stays hidden below 10",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 2,
+              "opened": 20,
+              "packs": 1,
+              "lastRefill": 1798376106332,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17
+            },
+            "count": "×1",
+            "timer": "距下一包 01:56 · 最多 10 包",
+            "allHidden": false,
+            "tenHidden": true,
+            "packDisabled": false
+          }
+        },
+        {
+          "name": "gacha run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "mobile 06 音游窝 fits 390px: single-column cards, kind-only filter and no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "columns": 1,
+            "cardW": 324,
+            "cardL": 33,
+            "cardR": 357,
+            "editL": 33,
+            "editR": 357,
+            "filterL": 33,
+            "filterR": 357,
+            "grid": 50,
+            "kinds": 10
+          }
+        },
+        {
+          "name": "mobile 07 抽卡 fits 390px: page shell, tabs and the 226px pack stay inside the viewport with no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "pack": {
+              "l": 77,
+              "t": 492,
+              "r": 313,
+              "b": 852,
+              "w": 236,
+              "h": 359
+            },
+            "shellL": 18,
+            "shellR": 372,
+            "tabsL": 20,
+            "tabsR": 370,
+            "tabs": 3,
+            "packText": "窝内卡包",
+            "ready": true,
+            "total": 41899
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/11",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings, pet tilt / naps and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            },
+            "petTilt": {
+              "x": 0,
+              "y": 0,
+              "r": 0
+            },
+            "petAsleep": false
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 97,
+      "total": 97,
+      "finished": "2026-12-27 20:55:30"
     }
   },
   "notes": [
-    "Current build: qish-nest-v10.8. Top-level summary covers ONLY the v10.8 regression: local 90/90 + public HTTPS 90/90 = 180/180.",
-    "v10.8 card art: every text card now loads a real character illustration via <img src=https://ani-img{id%3}.linxy.dev/{id}.webp referrerpolicy=no-referrer loading=lazy>. Revealed card, ten-pull tiles, binder thumbnails and detail dialog all show it; onerror falls back to text. Images are hotlinked from the original host, NOT downloaded into the package; rights remain with originals.",
-    "v10.8 opening animation: pack shakes/rotates/fades 720ms with spinning aura rays, then reveal runs wrapper gacha-card-flip + flash + pulsing ring + giant tier watermark pop + quality pop; computed animationName values are asserted in QA. Ten-pull tiles stagger in by 55ms each. prefers-reduced-motion disables these keyframes.",
-    "v10.8 rarity quality: N 普通 / R 精良 / SR 稀有 / SSR 超稀有 / UR 极稀有; card header shows letter+Chinese quality, reveal shows large quality label, UR is inverted with strong rays/tier watermark, SSR/SR have distinct frames. Existing weights 1000/500/100/10/1 and first-N guarantee unchanged.",
-    "v10.7 removals/features still pass in the same 90 checks: rhythm page only kinds, no recommendation/random/device filters; 11 slides / 9 nav; gacha 41,899 cards text metadata; single/ten pulls; binder/filter/detail/favorite; localStorage; history/radio/profile/pet/Live2D/pointer regressions. Mocked history/public profile still do not write a real account.",
-    "Test script qa/qish_nest_v10_8_qa.py; reports qa/review_v10/v10_8_report.json and v10_8_public_report.json. First-load bundle unchanged except small JS/CSS; gacha card JSON is still lazy-loaded.",
-    "Limitations: art depends on third-party image host availability; no source 3D pack/audio copied; real account writes untested; no backend."
+    "Current build: qish-nest-v10.9. Top-level summary covers ONLY v10.9: local 97/97 + public HTTPS 97/97 = 194/194.",
+    "v10.9 changes the 07 gacha opening flow toward ani.linxy.dev and the MIT 100bcards project: start with 10 base packs (×10); fresh state hides secondary controls; click/Enter/drag right seal opens; 下一包 returns to pack stack without drawing; 全开 appears after first pack and consumes all held packs; 基础包十连 appears only with >=10 packs and opened>0 and consumes exactly 10; base packs refill one per 2 minutes up to 10 with a live countdown.",
+    "Drag: pointerdown + right move 35px yields --tear≈.33 and visible progress without opening; 110px opens UR in QA. A drag suppresses the trailing click to avoid double consumption. touch-action:none is set on the pack.",
+    "localStorage qish-gacha-v1 upgraded to version 2 with packs / lastRefill. v10.8 version-1 saves migrate to 10 packs while keeping collection. Collected / favorites / duplicate counts, card art (ani-img no-referrer hotlink), rarity quality labels, reveal/ten animations all remain.",
+    "100bcards MIT license is bundled at assets/gacha/LICENSE-100bcards.txt and attribution at assets/gacha/THIRD_PARTY.md. No 100bcards human data, pixel avatars, text or card art is used. Character text data and art remain from ani.linxy.dev / Bangumi with rights at originals.",
+    "Still not implemented: market 5-minute shelf, 3 gifts/day, trophy/level/experience/chest, share card, save import/export, level-scaled odds; only the base-pack opening primary flow is ported. Art relies on third-party ani-img hotlink; real account writes untested.",
+    "Test scripts: qa/qish_nest_v10_9_qa.py. Reports: qa/review_v10/v10_9_report.json, v10_9_public_report.json. All earlier v10.1-v10.8 classes are covered by the same 97-check suite."
   ],
-  "latest_site_version": "qish-nest-v10.8"
+  "latest_site_version": "qish-nest-v10.9"
 }

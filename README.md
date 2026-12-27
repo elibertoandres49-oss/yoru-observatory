@@ -26,7 +26,23 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10.5 音游窝版，2026-12-27）
+## 最新（v10.6 音游库扩充版，2026-12-27）
+
+![v10.6 · 音游安利所：四问推荐器（设备 / 心情 / 经验 / 玩法类型），随机按钮已去掉](screenshots/v10_6-rhythm-top.jpg)
+
+![v10.6 · 50 款音游书单：设备筛选 + 九种玩法类型筛选，当前显示 50 / 50 款](screenshots/v10_6-rhythm-library.jpg)
+
+- **音游库从 13 款扩到 50 款**：按 [616.sb](https://616.sb/) 的公开目录（2026-12-27 读取 `https://api.616.sb/api/public/apps`，共 43 个条目）逐项对照补齐，同时保留本站原有的 PC / 街机 / 主机向作品。
+  - **616.sb 的 43 条里，41 个真实音游都覆盖**：新增 37 款，另外 Arcaea / DEEMO / Project SEKAI / osu! 与原有条目合并（**osu!lazer** 与 osu! 同一张卡）。新增包括 Aeclis、Anoawa、Asterhythm、BanG Dream! Girls Band Party!、BanG Dream! Our Notes、Beatmania IIDX Ultimate Mobile、Berry Melody、Bleap、ChainBeeT、Cytoid、Cytus、DanceRail3、D4DJ Groovy Mix、DEEMO II、Dynamix、ELLIA、Hexa Hysteria、hololive Dreams、jubeat、KALPA、Lanota、Liminality、Lyrica、Milthm、NOISZ STARLIVHT、osu!droid、OverRapid、Paradigm: Reboot、Phira、Pianista、polytone、Protocol:hyperspace Diver、RAVON、Rhythm Hive、Rizline、TAKUMI³、VOEZ。
+  - **2 条不是音游，没有误收**：`Heaven Burns Red`（Key / WFS 的戏剧性 RPG）和 `Phigros: Glaciaxion World`（Phigros 第一章同人视觉小说）放进 `rhythm-data.js` 的 `excluded` 并注明原因；它们不在推荐卡中。
+  - **本站原有、但不在 616 列表的 9 款**：Phigros、Muse Dash、Cytus II、Rotaeno、maimai DX、CHUNITHM、太鼓之达人、Rhythm Doctor、冰与火之舞。卡片入口统一为 https 的官网 / Google Play / Steam / GitHub / TapTap；2026-12-27 对 50 个链接逐个 HEAD 检查，**50 / 50 返回 200**。
+- **九种玩法类型 + 筛选**：`kinds` 新字段（可多选归类）分为 `falling` 下落式（20）、`touch` 触屏点击（12）、`circular` 圆形旋转（5）、`keys` 多键街机（11）、`percussion` 太鼓打击（1）、`onekey` 单键节奏（2）、`story` 剧情偶像（18）、`community` 社区谱面（5）、`experiment` 创意混合（10）。每张卡新增「玩法 · …」小字；书单筛选现在是「设备 × 玩法类型」两组，可叠加（例如 PC + 社区谱面只剩 osu!），实时显示「当前显示 N / 50 款」。
+- **安利所加了第四问「想玩哪种玩法？」**：默认「都行」，其余九种对应上面九类；推荐器按设备 / 心情 / 经验 / 玩法四个标签打分后取前三，**完全确定性**，同样答案始终得到同样结果。例：手机 + 放松一下 + 刚入坑 + 圆形旋转 → Rotaeno、Lanota、Hexa Hysteria；街机 + 社区谱面没有匹配时会诚实显示 0 款与换标签提示。
+- **随机彻底移除**：删掉「随便摇一款」按钮、`runRandom` 函数与所有 `Math.random` 调用，`window.__QISH_RHYTHM__` 不再暴露任何随机入口；页面与 API 中也不再有「随便摇一款」文案。
+- **没动的东西**：音游履历编辑器 / 公开到个人主页、音游电台的三首本地练习曲与 NEST RADIO 联动、音游页 06 的位置（8 项导航 / 10 页）、桌宠、个人主页、鼠标与 Live2D 等全部保留。新增/更新只在 `rhythm-data.js`、`rhythm.js`、`index.html` 的音游页与样式中。
+- **回归**：`site-version=qish-nest-v10.6`；`qa/qish_nest_v10_6_qa.py` 共 **74 项**，本地 **74 / 74** 通过（公开 HTTPS 复测见后文与 `qa-report.json`）：50 张卡 / 9 种玩法数量精确、双筛选交集、四问推荐 / 无匹配提示、随机入口不存在、13 款时代原有的广播 / 履历 / 个人主页 / 桌宠 / 10 页翻页等回归全部通过。履历与公开显示仍使用 mock/路由回放，未用真实账号写云端。
+
+## v10.5 音游窝版（2026-12-27）
 
 ![v10.5 · 06 音游窝：音游安利所三问推荐器 + 我的音游履历](screenshots/v10_5-rhythm-hub.jpg)
 
@@ -216,7 +232,7 @@ qish-nest/
 ├─ pager.js                   v10 横向 10 页 deck、键盘 / 滑动 / hash 与 v10.1 导航菜单修复
 ├─ cursor.js                  v10.2 鼠标墨点、拖尾圆环、悬停放大与点击扩散环
 ├─ desk-pet.js                v10.3 常驻左下角桌宠：四姿势切换、对白、弹跳与爱心
-├─ rhythm-data.js             v10.5 13 款音游的安利数据（设备 / 难度 / 心情 / 官网）与电台元数据
+├─ rhythm-data.js             v10.6 50 款音游的安利数据（设备 / 难度 / 心情 / 九类玩法 / 官网）与电台元数据
 ├─ rhythm.js                  v10.5 音游安利所、履历编辑器、音游电台（复用 NEST RADIO）
 ├─ supabase/
 │  ├─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（v8 上线前跑一次）

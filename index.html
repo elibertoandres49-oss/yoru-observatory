@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.5">
+  <meta name="site-version" content="qish-nest-v10.6">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -577,7 +577,7 @@
             <header class="rhythm-panel-head">
               <span class="rhythm-small-label">FIND YOUR BEAT <i>·</i> 音游安利所</span>
               <h3 id="rhythm-finder-title">今天，打点什么？</h3>
-              <p>选三样，我来从 13 款里挑 3 款。没有所谓最强，只有更适合今天的你。</p>
+              <p>选四样，我来从 50 款里挑 3 款。没有所谓最强，只有更适合今天的你。</p>
             </header>
             <form class="rhythm-finder-form" id="rhythm-finder-form">
               <fieldset class="rhythm-question">
@@ -606,10 +606,24 @@
                   <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="veteran"><span>老玩家</span></label>
                 </div>
               </fieldset>
+              <fieldset class="rhythm-question">
+                <legend><span>04</span> 想玩哪种玩法？</legend>
+                <div class="rhythm-chip-row">
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="any" checked><span>都行</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="falling"><span>下落式</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="touch"><span>触屏点击</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="circular"><span>圆形旋转</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="keys"><span>多键街机</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="percussion"><span>太鼓打击</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="onekey"><span>单键节奏</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="story"><span>剧情偶像</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="community"><span>社区谱面</span></label>
+                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="experiment"><span>创意混合</span></label>
+                </div>
+              </fieldset>
             </form>
             <div class="rhythm-finder-actions">
               <button class="btn btn-pop" id="rhythm-recommend" type="submit" form="rhythm-finder-form"><span>给我推荐</span></button>
-              <button class="btn btn-outline" id="rhythm-random" type="button">随便摇一款</button>
             </div>
             <p class="rhythm-finder-status" id="rhythm-finder-status" role="status" aria-live="polite"></p>
             <div class="rhythm-results" id="rhythm-results" aria-live="polite"></div>
@@ -647,17 +661,38 @@
           <header class="rhythm-library-head">
             <div>
               <span class="rhythm-small-label">THE SHELF <i>·</i> 全部安利</span>
-              <h3 id="rhythm-library-title">13 款音游，慢慢挑。</h3>
+              <h3 id="rhythm-library-title">50 款音游，慢慢挑。</h3>
+              <p class="rhythm-library-count" id="rhythm-library-count" role="status" aria-live="polite">当前显示 50 / 50 款</p>
             </div>
-            <div class="rhythm-filter" id="rhythm-library-filter" role="group" aria-label="按设备筛选音游">
-              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="all" aria-pressed="true">全部</button>
-              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="phone" aria-pressed="false">手机</button>
-              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="pc" aria-pressed="false">PC</button>
-              <button type="button" class="rhythm-filter-btn" data-rhythm-filter="arcade" aria-pressed="false">街机</button>
+            <div class="rhythm-filter-stack">
+              <div class="rhythm-filter-row">
+                <span class="rhythm-filter-label">设备</span>
+                <div class="rhythm-filter" id="rhythm-library-filter" role="group" aria-label="按设备筛选音游">
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="all" aria-pressed="true">全部</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="phone" aria-pressed="false">手机</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="pc" aria-pressed="false">PC</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="arcade" aria-pressed="false">街机</button>
+                </div>
+              </div>
+              <div class="rhythm-filter-row">
+                <span class="rhythm-filter-label">玩法</span>
+                <div class="rhythm-filter" id="rhythm-kind-filter" role="group" aria-label="按玩法筛选音游">
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="any" aria-pressed="true">全部玩法</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="falling" aria-pressed="false">下落式</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="touch" aria-pressed="false">触屏点击</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="circular" aria-pressed="false">圆形旋转</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="keys" aria-pressed="false">多键街机</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="percussion" aria-pressed="false">太鼓打击</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="onekey" aria-pressed="false">单键节奏</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="story" aria-pressed="false">剧情偶像</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="community" aria-pressed="false">社区谱面</button>
+                  <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="experiment" aria-pressed="false">创意混合</button>
+                </div>
+              </div>
             </div>
           </header>
           <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游推荐列表"></div>
-          <p class="rhythm-library-note">以上是窝的私心安利，不是排行榜；游戏名、画面与音乐等权利归各自公司 / 作者所有，官网链接仅作指路，价格和运营状态以官方为准。</p>
+          <p class="rhythm-library-note">这份书单以 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 的公开目录为底（2026-12-27 读取 43 个条目，其中 Heaven Burns Red 是 RPG、Phigros: Glaciaxion World 是视觉小说，没有混进音游推荐；osu!lazer 与 osu! 合并），再加上本站原有的 9 款 PC / 街机 / 主机向作品，共 50 款。以上是私心安利，不是排行榜或实时价格表；游戏名、画面与音乐等权利归各自公司 / 作者所有，入口仅作指路，价格、平台和运营状态以官方为准。</p>
         </section>
       </div>
     </section>

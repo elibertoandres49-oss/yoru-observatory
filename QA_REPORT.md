@@ -1,5 +1,18 @@
 # QA 报告 · QISHの窝
 
+## v10.6 音游库扩充：50 款 / 九种玩法 / 双筛选 / 去掉随机（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.6`，本地 **74 / 74 通过**，`failed = []`；脚本 `qa/qish_nest_v10_6_qa.py`，逐项见 `qa-report.json` 的 `v10_6_regression`（公开 HTTPS 见发布后的 `v10_6_public_regression`）。
+- **数据来源 / 数目**：616.sb 的公开目录 API（`https://api.616.sb/api/public/apps`，2026-12-27 读取）返回 43 个条目，不含玩法分类字段。逐项核对后：
+  - 2 条不是音游：`Heaven Burns Red`（WFS/Key 的戏剧性 RPG）、`Phigros: Glaciaxion World`（萌娘百科等资料显示为视觉小说同人）。它们被写入 `excluded` 并在页面注记，不进入卡池。
+  - 41 个是音游：新增 37 张卡 + 原有 Arcaea / DEEMO / Project SEKAI / osu! 4 张覆盖（osu!lazer 与 osu! 合并）。
+  - 再加上原有、616 目录中没有的 9 款（Phigros、Muse Dash、Cytus II、Rotaeno、maimai DX、CHUNITHM、太鼓之达人、Rhythm Doctor、冰与火之舞）= **50 款**，50 个 id 与 50 个官网 / 商店链接均唯一；逐个 HEAD 检查 **50 / 50 返回 HTTP 200**（Rizline 入口是新确认的 `com.PigeonGames.Rizline` Google Play 页）。
+- **页面与筛选**：`#rhythm` 页 `window.__QISH_RHYTHM__.games.length=50`、`#rhythm-grid` 初始 50 卡、`#rhythm-results` 3 张、`#rhythm-library-count` 显示「当前显示 50 / 50 款」。新增 `data-rhythm-kind-filter` 玩法筛选（`any` + 九类，10 个按钮）和 `input[name=rhythm-kind]` 第四问（10 个选项）。九类筛选实际数量：`falling 20 / touch 12 / circular 5 / keys 11 / percussion 1 / onekey 2 / story 18 / community 5 / experiment 10`；每类卡片 `data-kinds` 均包含该类型，只有一个 `aria-pressed=true`，计数条同步更新。PC 设备仍为 5 款；PC + 社区谱面交集只剩 `osu!`（计数条「当前显示 1 / 50 款」）；把设备/玩法都归位后回到 50 卡、计数 50 / 50。
+- **随机移除**：`#rhythm-random` 不存在、页面里没有「随便摇一款」文案、`window.__QISH_RHYTHM__` 没有 `random` 成员，`rhythm.js` 里没有 `Math.random`。同一组标签连续两次 `recommend()` 结果相同。第四问 `phone + relax + newbie + circular` 得 `rotaeno, lanota, hexahysteria`，状态行含「圆形旋转 · 3 款」；`arcade + community` 返回 0 张并提示「没有完全匹配」。旧的默认三问结果也仍确定性（`any/relax/newbie` → Muse Dash、DEEMO、太鼓之达人；`phone/push/some/any` → Phigros、Cytus II、Rotaeno）。
+- **移动端**：390×844 重新测试：`documentElement.scrollWidth=390`，`#rhythm.scrollWidth ≤ clientWidth`，音游卡 1 列（宽 324px）、**50 卡仍在 DOM**、3 张推荐结果；设备与玩法两组筛选均折行不溢出。推荐按钮改为靠右后（桌面实测按钮 `left=734..838`，桌宠 `left=23..141`，不再相交）可以完整点击。
+- **保留回归**：50→全部卡、四问类型、电台 3 行/本地播放/同曲继续、未登录履历登录、假登录完整编辑保存、路由回放公开主页履历、10 页/8 导航/桌宠 10 页常驻、合并番剧标签、个人主页与 Live2D 等全部在 74 项中通过。本轮仍未用真实账号写云端。
+- **未做 / 限制**：616 目录本身只有包名、版本、图标、下载文件，没有官方玩法分类；`kinds`、`level`（难度倾向）、`moods`、`price` 是本站为推荐整理的标签，可能带编辑主观性并会随版本变动，以官方为准。未抓取 / 未展示 616 或游戏的图标、截图、音频和下载文件。
+
 ## v10.5 音游窝：音游安利所 + 我的音游履历 + 音游电台验收（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.5`，本地 **69 / 69**、公开 HTTPS **69 / 69**（合计 **138 / 138**）通过，`failed = []`；脚本 `qa/qish_nest_v10_5_qa.py`，逐项见 `qa-report.json` 的 `v10_5_regression` / `v10_5_public_regression`。

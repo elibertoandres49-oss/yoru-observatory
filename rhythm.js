@@ -1,6 +1,7 @@
 /* ============================================================================
-   QISHの窝 · v10.5 音游窝
-   - 音游安利所：三问推荐器 + 全部安利卡 / 设备筛选 / 随机摇一款
+   QISHの窝 · v10.6 音游窝
+   - 音游安利所：四问推荐器（设备 / 心情 / 经验 / 玩法）+ 50 款全部安利卡
+     + 设备 & 玩法类型双筛选；没有随机入口，推荐结果只由选择的标签决定
    - 我的音游履历：公开在个人主页，登录后保存在 qish_profile.bio 的 v2 envelope
    - 音游电台：只播放 assets/music 里的三首窝内原创示例器乐，复用 NEST RADIO
    ========================================================================== */
@@ -14,10 +15,12 @@
   var radioMeta = Array.isArray(data.radio) ? data.radio : [];
   var DEVICE_LABELS = { phone: "手机", pc: "PC", arcade: "街机" };
   var DEVICE_SHORT = { phone: "手机", pc: "PC", arcade: "街机" };
+  var KIND_LABELS = { falling: "下落式", touch: "触屏点击", circular: "圆形旋转", keys: "多键街机", percussion: "太鼓打击", onekey: "单键节奏", story: "剧情偶像", community: "社区谱面", experiment: "创意混合" };
   var STATUS_LABELS = { playing: "正在玩", want: "想玩", retired: "已退坑" };
   var MAX_ENTRIES = 12;
   var els = {};
   var activeFilter = "all";
+  var activeKind = "any";
   var lastResultIds = [];
   var draft = [];
   var editingIndex = -1;
@@ -38,6 +41,12 @@
   function levelText(level) {
     return level === 1 ? "入门友好" : (level === 3 ? "硬核向" : "有点挑战");
   }
+  function kindLabel(kind) {
+    return kind === "any" ? "不限玩法" : (KIND_LABELS[kind] || kind);
+  }
+  function kindText(game) {
+    return (game.kinds || []).map(function (kind) { return KIND_LABELS[kind] || kind; }).join(" / ");
+  }
   function pluralDevices(value) {
     return value === "any" ? "任何设备" : (DEVICE_LABELS[value] || value);
   }
@@ -49,10 +58,12 @@
 
   /* ---------------------------------------------------------------- finder logic */
 
-  function scoreGame(game, device, mood, level) {
+  function scoreGame(game, device, mood, level, kind) {
     var score = 0;
     if (device !== "any" && game.devices.indexOf(device) < 0) return -1;
+    if (kind && kind !== "any" && (!Array.isArray(game.kinds) || game.kinds.indexOf(kind) < 0)) return -1;
     if (device !== "any") score += 4;
+    if (kind && kind !== "any") score += 3;
     if (game.moods && game.moods.indexOf(mood) >= 0) score += 3;
     if (level === "newbie") score += game.level === 1 ? 4 : (game.level === 2 ? 1 : 0);
     else if (level === "some") score += game.level === 2 ? 3 : (game.level === 1 ? 2 : 1);
@@ -60,15 +71,15 @@
     return score;
   }
 
-  function recommend(device, mood, level) {
+  function recommend(device, mood, level, kind) {
     var scored = games.map(function (game, index) {
-      return { game: game, index: index, score: scoreGame(game, device, mood, level) };
+      return { game: game, index: index, score: scoreGame(game, device, mood, level, kind) };
     }).filter(function (item) { return item.score >= 0; });
     scored.sort(function (a, b) { return b.score - a.score || a.index - b.index; });
     return scored.slice(0, 3).map(function (item) { return item.game; });
   }
 
-  function radioGames(device) {
+  function byDevice(device) {
     if (device === "any") return games.slice();
     return games.filter(function (game) { return game.devices.indexOf(device) >= 0; });
   }
@@ -80,6 +91,7 @@
     card.setAttribute("role", "listitem");
     card.dataset.game = game.id;
     card.dataset.devices = game.devices.join(" ");
+    card.dataset.kinds = (game.kinds || []).join(" ");
 
     var top = node("div", "rhythm-card-top");
     top.appendChild(node("span", "rhythm-card-no", pad(index + 1)));
@@ -90,6 +102,7 @@
 
     card.appendChild(node("h4", "rhythm-card-name", game.name));
     card.appendChild(node("p", "rhythm-card-by", (game.by || "未知作者") + " · " + deviceText(game)));
+    card.appendChild(node("p", "rhythm-kind-line", "玩法 · " + (kindText(game) || "综合")));
     card.appendChild(node("p", "rhythm-card-desc", game.desc || ""));
 
     var tags = node("div", "rhythm-tags");
@@ -116,7 +129,7 @@
     els.results.replaceChildren();
     lastResultIds = list.map(function (game) { return game.id; });
     list.forEach(function (game, index) {
-      var reason = index === 0 ? "最合拍：从 13 款里优先挑给你" : "备选安利：换换口味也不错";
+      var reason = index === 0 ? "最合拍：从 " + games.length + " 款里按标签优先挑给你" : "备选安利：换换口味也不错";
       els.results.appendChild(createCard(game, index, "result", reason));
     });
     if (els.status) els.status.textContent = status || "";
@@ -131,8 +144,12 @@
     var device = selected("rhythm-device") || "any";
     var mood = selected("rhythm-mood") || "relax";
     var level = selected("rhythm-level") || "newbie";
-    var picks = recommend(device, mood, level);
-    renderRecommendation(picks, "按「" + pluralDevices(device) + " · " + moodLabel(mood) + " · " + levelLabel(level) + "」挑了 " + picks.length + " 款。");
+    var kind = selected("rhythm-kind") || "any";
+    var picks = recommend(device, mood, level, kind);
+    var summary = "按「" + pluralDevices(device) + " · " + moodLabel(mood) + " · " + levelLabel(level) + " · " + kindLabel(kind) + "」挑了 " + picks.length + " 款";
+    if (!picks.length) summary += "——这一组标签暂时没有完全匹配的游戏，换一下设备或玩法再试。";
+    else summary += "。";
+    renderRecommendation(picks, summary);
   }
 
   function moodLabel(mood) {
@@ -142,29 +159,27 @@
     return { newbie: "刚入坑", some: "会一点", veteran: "老玩家" }[level] || level;
   }
 
-  function runRandom() {
-    var device = selected("rhythm-device") || "any";
-    var pool = radioGames(device);
-    if (!pool.length) pool = games.slice();
-    if (!pool.length) return;
-    var pick = pool[Math.floor(Math.random() * pool.length)];
-    renderRecommendation([pick], "随手摇到：" + pick.name + "。不合适就再摇一次。");
-  }
-
   /* ---------------------------------------------------------------- library */
 
   function renderLibrary() {
     if (!els.grid) return;
-    var list = activeFilter === "all" ? games.slice() : radioGames(activeFilter);
+    var list = games.filter(function (game) {
+      var deviceOk = activeFilter === "all" || game.devices.indexOf(activeFilter) >= 0;
+      var kindOk = activeKind === "any" || (Array.isArray(game.kinds) && game.kinds.indexOf(activeKind) >= 0);
+      return deviceOk && kindOk;
+    });
     els.grid.replaceChildren();
     list.forEach(function (game) {
-      var card = createCard(game, games.indexOf(game), "library");
-      els.grid.appendChild(card);
+      els.grid.appendChild(createCard(game, games.indexOf(game), "library"));
     });
     $$(".rhythm-filter-btn", els.filter).forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.rhythmFilter === activeFilter));
     });
+    $$(".rhythm-filter-btn", els.kindFilter).forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.rhythmKindFilter === activeKind));
+    });
     if (els.libraryTitle) els.libraryTitle.textContent = games.length + " 款音游，慢慢挑。";
+    if (els.libraryCount) els.libraryCount.textContent = "当前显示 " + list.length + " / " + games.length + " 款";
   }
 
   /* ---------------------------------------------------------------- rhythm radio */
@@ -461,10 +476,11 @@
     els.results = $("#rhythm-results");
     els.status = $("#rhythm-finder-status");
     els.form = $("#rhythm-finder-form");
-    els.random = $("#rhythm-random");
     els.grid = $("#rhythm-grid");
     els.filter = $("#rhythm-library-filter");
+    els.kindFilter = $("#rhythm-kind-filter");
     els.libraryTitle = $("#rhythm-library-title");
+    els.libraryCount = $("#rhythm-library-count");
     els.radioList = $("#rhythm-radio-list");
     els.radioStatus = $("#rhythm-radio-status");
     els.radioPlayall = $("#rhythm-radio-playall");
@@ -502,12 +518,19 @@
   function wire() {
     if (!els.root) return;
     if (els.form) els.form.addEventListener("submit", function (event) { event.preventDefault(); runRecommend(); });
-    if (els.random) els.random.addEventListener("click", runRandom);
     if (els.filter) {
       els.filter.addEventListener("click", function (event) {
         var button = event.target.closest("[data-rhythm-filter]");
         if (!button) return;
         activeFilter = button.dataset.rhythmFilter || "all";
+        renderLibrary();
+      });
+    }
+    if (els.kindFilter) {
+      els.kindFilter.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-rhythm-kind-filter]");
+        if (!button) return;
+        activeKind = button.dataset.rhythmKindFilter || "any";
         renderLibrary();
       });
     }
@@ -558,11 +581,12 @@
       get games() { return games.map(function (game) { return Object.assign({}, game); }); },
       get results() { return lastResultIds.slice(); },
       get filter() { return activeFilter; },
+      get kindFilter() { return activeKind; },
       get radio() {
         return radioMeta.map(function (meta) { return Object.assign({}, meta); });
       },
-      recommend: function (device, mood, level) {
-        return recommend(device || "any", mood || "relax", level || "newbie").map(function (game) { return Object.assign({}, game); });
+      recommend: function (device, mood, level, kind) {
+        return recommend(device || "any", mood || "relax", level || "newbie", kind || "any").map(function (game) { return Object.assign({}, game); });
       }
     };
   }

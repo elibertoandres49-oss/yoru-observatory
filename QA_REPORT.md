@@ -2,7 +2,7 @@
 
 ## v10.4 个人主页 + 自定义封面 + 桌宠 / 身体增强验收（2026-12-27）
 
-- **结果**：`site-version=qish-nest-v10.4`，本地 **50 / 50 通过**，`failed = []`；脚本 `qa/qish_nest_v10_4_qa.py`，逐项见 `qa-report.json` 的 `v10_4_regression`（公开 HTTPS 见发布后补充的 `v10_4_public_regression`）。
+- **结果**：`site-version=qish-nest-v10.4`，本地 **50 / 50**、公开 HTTPS **50 / 50**（合计 **100 / 100**）通过，`failed = []`；脚本 `qa/qish_nest_v10_4_qa.py`，逐项见 `qa-report.json` 的 `v10_4_regression` / `v10_4_public_regression`。
 - **个人主页与头像入口**：真实打开聊天的 `#chat-list .chat-avatar-btn`（2 个）和留言的 `#gb-list .gb-item-badge-btn`（1 个）都是 `BUTTON`、`aria-label="查看 … 的个人主页"`；点第一条聊天头像后 `#person-dialog[open]=true`、`modal-open=true`、姓名与消息昵称一致、封面 `data-cover=ink` 且有背景、`person-avatar.has-avatar=true` 且背景为真实头像 data URL、页面有 `recentCount=2` 条最近足迹可见、`person-edit` 对别人隐藏；关闭后 dialog 关闭、`modal-open=false`、桌宠恢复 visible。留言头像走同一条 home page；Esc 关闭并释放 modal lock。
 - **自定义背景**：`profileCodec.encode('hello <b>', 'preset:dusk')` → 以 `QISH_PROFILE_V2` 前缀的 JSON 包装，decode 回 `bio:"hello <b>" / cover:"preset:dusk"`；旧纯文本 `decode("old plain bio")` → `{bio:"old plain bio", cover:""}`；`javascript:` 被拒、`data:image/webp;base64,AAAA` 被接受、空值显示 `preset:ink`。用 1440×906 上传测试图（`character_ref.jpg`）调用 `shrinkCover`，输出为 `data:image/webp;base64,…` 且 ≤ 520000 字符，预览 `dataset.cover=custom` 且背景含 data URL；切 `preset:dusk`→`dusk`，回默认→`ink`。资料弹窗存在 4 个预设（ink 选中，其余未选中）和 `accept=image/*` 上传 input；未登录时上传禁用。
 - **存储兼容**：没有新增 SQL / 列；背景保存在 `qish_profile.bio` 的 v2 envelope 中，`loadProfiles` 列表查询只取 `user_id, avatar`，打开他人主页才用 `loadPersonProfile` 取 `bio, avatar`，并顺带读 `public_user_list.nickname`；旧纯文本简介保持可读。QA 未登录 / 未写云端数据，所以真实写入需要登录后手动确认。

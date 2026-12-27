@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-27",
-  "site_version": "qish-nest-v10.1",
+  "site_version": "qish-nest-v10.2",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 38,
-    "total": 38,
+    "passed": 56,
+    "total": 56,
     "failed": []
   },
   "suites": {
@@ -2738,16 +2738,779 @@
       "passed": 19,
       "total": 19,
       "finished": "2026-12-27 14:57:37"
+    },
+    "v10_2_motion_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-27 15:18:56",
+      "checks": [
+        {
+          "name": "v10.2 build marker, ten slides and initial page counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.2",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "schedule",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body)",
+          "pass": true,
+          "detail": {
+            "gx": 0.267,
+            "gy": 0.323,
+            "hx": 4.61,
+            "hy": 4.734,
+            "hz": 0.495,
+            "bx": 1.74,
+            "by": 0.744
+          }
+        },
+        {
+          "name": "Live2D follow reverses clearly toward the left/bottom",
+          "pass": true,
+          "detail": {
+            "gx": -0.402,
+            "gy": -0.323,
+            "hx": -7.238,
+            "hy": -4.946,
+            "hz": -3.53,
+            "bx": -2.064,
+            "by": -1.099
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.301,
+            "end_gx": -0.402,
+            "mid_hx": -3.6,
+            "end_hx": -7.24
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 361.4
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 455
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "schedule no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "schedule covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/test7.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            }
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-home-1440-v10_2.png",
+        "qa\\review_v10\\fixed-schedule-1440.png"
+      ],
+      "passed": 28,
+      "total": 28,
+      "finished": "2026-12-27 15:19:44"
+    },
+    "v10_2_public_motion_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-27 15:26:45",
+      "checks": [
+        {
+          "name": "v10.2 build marker, ten slides and initial page counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.2",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "schedule",
+              "gallery",
+              "manga",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body)",
+          "pass": true,
+          "detail": {
+            "gx": 0.258,
+            "gy": 0.33,
+            "hx": 4.5,
+            "hy": 4.947,
+            "hz": 0.341,
+            "bx": 1.964,
+            "by": 1.095
+          }
+        },
+        {
+          "name": "Live2D follow reverses clearly toward the left/bottom",
+          "pass": true,
+          "detail": {
+            "gx": -0.406,
+            "gy": -0.314,
+            "hx": -7.179,
+            "hy": -4.747,
+            "hz": -3.429,
+            "bx": -1.575,
+            "by": -0.775
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.308,
+            "end_gx": -0.406,
+            "mid_hx": -3.65,
+            "end_hx": -7.18
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 361.4
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 462
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "schedule no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "schedule covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/test7.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            }
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 28,
+      "total": 28,
+      "finished": "2026-12-27 15:27:36"
     }
   },
   "notes": [
-    "Current build: qish-nest-v10.1. The top-level summary covers ONLY the v10.1 fix regression: local 19/19 + public HTTPS 19/19 = 38/38.",
-    "v10.1 fixes verified: no fake TV/WEB labels in the schedule; schedule cover/link URLs https; Space on the manga close button closes; slider ArrowRight advances once; PageDown scrolls inside a long page before flipping; resize keeps nav highlight; mobile menu ignores arrow keys while open and closes with aria-expanded=false; #endcard / #footer persist on refresh; search pagination restores focus; edge pager tabs overlap no hero text at 861-1440px.",
-    "Historical suites retained without being re-counted: local_browser_qa (110) and live_https_smoke (43) are the v6 archived baseline; v10_deck_calendar_sakuga (34) is the pre-fix v10 record. They do not represent a full rerun on v10.1.",
-    "Current site structure: v10 horizontal deck (home/about/bangumi/schedule/gallery/manga/guestbook/chat/endcard/footer), manga wall v3 (156 image nodes), original-colour manga covers/gallery photos/Live2D, Supabase account/chat/guestbook, Bangumi calendar cache, local gallery and music.",
-    "QA script for this release: qa/qish_nest_v10_1_qa.py. Its local report is qa/review_v10/v10_1_report.json and its public report is qa/review_v10/v10_1_public_report.json.",
-    "QA did not log in, write chat/guestbook data, or change cloud data. Anonymous read paths (chat/guestbook/schedule) were exercised during the review; this fix regression focused on UI bugs and did not rerun the full v7-v10 feature matrix.",
-    "Not addressed in v10.1: first-load ~6.7 MB (Live2D model ~3.7 MB plus vendor), and moderation/rate limits for public chat/guestbook."
+    "Current build: qish-nest-v10.2. The top-level summary covers ONLY the v10.2 regression + motion QA: local 28/28 + public HTTPS 28/28 = 56/56.",
+    "v10.2 motion verified: stronger Live2D gaze/head/body follow (e.g. right/up gx 0.267, hx 4.61, bx 1.74; left/down gx -0.402, hx -7.24, bx -2.06), time-smoothed settle (mid sample differs from final), mouse ink dot + trailing ring with settle, hover ring expansion, pressed ring + one-shot click pop, and no pointer FX / Live2D follow under prefers-reduced-motion.",
+    "v10.2 logic: per-layer delta-time exponential easing (rates 13/8/6), rAF-coalesced pointer motion; transform/opacity only; trailing ring stops its rAF once settled; pointer follow releases while the home slide is offscreen.",
+    "v10.1 fixes also re-pass in the same 28 checks: schedule no fake TV/WEB and HTTPS covers/links, manga Space/slider keyboard fixes, PageDown scrolls before flip, resize nav stays put, mobile menu arrow/aria fix, #endcard/#footer persistence, search pagination focus, edge pager tabs clear hero text from 861-1440px.",
+    "Historical suites retained without being re-counted: local_browser_qa (v6 110), live_https_smoke (v6 43), v10_deck_calendar_sakuga (pre-fix v10 34), v10_1_fix_regression / v10_1_public_fix_regression (v10.1 38). They are archived baselines, not a rerun on v10.2.",
+    "QA script for this release: qa/qish_nest_v10_2_qa.py. Local report: qa/review_v10/v10_2_report.json; public report: qa/review_v10/v10_2_public_report.json.",
+    "Not addressed: first-load size (~6.7 MB, Live2D model ~3.7 MB plus vendor); moderation/rate limits for public chat/guestbook. QA did not log in or write cloud chat/guestbook data."
   ],
-  "latest_site_version": "qish-nest-v10.1"
+  "latest_site_version": "qish-nest-v10.2"
 }

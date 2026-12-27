@@ -33,7 +33,7 @@
 - **梓的跟随更明显**：注视目标约翻倍（`gx: 0.19 → 0.42`、`gy: 0.15 → 0.32`），头部左右约 `3.8 → 7.4`、上下约 `2.2 → 4.8`，并给头部加入随指针的轻微歪头；身体也随左右 / 上下方向倾斜（`ParamBodyAngleX/Y/Z` 都有平滑目标）；指针归一化范围略收，让同样的移动产生更明显的反馈。实测右上角 `gx≈0.27 / gy≈0.32 / hx≈4.6 / hy≈4.7 / bx≈1.7`，左下角 `gx≈−0.40 / hx≈−7.2 / bx≈−2.1`，方向反转清楚。
 - **新增鼠标墨点 + 拖尾圆环**（`cursor.js`）：白底黑描边的小墨点精准跟手，外围细圆环以时间常数约 45ms 的缓动跟随，形成漂亮的拖尾；悬停按钮 / 链接时圆环从 30px 放到 40px，按下缩到 22px，并掉下一枚 0.44 秒的点击扩散环；原生鼠标指针保留，效果层 `pointer-events:none`，z-index 在 Sakuga 画布之下，不挡任何点击。手机触屏与 `prefers-reduced-motion` 下完全不启用。
 - **更丝滑的逻辑**：注视、头部、身体分别用不同速度的、基于帧间隔 `dt` 的指数缓动（`1 − exp(−dt·rate)`），翻页指针的 rAF 更新先合并再算一次；圆环只在移动时用 `requestAnimationFrame` 插值，追平后自动停止，不常驻空转；所有动画只改 `transform` / `opacity`，不触发布局；离开首页时释放 Live2D 的指针跟随，回到首页后自动恢复；`prefers-reduced-motion` 下全部回正到静止。
-- **构建标记**：`site-version = qish-nest-v10.2`；本地 / 公开回归与新增动效断言共 28 项（见 `qa/qish_nest_v10_2_qa.py` 与 `qa-report.json` 的 `v10_2_motion_regression` / `v10_2_public_motion_regression`）。
+- **构建标记**：`site-version = qish-nest-v10.2`；本地 **28 / 28**、公开 HTTPS **28 / 28**（合计 **56 / 56**）通过——同一份回归里 v10.1 的 19 项与 v10.2 新增的 9 项动效断言全部通过。脚本 `qa/qish_nest_v10_2_qa.py`；逐项见 `qa-report.json` 的 `v10_2_motion_regression` / `v10_2_public_motion_regression`。
 
 ## v10.1 修复版（2026-12-27）
 

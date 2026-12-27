@@ -39,6 +39,8 @@
 
 - **v10.8 卡面角色立绘**：v10.7 的文字卡现已增加角色图片，但图片**不在本站包里**：浏览器按 `https://ani-img{id%3}.linxy.dev/{id}.webp` 从原站图床实时加载（`referrerpolicy="no-referrer"`、`loading="lazy"`）。这些图片来自 ani.linxy.dev / 原权利人，本站没有重新绘制、再分发或打包，也没有取得任何独占许可；若原站 / 权利人要求下架相关图片，可删除 `gacha.js` 的 `artUrl()` 图片加载逻辑或整页 `gacha.js` 并保留文字版。`gacha.js` 新加的翻牌、射线、环、闪白、巨字水印与品质动画均为本站 CSS / JS 原创；`prefers-reduced-motion: reduce` 会关闭这些关键帧。若图床无法访问，卡面自动退回文字与字形回退。
 
+- **v10.9 开包流程参考 100bcards（MIT）**：v10.9 的「初始 10 个基础包、点击或向右拖动封口、下一包回卡包堆、第一包之后出现全开 / 基础包十连、每 2 分钟补 1 包」交互，参考了 **100bcards · 1000亿分之一**（<https://github.com/eric-thy/100bcards>，MIT License，Copyright (c) 2026 eric-thy）与 **ani.linxy.dev · 四万分之一** 的实际开包流程。MIT 许可全文与来源说明随包放在 `assets/gacha/LICENSE-100bcards.txt`、`assets/gacha/THIRD_PARTY.md`。本项目的抽卡数据仍是 41,899 个二次元角色的文字卡池，卡面排版、六维、动画与 UI 为本站自写；**没有使用 100bcards 的人物资料、文案、像素头像、卡面或任何人类内容**。100bcards README 指出其人物内容与素材不属于 MIT 许可，本站在此再次注明未使用该部分。
+
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

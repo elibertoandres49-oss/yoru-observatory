@@ -1,5 +1,18 @@
 # QA 报告 · QISHの窝
 
+## v10.9 ani.linxy.dev / 100bcards 开包流程重做验收（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.9`，本地 **97 / 97**、公开 HTTPS **97 / 97**（合计 **194 / 194**）通过，`failed = []`；脚本 `qa/qish_nest_v10_9_qa.py`，逐项见 `qa-report.json` 的 `v10_9_regression` / `v10_9_public_regression`。旧的 90 项 v10.8 / 81 项 v10.7 检查全部包含并仍通过。
+- **初始 fresh**：`packs=10`，`×10`，`#gacha-packs=10`；`#gacha-open-one` 已不存在；`#gacha-all-open`、`#gacha-open-ten` 均 hidden；提示「41,899 张角色卡已就位。点击卡包，或按住向右拖动封口。」；`aria-label` =「点击开包，或向右拖动封口」；timer「卡包已满 · 每 2 分钟补 1 包」；state = version2 / opened0 / packs10 / lastRefill>0 / cards{} / order[] / fav[] / duplicates0。
+- **第一包与下一包**：点击卡包消耗 1 → opened1、packs9；先播放卡包抖动（gacha-rip）+ 光环，首包为 N 普通「穗村千夏」NEW、六维齐全。点「下一包」后 reveal 隐藏、卡包重新可见：`×9`、顶栏 9、`全开` 按钮出现（文本「全开」）、`基础包十连` 仍 hidden（不足 10），提示「再点卡包接着开；也可以直接全开。」，没有自动抽第二张。
+- **拖动开包**：第二包时在卡包中心 mousedown、右移 35px：`is-pulling=true`、`--tear≈0.333`、进度条非 0、opened 仍为 1；继续拖到 110px 松手：撕开并出 UR；opened2、packs8。未拖满时松手回到原位、不触发 click；拖满时的后续 click 被阻止。
+- **品质 / 立绘 / 动画**：UR 揭示 data-tier=UR、品质「UR · 极稀有」、卡头「极稀有」、`gacha-card-flip`、fx tier 不透明度 >0.2、rays>0.3；UR 立绘从 ani-img 加载。N 卡翻牌 / 闪白 / 环 / 巨字 / 品质 pop 的 animationName 仍通过；十连 `gacha-ten-in` 的 55ms stagger 仍通过；N / UR / 十连 / 图鉴 3 张 / 详情 6 个区域立绘加载检查全通过。
+- **全开**：UR 重复后再下一包回卡包堆，packs7、全开 visible + enabled、十连 hidden。点全开（强制 N）一次出 7 张、opened10、packs0、duplicates7、order3；结果标题「全开 7 包，看看出了什么。」、摘要「全开 7 包：NEW 1 张 · 重复 6 张 · 最高 N 普通。」；7 张图都加载。用完后全开 / 十连按钮隐藏，「再来十连」禁用。
+- **基础包十连**：把已开的存档补到 10 包并重载：全开与基础包十连都出现；点十连（强制 UR）后 opened20、packs0、count10、最高 UR 极稀有、NEW0 重复10、UR 收藏计数从 2 → 12、packsText=0、packCount ×0。说明按钮的真实显示条件与消耗都正确。
+- **2 分钟补给**：把 packs 写为 0、lastRefill 设为 120.5 秒前并重载，init 的 refillTick 立即补 ≥1 个基础包；opened 仍 20；计时文案含「距下一包」；全开重现（packs>0 且 opened>0），十连仍隐藏（packs<10），卡包可用。实际页面每秒 tick，不刷新也会补；上限 10。首次从满包开包时重置 lastRefill，从该次消耗开始计时。
+- **许可证 / 归因**：`assets/gacha/LICENSE-100bcards.txt` 为 MIT 全文（Copyright (c) 2026 eric-thy）；`assets/gacha/THIRD_PARTY.md` 记录参考 100bcards 的开包交互与 ani.linxy.dev 的流程 / 卡池来源。没有复制 100bcards 的人类资料、像素头像或卡面。
+- **未接入 / 限制**：市场 5 分钟货架、每日 3 份礼物、奖杯、等级 / 经验 / 宝箱、分享卡片、存档导入导出不在本次开包主流程范围内，仍没有实现。第三方 ani-img 图床若失效会回退文字；角色立绘权利归原权利人。没有真实账号写入。
+
 ## v10.8 角色立绘 + 开卡动画 + 品质层次验收（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.8`，本地 **90 / 90**、公开 HTTPS **90 / 90**（合计 **180 / 180**）通过，`failed = []`；脚本 `qa/qish_nest_v10_8_qa.py`，逐项见 `qa-report.json` 的 `v10_8_regression` / `v10_8_public_regression`。

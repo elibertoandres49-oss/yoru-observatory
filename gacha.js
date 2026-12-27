@@ -4,8 +4,10 @@
    - 文字资料来自公开卡池（角色名、作品、稀有度、编号）；角色立绘通过
      no-referrer 从原站图床 ani-img{id%3}.linxy.dev 实时加载，不打包进本站；
      卡面、六维数值、排版与开卡动效为本站自制。
-   - 玩法：基础包 1 张，权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1；首抽必 N。
-     支持单抽、十连、图鉴、收藏；全部进度在本机 localStorage["qish-gacha-v1"]。
+   - 玩法按 ani.linxy.dev / 100bcards 的开包流程改写：初始 10 个基础包，点卡包或向右拖动
+     封口撕开；第一包后出现全开 / 基础包十连；「下一包」回到卡包堆；每 2 分钟补 1 包（最多 10）。
+     基础包 1 张，权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1；首抽必 N。
+     支持图鉴、收藏；进度在本机 localStorage["qish-gacha-v1"]。
    ========================================================================== */
 (function () {
   "use strict";
@@ -45,7 +47,7 @@
     return el;
   }
   function number(n) { return Number(n).toLocaleString("en-US"); }
-  function freshSave() { return { version: 1, opened: 0, cards: {}, order: [], fav: [], duplicates: 0 }; }
+  function freshSave() { return { version: 2, opened: 0, packs: 10, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0 }; }
   function sleep(ms) { return new Promise(function (resolve) { window.setTimeout(resolve, ms); }); }
   function tierName(index) { return TIER_NAMES[index] || "N"; }
   function padId(id) { return String(id).padStart(6, "0"); }
@@ -59,6 +61,8 @@
     if (!raw || typeof raw !== "object") return out;
     out.opened = Math.max(0, Number(raw.opened) || 0);
     out.duplicates = Math.max(0, Number(raw.duplicates) || 0);
+    out.packs = raw.packs == null ? 10 : Math.max(0, Math.min(10, Math.floor(Number(raw.packs) || 0)));
+    out.lastRefill = Number(raw.lastRefill) > 0 ? Number(raw.lastRefill) : Date.now();
     if (raw.cards && typeof raw.cards === "object") {
       Object.keys(raw.cards).forEach(function (id) {
         var count = Number(raw.cards[id]);
@@ -112,6 +116,7 @@
     var counted = 0;
     Object.keys(save.cards).forEach(function (id) { counted += save.cards[id]; });
     save.opened = Math.max(save.opened, counted);
+    save.packs = Math.max(0, Math.min(10, Number(save.packs) || 0));
   }
 
   /* ---------------------------------------------------------------- card pool */
@@ -234,8 +239,10 @@
     } else {
       save.duplicates += 1;
     }
+    if ((Number(save.packs) || 0) >= 10) save.lastRefill = Date.now();
     save.cards[key] += 1;
     save.opened += 1;
+    save.packs = Math.max(0, (Number(save.packs) || 0) - 1);
     return { isNew: wasNew, count: save.cards[key] };
   }
 
@@ -379,6 +386,7 @@
     if (els.paneBinder) els.paneBinder.hidden = name !== "binder";
     if (els.paneFavorites) els.paneFavorites.hidden = name !== "favorites";
     if (name === "binder" || name === "favorites") ensureData();
+    if (name === "open") renderPackState();
     if (data) renderTab();
   }
 
@@ -397,10 +405,67 @@
 
   function renderTop() {
     if (els.opened) els.opened.textContent = number(save.opened);
+    if (els.packs) els.packs.textContent = number(save.packs);
+    if (els.packCount) els.packCount.textContent = "×" + number(save.packs);
     if (els.collected) els.collected.textContent = number(save.order.length);
     if (els.total) els.total.textContent = number(total || 41899);
     if (els.favcount) els.favcount.textContent = number(save.fav.length);
     if (els.dupcount) els.dupcount.textContent = number(save.duplicates);
+  }
+
+  function formatCountdown(ms) {
+    var seconds = Math.max(0, Math.ceil(ms / 1000));
+    var mm = Math.floor(seconds / 60);
+    var ss = seconds % 60;
+    return (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+
+  function renderPackState() {
+    if (!els.pack) return;
+    if (els.packs) els.packs.textContent = number(save.packs);
+    if (els.packCount) els.packCount.textContent = "×" + number(save.packs);
+    els.pack.disabled = !!opening || save.packs <= 0;
+    els.pack.setAttribute("aria-busy", String(!!opening));
+    if (els.openTen) {
+      els.openTen.hidden = save.opened === 0 || save.packs < 10;
+      els.openTen.disabled = !!opening || save.packs < 10;
+    }
+    if (els.allOpen) {
+      els.allOpen.hidden = save.opened === 0 || save.packs <= 0;
+      els.allOpen.disabled = !!opening || save.packs <= 0;
+    }
+    if (els.tenNext) els.tenNext.disabled = !!opening || save.packs < 10;
+    if (els.next) {
+      var label = els.next.querySelector("span");
+      if (label) label.textContent = save.packs > 0 ? "下一包" : "回到卡包";
+    }
+    var left = Math.max(0, 120000 - (Date.now() - (save.lastRefill || Date.now())));
+    if (els.packTimer) els.packTimer.textContent = save.packs >= 10 ? "卡包已满 · 每 2 分钟补 1 包" : "距下一包 " + formatCountdown(left) + " · 最多 10 包";
+    if (els.packHint && data) {
+      if (save.packs <= 0) els.packHint.textContent = "卡包用完了，下一包补给还要 " + formatCountdown(left) + "。";
+      else if (save.opened === 0) els.packHint.textContent = number(total) + " 张角色卡已就位。点击卡包，或按住向右拖动封口。";
+      else els.packHint.textContent = "再点卡包接着开；也可以直接全开。";
+    }
+  }
+
+  function refillTick() {
+    var now = Date.now();
+    var gained = false;
+    if (save.packs < 10) {
+      if (!save.lastRefill) save.lastRefill = now;
+      var elapsed = now - save.lastRefill;
+      if (elapsed >= 120000) {
+        var gain = Math.min(10 - save.packs, Math.floor(elapsed / 120000));
+        if (gain > 0) {
+          save.packs += gain;
+          save.lastRefill = save.packs >= 10 ? now : save.lastRefill + gain * 120000;
+          gained = true;
+          persist();
+        }
+      }
+    }
+    if (gained) renderTop();
+    renderPackState();
   }
 
   function renderRarityButtons() {
@@ -463,6 +528,7 @@
 
   function renderAll() {
     renderTop();
+    renderPackState();
     if (!data) return;
     if (activeTab === "binder") renderBinder();
     else if (activeTab === "favorites") renderFavorites();
@@ -498,26 +564,96 @@
 
   /* ---------------------------------------------------------------- draw actions */
 
-  function disablePackControls(off) {
-    [els.pack, els.openOne, els.openTen, els.next, els.tenNext].forEach(function (button) {
-      if (button) button.disabled = !!off;
-    });
+  var packDrag = null;
+  var suppressPackClick = false;
+  var suppressTimer = 0;
+
+  function suppressNextClick() {
+    suppressPackClick = true;
+    window.clearTimeout(suppressTimer);
+    suppressTimer = window.setTimeout(function () { suppressPackClick = false; }, 450);
+  }
+
+  function resetTear() {
+    if (els.pack) { els.pack.style.setProperty("--tear", "0"); els.pack.classList.remove("is-pulling"); }
+    if (els.packProgress) els.packProgress.style.width = "0%";
+  }
+
+  function packPointerDown(event) {
+    if (opening || save.packs <= 0 || activeTab !== "open") return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    packDrag = { id: event.pointerId, startX: event.clientX, moved: false, fired: false };
+    try { els.pack.setPointerCapture(event.pointerId); } catch (error) { /* older browsers */ }
+    els.pack.classList.add("is-pulling");
+  }
+
+  function finishPackDrag() {
+    if (!packDrag) return;
+    var drag = packDrag;
+    packDrag = null;
+    try { if (els.pack) els.pack.releasePointerCapture(drag.id); } catch (error) { /* already released */ }
+    if (els.pack) els.pack.classList.remove("is-pulling");
+    if (!drag.fired) { resetTear(); if (drag.moved) suppressNextClick(); }
+  }
+
+  function packPointerMove(event) {
+    if (!packDrag || event.pointerId !== packDrag.id) return;
+    var dx = Math.max(0, event.clientX - packDrag.startX);
+    if (dx > 5) packDrag.moved = true;
+    var progress = Math.min(1, dx / 90);
+    if (els.pack) els.pack.style.setProperty("--tear", progress.toFixed(3));
+    if (els.packProgress) els.packProgress.style.width = Math.round(progress * 100) + "%";
+    if (dx >= 90 && !packDrag.fired) {
+      packDrag.fired = true;
+      suppressNextClick();
+      finishPackDrag();
+      openOne();
+    }
+  }
+
+  function packPointerCancel() {
+    if (!packDrag) return;
+    packDrag = null;
+    if (els.pack) els.pack.classList.remove("is-pulling");
+    resetTear();
+    suppressNextClick();
+  }
+
+  function onPackClick(event) {
+    if (suppressPackClick) {
+      suppressPackClick = false;
+      window.clearTimeout(suppressTimer);
+      event.preventDefault();
+      return;
+    }
+    openOne();
+  }
+
+  function backToPack() {
+    showOpenSubview("pack");
+    resetTear();
+    renderPackState();
+    if (save.packs > 0 && els.pack) window.setTimeout(function () { els.pack.focus({ preventScroll: true }); }, 50);
   }
 
   async function openOne() {
     if (opening) return null;
+    if (save.packs <= 0) { renderPackState(); return null; }
     opening = true;
+    renderPackState();
     var loaded = await ensureData();
-    if (!loaded || !data) { opening = false; return null; }
-    disablePackControls(true);
+    if (!loaded || !data) { opening = false; renderPackState(); return null; }
+    if (save.packs <= 0) { opening = false; renderPackState(); return null; }
     if (els.packWrap) els.packWrap.classList.add("is-ripping");
     if (!reduceMotion()) await sleep(720);
     if (els.packWrap) els.packWrap.classList.remove("is-ripping");
+    resetTear();
     var card = drawCard();
-    if (!card) { opening = false; disablePackControls(false); return null; }
+    if (!card) { opening = false; renderPackState(); return null; }
     var result = collect(card);
     persist();
     renderTop();
+    renderPackState();
     if (els.revealCard) els.revealCard.replaceChildren(createFullCard(card, { isNew: result.isNew }));
     if (els.revealStatus) {
       var quality = card.tierName + " " + (TIER_TITLES[card.tierName] || "");
@@ -527,25 +663,29 @@
     }
     showOpenSubview("reveal");
     startRevealFx(card);
-    disablePackControls(false);
     opening = false;
+    renderPackState();
     return { card: card, result: result };
   }
 
-  async function openTen() {
+  async function openPacks(count, label) {
     if (opening) return [];
+    count = Math.min(Number(count) || 0, save.packs);
+    if (count <= 0) { renderPackState(); return []; }
     opening = true;
+    renderPackState();
     var loaded = await ensureData();
-    if (!loaded || !data) { opening = false; return []; }
+    if (!loaded || !data) { opening = false; renderPackState(); return []; }
     var results = [];
-    for (var i = 0; i < 10; i += 1) {
+    for (var i = 0; i < count; i += 1) {
       var card = drawCard();
       if (!card) continue;
-      var result = collect(card);
-      results.push({ card: card, result: result });
+      results.push({ card: card, result: collect(card) });
     }
     persist();
     renderTop();
+    renderPackState();
+    if (els.tenTitle) els.tenTitle.textContent = label === "全开" ? "全开 " + results.length + " 包，看看出了什么。" : "基础包十连，看看出了什么。";
     if (els.tenList) {
       els.tenList.replaceChildren();
       results.forEach(function (entry) {
@@ -571,11 +711,21 @@
     }
     var best = results.reduce(function (top, entry) { return Math.max(top, entry.card.tier); }, 0);
     var freshCount = results.filter(function (entry) { return entry.result.isNew; }).length;
-    if (els.tenStatus) els.tenStatus.textContent = "10 包：NEW " + freshCount + " 张 · 重复 " + (results.length - freshCount) + " 张 · 最高 " + tierName(best) + " " + (TIER_TITLES[tierName(best)] || "") + "。";
+    if (els.tenStatus) els.tenStatus.textContent = label + " " + results.length + " 包：NEW " + freshCount + " 张 · 重复 " + (results.length - freshCount) + " 张 · 最高 " + tierName(best) + " " + (TIER_TITLES[tierName(best)] || "") + "。";
     showOpenSubview("ten");
     startTenFx();
     opening = false;
+    renderPackState();
     return results;
+  }
+
+  async function openTen() {
+    if (save.packs < 10) { renderPackState(); return []; }
+    return openPacks(10, "基础包十连");
+  }
+
+  async function openAll() {
+    return openPacks(save.packs, "全开");
   }
 
   /* ---------------------------------------------------------------- detail / favorite */
@@ -631,8 +781,13 @@
     els.packWrap = $("#gacha-pack-wrap");
     els.pack = $("#gacha-pack");
     els.packHint = $("#gacha-pack-hint");
-    els.openOne = $("#gacha-open-one");
+    els.packCount = $("#gacha-pack-count");
+    els.packTimer = $("#gacha-pack-timer");
+    els.packProgress = $("#gacha-pack-progress");
+    els.packs = $("#gacha-packs");
     els.openTen = $("#gacha-open-ten");
+    els.allOpen = $("#gacha-all-open");
+    els.tenTitle = $("#gacha-ten-title");
     els.reveal = $("#gacha-reveal");
     els.revealFx = $("#gacha-reveal-fx");
     els.fxTier = $("#gacha-fx-tier");
@@ -665,13 +820,20 @@
       if (tab) showTab(tab.dataset.gachaTab);
     });
     if (els.tabs) els.tabs.addEventListener("keydown", onTabsKeydown);
-    if (els.pack) els.pack.addEventListener("click", openOne);
-    if (els.openOne) els.openOne.addEventListener("click", openOne);
+    if (els.pack) {
+      els.pack.addEventListener("click", onPackClick);
+      els.pack.addEventListener("pointerdown", packPointerDown);
+      els.pack.addEventListener("pointermove", packPointerMove);
+      els.pack.addEventListener("pointerup", finishPackDrag);
+      els.pack.addEventListener("pointercancel", packPointerCancel);
+      els.pack.addEventListener("lostpointercapture", finishPackDrag);
+    }
     if (els.openTen) els.openTen.addEventListener("click", openTen);
-    if (els.next) els.next.addEventListener("click", openOne);
+    if (els.allOpen) els.allOpen.addEventListener("click", openAll);
+    if (els.next) els.next.addEventListener("click", backToPack);
     if (els.tenNext) els.tenNext.addEventListener("click", openTen);
-    if (els.backPack) els.backPack.addEventListener("click", function () { showOpenSubview("pack"); });
-    if (els.tenBack) els.tenBack.addEventListener("click", function () { showOpenSubview("pack"); });
+    if (els.backPack) els.backPack.addEventListener("click", backToPack);
+    if (els.tenBack) els.tenBack.addEventListener("click", backToPack);
     if (els.binderMore) els.binderMore.addEventListener("click", function () {
       binderLimit += PAGE_SIZE;
       renderBinder();
@@ -717,6 +879,9 @@
     loadSave();
     bind();
     renderTop();
+    renderPackState();
+    refillTick();
+    window.setInterval(refillTick, 1000);
     if (els.total) els.total.textContent = "41899";
     window.__QISH_GACHA__ = {
       ensureData: ensureData,
@@ -726,6 +891,7 @@
       get activeTab() { return activeTab; },
       openOne: openOne,
       openTen: openTen,
+      openAll: openAll,
       showTab: showTab,
       openDetail: openDetail,
       closeDetail: closeDetail,

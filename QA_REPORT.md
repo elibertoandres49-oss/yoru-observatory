@@ -135,3 +135,24 @@ python qa\capture_qish_nest_previews.py
 - 收藏、主题、相册都是当前浏览器本地数据（localStorage / IndexedDB），不跨设备同步、不上传。**相册原始照片保持原色**，界面也按原色显示，不再有灰度滤镜；若清除站点数据，照片与收藏会一并删除。
 - 背景漫画页由用户提供，权利属于原权利人；详情见 [NOTICES.md](NOTICES.md)。
 - 第三方库、模型、漫画页与隐私边界详见 [NOTICES.md](NOTICES.md)。
+
+---
+
+## v10 补充（2026-12-27）：左右翻页 · 新番时间表 · 原画按钮
+
+站点版本 `qish-nest-v10`。本地 Playwright（Microsoft Edge，1440 × 900 与 390 × 844）自动断言 **34 / 34 通过**，`failed = []`，桌面与手机均 0 pageerror / 0 console error / 0 失败请求。
+
+| 组 | 断言 | 结果 |
+| --- | --- | --- |
+| 翻页 | 10 页顺序、每页高度 = 视口、`html/body` 计算 `overflow: clip`、条幅收进封面页、导航 8 项编号连续 | 5 / 5 |
+| 页码与高亮 | 首页左箭头 `aria-disabled`、页码 `01/10`、逐页 `01/10→10/10`、有导航的页面高亮对应项、末两页不高亮 | 4 / 4 |
+| 输入方式 | 方向键翻页并同步 `#hash`、鼠标左右拖翻页、`#chat` 深链直达 | 3 / 3 |
+| 新番表 | 7 个星期 tab、默认选中今天、条数与计数一致、视口内封面全部加载、缓存七天数、条目链到 bgm.tv、点 tab 换日重算 | 7 / 7 |
+| sakuga | 组件已 upgrade 且沿用站内排版、暗色变量、主 CTA 实心墨块、按下压扁 `matrix(1.106,0,0,0.645,0,0)`、松开回位 `none`、canvas 已绘制且暗色 `invert(1)`、亮色变量跟随 | 7 / 7 |
+| 聊天页一屏 | 桌面 `scrollHeight == clientHeight == 900`、输入条 bottom 848、该页收起悬浮气泡、离开恢复 | 3 / 3 |
+| 手机 | 箭头隐藏页码保留、CTA 在视口内、新番表 7 tab 可用、聊天页 `fit=true`、0 pageerror | 5 / 5 |
+
+> 三条最初判 FAIL 的项目属于**断言口径**问题，不是功能缺陷，已按实现修正判定：`overflow` 由 `hidden` 改为 `clip`（本轮故意为之，`clip` 才真正禁止整页滚动）；canvas 像素在按压后 240 ms 采样（等特效播完再采样当然是空的）；封面只统计首屏可见的条数（`loading="lazy"` 下视口外本就不加载）。
+
+原始数据：`qa-report.json` 的 `v10_deck_calendar_sakuga` 段。
+

@@ -1,7 +1,7 @@
 # QISHの窝
 
 > QISH 的二次元小窝。  
-> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面、相册与看板娘梓 · 漫画册 · 窝内收音机 · 账号与留言板
+> 用你提供的漫画素材拼成的流动黑白漫画墙 · 黑白漫画 UI · 保留原色的番剧封面、相册与看板娘梓 · 漫画册 · 窝内收音机 · 账号与聊天室 · **左右翻页** · **新番时间表**
 
 **在线访问：** <https://elibertoandres49-oss.github.io/yoru-observatory/>
 
@@ -26,7 +26,21 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 这次改了什么（v9 更新）
+## 最新（v10 更新）：左右翻页 · 新番时间表 · 原画按钮
+
+![v10 · 首页（左右箭头翻页、页码 01/10、CTA 换成原画按钮）](screenshots/v10-home-dark.jpg)
+
+![v10 · 04 新番时间表（七天分页 + Bangumi 评分）](screenshots/v10-schedule-rows.jpg)
+
+![v10 · 本回完（切到倒数第二页时炸出拟声词）](screenshots/v10-endcard.jpg)
+
+- **整站改成横向翻页**：原来是一路往下滚，现在 `main` 的 10 个子元素各算一页，左右箭头 / `←` `→` / `PageUp` `PageDown` / `Home` `End` / 鼠标左右拖 / 触屏滑动 / 触控板横向滚都能翻，页码在左箭头下面写着 `01 / 10`。每页自己纵向滚，页面本身不再滚（`overflow: clip`），所以不会再出现"滚到一半翻页错位"。`#hash` 深链照样能用（`/#chat` 直接落到聊天页），社交分享进来的链接不会失效。窗口窄于 861px 时箭头隐藏，改用手势和导航翻。
+- **新增 04 · 新番时间表**：七个圆角标签对应周一到周日，今天那一格带小圆点并默认选中；每行是序号、封面、中文名 + 日文原名、`TV / WEB` 类型、首播日期，右边一颗 Bangumi 评分 pill。数据来自 Bangumi 公开的每日放送接口，**它只给"这周几播"和首播日，不给几点几分**，所以页面明确写"具体几点开播以官方公告为准"，没有编时间。抓到的结果存 `localStorage["qish-calendar-v1"]`，**6 小时**内直接用缓存，并且会先显示旧数据再悄悄刷新，不会白屏。抓失败有"重新抓一次"。
+- **按钮换成"原画"**：首屏两个 CTA 从普通链接换成 `sakuga-vfx` 的 `<sakuga-button>`（MIT，`vendor/sakuga-vfx/`）。按下去先压扁再弹回，像一格被按了一下的原画；翻页时屏幕边缘会打速度线，翻到"本回完"那页会炸出一个带描边的拟声词。它的配色本来写死在组件里，这里把 `--sk-*` 变量全部重写成站内的黑 / 白 token，所以暗色主题下是白墨块黑字、亮色主题下是黑墨块白字，和全站一致；canvas 特效的线条在暗色主题下做 `invert(1)`，黑底变白线。开了"减少动态效果"的系统设置时这些特效直接不画。
+- **导航与编号**：导航变成 8 项 `01 首页 / 02 关于我 / 03 番剧 / 04 新番表 / 05 图片 / 06 漫画 / 07 留言 / 08 聊天`；末两页是"本回完"和页脚，不占导航。`site-version` 升到 `qish-nest-v10`。
+- **没动的东西**：账号、留言、聊天、相册、番剧架、漫画册、收音机、梓全部原样保留；v10 **不需要再跑任何 SQL**。
+
+## 上一版（v9 更新）
 
 - **资料能改了**：登录后点右上角昵称 →「我的资料」，可以改**昵称**、写 **80 字以内的简介**、点头像「换图」上传自己的头像。头像先在浏览器里居中裁成方图、缩到 **160 × 160**、压成 WebP（质量 0.82；超过 90 KB 再降到 128 px），然后存进 Supabase 的 `qish_profile`；昵称仍写回旧站的 `public_user_list`，所以和 QISH 小站里显示的是同一个名字。三项各自独立保存，某一项失败只提示那一项。
 - **头像到处都认**：聊天、留言板、顶栏胶囊都读同一份头像；本机还会缓存一份（`localStorage["qish-profile-v1"]`），刷新时先出缓存再校正，不会闪一下字母占位。
@@ -89,18 +103,19 @@
 - **对比度**：9 组关键正文在纯底上的最低对比度为 **12.29:1（黑）/ 9.74:1（白）**；把墙图的“最坏情况满墨”按各自 opacity 叠到底色上，最低仍为 **7.82:1（黑）/ 5.76:1（白）**。辅助文字带有主题底色光晕。
 - **自动化核查**：本地 QA 遍历全部样式表 `cssText`，没有任何非中性 RGB / hex；检查梓画布仍为灰度，而 Bangumi 封面、相册缩略图 / 大图的计算 `filter` 为 `none`（已恢复原色）。
 
-## 页面结构（v4 信息架构 + v7 漫画册 + v8 留言板 + v9.1 聊天室）
+## 页面结构（v4 信息架构 + v7 漫画册 + v8 留言板 + v9.1 聊天室 + v10 横向翻页）
 
 | 区块 | 内容 | 预览 |
 | --- | --- | --- |
 | **01 首页 · QISHの窝!** | `VOL. 02 / 2026 · 冬号 / PERSONAL ANIME NEST`，单行 `QISHの窝!` 漫画刊头，「你好，我是 QISH。这里是我的二次元小窝。」；CTA「去番剧架翻翻」/「先认识我一下」；右侧梓的黑白 Live2D 舞台。 | [黑](screenshots/hero-dark.jpg) · [白](screenshots/hero-light.jpg) · [平板](screenshots/tablet-hero-dark.jpg) |
 | **02 关于我 · ABOUT ME** | QISH 作者档案卡（Q 标志、`ovo`、资料行、GitHub / bilibili / QISH 小站）与三章：动画与漫画、游戏与音乐、代码与折腾。档案卡现在是灰白网点纸卡。 | [黑](screenshots/about-dark.jpg) · [白](screenshots/about-light.jpg) |
 | **03 番剧架 · BANGUMI SHELF** | 本机收藏架（`00` 起；空状态是写着「空」的黑白漫画电视）+ Bangumi 多条件搜索台：关键词可留空，类型 / 年份 / 最低评分 / 排序 / 标签筛选；每页 12 部，显示「第 x / 共 y 页」，有页码、首页 / 末页与跳页。**番剧封面已恢复原色**。 | [空状态](screenshots/bangumi-empty-light.jpg) · [搜索](screenshots/bangumi-search-light.jpg) · [收藏 · 白](screenshots/bangumi-shelf-light.jpg) · [收藏 · 黑](screenshots/bangumi-shelf-dark.jpg) |
-| **04 图片分区 · SNAPSHOTS** | 本地相册功能完整保留：多选 / 拖拽导入、缩略图、大图灯箱、方向键循环、删除、清空、IndexedDB 持久化；**照片按原色显示**（v6 已去掉相册的灰度滤镜）。 | [空状态](screenshots/gallery-empty-light.jpg) · [白](screenshots/gallery-light.jpg) · [黑](screenshots/gallery-dark.jpg) · [大图](screenshots/photo-lightbox.jpg) |
-| **05 漫画册 · MANGA READER** | 36 页书架（懒加载缩略图）+ 全屏阅览器：方向键 / 点击 / 滑动翻页、`Home` / `End`、`Esc` 退出、适应宽度切换、进度条跳页、前后页预加载。页面就是背景墙的素材来源。 | v7 新增，见 `screenshots/` 与本地运行 |
-| **06 留言板 · GUESTBOOK** | 登录后可发 500 字留言（公开可见、只存昵称不存邮箱），自己的留言可删；带「刷新留言」、条数统计和当前身份提示。**v9 起留言头像是资料里那张图**。登录 / 注册与「我的资料 / 云端同步」用原生 `<dialog>` 弹出，黑白墨块按钮，与全站风格一致。 | v8 新增，见本地运行 |
-| **07 聊天室 · CHAT ROOM** | 「茶室的门，一直开着。」一句一条、最多 300 字，公开可见，自己的可以撤回；显示条数、当前身份与「直接推送 / 轮询中」状态，可手动刷新。右下角还有一颗悬浮气泡，打开同一个聊天室的小窗。 | [区块 · 黑](screenshots/v9-chat-dark.jpg) · [区块 · 白](screenshots/v9-chat-light.jpg) · [悬浮窗](screenshots/v9-dock-dark.jpg) · [资料](screenshots/v9-profile-dark.jpg) · [手机](screenshots/v9-mobile-chat.jpg) |
-| **本回完 · 页尾** | 「窝里见。」结束卡；四项导航、社交链接、关于本站、web badges；页脚与结束卡同样已灰阶化。 | [页尾](screenshots/endcard-light.jpg) |
+| **04 新番时间表 · AIRING NOW** | 周一到周日七个标签（今天带圆点、默认选中），每行：序号 / 封面 / 中文名 + 日文原名 / `TV` `WEB` / 首播日 / Bangumi 评分；数据来自 Bangumi 每日放送接口，缓存 6 小时，先出缓存再静默刷新，失败可重抓。只写「周几播」，不编放送时刻。 | [桌面 · 黑](screenshots/v10-schedule-rows.jpg) · [手机](screenshots/v10-mobile-schedule.jpg) |
+| **05 图片分区 · SNAPSHOTS** | 本地相册功能完整保留：多选 / 拖拽导入、缩略图、大图灯箱、方向键循环、删除、清空、IndexedDB 持久化；**照片按原色显示**（v6 已去掉相册的灰度滤镜）。 | [空状态](screenshots/gallery-empty-light.jpg) · [白](screenshots/gallery-light.jpg) · [黑](screenshots/gallery-dark.jpg) · [大图](screenshots/photo-lightbox.jpg) |
+| **06 漫画册 · MANGA READER** | 36 页书架（懒加载缩略图）+ 全屏阅览器：方向键 / 点击 / 滑动翻页、`Home` / `End`、`Esc` 退出、适应宽度切换、进度条跳页、前后页预加载。页面就是背景墙的素材来源。 | v7 新增，见 `screenshots/` 与本地运行 |
+| **07 留言板 · GUESTBOOK** | 登录后可发 500 字留言（公开可见、只存昵称不存邮箱），自己的留言可删；带「刷新留言」、条数统计和当前身份提示。**v9 起留言头像是资料里那张图**。登录 / 注册与「我的资料 / 云端同步」用原生 `<dialog>` 弹出，黑白墨块按钮，与全站风格一致。 | v8 新增，见本地运行 |
+| **08 聊天室 · CHAT ROOM** | 「茶室的门，一直开着。」一句一条、最多 300 字，公开可见，自己的可以撤回；显示条数、当前身份与「直接推送 / 轮询中」状态，可手动刷新。右下角还有一颗悬浮气泡，打开同一个聊天室的小窗。 | [区块 · 黑](screenshots/v9-chat-dark.jpg) · [区块 · 白](screenshots/v9-chat-light.jpg) · [悬浮窗](screenshots/v9-dock-dark.jpg) · [资料](screenshots/v9-profile-dark.jpg) · [手机](screenshots/v9-mobile-chat.jpg) |
+| **本回完 · 页尾** | 第 9 页是「窝里见。」结束卡（切到这一页会炸出一个拟声词），第 10 页是页脚：四项导航、社交链接、关于本站、web badges。两页都透出背后的漫画墙，加了一层墨 / 纸罩保证字看得清。 | [页尾](screenshots/v10-footer.jpg) |
 
 ## Bangumi 番剧架：多条件搜索 + 真实分页（v6）
 
@@ -238,6 +253,8 @@ qish-nest/
 
 ## 验证摘要
 
+**v10（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10`，**34 / 34 项自动断言通过**（`failed = []`）。要点：10 页顺序 `home / about / bangumi / schedule / gallery / manga / guestbook / chat / endcard / site-footer`，每页高度都等于视口 900，`html` / `body` 计算值 `clip`（彻底禁止整页滚动）；导航 8 项编号连续；首页左箭头 `aria-disabled=true`、页码 `01/10`；逐页翻完后页码 `01/10 → 10/10` 与导航高亮同步，末两页不高亮任何导航项；方向键、鼠标左右拖、`#chat` 深链都能正确落页（hash 同步）；新番表七 tab 条数 `14 / 10 / 12 / 12 / 14 / 25 / 27`，默认选中今天（周日 27 条），条目链到 `bgm.tv`，点 tab 换日并重算条数，缓存七天数与原数据一致；聊天页一屏 `scrollHeight == clientHeight == 900`、输入条 bottom 848，悬浮气泡在该页自动收起、离开恢复；`sakuga-button` 已 upgrade、圆角 999px、字体跟站内，按下时 `transform = matrix(1.106, 0, 0, 0.645, 0, 0)`（压扁）、松开回到 `none`，主 CTA 实心墨块，暗色 `--sk-ink:#ffffff` / `--sk-card:#000000`，亮色翻成 `#080808` / `#ffffff` 且副按钮字为深墨；canvas 存在、暗色 `filter: invert(1)` 且有实际像素；桌面与手机 0 pageerror / 0 console error / 0 失败请求；手机 390 px 箭头隐藏、页码保留、CTA 在视口内、新番表 7 tab 可用、聊天页 `fit=true`。逐项数据见 [qa-report.json](qa-report.json) 的 `v10_deck_calendar_sakuga`。原始脚本 `qish_v10_qa.py` 在临时目录，不随站点发布。
+
 **v9.1（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 1000 / 390 × 844）**：聊天界面重做成 QQ 那种会话窗后复测——`site-version=qish-nest-v9.1`；区块窗口 1328 × 711 内消息按时间从上往下、少的时候贴底；两条分隔条 `今天 17:00` / `今天 23:59` 正常插入；自己的气泡背景 `#f3f3f3`、文字 `#000`（暗色），别人气泡 `rgba(255,255,255,.09)`、文字 `#f3f3f3`，黑白两套对比都够；悬停自己的消息时「撤回」`opacity=1` 且单行显示；移动端悬浮窗 370 × 510 不压气泡也不压收音机；0 console error / 0 pageerror。
 
 **v9（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 900 / 390 × 844）**：真实登录 + 真实写入**在本机无法端到端验证**（这台机器到 `*.supabase.co` 的请求会被代理返回 HTTP 404，不是干净的超时），所以分两轮：①**无网络冒烟**——`site-version=qish-nest-v9.1`、导航 7 项、0 console error / 0 pageerror、0 失败请求，移动端 390 px 0 横向溢出，气泡 44 × 44 在收音机上方（`overlap=false`），悬浮窗 374 × 370 打开后不压气泡也不压收音机；②**假客户端全链路**（拦截 `vendor/supabase.min.js`，不替代真实账号实测）——登录态 `is-logged`、聊天室 3 条（自己的 1 条带「撤回」）、状态牌「直接推送」；悬浮窗发一条后 4 条且输入框清空、最后一条文本正确；区块发一条 → 5 条；撤回最新 → 4 条；模拟新消息 → 未读 1、气泡徽标显示「1」，打开后归零隐藏；选图后 `pendingAvatar` 为 `data:image/webp;base64…`，填昵称「窝里的QISH」+ 13 字简介 → 保存提示「资料已保存，聊天和留言里的头像也一起换了。」，胶囊与聊天头像换成 data URL、昵称同步，依次推 `public_user_list`、`qish_profile`；未登录时聊天可读不可发，点输入区弹出登录框。0 console error / 0 pageerror / 0 失败请求。
@@ -281,7 +298,9 @@ v7 的浏览器验收脚本不随站点发布（在临时目录跑），只依�
 
 服务器只需正常返回静态 `.html / .css / .js / .json / .moc3 / .png / .webp`；用户相册不经过服务器。番剧架与阅读进度、留言板走用户自己的 Supabase 项目（`gmrzngjwwqftkwatrqcd`），GitHub Pages 本身仍然没有任何后端代码。
 
-**上线三步**：① 在 Supabase SQL Editor 跑一次 `supabase/account-setup.sql`（v8）与 `supabase/v9-profile-chat.sql`（v9）；② `git add -A && git commit && git push` 到 `main`；③ 打开线上地址，右上角登录一次，改一次资料、发一条聊天、删掉它，确认读写和撤回都正常。
+**上线三步**：① 在 Supabase SQL Editor 跑一次 `supabase/account-setup.sql`（v8）与 `supabase/v9-profile-chat.sql`（v9）——**v10 不需要任何新表**；② `git add -A && git commit && git push` 到 `main`；③ 打开线上地址，右上角登录一次，改一次资料、发一条聊天、删掉它，确认读写和撤回都正常。
+
+v10 起页面是横向翻页的静态站，GitHub Pages 照常托管即可；新番时间表是浏览器直连 `api.bgm.tv` 的公开接口，第一次进第 04 页时才会有这一个外部请求。
 
 ## 说明
 

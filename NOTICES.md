@@ -1,6 +1,6 @@
 # 第三方组件、素材与隐私说明
 
-本目录是 **QISHの窝**——以 QISH 为主角的黑白漫画风个人博客：流动漫画墙来自用户提供的 ZIP 漫画页，站点外壳为纯黑 / 白 / 灰阶配色，带 Bangumi 番剧架、本地图片分区、漫画册、窝内收音机、留言板、聊天室与轻量 Live2D 看板娘。站点外壳是黑白的，但 **Bangumi 番剧封面与用户相册照片保留原本的颜色**。账号、留言、头像资料与聊天走用户自己的 Supabase 项目（见第 9、9.1 节）。
+本目录是 **QISHの窝**——以 QISH 为主角的黑白漫画风个人博客：流动漫画墙来自用户提供的 ZIP 漫画页，站点外壳为纯黑 / 白 / 灰阶配色，带 Bangumi 番剧架、**新番时间表**、本地图片分区、漫画册、窝内收音机、留言板、聊天室与轻量 Live2D 看板娘，整站**按页左右翻**。站点外壳是黑白的，但 **Bangumi 番剧封面与用户相册照片保留原本的颜色**。账号、留言、头像资料与聊天走用户自己的 Supabase 项目（见第 9、9.1 节）。
 
 ## 1. 运行库
 
@@ -10,8 +10,9 @@
 | **PixiJS** | 6.5.10 | `vendor/pixi.min.js` | MIT License · https://github.com/pixijs/pixijs |
 | **pixi-live2d-display** | 0.4.0（Cubism 4 browser build） | `vendor/pixi-live2d-display-cubism4.min.js` | MIT License · https://github.com/guansss/pixi-live2d-display |
 | **supabase-js** | 2.45.0（UMD） | `vendor/supabase.min.js` | MIT License · https://github.com/supabase/supabase-js |
+| **sakuga-vfx** | v2（`button/button.js`，145,385 B） | `vendor/sakuga-vfx/button.js` | MIT License · Copyright (c) 2026 Justin Finkelman · https://github.com/finktheartist/sakuga-vfx · 完整许可原文见 `vendor/sakuga-vfx/LICENSE`。文件按上游原样使用，未修改源码；站点只通过 CSS 变量、`::part(button)` 与 `fx.tune` 做外观适配。 |
 
-`vendor/` 中除 v8 新增的 `supabase.min.js` 外，其余文件内容与用户提供的原始 Live2D 交付包一致，未作修改。各项目的版权归原作者所有，许可文本以其上游仓库 / 发行包为准。
+`vendor/` 中除 v8 新增的 `supabase.min.js`、v10 新增的 `sakuga-vfx/` 外，其余文件内容与用户提供的原始 Live2D 交付包一致，未作修改。各项目的版权归原作者所有，许可文本以其上游仓库 / 发行包为准。
 
 ## 2. 背景漫画墙：用户提供的漫画页
 
@@ -35,6 +36,8 @@
 - **原色显示**：v6 起 Bangumi 封面按远端原图颜色显示（`.anime-poster img { filter: none }`）；此前版本曾把封面转灰，现已取消。不修改远端原图，也不下载保存到本站服务器。
 - **本机收藏**：保存在 `localStorage["qish-bangumi-shelf-v1"]` 的最小字段（数字 id、中文标题、原名、封面 URL、年份、话数、评分 / 排名如返回、状态、添加时间、来源标记）；仅当前浏览器 / 当前站点源可见，无 Bangumi 登录或账号同步，不上传服务器。清空本机番剧架不影响 Bangumi 账号。换浏览器 / 设备不带收藏。
 - 预览截图里的番剧封面与条目是 QA 时真实搜索并加载的公开内容，不是站点预置；访客首次打开时本机架子为空，必须自行搜索。API 可能超时、限流或数据变化，页面提供错误提示与已保存本机列表；封面加载失败时有灰度首字占位。
+- **新番时间表（v10）**：第 04 页读取 Bangumi 的公开每日放送接口 `GET https://api.bgm.tv/calendar`（请求头带 `Accept: application/json`），把返回的七天条目归一成中文星期 + 条目列表：标题取 `name_cn || name`、封面取 `images.common / medium / grid / small`（`lain.bgm.tv`）、评分取 `rating.score` 与 `rating.total`、首播日取 `air_date`；条目标题链接到 `https://bgm.tv/subject/{id}`。**该接口只提供"周几放送"与首播日期，不提供具体放送时刻**，因此页面不显示、也不推测任何具体时间点，只写「以官方公告为准」。结果缓存在 `localStorage["qish-calendar-v1"]`（`{at, days}`），6 小时内直接用缓存、过期先显示旧数据再静默刷新；不写入服务器、不预置任何条目。只有访客第一次切到第 04 页时才会发出这一个外部请求。
+- 番剧标题、日文原名、封面、评分与首播日期等权利属于 Bangumi 及各自作品 / 图片权利人。
 - Bangumi 名称与相关标识为 Bangumi 方名称；本站仅链接并调用其公开 API，未使用其官方 Logo 作为品牌。
 
 ## 5. 收音机示例曲（v7）
@@ -56,6 +59,7 @@
 - **初次打开**：不发出外部请求，也不会自动播放音频。页面、模型、运行库、84 个背景 WebP、36 页漫画缩略图、字体与主题都由本站 / 本机提供；音频是 `preload="none"`，只有点击播放才开始读取本地 `.m4a`。用户主动搜索 Bangumi 或已有收藏开始加载封面时，浏览器才会向 `api.bgm.tv` / `lain.bgm.tv` 请求；条目标题链接（`bgm.tv`）只有点击才会打开。
 - **黑白主题偏好**：`localStorage["qish-blog-theme"]` 保存 `dark` / `light`；`<head>` 内联脚本首次绘制前恢复。键名沿用上一版。
 - **本机番剧架**：`localStorage["qish-bangumi-shelf-v1"]`；可逐条移除或清空；清除浏览器站点数据也会删除。界面外框是黑白漫画 UI，番剧封面按原色显示。
+- **新番表缓存（v10）**：`localStorage["qish-calendar-v1"]` = `{at, days}`，只存 Bangumi 公开返回的标题、封面地址、评分、首播日与星期分组，6 小时后视为过期；仅当前浏览器可见，不上传。
 - **收音机偏好**：`localStorage["qish-music-v1"]`（音量、循环模式、当前曲目）与 `qish-music-v1-view`（收起 / 展开），只存在本机，不上传，也不含任何账号信息。
 - **登录之后的网络请求（v8）**：没有登录态时，Supabase 客户端根本不会初始化，首屏仍是 0 个外部请求；只有点「登录」按钮，或滚动到 06 留言板时，页面才向 `gmrzngjwwqftkwatrqcd.supabase.co` 发起请求（登录、拉取自己的同步数据、读留言）。未登录访问留言板只会读取公开留言列表，不写入任何东西。
 - **用户导入的照片**：IndexedDB 数据库 **`qish-after-school-gallery`**，对象仓库 `photos`，Blob 保存在当前浏览器（库名沿用上一版）。照片不上传、不被其他访客看到、不用于分析 / 广告 / 训练。**v6 起缩略图与灯箱大图按原图颜色显示**（相册不再有灰度滤镜），原图数据保持原样；可逐张删除或清空。
@@ -90,6 +94,7 @@
 4. Bangumi 番剧标题、封面与资料的使用边界；
 5. `assets/music/` 内示例曲（AI 生成）或你替换进来的音乐在本站的公开播放授权；
 6. 「梓」看板娘命名、页面文案与黑白界面设计是否符合你的使用场景；
-7. 留言板、头像资料与聊天室存进 Supabase 的内容是否适合公开（三者对所有访客可见）。
+7. 留言板、头像资料与聊天室存进 Supabase 的内容是否适合公开（三者对所有访客可见）；
+8. Bangumi 每日放送资料（新番时间表）与 `sakuga-vfx`（MIT）在公开传播场景下的署名与使用边界。
 
 以上提示不构成法律意见；具体以各权利人许可条款为准。

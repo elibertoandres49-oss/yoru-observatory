@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "site_version": "qish-nest-v4",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
@@ -1793,6 +1793,420 @@
       "passed": 43,
       "total": 43,
       "failed": []
+    },
+    "v10_deck_calendar_sakuga": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "viewport": [
+        "1440x900",
+        "390x844"
+      ],
+      "summary": {
+        "passed": 34,
+        "total": 34,
+        "failed": []
+      },
+      "checks": [
+        {
+          "name": "deck 共 10 页且顺序正确",
+          "pass": true,
+          "detail": [
+            "home",
+            "about",
+            "bangumi",
+            "schedule",
+            "gallery",
+            "manga",
+            "guestbook",
+            "chat",
+            "endcard",
+            "site-footer"
+          ]
+        },
+        {
+          "name": "每页高度等于视口",
+          "pass": true,
+          "detail": [
+            900,
+            900,
+            900,
+            900,
+            900,
+            900,
+            900,
+            900,
+            900,
+            900
+          ]
+        },
+        {
+          "name": "html/body 不再纵向滚动",
+          "pass": true,
+          "detail": [
+            "clip",
+            "clip"
+          ]
+        },
+        {
+          "name": "条幅收进封面页",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "导航 8 项且编号连续",
+          "pass": true,
+          "detail": [
+            [
+              "home",
+              "01",
+              "首页"
+            ],
+            [
+              "about",
+              "02",
+              "关于我"
+            ],
+            [
+              "bangumi",
+              "03",
+              "番剧"
+            ],
+            [
+              "schedule",
+              "04",
+              "新番表"
+            ],
+            [
+              "gallery",
+              "05",
+              "图片"
+            ],
+            [
+              "manga",
+              "06",
+              "漫画"
+            ],
+            [
+              "guestbook",
+              "07",
+              "留言"
+            ],
+            [
+              "chat",
+              "08",
+              "聊天"
+            ]
+          ]
+        },
+        {
+          "name": "首页时左箭头禁用、页码 01/10、导航高亮首页",
+          "pass": true,
+          "detail": {
+            "prev": "true",
+            "next": "false",
+            "count": "01/10",
+            "active": "home"
+          }
+        },
+        {
+          "name": "sakuga-button 已升级并沿用站内排版",
+          "pass": true,
+          "detail": {
+            "upgraded": true,
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "radius": "999px",
+            "font": "\"Noto Sans SC\", \"Source Han Sans SC\", \"Microsoft YaHei UI\", \"PingFang SC\", sans-serif",
+            "size": "15.5px",
+            "skInk": "#ffffff",
+            "skCard": "#000000",
+            "primaryFill": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "name": "sakuga 变量跟随暗色主题（字白底黑）",
+          "pass": true,
+          "detail": [
+            "#ffffff",
+            "#000000"
+          ]
+        },
+        {
+          "name": "主 CTA 实心墨块",
+          "pass": true,
+          "detail": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "按下时按钮被压扁",
+          "pass": true,
+          "detail": "matrix(1.10645, 0, 0, 0.645159, 0, 0)"
+        },
+        {
+          "name": "松开后回到原位",
+          "pass": true,
+          "detail": "none"
+        },
+        {
+          "name": "特效 canvas 已绘制且暗色反相",
+          "pass": true,
+          "detail": {
+            "painted": 637,
+            "filter": "invert(1)"
+          }
+        },
+        {
+          "name": "10 页切换页码与导航同步",
+          "pass": true,
+          "detail": [
+            "01/10",
+            "02/10",
+            "03/10",
+            "04/10",
+            "05/10",
+            "06/10",
+            "07/10",
+            "08/10",
+            "09/10",
+            "10/10"
+          ]
+        },
+        {
+          "name": "有导航的页高亮对应项",
+          "pass": true,
+          "detail": [
+            [
+              "home",
+              "home"
+            ],
+            [
+              "about",
+              "about"
+            ],
+            [
+              "bangumi",
+              "bangumi"
+            ],
+            [
+              "schedule",
+              "schedule"
+            ],
+            [
+              "gallery",
+              "gallery"
+            ],
+            [
+              "manga",
+              "manga"
+            ],
+            [
+              "guestbook",
+              "guestbook"
+            ],
+            [
+              "chat",
+              "chat"
+            ],
+            [
+              "endcard",
+              null
+            ],
+            [
+              "site-footer",
+              null
+            ]
+          ]
+        },
+        {
+          "name": "新番表 7 个星期 tab",
+          "pass": true,
+          "detail": [
+            "周一14",
+            "周二10",
+            "周三12",
+            "周四12",
+            "周五14",
+            "周六25",
+            "周日27"
+          ]
+        },
+        {
+          "name": "默认选中今天",
+          "pass": true,
+          "detail": [
+            "周日27",
+            7
+          ]
+        },
+        {
+          "name": "列表条数与计数一致",
+          "pass": true,
+          "detail": [
+            27,
+            "27"
+          ]
+        },
+        {
+          "name": "视口内的封面都加载成功",
+          "pass": true,
+          "detail": [
+            6,
+            27
+          ]
+        },
+        {
+          "name": "已缓存 7 天数据",
+          "pass": true,
+          "detail": [
+            14,
+            10,
+            12,
+            12,
+            14,
+            25,
+            27
+          ]
+        },
+        {
+          "name": "条目链到 Bangumi",
+          "pass": true,
+          "detail": "http://bgm.tv/subject/536270"
+        },
+        {
+          "name": "点 tab 能换日并重算条数",
+          "pass": true,
+          "detail": {
+            "sel": "周五14",
+            "rows": 14,
+            "count": "14"
+          }
+        },
+        {
+          "name": "聊天页一屏放得下且输入条可见",
+          "pass": true,
+          "detail": {
+            "scroll": [
+              0,
+              900,
+              900
+            ],
+            "formBottom": 848,
+            "dockOpacity": "0",
+            "dockPE": "none",
+            "listH": 405
+          }
+        },
+        {
+          "name": "聊天页收起右下角悬浮气泡",
+          "pass": true,
+          "detail": [
+            "0",
+            "none"
+          ]
+        },
+        {
+          "name": "离开聊天页气泡回来",
+          "pass": true,
+          "detail": "1"
+        },
+        {
+          "name": "方向键翻页并同步 hash",
+          "pass": true,
+          "detail": [
+            3,
+            "#schedule"
+          ]
+        },
+        {
+          "name": "鼠标左右拖能翻页",
+          "pass": true,
+          "detail": [
+            4,
+            "#gallery"
+          ]
+        },
+        {
+          "name": "深链 #chat 直接落到聊天页",
+          "pass": true,
+          "detail": {
+            "index": 7,
+            "hash": "#chat",
+            "chatVisible": true,
+            "nav": "chat"
+          }
+        },
+        {
+          "name": "亮主题下 sakuga 变量跟着变（纸白底 + 副按钮深墨字）",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "skInk": "#080808",
+            "skCard": "#ffffff",
+            "btnColor": "rgb(8, 8, 8)",
+            "canvasFilter": "none"
+          }
+        },
+        {
+          "name": "桌面端 0 pageerror / 0 console error / 0 失败请求",
+          "pass": true,
+          "detail": {
+            "errs": [],
+            "console": [],
+            "failed": []
+          }
+        },
+        {
+          "name": "手机上箭头隐藏、页码保留",
+          "pass": true,
+          "detail": {
+            "arrow": "none",
+            "count": "01/10",
+            "cta": [
+              18,
+              388,
+              176,
+              52
+            ],
+            "marquee": 802,
+            "vh": 844
+          }
+        },
+        {
+          "name": "手机首屏 CTA 在视口内",
+          "pass": true,
+          "detail": [
+            18,
+            388,
+            176,
+            52
+          ]
+        },
+        {
+          "name": "手机新番表可用（7 tab / 有数据）",
+          "pass": true,
+          "detail": {
+            "rows": 27,
+            "count": "27",
+            "tabs": 7,
+            "wrap": [
+              314,
+              74
+            ]
+          }
+        },
+        {
+          "name": "手机聊天页一屏放得下",
+          "pass": true,
+          "detail": {
+            "formBottom": 758,
+            "fit": true,
+            "vh": 844
+          }
+        },
+        {
+          "name": "手机端 0 pageerror",
+          "pass": true,
+          "detail": []
+        }
+      ]
     }
   },
   "notes": [
@@ -1804,5 +2218,6 @@
     "Bangumi requests observed during QA go only to api.bgm.tv and lain.bgm.tv after a user search; statuses were HTTP 200.",
     "Preview covers and saved shelf entries in screenshots are QA examples searched live from Bangumi and are not preloaded in a visitor's browser.",
     "Coloured sample photos in previews are generated QA fixtures and are shown in their original colours; they are not preloaded in the site."
-  ]
+  ],
+  "latest_site_version": "qish-nest-v10"
 }

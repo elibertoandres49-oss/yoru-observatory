@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v9.1">
-  <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架、窝内收音机，动画、漫画、游戏与日常。">
+  <meta name="site-version" content="qish-nest-v10">
+  <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -31,6 +31,7 @@
         if (saved === "light" || saved === "dark") root.dataset.theme = saved;
       } catch (error) {}
       root.classList.add("js");
+      root.classList.add("pager-on");
     })();
   </script>
 </head>
@@ -60,10 +61,11 @@
         <a href="#home" data-nav="home" class="is-active" aria-current="location"><i>01</i><span>首页</span></a>
         <a href="#about" data-nav="about"><i>02</i><span>关于我</span></a>
         <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
-        <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
-        <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
-        <a href="#guestbook" data-nav="guestbook"><i>06</i><span>留言</span></a>
-        <a href="#chat" data-nav="chat"><i>07</i><span>聊天</span></a>
+        <a href="#schedule" data-nav="schedule"><i>04</i><span>新番表</span></a>
+        <a href="#gallery" data-nav="gallery"><i>05</i><span>图片</span></a>
+        <a href="#manga" data-nav="manga"><i>06</i><span>漫画</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>07</i><span>留言</span></a>
+        <a href="#chat" data-nav="chat"><i>08</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -117,13 +119,8 @@
           <p class="hero-desc">一个喜欢动画、漫画、游戏和音乐的普通人。窝里有我的番剧收藏架、乱七八糟的小爱好，还有一点不想长大的放学后心情。</p>
 
           <div class="hero-actions">
-            <a class="btn btn-pop" href="#bangumi">
-              <span>去番剧架翻翻</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn-outline" href="#about">
-              <span>先认识我一下</span>
-            </a>
+            <sakuga-button class="hero-sakuga" data-goto="bangumi" aria-label="去番剧架翻翻">去番剧架翻翻</sakuga-button>
+            <sakuga-button class="hero-sakuga" data-goto="about" variant="secondary" aria-label="先认识我一下">先认识我一下</sakuga-button>
           </div>
 
           <div class="hero-note">
@@ -176,10 +173,10 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 漫画册开张 · 窝内收音机上线</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 漫画册开张 · 窝内收音机上线</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
         </div>
         <div class="marquee-group">
-          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 漫画册开张 · 窝内收音机上线</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 漫画册开张 · 窝内收音机上线</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
         </div>
       </div>
     </div>
@@ -407,12 +404,38 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 04 · SNAPSHOTS / PHOTO WALL ───────────────────────── -->
+    <!-- ───────────────────────── 04 · AIRING NOW / WEEKLY SCHEDULE ───────────────────────── -->
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">04</span><span>新番表</span><span class="k-line" aria-hidden="true"></span><span class="k-en">AIRING NOW</span></p>
+            <h2 class="section-title" id="schedule-title" data-reveal>这一季，<br><span class="hl">哪天有得看。</span></h2>
+          </div>
+          <p class="section-side" data-reveal>按星期一…星期日排的放送表，数据来自 Bangumi 的公开日历。点上面任一天翻那一日的片单，片子点进 Bangumi 自己看简介。具体几点开播以官方公告为准，这里只负责「今天该追哪几部」。</p>
+        </header>
+
+        <div class="sched-shell" data-reveal>
+          <div class="sched-bar">
+            <div class="sched-tabs" id="sched-tabs" role="tablist" aria-label="按星期看放送表"></div>
+            <p class="sched-meta"><strong id="sched-count">00</strong><span>部</span><i aria-hidden="true">✦</i><span id="sched-state">等加载</span></p>
+          </div>
+          <ol class="sched-list" id="sched-list" aria-live="polite"></ol>
+          <p class="gb-empty" id="sched-empty" hidden>这一天暂时没有排片，换一天看看。</p>
+          <p class="gb-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>放送信息来自 Bangumi 的每日放送接口，封面、番名与资料版权归各自权利人。本机只缓存 6 小时，不转存、不改图。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 05 · SNAPSHOTS / PHOTO WALL ───────────────────────── -->
     <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">04</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
+            <p class="kicker" data-reveal><span class="k-num">05</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
             <h2 class="section-title" id="gallery-title" data-reveal>把喜欢的瞬间，<br><span class="hl">贴在这里。</span></h2>
           </div>
           <p class="section-side" data-reveal>这里是我的图片分区。把想留住的生活切片拖进来，拼成一本只属于你的放学后相册。照片只保存在你的浏览器里，不会上传。</p>
@@ -491,12 +514,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 05 · MANGA READER ───────────────────────── -->
+    <!-- ───────────────────────── 06 · MANGA READER ───────────────────────── -->
     <section class="manga" id="manga" aria-labelledby="manga-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">05</span><span>漫画册</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>漫画册</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
             <h2 class="section-title" id="manga-title" data-reveal>墙上那本漫画，<br><span class="hl">一页页翻。</span></h2>
           </div>
           <p class="section-side" data-reveal>背景墙上流动的分镜，原本就是从这本漫画里裁下来的。现在它也上了书架：点开任意一页进入阅览，方向键或点左右两侧翻页，按 Esc 回窝。</p>
@@ -526,12 +549,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 06 · GUESTBOOK ───────────────────────── -->
+    <!-- ───────────────────────── 07 · GUESTBOOK ───────────────────────── -->
     <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
           </div>
           <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
@@ -567,12 +590,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 07 · CHAT ROOM ───────────────────────── -->
+    <!-- ───────────────────────── 08 · CHAT ROOM ───────────────────────── -->
     <section class="chatroom" id="chat" aria-labelledby="chat-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">08</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
           </div>
           <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
@@ -624,7 +647,6 @@
         <div class="endcard-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✦</i></div>
       </div>
     </section>
-  </main>
 
   <footer class="site-footer">
     <div class="container">
@@ -673,7 +695,18 @@
       </div>
     </div>
   </footer>
+  </main>
 
+  <!-- 横向翻页控件：左右箭头 + 页码 -->
+  <div class="pager" id="pager" hidden>
+    <button class="pager-btn" id="pager-prev" type="button" aria-label="上一页" aria-controls="main-content">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="pager-count" id="pager-count" aria-live="polite"><b>01</b>/<span>10</span></p>
+    <button class="pager-btn" id="pager-next" type="button" aria-label="下一页" aria-controls="main-content">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
   <!-- file input + lightbox + toast -->
   <input class="sr-only" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp" multiple tabindex="-1" aria-hidden="true">
 
@@ -927,5 +960,57 @@
   <script src="./vendor/supabase.min.js"></script>
   <script src="./app.js"></script>
   <script src="./account.js"></script>
+  <script src="./vendor/sakuga-vfx/button.js"></script>
+  <script>
+    // sakuga-vfx 默认是纸白 + 薰衣草紫 + 粉；这里把特效和控件都压成站点黑白，
+    // 并且跟着暗/亮主题重新算一遍（applyTune 会往 html 内联写 --sk-*，所以要覆盖回来）
+    (function () {
+      var fx = window.SakugaFX;
+      if (!fx || !fx.tune) return;
+
+      var MAP = {
+        "--sk-card": "--t-bg",
+        "--sk-ink": "--t-strong",
+        "--sk-dim": "--t-muted",
+        "--sk-soft": "--t-line-strong",
+        "--sk-pri": "--t-strong",
+        "--sk-pri-ink": "--t-bg",
+        "--sk-acc": "--t-strong",
+        "--sk-track": "--t-line",
+        "--sk-btn-line": "--t-strong",
+        "--sk-alt-line": "--t-line-strong",
+        "--sk-tick": "--t-strong",
+        "--sk-fill": "--t-strong",
+        "--sk-on-pri": "--t-bg"
+      };
+
+      function paint() {
+        try {
+          Object.assign(fx.tune, { theme: "Manga Ink", accent: "#141414", fxScale: 1, sfxSize: 1, stiffness: 1, onTwos: true });
+          if (typeof fx.applyTune === "function") fx.applyTune();
+
+          var cs = getComputedStyle(document.documentElement);
+          var read = function (name, fallback) {
+            var v = cs.getPropertyValue(name).trim();
+            return v || fallback;
+          };
+          var style = document.documentElement.style;
+          var lineStrong = read("--t-line-strong", "rgba(255,255,255,.42)");
+          Object.keys(MAP).forEach(function (key) {
+            style.setProperty(key, read(MAP[key], "#ffffff"));
+          });
+          style.setProperty("--sk-sh", "4px 4px 0 " + lineStrong);
+          style.setProperty("--sk-btn-sh", "4px 4px 0 " + lineStrong);
+          style.setProperty("--sk-alt-sh", "3px 3px 0 transparent");
+          style.setProperty("--sk-r", "999px");
+          style.setProperty("--sk-bw", "2px");
+        } catch (error) {}
+      }
+
+      paint();
+      new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
+  </script>
+  <script src="./pager.js"></script>
 </body>
 </html>

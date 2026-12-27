@@ -31,7 +31,7 @@
   var errorText = $("#model-error-text");
   var mascotBlinkButton = $("#mascot-blink");
   var revealElements = $$("[data-reveal]");
-  var sectionElements = ["home", "about", "bangumi", "gallery", "manga", "guestbook", "chat"].map(function (id) {
+  var sectionElements = ["home", "about", "bangumi", "schedule", "gallery", "manga", "guestbook", "chat"].map(function (id) {
     return document.getElementById(id);
   });
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1116,8 +1116,9 @@
     if (target === bgmState.searchPage) return;
     bgmRunSearch(bgmState.lastParams, target);
     window.requestAnimationFrame(function () {
-      var top = bgmResults.getBoundingClientRect().top + window.scrollY - (window.innerWidth <= 900 ? 88 : 100);
-      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      var scroller = bgmResults.closest("#main-content > *") || document.scrollingElement;
+      var top = bgmResults.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (window.innerWidth <= 900 ? 88 : 100);
+      scroller.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
   async function bgmRunSearch(params, pageNumber) {
@@ -2108,6 +2109,327 @@
       select: function (index) { setTrack(index, true); }
     };
   }
+
+  /* ======================================================================
+     04 · NEW AIRING SCHEDULE (Bangumi weekly calendar)
+     ====================================================================== */
+
+  var schedList = $("#sched-list");
+  var schedTabs = $("#sched-tabs");
+  var schedCountEl = $("#sched-count");
+  var schedStateEl = $("#sched-state");
+  var schedEmptyEl = $("#sched-empty");
+  var SCHED_KEY = "qish-calendar-v1";
+  var SCHED_TTL = 6 * 60 * 60 * 1000;
+  var SCHED_DAYS = [
+    { id: 1, cn: "星期一", short: "周一", en: "MON" },
+    { id: 2, cn: "星期二", short: "周二", en: "TUE" },
+    { id: 3, cn: "星期三", short: "周三", en: "WED" },
+    { id: 4, cn: "星期四", short: "周四", en: "THU" },
+    { id: 5, cn: "星期五", short: "周五", en: "FRI" },
+    { id: 6, cn: "星期六", short: "周六", en: "SAT" },
+    { id: 7, cn: "星期日", short: "周日", en: "SUN" }
+  ];
+  var sched = { days: null, activeDay: 1, loading: false, started: false, cachedAt: 0 };
+
+  function schedToday() {
+    var d = new Date().getDay();
+    return d === 0 ? 7 : d;
+  }
+
+  function schedPad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function schedReadCache() {
+    try {
+      var raw = localStorage.getItem(SCHED_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.at || !parsed.days || !parsed.days.length) return null;
+      return parsed;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function schedWriteCache(days) {
+    try {
+      localStorage.setItem(SCHED_KEY, JSON.stringify({ at: Date.now(), days: days }));
+    } catch (error) {}
+  }
+
+  function schedNormalize(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    SCHED_DAYS.forEach(function (day) {
+      var group = null;
+      for (var i = 0; i < raw.length; i += 1) {
+        var item = raw[i];
+        if (!item || !item.weekday) continue;
+        var wid = Number(item.weekday.id);
+        if (wid === day.id) {
+          group = item;
+          break;
+        }
+      }
+      var list = (group && Array.isArray(group.items) ? group.items : []).map(function (bgm) {
+        var images = bgm.images || {};
+        return {
+          id: bgm.id,
+          name: bgm.name_cn || bgm.name || "未知番组",
+          nameJp: bgm.name_cn ? bgm.name || "" : "",
+          cover: images.common || images.medium || images.grid || images.small || "",
+          score: bgm.rating && bgm.rating.score ? Number(bgm.rating.score) : 0,
+          count: bgm.rating && bgm.rating.total ? Number(bgm.rating.total) : 0,
+          date: bgm.air_date || "",
+          type: bgm.type === 2 ? "WEB" : "TV",
+          url: bgm.url || ("https://bgm.tv/subject/" + bgm.id)
+        };
+      });
+      out.push({ id: day.id, cn: day.cn, short: day.short, en: day.en, items: list });
+    });
+    return out;
+  }
+
+  function schedRenderTabs() {
+    if (!schedTabs || !sched.days) return;
+    var today = schedToday();
+    schedTabs.innerHTML = "";
+    sched.days.forEach(function (day) {
+      var count = day.items.length;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "sched-tab" + (day.id === today ? " is-today" : "");
+      button.setAttribute("role", "tab");
+      button.setAttribute("data-day", String(day.id));
+      button.setAttribute("aria-selected", String(day.id === sched.activeDay));
+      button.setAttribute("aria-controls", "sched-list");
+      button.setAttribute("aria-label", day.cn + "，共 " + count + " 部");
+      if (day.id === today) button.title = "今天就是" + day.cn;
+
+      var label = document.createElement("b");
+      label.textContent = day.short;
+      var num = document.createElement("i");
+      num.textContent = schedPad(count);
+      button.appendChild(label);
+      button.appendChild(num);
+      schedTabs.appendChild(button);
+    });
+  }
+
+  function schedRenderList() {
+    if (!schedList || !sched.days) return;
+    var day = null;
+    for (var i = 0; i < sched.days.length; i += 1) {
+      if (sched.days[i].id === sched.activeDay) {
+        day = sched.days[i];
+        break;
+      }
+    }
+    if (!day) return;
+
+    schedList.innerHTML = "";
+    schedList.classList.remove("sched-skel");
+
+    if (schedCountEl) schedCountEl.textContent = schedPad(day.items.length);
+    if (schedEmptyEl) schedEmptyEl.hidden = day.items.length > 0;
+
+    day.items.forEach(function (item, i) {
+      var li = document.createElement("li");
+      li.className = "sched-item";
+
+      var a = document.createElement("a");
+      a.className = "sched-hit";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = item.name + " · 在 Bangumi 看详情";
+
+      var idx = document.createElement("span");
+      idx.className = "sched-idx";
+      idx.textContent = schedPad(i + 1);
+
+      var cover = document.createElement("img");
+      cover.className = "sched-cover";
+      cover.loading = "lazy";
+      cover.decoding = "async";
+      cover.referrerPolicy = "no-referrer";
+      cover.draggable = false;
+      cover.alt = item.name + " 封面";
+      if (item.cover) cover.src = item.cover;
+      else cover.style.visibility = "hidden";
+
+      var body = document.createElement("span");
+      body.className = "sched-body";
+      var name = document.createElement("span");
+      name.className = "sched-name";
+      name.textContent = item.name;
+      body.appendChild(name);
+
+      var sub = document.createElement("span");
+      sub.className = "sched-sub";
+      if (item.nameJp && item.nameJp !== item.name) {
+        var jp = document.createElement("span");
+        jp.lang = "ja";
+        jp.textContent = item.nameJp;
+        sub.appendChild(jp);
+      }
+      var meta = document.createElement("span");
+      var bits = [item.type];
+      if (item.date) bits.push("首播 " + item.date);
+      meta.textContent = bits.join(" · ");
+      sub.appendChild(meta);
+      body.appendChild(sub);
+
+      a.appendChild(idx);
+      a.appendChild(cover);
+      a.appendChild(body);
+
+      if (item.score > 0) {
+        var score = document.createElement("span");
+        score.className = "sched-score";
+        score.innerHTML = "";
+        score.appendChild(document.createTextNode(item.score.toFixed(1)));
+        var em = document.createElement("em");
+        em.textContent = "BGM";
+        score.appendChild(em);
+        a.appendChild(score);
+        a.title = item.name + " · Bangumi " + item.score.toFixed(1) + " 分（" + item.count + " 人评）";
+      }
+
+      li.appendChild(a);
+      schedList.appendChild(li);
+    });
+  }
+
+  function schedRenderSkeleton() {
+    if (!schedList) return;
+    schedList.classList.add("sched-skel");
+    schedList.innerHTML = "";
+    for (var i = 0; i < 6; i += 1) {
+      var li = document.createElement("li");
+      li.className = "sched-item";
+      li.innerHTML =
+        '<div class="sched-hit"><span class="sched-idx">' +
+        schedPad(i + 1) +
+        '</span><span class="sched-cover"></span><span class="sched-body"><span class="sched-name"></span><span class="sched-sub"><span></span></span></span></div>';
+      schedList.appendChild(li);
+    }
+  }
+
+  function schedSetState(text) {
+    if (schedStateEl) schedStateEl.textContent = text;
+  }
+
+  async function schedLoad(force) {
+    if (!schedList || sched.loading) return;
+    sched.loading = true;
+
+    sched.activeDay = sched.activeDay || schedToday();
+    if (!sched.days) schedRenderSkeleton();
+    schedSetState("抓取中");
+
+    var cached = schedReadCache();
+    var fresh = cached && Date.now() - cached.at < SCHED_TTL;
+
+    if (cached && !force) {
+      sched.days = cached.days;
+      sched.cachedAt = cached.at;
+      sched.loading = false;
+      schedRenderTabs();
+      schedRenderList();
+      var mins = Math.max(1, Math.round((Date.now() - cached.at) / 60000));
+      schedSetState(fresh ? "缓存 " + mins + " 分钟前" : "缓存偏旧，正在刷新");
+      if (fresh) return;
+      sched.loading = true;
+      if (schedList.classList.contains("sched-skel") === false) {
+        // 保留旧内容，静默刷新
+      }
+    }
+
+    try {
+      var response = await fetch("https://api.bgm.tv/calendar", {
+        headers: { Accept: "application/json" },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      var raw = await response.json();
+      var days = schedNormalize(raw);
+      var counts = days.reduce(function (sum, day) {
+        return sum + day.items.length;
+      }, 0);
+      if (!counts) throw new Error("EMPTY");
+      sched.days = days;
+      schedWriteCache(days);
+      schedRenderTabs();
+      schedRenderList();
+      schedSetState("刚刚更新");
+    } catch (error) {
+      if (sched.days) {
+        schedRenderTabs();
+        schedRenderList();
+        schedSetState("刷新失败，先看缓存");
+      } else {
+        schedList.classList.remove("sched-skel");
+        schedList.innerHTML = "";
+        if (schedEmptyEl) schedEmptyEl.hidden = true;
+        if (schedCountEl) schedCountEl.textContent = "00";
+        schedSetState("抓不到数据");
+        var li = document.createElement("li");
+        li.className = "sched-item";
+        var box = document.createElement("div");
+        box.className = "sched-hit";
+        box.style.gridTemplateColumns = "1fr";
+        box.style.justifyItems = "start";
+        var tip = document.createElement("span");
+        tip.className = "sched-name";
+        tip.textContent = "Bangumi 这次没回话，网络或接口限制都可能，等一会儿再试。";
+        var retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn btn-outline";
+        retry.style.marginTop = "10px";
+        retry.textContent = "重新抓一次";
+        retry.addEventListener("click", function () {
+          schedLoad(true);
+        });
+        box.appendChild(tip);
+        box.appendChild(retry);
+        li.appendChild(box);
+        schedList.appendChild(li);
+      }
+    } finally {
+      sched.loading = false;
+    }
+  }
+
+  function schedInit() {
+    if (sched.started || !schedTabs || !schedList) return;
+    sched.started = true;
+    sched.activeDay = schedToday();
+
+    schedTabs.addEventListener("click", function (event) {
+      var button = event.target.closest && event.target.closest(".sched-tab");
+      if (!button) return;
+      var day = Number(button.getAttribute("data-day"));
+      if (!day || day === sched.activeDay) return;
+      sched.activeDay = day;
+      var all = schedTabs.querySelectorAll(".sched-tab");
+      for (var i = 0; i < all.length; i += 1) {
+        all[i].setAttribute("aria-selected", String(Number(all[i].getAttribute("data-day")) === day));
+      }
+      schedRenderList();
+      if (schedList.scrollIntoView && window.innerWidth <= 700) {
+        schedList.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    });
+
+    schedLoad(false);
+  }
+
+  document.addEventListener("qish:page", function (event) {
+    if (event.detail && event.detail.id === "schedule") schedInit();
+  });
 
   /* ---------- expose small read-only QA / embedding hooks ---------- */
   window.__QISH_BLOG__ = {

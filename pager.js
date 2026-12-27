@@ -200,11 +200,8 @@
       var target = indexOfId(hash.slice(1));
       if (target < 0) return;
       event.preventDefault();
-      if (document.body.classList.contains("nav-open")) {
-        var menuBtn = document.getElementById("menu-button");
-        document.body.classList.remove("nav-open");
-        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-      }
+      // Let app.js close the mobile menu through the real #menu-toggle control.
+      // Manually removing .nav-open here used to leave aria-expanded="true".
       go(target);
     },
     true
@@ -234,13 +231,40 @@
     return !!dialog;
   }
 
+  function canScrollVertically(direction) {
+    var slide = slides[index];
+    if (!slide) return false;
+    var max = slide.scrollHeight - slide.clientHeight;
+    if (max <= 1) return false;
+    return direction > 0 ? slide.scrollTop < max - 1 : slide.scrollTop > 1;
+  }
+
   document.addEventListener("keydown", function (event) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (typingInField(event.target) || modalOpen()) return;
-    if (event.key === "ArrowRight" || event.key === "PageDown") {
+    if (typingInField(event.target) || modalOpen() || document.body.classList.contains("nav-open")) return;
+    if (event.key === "PageDown") {
+      // Let the active slide scroll first; only flip once it reaches the bottom.
+      if (canScrollVertically(1)) {
+        event.preventDefault();
+        var downBy = Math.max(140, Math.round(slides[index].clientHeight * 0.85));
+        slides[index].scrollBy({ top: downBy, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        return;
+      }
       event.preventDefault();
       step(1);
-    } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+    } else if (event.key === "PageUp") {
+      if (canScrollVertically(-1)) {
+        event.preventDefault();
+        var upBy = Math.max(140, Math.round(slides[index].clientHeight * 0.85));
+        slides[index].scrollBy({ top: -upBy, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        return;
+      }
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      step(1);
+    } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
     } else if (event.key === "Home") {

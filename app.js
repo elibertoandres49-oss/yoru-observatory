@@ -72,6 +72,9 @@
   var scrollTicking = false;
   function updateOnScroll() {
     scrollTicking = false;
+    // v10.1: in deck mode every section is a side-by-side slide with offsetTop 0;
+    // the legacy window scroll spy would pick "chat" on resize. The pager owns nav state.
+    if (document.documentElement.classList.contains("pager-on")) return;
     var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     header.classList.toggle("is-scrolled", y > 12);
     var marker = y + window.innerHeight * 0.36;
@@ -740,7 +743,8 @@
     searchTotal: 0,
     searchSeq: 0,
     searching: false,
-    lastParams: null
+    lastParams: null,
+    focusAfterPage: false
   };
 
   function bgmText(value, max) {
@@ -1114,14 +1118,15 @@
     var pages = Math.max(1, bgmState.searchPageCount);
     var target = Math.max(1, Math.min(pages, Math.floor(Number(pageNumber) || 1)));
     if (target === bgmState.searchPage) return;
-    bgmRunSearch(bgmState.lastParams, target);
+    bgmRunSearch(bgmState.lastParams, target, true);
     window.requestAnimationFrame(function () {
       var scroller = bgmResults.closest("#main-content > *") || document.scrollingElement;
       var top = bgmResults.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - (window.innerWidth <= 900 ? 88 : 100);
       scroller.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
-  async function bgmRunSearch(params, pageNumber) {
+  async function bgmRunSearch(params, pageNumber, focusAfterPage) {
+    bgmState.focusAfterPage = !!focusAfterPage;
     if (!params || !params.hasCriteria) {
       bgmSearchNote.textContent = "输入关键词，或至少选择类型 / 年份 / 最低评分 / 标签中的一项，再搜一次。";
       bgmSearchInput.focus();
@@ -1151,7 +1156,7 @@
       var total = Number(data && data.total) || items.length;
       var pages = Math.max(1, Math.ceil(total / BGM_SEARCH_LIMIT));
       if (total > 0 && requestedPage > pages) {
-        bgmRunSearch(params, pages);
+        bgmRunSearch(params, pages, bgmState.focusAfterPage);
         return;
       }
       bgmState.searchResults = items;
@@ -1168,6 +1173,12 @@
         bgmSearchNote.textContent = "找到 " + total.toLocaleString("zh-CN") + " 部动画 · 第 " + requestedPage + " / " + pages + " 页 · 共 " + pages + " 页";
         bgmRenderResults();
       }
+      if (bgmState.focusAfterPage) {
+        bgmState.focusAfterPage = false;
+        var focusTarget = items.length ? bgmPageSummary : bgmSearchNote;
+        focusTarget.setAttribute("tabindex", "-1");
+        focusTarget.focus({ preventScroll: true });
+      }
     } catch (error) {
       if (seq !== bgmState.searchSeq) return;
       bgmState.searchResults = [];
@@ -1177,6 +1188,11 @@
       bgmPagination.hidden = true;
       bgmSearchNote.textContent = bgmErrorText(error) + "。";
       showToast("Bangumi 搜索没有成功：" + bgmErrorText(error), true);
+      if (bgmState.focusAfterPage) {
+        bgmState.focusAfterPage = false;
+        bgmSearchNote.setAttribute("tabindex", "-1");
+        bgmSearchNote.focus({ preventScroll: true });
+      }
     } finally {
       if (seq === bgmState.searchSeq) bgmSearchBusy(false);
     }
@@ -1698,7 +1714,10 @@
     dialog.addEventListener("cancel", function () { syncModalLock(); });
 
     dialog.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      var control = event.target.closest && event.target.closest("button, a, input, textarea, select, [contenteditable], [role='button'], [role='slider']");
+      if (control) return;
+      if (event.key === "ArrowRight" || event.key === "PageDown") {
         event.preventDefault();
         step(1);
       } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
@@ -2159,6 +2178,9 @@
     } catch (error) {}
   }
 
+  function schedHttps(value) {
+    return String(value || "").replace(/^http:\/\//i, "https://");
+  }
   function schedNormalize(raw) {
     if (!Array.isArray(raw)) return [];
     var out = [];
@@ -2179,12 +2201,11 @@
           id: bgm.id,
           name: bgm.name_cn || bgm.name || "未知番组",
           nameJp: bgm.name_cn ? bgm.name || "" : "",
-          cover: images.common || images.medium || images.grid || images.small || "",
+          cover: schedHttps(images.common || images.medium || images.grid || images.small || ""),
           score: bgm.rating && bgm.rating.score ? Number(bgm.rating.score) : 0,
           count: bgm.rating && bgm.rating.total ? Number(bgm.rating.total) : 0,
           date: bgm.air_date || "",
-          type: bgm.type === 2 ? "WEB" : "TV",
-          url: bgm.url || ("https://bgm.tv/subject/" + bgm.id)
+          url: schedHttps(bgm.url) || ("https://bgm.tv/subject/" + bgm.id)
         };
       });
       out.push({ id: day.id, cn: day.cn, short: day.short, en: day.en, items: list });
@@ -2241,7 +2262,7 @@
 
       var a = document.createElement("a");
       a.className = "sched-hit";
-      a.href = item.url;
+      a.href = schedHttps(item.url) || ("https://bgm.tv/subject/" + item.id);
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.title = item.name + " · 在 Bangumi 看详情";
@@ -2257,7 +2278,7 @@
       cover.referrerPolicy = "no-referrer";
       cover.draggable = false;
       cover.alt = item.name + " 封面";
-      if (item.cover) cover.src = item.cover;
+      if (item.cover) cover.src = schedHttps(item.cover);
       else cover.style.visibility = "hidden";
 
       var body = document.createElement("span");
@@ -2276,9 +2297,9 @@
         sub.appendChild(jp);
       }
       var meta = document.createElement("span");
-      var bits = [item.type];
+      var bits = [];
       if (item.date) bits.push("首播 " + item.date);
-      meta.textContent = bits.join(" · ");
+      meta.textContent = bits.length ? bits.join(" · ") : "放送日待定";
       sub.appendChild(meta);
       body.appendChild(sub);
 

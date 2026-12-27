@@ -26,7 +26,16 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10 更新）：左右翻页 · 新番时间表 · 原画按钮
+## 最新（v10.1 修复版，2026-12-27）
+
+- **修复新番表全部显示 `WEB`**：Bangumi `/calendar` 的 `type` 只是条目类型（动画均为 2），不能代表 TV/WEB；v10.1 不再显示这列假的类型，只保留真实的首播日期。封面与条目链接统一转成 `https://`，旧缓存里的 `http://` 与旧 `type` 也不会再显示。
+- **修复键盘操作**：漫画阅览器中 `Space` 现在会激活当前焦点按钮，不会再“翻到下一页”；方向键在进度条上只前进一页，不再因为事件冒泡重复翻页。`PageDown` / `PageUp` 会先滚动当前长页，滚到顶 / 底后才切换页面。
+- **修复翻页与菜单**：移动菜单打开时按 `→` 不再翻页到菜单背后；点导航后菜单会正确关闭并把 `aria-expanded` 改回 `false`。调整窗口宽度不会再让导航高亮跳到「聊天」。
+- **修复末两页地址栏**：`本回完` 使用 `#endcard`、页脚使用 `#footer`，切到这两页后刷新仍停留在原页，并自动获得页面焦点。
+- **翻页箭头改成贴边的细页签**：不再盖住首屏标题 / 正文；1440–861px 实测零重叠。Bangumi 搜索翻页重绘后，键盘焦点会落在新的页数摘要上。
+- **构建标记**：`site-version = qish-nest-v10.1`。v10.1 修复回归本地 **19 / 19** 项通过；测试脚本 `qa/qish_nest_v10_1_qa.py`（修复后新增）覆盖以上所有问题，结果写入 `qa-report.json` 的 `v10_1_fix_regression`。
+
+## v10 更新（上一版）：左右翻页 · 新番时间表 · 原画按钮
 
 ![v10 · 首页（左右箭头翻页、页码 01/10、CTA 换成原画按钮）](screenshots/v10-home-dark.jpg)
 
@@ -34,8 +43,8 @@
 
 ![v10 · 本回完（切到倒数第二页时炸出拟声词）](screenshots/v10-endcard.jpg)
 
-- **整站改成横向翻页**：原来是一路往下滚，现在 `main` 的 10 个子元素各算一页，左右箭头 / `←` `→` / `PageUp` `PageDown` / `Home` `End` / 鼠标左右拖 / 触屏滑动 / 触控板横向滚都能翻，页码在左箭头下面写着 `01 / 10`。每页自己纵向滚，页面本身不再滚（`overflow: clip`），所以不会再出现"滚到一半翻页错位"。`#hash` 深链照样能用（`/#chat` 直接落到聊天页），社交分享进来的链接不会失效。窗口窄于 861px 时箭头隐藏，改用手势和导航翻。
-- **新增 04 · 新番时间表**：七个圆角标签对应周一到周日，今天那一格带小圆点并默认选中；每行是序号、封面、中文名 + 日文原名、`TV / WEB` 类型、首播日期，右边一颗 Bangumi 评分 pill。数据来自 Bangumi 公开的每日放送接口，**它只给"这周几播"和首播日，不给几点几分**，所以页面明确写"具体几点开播以官方公告为准"，没有编时间。抓到的结果存 `localStorage["qish-calendar-v1"]`，**6 小时**内直接用缓存，并且会先显示旧数据再悄悄刷新，不会白屏。抓失败有"重新抓一次"。
+- **整站改成横向翻页**：原来是一路往下滚，现在 `main` 的 10 个子元素各算一页，左右页签 / `←` `→` / `PageUp` `PageDown` / `Home` `End` / 鼠标左右拖 / 触屏滑动 / 触控板横向滚都能翻，页码在左页签下方附近写着 `01 / 10`。每页自己纵向滚，页面本身不再滚（`overflow: clip`）；v10.1 起 `PageDown` / `PageUp` 会先滚当前长页，到顶 / 底才翻页。`#hash` 深链照样能用（`/#chat` 直接落到聊天页），社交分享进来的链接不会失效。窗口窄于 861px 时页签隐藏，改用手势和导航翻；桌面箭头在 v10.1 改为贴边的细页签，不再压住正文。
+- **新增 04 · 新番时间表**：七个圆角标签对应周一到周日，今天那一格带小圆点并默认选中；每行是序号、封面、中文名 + 日文原名、首播日期，右边一颗 Bangumi 评分 pill。v10.1 移除了假的 `TV / WEB` 类型列（日历接口不提供播放形态，`type` 恒为 2），只展示接口真实返回的首播日期。数据来自 Bangumi 公开的每日放送接口，**它只给"这周几播"和首播日，不给几点几分**，所以页面明确写"具体几点开播以官方公告为准"，没有编时间。抓到的结果存 `localStorage["qish-calendar-v1"]`，**6 小时**内直接用缓存，并且会先显示旧数据再悄悄刷新，不会白屏。抓失败有"重新抓一次"。
 - **按钮换成"原画"**：首屏两个 CTA 从普通链接换成 `sakuga-vfx` 的 `<sakuga-button>`（MIT，`vendor/sakuga-vfx/`）。按下去先压扁再弹回，像一格被按了一下的原画；翻页时屏幕边缘会打速度线，翻到"本回完"那页会炸出一个带描边的拟声词。它的配色本来写死在组件里，这里把 `--sk-*` 变量全部重写成站内的黑 / 白 token，所以暗色主题下是白墨块黑字、亮色主题下是黑墨块白字，和全站一致；canvas 特效的线条在暗色主题下做 `invert(1)`，黑底变白线。开了"减少动态效果"的系统设置时这些特效直接不画。
 - **导航与编号**：导航变成 8 项 `01 首页 / 02 关于我 / 03 番剧 / 04 新番表 / 05 图片 / 06 漫画 / 07 留言 / 08 聊天`；末两页是"本回完"和页脚，不占导航。`site-version` 升到 `qish-nest-v10`。
 - **没动的东西**：账号、留言、聊天、相册、番剧架、漫画册、收音机、梓全部原样保留；v10 **不需要再跑任何 SQL**。
@@ -253,7 +262,9 @@ qish-nest/
 
 ## 验证摘要
 
-**v10（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10`，**34 / 34 项自动断言通过**（`failed = []`）。要点：10 页顺序 `home / about / bangumi / schedule / gallery / manga / guestbook / chat / endcard / site-footer`，每页高度都等于视口 900，`html` / `body` 计算值 `clip`（彻底禁止整页滚动）；导航 8 项编号连续；首页左箭头 `aria-disabled=true`、页码 `01/10`；逐页翻完后页码 `01/10 → 10/10` 与导航高亮同步，末两页不高亮任何导航项；方向键、鼠标左右拖、`#chat` 深链都能正确落页（hash 同步）；新番表七 tab 条数 `14 / 10 / 12 / 12 / 14 / 25 / 27`，默认选中今天（周日 27 条），条目链到 `bgm.tv`，点 tab 换日并重算条数，缓存七天数与原数据一致；聊天页一屏 `scrollHeight == clientHeight == 900`、输入条 bottom 848，悬浮气泡在该页自动收起、离开恢复；`sakuga-button` 已 upgrade、圆角 999px、字体跟站内，按下时 `transform = matrix(1.106, 0, 0, 0.645, 0, 0)`（压扁）、松开回到 `none`，主 CTA 实心墨块，暗色 `--sk-ink:#ffffff` / `--sk-card:#000000`，亮色翻成 `#080808` / `#ffffff` 且副按钮字为深墨；canvas 存在、暗色 `filter: invert(1)` 且有实际像素；桌面与手机 0 pageerror / 0 console error / 0 失败请求；手机 390 px 箭头隐藏、页码保留、CTA 在视口内、新番表 7 tab 可用、聊天页 `fit=true`。逐项数据见 [qa-report.json](qa-report.json) 的 `v10_deck_calendar_sakuga`。原始脚本 `qish_v10_qa.py` 在临时目录，不随站点发布。
+**v10.1 修复回归（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10.1`，**19 / 19 项通过**——新番表不再出现假 `WEB` 标签、封面 / 链接均为 https；旧 v10 日历缓存也能正确迁移显示；漫画阅读器 `Space` 关闭按钮 / 方向键不重复翻页；`PageDown` 先滚内页再翻页；resize 后导航高亮不跳「聊天」；手机菜单打开时按 → 不翻页、点导航后 `aria-expanded=false`；末两页 `#endcard` / `#footer` 刷新保持；搜索翻页后焦点落在 `bgm-page-summary`；翻页页签在 1440 / 1024 / 940 / 861px 与标题 / 导语零重叠。逐项数据见 `qa-report.json` 的 `v10_1_fix_regression`。脚本为 `qa/qish_nest_v10_1_qa.py`。首屏模型 / vendor 约 6.7MB 的体积优化这一轮未动（需要另行取舍 Live2D 加载策略）。
+
+**v10（2026-12-27，本机 Microsoft Edge / Playwright，1440 × 900 + 390 × 844）**：`site-version=qish-nest-v10`，**34 / 34 项自动断言通过**（修复前记录）（`failed = []`）。要点：10 页顺序 `home / about / bangumi / schedule / gallery / manga / guestbook / chat / endcard / site-footer`，每页高度都等于视口 900，`html` / `body` 计算值 `clip`（彻底禁止整页滚动）；导航 8 项编号连续；首页左箭头 `aria-disabled=true`、页码 `01/10`；逐页翻完后页码 `01/10 → 10/10` 与导航高亮同步，末两页不高亮任何导航项；方向键、鼠标左右拖、`#chat` 深链都能正确落页（hash 同步）；新番表七 tab 条数 `14 / 10 / 12 / 12 / 14 / 25 / 27`，默认选中今天（周日 27 条），条目链到 `bgm.tv`，点 tab 换日并重算条数，缓存七天数与原数据一致；聊天页一屏 `scrollHeight == clientHeight == 900`、输入条 bottom 848，悬浮气泡在该页自动收起、离开恢复；`sakuga-button` 已 upgrade、圆角 999px、字体跟站内，按下时 `transform = matrix(1.106, 0, 0, 0.645, 0, 0)`（压扁）、松开回到 `none`，主 CTA 实心墨块，暗色 `--sk-ink:#ffffff` / `--sk-card:#000000`，亮色翻成 `#080808` / `#ffffff` 且副按钮字为深墨；canvas 存在、暗色 `filter: invert(1)` 且有实际像素；桌面与手机 0 pageerror / 0 console error / 0 失败请求；手机 390 px 箭头隐藏、页码保留、CTA 在视口内、新番表 7 tab 可用、聊天页 `fit=true`。逐项数据见 [qa-report.json](qa-report.json) 的 `v10_deck_calendar_sakuga`。原始脚本 `qish_v10_qa.py` 在临时目录，不随站点发布。
 
 **v9.1（2026-12-26，本机 Microsoft Edge / Playwright，1440 × 1000 / 390 × 844）**：聊天界面重做成 QQ 那种会话窗后复测——`site-version=qish-nest-v9.1`；区块窗口 1328 × 711 内消息按时间从上往下、少的时候贴底；两条分隔条 `今天 17:00` / `今天 23:59` 正常插入；自己的气泡背景 `#f3f3f3`、文字 `#000`（暗色），别人气泡 `rgba(255,255,255,.09)`、文字 `#f3f3f3`，黑白两套对比都够；悬停自己的消息时「撤回」`opacity=1` 且单行显示；移动端悬浮窗 370 × 510 不压气泡也不压收音机；0 console error / 0 pageerror。
 

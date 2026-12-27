@@ -437,7 +437,7 @@
   }
 
   function lockBody(on) {
-    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog", "#person-dialog", "#rhythm-history-dialog"].some(function (sel) {
+    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog", "#person-dialog", "#rhythm-history-dialog", "#gacha-detail-dialog"].some(function (sel) {
       var el = $(sel);
       return el && el.open;
     });

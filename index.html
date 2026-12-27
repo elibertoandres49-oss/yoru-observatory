@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.6">
+  <meta name="site-version" content="qish-nest-v10.7">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -64,8 +64,9 @@
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
         <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
         <a href="#rhythm" data-nav="rhythm"><i>06</i><span>音游</span></a>
-        <a href="#guestbook" data-nav="guestbook"><i>07</i><span>留言</span></a>
-        <a href="#chat" data-nav="chat"><i>08</i><span>聊天</span></a>
+        <a href="#gacha" data-nav="gacha"><i>07</i><span>抽卡</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>08</i><span>留言</span></a>
+        <a href="#chat" data-nav="chat"><i>09</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -566,69 +567,13 @@
       <div class="container">
         <header class="section-head rhythm-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME RECOMMENDER + RADIO</span></p>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
             <h2 class="section-title" id="rhythm-title" data-reveal>手速可以练，<br><span class="hl hl-pink">快乐现在就有。</span></h2>
           </div>
-          <p class="section-side" data-reveal>这里是我的音游小客厅：按设备、心情和手速挑一款安利；登录后记下你的音游履历，它会出现在你的个人主页；累了就去「音游电台」听两首热身。所有推荐都是私心整理，平台、曲包和价格请以官方为准。</p>
+          <p class="section-side" data-reveal>这里是我的音游小客厅：音游书单按玩法种类慢慢翻，登录后可以记下自己的音游履历，累了就去「音游电台」听两首热身。书单是私心整理，平台、曲包和价格请以官方为准。</p>
         </header>
 
         <div class="rhythm-top">
-          <section class="rhythm-panel rhythm-finder" aria-labelledby="rhythm-finder-title">
-            <header class="rhythm-panel-head">
-              <span class="rhythm-small-label">FIND YOUR BEAT <i>·</i> 音游安利所</span>
-              <h3 id="rhythm-finder-title">今天，打点什么？</h3>
-              <p>选四样，我来从 50 款里挑 3 款。没有所谓最强，只有更适合今天的你。</p>
-            </header>
-            <form class="rhythm-finder-form" id="rhythm-finder-form">
-              <fieldset class="rhythm-question">
-                <legend><span>01</span> 在哪里打？</legend>
-                <div class="rhythm-chip-row">
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="any" checked><span>都能玩</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="phone"><span>手机</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="pc"><span>PC</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-device" value="arcade"><span>街机</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="rhythm-question">
-                <legend><span>02</span> 今天想怎么玩？</legend>
-                <div class="rhythm-chip-row">
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="relax" checked><span>放松一下</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="push"><span>认真推分</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="story"><span>看剧情听歌</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-mood" value="social"><span>找人一起玩</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="rhythm-question">
-                <legend><span>03</span> 你的经验？</legend>
-                <div class="rhythm-chip-row">
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="newbie" checked><span>刚入坑</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="some"><span>会一点</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-level" value="veteran"><span>老玩家</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="rhythm-question">
-                <legend><span>04</span> 想玩哪种玩法？</legend>
-                <div class="rhythm-chip-row">
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="any" checked><span>都行</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="falling"><span>下落式</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="touch"><span>触屏点击</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="circular"><span>圆形旋转</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="keys"><span>多键街机</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="percussion"><span>太鼓打击</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="onekey"><span>单键节奏</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="story"><span>剧情偶像</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="community"><span>社区谱面</span></label>
-                  <label class="rhythm-chip"><input type="radio" name="rhythm-kind" value="experiment"><span>创意混合</span></label>
-                </div>
-              </fieldset>
-            </form>
-            <div class="rhythm-finder-actions">
-              <button class="btn btn-pop" id="rhythm-recommend" type="submit" form="rhythm-finder-form"><span>给我推荐</span></button>
-            </div>
-            <p class="rhythm-finder-status" id="rhythm-finder-status" role="status" aria-live="polite"></p>
-            <div class="rhythm-results" id="rhythm-results" aria-live="polite"></div>
-          </section>
-
           <aside class="rhythm-panel rhythm-history" aria-labelledby="rhythm-history-title">
             <header class="rhythm-panel-head">
               <span class="rhythm-small-label">MY RHYTHM LOG <i>·</i> 我的音游履历</span>
@@ -649,7 +594,7 @@
             <div>
               <span class="rhythm-small-label">RHYTHM RADIO <i>·</i> 音游电台</span>
               <h3 id="rhythm-radio-title">打累了，先把耳朵交给梓。</h3>
-              <p>从窝内收音机借来三首原创示例器乐，当作热身、换气和收尾。它们不是任何商业音游的曲目；想听游戏原曲，请从安利所卡片的官网入口去听正版。</p>
+              <p>从窝内收音机借来三首原创示例器乐，当作热身、换气和收尾。它们不是任何商业音游的曲目；想听游戏原曲，请从音游卡片的官网入口去听正版。</p>
             </div>
             <button class="btn btn-outline" id="rhythm-radio-playall" type="button">从第一首开播</button>
           </header>
@@ -660,23 +605,14 @@
         <section class="rhythm-panel rhythm-library" aria-labelledby="rhythm-library-title">
           <header class="rhythm-library-head">
             <div>
-              <span class="rhythm-small-label">THE SHELF <i>·</i> 全部安利</span>
-              <h3 id="rhythm-library-title">50 款音游，慢慢挑。</h3>
+              <span class="rhythm-small-label">THE SHELF <i>·</i> 音游种类库</span>
+              <h3 id="rhythm-library-title">50 款音游，按玩法挑。</h3>
               <p class="rhythm-library-count" id="rhythm-library-count" role="status" aria-live="polite">当前显示 50 / 50 款</p>
             </div>
             <div class="rhythm-filter-stack">
               <div class="rhythm-filter-row">
-                <span class="rhythm-filter-label">设备</span>
-                <div class="rhythm-filter" id="rhythm-library-filter" role="group" aria-label="按设备筛选音游">
-                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="all" aria-pressed="true">全部</button>
-                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="phone" aria-pressed="false">手机</button>
-                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="pc" aria-pressed="false">PC</button>
-                  <button type="button" class="rhythm-filter-btn" data-rhythm-filter="arcade" aria-pressed="false">街机</button>
-                </div>
-              </div>
-              <div class="rhythm-filter-row">
                 <span class="rhythm-filter-label">玩法</span>
-                <div class="rhythm-filter" id="rhythm-kind-filter" role="group" aria-label="按玩法筛选音游">
+                <div class="rhythm-filter" id="rhythm-kind-filter" role="group" aria-label="按玩法种类筛选音游">
                   <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="any" aria-pressed="true">全部玩法</button>
                   <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="falling" aria-pressed="false">下落式</button>
                   <button type="button" class="rhythm-filter-btn" data-rhythm-kind-filter="touch" aria-pressed="false">触屏点击</button>
@@ -691,18 +627,133 @@
               </div>
             </div>
           </header>
-          <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游推荐列表"></div>
-          <p class="rhythm-library-note">这份书单以 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 的公开目录为底（2026-12-27 读取 43 个条目，其中 Heaven Burns Red 是 RPG、Phigros: Glaciaxion World 是视觉小说，没有混进音游推荐；osu!lazer 与 osu! 合并），再加上本站原有的 9 款 PC / 街机 / 主机向作品，共 50 款。以上是私心安利，不是排行榜或实时价格表；游戏名、画面与音乐等权利归各自公司 / 作者所有，入口仅作指路，价格、平台和运营状态以官方为准。</p>
+          <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游种类列表"></div>
+          <p class="rhythm-library-note">这份书单以 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 的公开目录为底（2026-12-27 读取 43 个条目，其中 Heaven Burns Red 是 RPG、Phigros: Glaciaxion World 是视觉小说，没有混进音游书单；osu!lazer 与 osu! 合并），再加上本站原有的 9 款 PC / 街机 / 主机向作品，共 50 款。以上是私心整理，不是排行榜或实时价格表；游戏名、画面与音乐等权利归各自公司 / 作者所有，入口仅作指路，价格、平台和运营状态以官方为准。</p>
         </section>
       </div>
     </section>
 
-    <!-- ───────────────────────── 07 · GUESTBOOK ───────────────────────── -->
+
+    <!-- ───────────────────────── 07 · FORTY-THOUSANDTH CARD GACHA ───────────────────────── -->
+    <section class="gacha" id="gacha" aria-labelledby="gacha-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head gacha-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>窝内抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
+            <h2 class="section-title" id="gacha-title" data-reveal>四万分之一，<br><span class="hl hl-pink">下一张会是谁？</span></h2>
+          </div>
+          <p class="section-side" data-reveal>把喜欢的二次元角色抽回家。撕开一包黑白文字卡，看看今天的手气；角色与作品资料来自公开卡池，卡面、数值和排版是本站重做的，不搬运原站立绘。抽到的卡、收藏与进度只留在本机浏览器里。</p>
+        </header>
+
+        <div class="gacha-shell" data-reveal>
+          <div class="gacha-topbar">
+            <div class="gacha-brand">
+              <span class="gacha-brand-mark">四万分之一</span>
+              <span class="gacha-brand-sub">QISHの窝 <i>×</i> 文字卡包</span>
+            </div>
+            <dl class="gacha-stats">
+              <div><dt>已开包</dt><dd id="gacha-opened">0</dd></div>
+              <div><dt>图鉴</dt><dd><b id="gacha-collected">0</b> / <span id="gacha-total">41899</span></dd></div>
+              <div><dt>收藏</dt><dd id="gacha-favcount">0</dd></div>
+              <div><dt>重复</dt><dd id="gacha-dupcount">0</dd></div>
+            </dl>
+          </div>
+
+          <div class="gacha-tabs" role="tablist" aria-label="抽卡分区">
+            <button class="gacha-tab" id="gacha-tab-open" type="button" role="tab" aria-selected="true" aria-controls="gacha-pane-open" data-gacha-tab="open">开卡包</button>
+            <button class="gacha-tab" id="gacha-tab-binder" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-binder" data-gacha-tab="binder" tabindex="-1">图鉴</button>
+            <button class="gacha-tab" id="gacha-tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-favorites" data-gacha-tab="favorites" tabindex="-1">收藏</button>
+          </div>
+
+          <div class="gacha-pane" id="gacha-pane-open" role="tabpanel" aria-labelledby="gacha-tab-open">
+            <div class="gacha-open-stage" id="gacha-open-stage">
+              <div class="gacha-pack-wrap" id="gacha-pack-wrap">
+                <button class="gacha-pack" id="gacha-pack" type="button" aria-label="撕开一包窝内文字卡包">
+                  <span class="gacha-pack-stripes" aria-hidden="true"></span>
+                  <span class="gacha-pack-top">QISHの窝 <i>×</i> 四万分之一</span>
+                  <span class="gacha-pack-sigil" aria-hidden="true"><i>四</i></span>
+                  <strong class="gacha-pack-name">窝内卡包</strong>
+                  <span class="gacha-pack-foot">41,899 CARDS <i>·</i> 1 CARD INSIDE</span>
+                </button>
+                <p class="gacha-pack-hint" id="gacha-pack-hint">正在把 41,899 张卡搬进窝里……</p>
+                <div class="gacha-pack-actions">
+                  <button class="btn btn-pop" id="gacha-open-one" type="button"><span>撕一包</span></button>
+                  <button class="btn btn-outline" id="gacha-open-ten" type="button">连开十包</button>
+                </div>
+              </div>
+
+              <div class="gacha-reveal" id="gacha-reveal" hidden>
+                <div class="gacha-reveal-card" id="gacha-reveal-card"></div>
+                <div class="gacha-reveal-info">
+                  <p class="gacha-reveal-status" id="gacha-reveal-status" role="status" aria-live="polite"></p>
+                  <div class="gacha-reveal-actions">
+                    <button class="btn btn-pop" id="gacha-next" type="button"><span>再撕一包</span></button>
+                    <button class="btn btn-outline" id="gacha-back-pack" type="button">回到卡包</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gacha-ten" id="gacha-ten" hidden>
+                <header class="gacha-ten-head">
+                  <div>
+                    <span class="rhythm-small-label">TEN PACKS <i>·</i> 连开十包</span>
+                    <h3 id="gacha-ten-title">十包连拆，看看出了什么。</h3>
+                  </div>
+                  <button class="btn btn-outline" id="gacha-ten-back" type="button">回到卡包</button>
+                </header>
+                <p class="gacha-ten-status" id="gacha-ten-status" role="status" aria-live="polite"></p>
+                <ol class="gacha-ten-list" id="gacha-ten-list" aria-label="十包抽卡结果"></ol>
+                <div class="gacha-ten-actions">
+                  <button class="btn btn-pop" id="gacha-ten-next" type="button"><span>再开十包</span></button>
+                </div>
+              </div>
+            </div>
+            <p class="gacha-odds">基础包 1 张 · 各档权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1（约 N 62.07% · R 31.04% · SR 6.21% · SSR 0.62% · UR 0.06%）。第一次抽卡必出 N 卡，之后不加概率、不设保底。角色与作品名称来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 的公开卡池 / Bangumi；卡面与六维数值为本站自制。抽卡不消耗任何资源，想开就开；进度只记在本机浏览器。</p>
+          </div>
+
+          <div class="gacha-pane" id="gacha-pane-binder" role="tabpanel" aria-labelledby="gacha-tab-binder" hidden>
+            <div class="gacha-collection-head">
+              <div>
+                <span class="rhythm-small-label">MY BINDER <i>·</i> 图鉴</span>
+                <h3 id="gacha-binder-title">抽到的角色都会住在这里。</h3>
+              </div>
+              <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
+            </div>
+            <div class="gacha-rarity-filter" id="gacha-rarity-filter" role="group" aria-label="按稀有度筛选图鉴">
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="all" aria-pressed="true">全部</button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="UR" aria-pressed="false">UR <i id="gacha-rarity-UR">0</i></button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="SSR" aria-pressed="false">SSR <i id="gacha-rarity-SSR">0</i></button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="SR" aria-pressed="false">SR <i id="gacha-rarity-SR">0</i></button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="R" aria-pressed="false">R <i id="gacha-rarity-R">0</i></button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-rarity="N" aria-pressed="false">N <i id="gacha-rarity-N">0</i></button>
+            </div>
+            <div class="gacha-binder-grid" id="gacha-binder-grid"></div>
+            <p class="gacha-empty" id="gacha-binder-empty" hidden>这个格子里还空着。先去撕一包吧。</p>
+            <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>再看一些</button>
+          </div>
+
+          <div class="gacha-pane" id="gacha-pane-favorites" role="tabpanel" aria-labelledby="gacha-tab-favorites" hidden>
+            <div class="gacha-collection-head">
+              <div>
+                <span class="rhythm-small-label">MY FAVORITES <i>·</i> 收藏</span>
+                <h3 id="gacha-fav-title">把喜欢的角色别在书页上。</h3>
+              </div>
+              <p class="gacha-collection-count" id="gacha-fav-count" role="status" aria-live="polite">收藏 0 张</p>
+            </div>
+            <div class="gacha-binder-grid" id="gacha-fav-grid"></div>
+            <p class="gacha-empty" id="gacha-fav-empty" hidden>还没有收藏。打开一张卡的详情，点一下 ♥ 就好。</p>
+          </div>
+        </div>
+        <p class="gacha-footnote">本机存档 · <code>localStorage["qish-gacha-v1"]</code> · 不会上传任何抽卡记录。想重新开始可在浏览器里清掉这一项。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 08 · GUESTBOOK ───────────────────────── -->
     <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">08</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
           </div>
           <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
@@ -738,12 +789,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 08 · CHAT ROOM ───────────────────────── -->
+    <!-- ───────────────────────── 09 · CHAT ROOM ───────────────────────── -->
     <section class="chatroom" id="chat" aria-labelledby="chat-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">08</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">09</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
           </div>
           <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
@@ -850,7 +901,7 @@
     <button class="pager-btn" id="pager-prev" type="button" aria-label="上一页" aria-controls="main-content">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <p class="pager-count" id="pager-count" aria-live="polite"><b>01</b>/<span>10</span></p>
+    <p class="pager-count" id="pager-count" aria-live="polite"><b>01</b>/<span>11</span></p>
     <button class="pager-btn" id="pager-next" type="button" aria-label="下一页" aria-controls="main-content">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -1125,6 +1176,19 @@
     </div>
   </dialog>
 
+  <!-- v10.7 · gacha card detail dialog -->
+  <dialog class="gacha-detail-dialog" id="gacha-detail-dialog" aria-label="卡牌详情">
+    <div class="gacha-detail-shell">
+      <div class="gacha-detail-top">
+        <span class="rhythm-small-label">CARD DOSSIER <i>·</i> 角色卡详情</span>
+        <button class="photo-dialog-close" id="gacha-detail-close" type="button" aria-label="关闭卡牌详情">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="gacha-detail-card"></div>
+    </div>
+  </dialog>
+
   <!-- v10.3 · persistent desk pet 梓 (lives outside the pager so every page keeps it) -->
   <aside class="desk-pet" id="desk-pet" data-pose="wave" aria-label="网站桌宠 梓">
     <button class="desk-pet-btn" id="desk-pet-btn" type="button" aria-label="桌宠梓：点一下和她互动" title="点一下，和梓互动">
@@ -1230,6 +1294,7 @@
   <script src="./rhythm-data.js"></script>
   <script src="./account.js"></script>
   <script src="./rhythm.js"></script>
+  <script src="./gacha.js"></script>
   <script src="./vendor/sakuga-vfx/button.js"></script>
   <script>
     // sakuga-vfx 默认是纸白 + 薰衣草紫 + 粉；这里把特效和控件都压成站点黑白，

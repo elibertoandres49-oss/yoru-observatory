@@ -35,6 +35,8 @@
 
 - **v10.6 音游库扩至 50 款**：在 v10.5 的 13 款基础上，按 616.sb 的公开目录（2026-12-27 读取，43 个条目）补充，并保留本站原有的 PC / 街机向作品；其中 Heaven Burns Red、Phigros: Glaciaxion World 经资料核对分别是 RPG 与视觉小说，不当作音游收录。本站仍只保存游戏名、厂商、玩法 / 难度等编辑标签与官网 / 商店外链，不包含 616.sb 或游戏方的图标、截图、曲目、谱面、APK 或下载。`kinds` 等标签为编辑性整理，非官方分类，价格 / 平台 / 运营状态以官方为准。
 
+- **v10.7 四万分之一 · 窝内文字卡包**：`assets/gacha/cards.json` 的角色名、日文名、性别、稀有度、作品索引 / 作品名 / 年份 / 媒介来自 ani.linxy.dev 的公开卡池文件（2026-12-27 读取；其来源为 Bangumi 番组计划等公开资料；本站只取上述事实型文字字段，未下载原站的角色立绘、图标、音频或代码素材）。`gacha.js` 的卡面排版、六维数值（由卡 id + 稀有度确定性派生）、包面与交互均为本站自制；和 ani.linxy.dev、Bangumi 及其权利人没有隶属、赞助或背书关系。角色名、作品名等权利仍属原权利人；抽卡进度仅存本机 `localStorage["qish-gacha-v1"]`，不会上传，也不与账号系统同步。如原卡池数据更新，可在 `assets/gacha/cards.json` 重新导出一份替换。
+
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

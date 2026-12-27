@@ -1,5 +1,17 @@
 # QA 报告 · QISHの窝
 
+## v10.7 音游页只留种类 + 四万分之一文字抽卡验收（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.7`，本地 **81 / 81 通过**，`failed = []`；脚本 `qa/qish_nest_v10_7_qa.py`，逐项见 `qa-report.json` 的 `v10_7_regression`（公开 HTTPS 见发布后补充的 `v10_7_public_regression`）。
+- **06 页只留种类**：`window.__QISH_RHYTHM__` 的键排序后仅 `["games", "kindFilter", "radio"]`；`.rhythm-finder`、`#rhythm-recommend`、`#rhythm-results`、`#rhythm-library-filter`、`#rhythm-random` 均不存在；`input[name=rhythm-kind]` 也不存在，只有书单的 `[data-rhythm-kind-filter]` 十个按钮。页面文字不含「音游安利所」「给我推荐」，不包含「随便摇一款」。九类筛选数量仍为 falling 20 / touch 12 / circular 5 / keys 11 / percussion 1 / onekey 2 / story 18 / community 5 / experiment 10；重置后 50 / 50。卡片带设备、价格、官网等原有信息，只是不再参与推荐或设备筛选。履历 / 音游电台 / 个人主页回归全部通过。
+- **新 07 页 / 导航**：slides 顺序 `home / about / bangumi / gallery / manga / rhythm / gacha / guestbook / chat / endcard / footer`（11）；导航 `home … rhythm / gacha / guestbook / chat`（9）；初始 `01/11`，抽卡页 `07/11`。留言 / 聊天 kicker 为 08 / 09；桌宠在 11 页每页同坐标可见。更新后的原 QA 页面索引（聊天现为 8、留言 7、endcard 9、footer 10）也全部通过。
+- **抽卡数据**：`assets/gacha/cards.json` 来自 ani.linxy.dev 公开卡池（2026-12-27 读取），含 **41,899 个角色 / 2,728 部作品 / 120 张 UR / 750 SSR / 2,989 SR / 9,143 R / 28,897 N**；`gacha.js` 只在 07 页被打开时 fetch，首屏不加载。页面明示卡面、六维数值、排版为本站自制，未搬运立绘；卡池源数据保存于 `assets/gacha/cards.json`。
+- **开包流程（fresh context，localStorage 为空）**：进入 07 页 `#gacha` 后 `ready=true / total=41899 / 41,899`，初始 save = `{version:1,opened:0,cards:{},order:[],fav:[],duplicates:0}`，三个 tab 中开卡包选中，`#gacha-pack` 可见、reveal / ten 隐藏。强制 `Math.random=0` 后点 `#gacha-pack`：首抽必为 **N**，出现 `NEW · N「…」已收入图鉴。`、六维数值 6 项、`.gacha-new` 1 个、已开包 1、图鉴 1、重复 0、收藏 ♡。收藏切换为 ♥ 已收藏、`aria-pressed=true`、顶部收藏 1。
+- **UR / 重复 / 十连**：设 `Math.random=0.9999`（roll 落在 UR 区间）后点再撕一包，出现 `tier-UR` 反色字卡和 `NEW · UR`，图鉴 2；再用同随机值抽到同一 UR：`重复卡 ×2`，无 NEW，`已拥有 ×2`，重复计数 1；再回卡包点十连（`Math.random=0.5` 强制 N）：opened 13、unique collected 3、duplicates 10、十列表 10 张、状态「10 包：NEW 1 张 · 重复 9 张 · 最高 N」，已开包 13 / 图鉴 3 / 重复 10。
+- **图鉴 / 详情 / 收藏 / 刷新**：图鉴初始 3 张小卡，计数「已收集 3 / 41,899」，六档稀有度按钮；筛选 UR 后 1 张（本轮测试为动态名），计数 `.count` 含「UR 1 张」，UR=1 / SSR=0。点迷你卡打开 `#gacha-detail-dialog`，显示同名 UR、六维、`已拥有 ×2`、`♡ 收藏`，`body.modal-open=true`；Esc 后 dialog 关闭、modal-open 解除。收藏 tab 显示 1 张。刷新后仍在 `#gacha`（07/11），localStorage 恢复状态与刷新前完全相等：opened 13、fav 是首抽 N、order 3 个。
+- **移动端**：390×844 时 `#gacha` 的 `scrollWidth=clientWidth=390`、`scrollWidth` 不超宽；页面外壳 23..377、tabs 25..375、卡包 82..318（旋转后的外接宽 236，CSS 226）；三 tab、卡包标题「窝内卡包」、ready / total OK。06 音游页移动端仍 50 张单列 + 10 个种类按钮，无 `.rhythm-finder` 引用报错。
+- **未做 / 限制**：未使用真实账号写云端（与抽卡无关，抽卡只存本机 localStorage）；没有原站图片、音频、市场 / 交易 / 成就 / 等级 / 概率提升 / 保底；重复卡只累计次数；卡池仅文字数据（如原站卡池改动，需重新拉 `assets/gacha/cards.json`）；所有稀有度、数值均为本站编辑或确定性派生。
+
 ## v10.6 音游库扩充：50 款 / 九种玩法 / 双筛选 / 去掉随机（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.6`，本地 **74 / 74**、公开 HTTPS **74 / 74**（合计 **148 / 148**）通过，`failed = []`；脚本 `qa/qish_nest_v10_6_qa.py`，逐项见 `qa-report.json` 的 `v10_6_regression` / `v10_6_public_regression`。

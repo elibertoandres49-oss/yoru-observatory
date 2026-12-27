@@ -26,7 +26,27 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10.6 音游库扩充版，2026-12-27）
+## 最新（v10.7 音游种类 + 四万分之一抽卡，2026-12-27）
+
+![v10.7 · 音游页只留玩法种类：九类筛选 + 50 张文字卡，推荐器/设备筛选已删除](screenshots/v10_7-rhythm-kinds.jpg)
+
+![v10.7 · 07 窝内抽卡：四万分之一，黑白文字卡包的卡包页](screenshots/v10_7-gacha-pack.jpg)
+
+![v10.7 · 撕开一张 N 卡：纸感文字卡、六维数值、NEW 与收藏按钮](screenshots/v10_7-gacha-reveal.jpg)
+
+![v10.7 · 连开十包：十张文字卡与 NEW / 重复提示](screenshots/v10_7-gacha-ten.jpg)
+
+- **音游页删掉推荐，只留下种类**：移除了整个「音游安利所」推荐器（设备 / 心情 / 经验 / 玩法四问、给我推荐按钮、推荐结果、`scoreGame` / `recommend` / `runRecommend` 和 `__QISH_RHYTHM__` 的 `recommend` / `results` / `filter` API），也移除了设备筛选。现在 06 音游窝只保留：**50 款音游书单 + 九种玩法种类筛选**（单组 10 个按钮：全部玩法 / 下落式 / 触屏点击 / 圆形旋转 / 多键街机 / 太鼓打击 / 单键节奏 / 剧情偶像 / 社区谱面 / 创意混合），以及履历与音游电台。页面里不再有「音游安利所 / 给我推荐 / 随便摇一款」文案。
+- **新增 07 抽卡页（独立一页）**：导航从 8 项变 **9 项**（`… 06 音游 / 07 抽卡 / 08 留言 / 09 聊天`），整站 deck 从 10 页变 **11 页**（`01 / 11`）；留言、聊天章号顺延为 08、09。页面 `#gacha` 参考 [ani.linxy.dev](https://ani.linxy.dev/)「四万分之一」的开包玩法，但整个界面重做成本站的**黑白漫画 / 纸感文字卡**，不使用原站的浅紫渐变、3D 卡包、立绘、图标或音频。
+- **四万分之一 · 窝内文字卡包**：
+  - 卡池取自 ani.linxy.dev 公开的 `data/cards.json`（2026-12-27 读取：**41,899 个角色、2,728 部作品**），只保留角色 id、中文 / 日文名、性别、稀有度、作品编号与作品名 / 年份等文字字段；原站卡图一张都没有搬。卡面、六维数值（战力 / 智力 / 羁绊 / 人气 / 魅力 / 幸运，由卡 id 与稀有度确定性算出）、排版全为本站自制。
+  - 概率沿用公开的基础包权重 **N 1000 / R 500 / SR 100 / SSR 10 / UR 1**（总 1611：约 62.07% / 31.04% / 6.21% / 0.62% / 0.06%），**第一次抽卡必出 N**，之后不加概率、不设保底；不耗任何资源，想开就开。
+  - 交互：点卡包或「撕一包」→ 黑白卡包抖动 → 翻出完整文字卡（NEW / 重复、英文 / 日文名、作品、六维、已拥有次数、收藏）；支持「连开十包」一次看十张；图鉴按稀有度筛选 + 每档计数、48 张一页的「再看一些」；点小卡打开详情 dialog；收藏独立 tab；Esc / 点背景关闭详情。卡包、图鉴、收藏、统计全部存入 `localStorage["qish-gacha-v1"]`，刷新后继续。
+  - 数据与进度：`gacha.js`（约 26KB）负责整个玩法，`assets/gacha/cards.json`（约 2.08MB）在第一次切到 07 页时才懒加载（首屏不下载）；重复卡只累计「重复」次数，不设经济 / 交易 / 账户同步；如需重新抽卡，在浏览器清掉 `qish-gacha-v1` 这一项即可。
+- **状态与保留**：`site-version=qish-nest-v10.7`；音乐履历、音游电台、个人主页、桌宠、合并番剧标签、Live2D / 指针动效全部保留。新增说明见 NOTICES 的 v10.7 条目：角色与作品名来自公开卡池 / Bangumi，文字卡为本站排版，和 ani.linxy.dev 无隶属或背书关系。
+- **回归**：`qa/qish_nest_v10_7_qa.py` 共 **81 项**，本地 **81 / 81** 通过（公开 HTTPS 复测见后文与 `qa-report.json`）：06 页只保留种类（无推荐器 / 无随机 / 无设备筛选，`__QISH_RHYTHM__` 仅 `games / kindFilter / radio`）、九类筛选数量、首抽必 N、强制 UR 概率、重复 UR ×2、十连 10 张、图鉴 / 稀有度筛选、详情 / 收藏 / 刷新后 localStorage 恢复、移动端 390px 无横向溢出，以及 11 页 / 9 导航 / 桌宠 11 页常驻等全部通过。本轮仍没有使用真实账号写云端。
+
+## v10.6 音游库扩充版（2026-12-27）
 
 ![v10.6 · 音游安利所：四问推荐器（设备 / 心情 / 经验 / 玩法类型），随机按钮已去掉](screenshots/v10_6-rhythm-top.jpg)
 
@@ -233,7 +253,8 @@ qish-nest/
 ├─ cursor.js                  v10.2 鼠标墨点、拖尾圆环、悬停放大与点击扩散环
 ├─ desk-pet.js                v10.3 常驻左下角桌宠：四姿势切换、对白、弹跳与爱心
 ├─ rhythm-data.js             v10.6 50 款音游的安利数据（设备 / 难度 / 心情 / 九类玩法 / 官网）与电台元数据
-├─ rhythm.js                  v10.5 音游安利所、履历编辑器、音游电台（复用 NEST RADIO）
+├─ rhythm.js                  v10.7 只看种类的音游书单、履历编辑器、音游电台（推荐器已移除）
+├─ gacha.js                   v10.7 四万分之一 · 窝内文字卡包（开包 / 十连 / 图鉴 / 收藏 / localStorage）
 ├─ supabase/
 │  ├─ account-setup.sql       建 qish_user_state / qish_guestbook 与 RLS 策略（v8 上线前跑一次）
 │  └─ v9-profile-chat.sql     建 qish_profile / qish_chat 与 RLS 策略，可选开 Realtime（v9 上线前再跑一次）
@@ -249,6 +270,7 @@ qish-nest/
 │  ├─ manga/
 │  │  ├─ page-01.webp … page-36.webp   漫画册 36 页（原 800px 宽，Q74）
 │  │  └─ manga-data.js        window.QISH_MANGA（标题 / 话数 / 页序）
+│  ├─ gacha/                   cards.json：41,899 个角色的文字卡池（名字 / 作品 / 稀有度；无立绘）
 │  ├─ desk-pet/                 wave / cat / question / sleep 四张透明桌宠 WebP（从用户角色设定图裁切）
 │  └─ music/
 │     ├─ track-01.m4a … track-03.m4a   示例纯器乐（可替换）

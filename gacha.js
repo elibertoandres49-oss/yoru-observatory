@@ -1,8 +1,9 @@
 /* ============================================================================
    QISHの窝 · v10.7 四万分之一 · 窝内文字卡包
    - 41,899 个角色 / 2,728 部作品（2026-12-27 读取自 ani.linxy.dev 的公开卡池）
-   - 仅使用文字资料（角色名、作品、稀有度、编号）；卡面、数值、排版均为本站自制，
-     不搬运原站立绘、图标或音频。
+   - 文字资料来自公开卡池（角色名、作品、稀有度、编号）；角色立绘通过
+     no-referrer 从原站图床 ani-img{id%3}.linxy.dev 实时加载，不打包进本站；
+     卡面、六维数值、排版与开卡动效为本站自制。
    - 玩法：基础包 1 张，权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1；首抽必 N。
      支持单抽、十连、图鉴、收藏；全部进度在本机 localStorage["qish-gacha-v1"]。
    ========================================================================== */
@@ -11,6 +12,7 @@
 
   var SAVE_KEY = "qish-gacha-v1";
   var TIER_NAMES = ["N", "R", "SR", "SSR", "UR"];
+  var TIER_TITLES = { N: "普通", R: "精良", SR: "稀有", SSR: "超稀有", UR: "极稀有" };
   var TIER_WEIGHTS = [1000, 500, 100, 10, 1];
   var TIER_TOTAL = 1611;
   var STAT_NAMES = ["战力", "智力", "羁绊", "人气", "魅力", "幸运"];
@@ -237,6 +239,31 @@
     return { isNew: wasNew, count: save.cards[key] };
   }
 
+  /* ---------------------------------------------------------------- character art */
+
+  function artUrl(card) {
+    var id = Number(card.id);
+    return "https://ani-img" + (id % 3) + ".linxy.dev/" + id + ".webp";
+  }
+
+  function createArtBox(card, className, altText, eager) {
+    var box = node("div", className);
+    var img = document.createElement("img");
+    img.className = "gacha-art-img";
+    img.src = artUrl(card);
+    img.alt = altText || "";
+    img.decoding = "async";
+    img.loading = eager ? "eager" : "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.setAttribute("referrerpolicy", "no-referrer");
+    img.addEventListener("error", function () {
+      box.classList.add("is-missing");
+      if (img.parentNode) img.parentNode.removeChild(img);
+    });
+    box.appendChild(img);
+    return box;
+  }
+
   /* ---------------------------------------------------------------- card DOM */
 
   function isFavorite(id) { return save.fav.indexOf(String(id)) >= 0; }
@@ -253,8 +280,11 @@
     var flags = node("span", "gacha-card-flags");
     if (options.isNew) flags.appendChild(node("span", "gacha-new", "NEW"));
     flags.appendChild(node("span", "gacha-card-tier", card.tierName));
+    flags.appendChild(node("span", "gacha-card-quality", TIER_TITLES[card.tierName] || ""));
     head.appendChild(flags);
     article.appendChild(head);
+
+    article.appendChild(createArtBox(card, "gacha-card-art", card.name + " 的角色立绘", true));
 
     var main = node("div", "gacha-card-main");
     var glyph = node("span", "gacha-card-glyph", firstGlyph(card));
@@ -307,9 +337,9 @@
     top.appendChild(node("span", "gacha-mini-tier", card.tierName));
     top.appendChild(node("span", "gacha-mini-id", "#" + padId(card.id)));
     btn.appendChild(top);
-    var glyph = node("span", "gacha-mini-glyph", firstGlyph(card));
-    glyph.setAttribute("aria-hidden", "true");
-    btn.appendChild(glyph);
+    var art = createArtBox(card, "gacha-mini-art", "", false);
+    art.setAttribute("aria-hidden", "true");
+    btn.appendChild(art);
     btn.appendChild(node("strong", "gacha-mini-name", card.name));
     btn.appendChild(node("span", "gacha-mini-work", card.workTitle));
     btn.appendChild(node("span", "gacha-mini-count", "×" + save.cards[id]));
@@ -439,6 +469,33 @@
     syncFavoriteButtons();
   }
 
+  /* ---------------------------------------------------------------- opening FX */
+
+  var revealTimer = 0;
+  var tenTimer = 0;
+
+  function startRevealFx(card) {
+    if (!els.reveal) return;
+    els.reveal.dataset.tier = card.tierName;
+    if (els.revealFx) els.revealFx.dataset.tier = card.tierName;
+    if (els.fxTier) els.fxTier.textContent = card.tierName;
+    if (els.revealQuality) els.revealQuality.textContent = card.tierName + " · " + (TIER_TITLES[card.tierName] || "");
+    els.reveal.classList.remove("is-revealing");
+    void els.reveal.offsetWidth;
+    els.reveal.classList.add("is-revealing");
+    window.clearTimeout(revealTimer);
+    revealTimer = window.setTimeout(function () { if (els.reveal) els.reveal.classList.remove("is-revealing"); }, 1500);
+  }
+
+  function startTenFx() {
+    if (!els.ten) return;
+    els.ten.classList.remove("is-revealing");
+    void els.ten.offsetWidth;
+    els.ten.classList.add("is-revealing");
+    window.clearTimeout(tenTimer);
+    tenTimer = window.setTimeout(function () { if (els.ten) els.ten.classList.remove("is-revealing"); }, 1300);
+  }
+
   /* ---------------------------------------------------------------- draw actions */
 
   function disablePackControls(off) {
@@ -454,7 +511,7 @@
     if (!loaded || !data) { opening = false; return null; }
     disablePackControls(true);
     if (els.packWrap) els.packWrap.classList.add("is-ripping");
-    if (!reduceMotion()) await sleep(520);
+    if (!reduceMotion()) await sleep(720);
     if (els.packWrap) els.packWrap.classList.remove("is-ripping");
     var card = drawCard();
     if (!card) { opening = false; disablePackControls(false); return null; }
@@ -463,11 +520,13 @@
     renderTop();
     if (els.revealCard) els.revealCard.replaceChildren(createFullCard(card, { isNew: result.isNew }));
     if (els.revealStatus) {
+      var quality = card.tierName + " " + (TIER_TITLES[card.tierName] || "");
       els.revealStatus.textContent = result.isNew
-        ? "NEW · " + card.tierName + "「" + card.name + "」已收入图鉴。"
-        : "重复卡 ×" + result.count + " · " + card.tierName + "「" + card.name + "」已经拥有，重复计数 +1。";
+        ? "NEW · " + quality + "「" + card.name + "」已收入图鉴。"
+        : "重复卡 ×" + result.count + " · " + quality + "「" + card.name + "」已经拥有，重复计数 +1。";
     }
     showOpenSubview("reveal");
+    startRevealFx(card);
     disablePackControls(false);
     opening = false;
     return { card: card, result: result };
@@ -500,17 +559,21 @@
         top.appendChild(node("b", "gacha-ten-tier", entry.card.tierName));
         top.appendChild(node("span", "gacha-ten-badge", entry.result.isNew ? "NEW" : "×" + entry.result.count));
         button.appendChild(top);
-        button.appendChild(node("span", "gacha-ten-glyph", firstGlyph(entry.card)));
+        var tenArt = createArtBox(entry.card, "gacha-ten-art", "", false);
+        tenArt.setAttribute("aria-hidden", "true");
+        button.appendChild(tenArt);
         button.appendChild(node("strong", "gacha-ten-name", entry.card.name));
         button.appendChild(node("span", "gacha-ten-work", entry.card.workTitle));
+        li.style.setProperty("--i", String(results.indexOf(entry)));
         li.appendChild(button);
         els.tenList.appendChild(li);
       });
     }
     var best = results.reduce(function (top, entry) { return Math.max(top, entry.card.tier); }, 0);
     var freshCount = results.filter(function (entry) { return entry.result.isNew; }).length;
-    if (els.tenStatus) els.tenStatus.textContent = "10 包：NEW " + freshCount + " 张 · 重复 " + (results.length - freshCount) + " 张 · 最高 " + tierName(best) + "。";
+    if (els.tenStatus) els.tenStatus.textContent = "10 包：NEW " + freshCount + " 张 · 重复 " + (results.length - freshCount) + " 张 · 最高 " + tierName(best) + " " + (TIER_TITLES[tierName(best)] || "") + "。";
     showOpenSubview("ten");
+    startTenFx();
     opening = false;
     return results;
   }
@@ -571,8 +634,11 @@
     els.openOne = $("#gacha-open-one");
     els.openTen = $("#gacha-open-ten");
     els.reveal = $("#gacha-reveal");
+    els.revealFx = $("#gacha-reveal-fx");
+    els.fxTier = $("#gacha-fx-tier");
     els.revealCard = $("#gacha-reveal-card");
     els.revealStatus = $("#gacha-reveal-status");
+    els.revealQuality = $("#gacha-reveal-quality");
     els.next = $("#gacha-next");
     els.backPack = $("#gacha-back-pack");
     els.ten = $("#gacha-ten");

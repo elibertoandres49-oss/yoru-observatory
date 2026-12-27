@@ -1,5 +1,19 @@
 # QA 报告 · QISHの窝
 
+## v10.8 角色立绘 + 开卡动画 + 品质层次验收（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.8`，本地 **90 / 90 通过**，`failed = []`；脚本 `qa/qish_nest_v10_8_qa.py`，逐项见 `qa-report.json` 的 `v10_8_regression`（公开 HTTPS 见发布后补充的 `v10_8_public_regression`）。
+- **角色立绘**：在 1440×900 下，第一次开出的 N 卡「穗村千夏」的 `img.gacha-art-img.currentSrc=https://ani-img1.linxy.dev/33535.webp`，`naturalWidth=207 / naturalHeight=577`，`referrerPolicy=no-referrer`，`alt="穗村千夏 的角色立绘"`，卡面 art 容器在揭示动画中约 315px 高（静止后约 285–289）。强制 UR 的「我妻由乃」对应 `https://ani-img2.linxy.dev/671.webp`，291×288。十连 10 张全部带 `img.gacha-art-img` 且 naturalWidth>0（强制同卡时同一 URL）；图鉴 3 张迷你卡 3 张图都加载（149×87 的缩略区）；详情 dialog 再显示同图，大窗 boxH=285，品质「极稀有」。图床 URL 均以 `https://ani-img` 开头、`.webp` 结尾、`referrerPolicy=no-referrer`。
+- **开卡动画（实测 animationName，不是只看 CSS）**：
+  - 点击 `#gacha-pack` 后 180ms：`#gacha-pack-wrap.is-ripping` 为 true，`#gacha-pack` 的 `animationName` 含 `gacha-rip`，`#gacha-pack-wrap::before` 的 `animationName` 含 `gacha-fx-spin`，然后 `opened` 才变 1。
+  - N 卡揭示：`#gacha-reveal` 类含 `is-revealing`，`#gacha-reveal-card` 的 animationName = `gacha-card-flip`，`#gacha-fx-tier` = `gacha-tier-pop`，`.gacha-fx-flash` = `gacha-flash-bang`，`.gacha-fx-ring` = `gacha-ring-pulse`；品质标签 `N · 普通` / `.gacha-card-quality`「普通」。
+  - UR 卡揭示：data-tier=UR，fx-tier=UR，品质「UR · 极稀有」/「极稀有」，`#gacha-reveal-card` 仍是 `gacha-card-flip`，fx-tier 不透明度 0.225、rays 不透明度 0.7（N 分别约 0.1 / 0.08）；UR 反色卡框与 `.tier-UR`。
+  - 十连：`#gacha-ten.is-revealing`，`.gacha-ten-item` 的 animationName = `gacha-ten-in`，第二张 animationDelay=0.055s（55ms 错开）；10 张缩略图都从 ani-img 加载（本轮约 251×89）。
+  - reduce：媒体查询里 `.gacha-reveal.is-revealing .gacha-reveal-card / .gacha-fx-* / .gacha-ten-item / .gacha-fx-rays / .gacha-pack-wrap.is-ripping::before` 的 animation 置 none；`#gacha` 的 JS 在 reduce 时跳过 720ms 等候。
+- **品质层次**：N 普通 / R 精良 / SR 稀有 / SSR 超稀有 / UR 极稀有——卡头同时有字母与中文品质；N/R/SR/SSR/UR 五种卡框（边框、阴影、反色标签、UR 黑底白字 + 外描边）；开卡区有「N · 普通」「UR · 极稀有」大标签；概率文案已列五档。附带沿用 v10.7 的概率、首抽 N、重复、十连统计、localStorage 刷新恢复的 81 项回归全部通过。
+- **回退 / 资源**：`img.error` 会隐藏图片并显示「立绘暂未送达 · 先看文字」类回退；本轮正常加载未触发。角色图片为原站 `ani-img0/1/2.linxy.dev` 的实时外链（no-referrer 请求），**没有下载进站点包**；`assets/gacha/cards.json` 仍只有文字卡池 2.08MB。字体、卡片 UI、数值、动画为本站自制。
+- **未做 / 限制**：真实账号写入仍未测；第三方图床未来若失效会显示文字回退；图片为原站素材，权利属于原权利人，公开部署前请确认外链/展示许可；未复制原站 3D 卡包或完整音效。
+
 ## v10.7 音游页只留种类 + 四万分之一文字抽卡验收（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.7`，本地 **81 / 81**、公开 HTTPS **81 / 81**（合计 **162 / 162**）通过，`failed = []`；脚本 `qa/qish_nest_v10_7_qa.py`，逐项见 `qa-report.json` 的 `v10_7_regression` / `v10_7_public_regression`。

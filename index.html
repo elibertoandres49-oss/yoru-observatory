@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.7">
+  <meta name="site-version" content="qish-nest-v10.8">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -642,7 +642,7 @@
             <p class="kicker" data-reveal><span class="k-num">07</span><span>窝内抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
             <h2 class="section-title" id="gacha-title" data-reveal>四万分之一，<br><span class="hl hl-pink">下一张会是谁？</span></h2>
           </div>
-          <p class="section-side" data-reveal>把喜欢的二次元角色抽回家。撕开一包黑白文字卡，看看今天的手气；角色与作品资料来自公开卡池，卡面、数值和排版是本站重做的，不搬运原站立绘。抽到的卡、收藏与进度只留在本机浏览器里。</p>
+          <p class="section-side" data-reveal>把喜欢的二次元角色抽回家。撕开一包黑白文字卡，看看今天的手气；角色与作品资料来自公开卡池，角色立绘从原站图床实时加载，卡面排版和数值是本站重做的。抽到的卡、收藏与进度只留在本机浏览器里。</p>
         </header>
 
         <div class="gacha-shell" data-reveal>
@@ -683,8 +683,15 @@
               </div>
 
               <div class="gacha-reveal" id="gacha-reveal" hidden>
+                <div class="gacha-reveal-fx" id="gacha-reveal-fx" aria-hidden="true">
+                  <span class="gacha-fx-rays"></span>
+                  <span class="gacha-fx-ring"></span>
+                  <span class="gacha-fx-tier" id="gacha-fx-tier">N</span>
+                  <span class="gacha-fx-flash"></span>
+                </div>
                 <div class="gacha-reveal-card" id="gacha-reveal-card"></div>
                 <div class="gacha-reveal-info">
+                  <span class="gacha-reveal-quality" id="gacha-reveal-quality">N · 普通</span>
                   <p class="gacha-reveal-status" id="gacha-reveal-status" role="status" aria-live="polite"></p>
                   <div class="gacha-reveal-actions">
                     <button class="btn btn-pop" id="gacha-next" type="button"><span>再撕一包</span></button>
@@ -708,7 +715,7 @@
                 </div>
               </div>
             </div>
-            <p class="gacha-odds">基础包 1 张 · 各档权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1（约 N 62.07% · R 31.04% · SR 6.21% · SSR 0.62% · UR 0.06%）。第一次抽卡必出 N 卡，之后不加概率、不设保底。角色与作品名称来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 的公开卡池 / Bangumi；卡面与六维数值为本站自制。抽卡不消耗任何资源，想开就开；进度只记在本机浏览器。</p>
+            <p class="gacha-odds">基础包 1 张 · 各档权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1（约 N 62.07% · R 31.04% · SR 6.21% · SSR 0.62% · UR 0.06%）。品质从低到高：N 普通 / R 精良 / SR 稀有 / SSR 超稀有 / UR 极稀有。第一次抽卡必出 N 卡，之后不加概率、不设保底。角色与作品名称来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 的公开卡池 / Bangumi；角色立绘从原站图床实时加载，卡面排版与六维数值为本站自制。抽卡不消耗任何资源，想开就开；进度只记在本机浏览器。</p>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-binder" role="tabpanel" aria-labelledby="gacha-tab-binder" hidden>

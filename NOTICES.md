@@ -37,6 +37,8 @@
 
 - **v10.7 四万分之一 · 窝内文字卡包**：`assets/gacha/cards.json` 的角色名、日文名、性别、稀有度、作品索引 / 作品名 / 年份 / 媒介来自 ani.linxy.dev 的公开卡池文件（2026-12-27 读取；其来源为 Bangumi 番组计划等公开资料；本站只取上述事实型文字字段，未下载原站的角色立绘、图标、音频或代码素材）。`gacha.js` 的卡面排版、六维数值（由卡 id + 稀有度确定性派生）、包面与交互均为本站自制；和 ani.linxy.dev、Bangumi 及其权利人没有隶属、赞助或背书关系。角色名、作品名等权利仍属原权利人；抽卡进度仅存本机 `localStorage["qish-gacha-v1"]`，不会上传，也不与账号系统同步。如原卡池数据更新，可在 `assets/gacha/cards.json` 重新导出一份替换。
 
+- **v10.8 卡面角色立绘**：v10.7 的文字卡现已增加角色图片，但图片**不在本站包里**：浏览器按 `https://ani-img{id%3}.linxy.dev/{id}.webp` 从原站图床实时加载（`referrerpolicy="no-referrer"`、`loading="lazy"`）。这些图片来自 ani.linxy.dev / 原权利人，本站没有重新绘制、再分发或打包，也没有取得任何独占许可；若原站 / 权利人要求下架相关图片，可删除 `gacha.js` 的 `artUrl()` 图片加载逻辑或整页 `gacha.js` 并保留文字版。`gacha.js` 新加的翻牌、射线、环、闪白、巨字水印与品质动画均为本站 CSS / JS 原创；`prefers-reduced-motion: reduce` 会关闭这些关键帧。若图床无法访问，卡面自动退回文字与字形回退。
+
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

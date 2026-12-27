@@ -26,7 +26,25 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v10.7 音游种类 + 四万分之一抽卡，2026-12-27）
+## 最新（v10.8 角色立绘 + 开卡动画 + 品质层次，2026-12-27）
+
+![v10.8 · N 卡：真正的角色立绘 + 大号「N · 普通」品质标签 + 翻牌/射线/环状揭示动画](screenshots/v10_8-gacha-reveal-n.jpg)
+
+![v10.8 · UR 卡：反色卡框 + 巨大 UR 水印 + 更强的射线 / 闪光，品质「极稀有」](screenshots/v10_8-gacha-reveal-ur.jpg)
+
+![v10.8 · 十连结果：每张都有角色缩略图，按 55ms 错开入场；N 卡上也带立绘](screenshots/v10_8-gacha-ten.jpg)
+
+- **角色立绘已经上卡**：每张卡现在都有真正的角色图。图片按原站规则从 `ani-img{id%3}.linxy.dev/{id}.webp` 通过 `<img referrerpolicy="no-referrer" loading="lazy">` 实时加载（无需后端、未把 496MB 原图打进包里）；原站图床在 2026-12-27 测试时能直接取到（例如 `33535.webp` 207×577、`671.webp` 291×288）。揭示大卡、图鉴缩略卡、十连卡和详情 dialog 都使用同一张角色立绘；`alt` 写「… 的角色立绘」。如果原站图床暂时不通，卡面会显示「立绘暂未送达 · 先看文字」的回退，不把白色破图留在页面上。
+- **开卡 / 翻牌动画重做**：
+  - 点卡包后先进入撕包阶段（约 720ms）：卡包抖动、旋转、上浮淡出，背后的放射光束旋转（`gacha-rip` / `gacha-fx-spin`）。
+  - 翻出卡片时按稀有度显示「翻牌 + 曝光 + 品质 pop」：`.gacha-reveal-card` 做 3D 翻牌飞入（`gacha-card-flip`），`.gacha-fx-flash` 闪白（`gacha-flash-bang`），`.gacha-fx-ring` 扩环（`gacha-ring-pulse`），`.gacha-fx-tier` 巨字（`gacha-tier-pop`），品质标签单独弹入（`gacha-quality-pop`）。这些动画名在 QA 里用 `getComputedStyle(...).animationName` 验证过，不只是 CSS 里写了。
+  - **UR / SSR 的射线与巨字更亮**：`.gacha-reveal[data-tier]` 四档 CSS 变量从 N→UR 逐级升高，UR 的 `.gacha-fx-tier` 不透明度约 0.23（N 是 0.1），rays 为 0.7；UR 卡是反色纸卡（黑底、白边、极稀有标签）。十连的结果列表按 `--i` 每张错开 55ms 入场（`gacha-ten-in`），十张都有立绘。
+  - `prefers-reduced-motion: reduce` 下这些关键帧、射线旋转与闪白全部关闭（保留静态品质底纹与图片）；`aria-live` 仍会朗读结果。
+- **品质显示**：五档从低到高 **N 普通 / R 精良 / SR 稀有 / SSR 超稀有 / UR 极稀有**。卡头同时显示稀有度字母与品质中文；揭示区左侧有大号「N · 普通」标签；UR 卡框、SSR 双层阴影、SR 反色标签分别不同；概率说明也列出五档名称。卡面大号水印与质量标签让开卡一眼能看出抽到了什么品质。
+- **仍然只在本机**：抽到的卡、收藏、重复次数还是 `localStorage["qish-gacha-v1"]`；角色立绘从原站图床加载，因此只给图床发送图片请求（不带 referer）；不会把抽卡记录上传到任何服务器。原站图床和角色图片的权利仍归原权利人，本站没有把立绘文件放进 `qish-nest` 包。
+- **回归**：`site-version=qish-nest-v10.8`；`qa/qish_nest_v10_8_qa.py` 共 **90 项**，本地 **90 / 90** 通过（公开 HTTPS 复测见后文与 `qa-report.json`）：新增的立绘加载（N / UR / 十连 10 张 / 图鉴 3 张 / 详情大卡）、开包抖动与光环动画、翻牌 / 闪白 / 扩环 / 巨字 / 品质 pop 的 animationName、N 普通 vs UR 极稀有差异、reduce 动画停用、原 v10.7 的本地抽卡状态 / 刷新恢复 / 11 页 9 导航 / 音游种类筛选等全部通过。真实账号写云端仍未实测。
+
+## v10.7 音游种类 + 四万分之一抽卡（2026-12-27）
 
 ![v10.7 · 音游页只留玩法种类：九类筛选 + 50 张文字卡，推荐器/设备筛选已删除](screenshots/v10_7-rhythm-kinds.jpg)
 
@@ -270,7 +288,7 @@ qish-nest/
 │  ├─ manga/
 │  │  ├─ page-01.webp … page-36.webp   漫画册 36 页（原 800px 宽，Q74）
 │  │  └─ manga-data.js        window.QISH_MANGA（标题 / 话数 / 页序）
-│  ├─ gacha/                   cards.json：41,899 个角色的文字卡池（名字 / 作品 / 稀有度；无立绘）
+│  ├─ gacha/                   cards.json：41,899 个角色的文字卡池（名字 / 作品 / 稀有度）；立绘实时取自 ani-img 图床，不打包
 │  ├─ desk-pet/                 wave / cat / question / sleep 四张透明桌宠 WebP（从用户角色设定图裁切）
 │  └─ music/
 │     ├─ track-01.m4a … track-03.m4a   示例纯器乐（可替换）

@@ -2,7 +2,7 @@
 
 ## v10.6 音游库扩充：50 款 / 九种玩法 / 双筛选 / 去掉随机（2026-12-27）
 
-- **结果**：`site-version=qish-nest-v10.6`，本地 **74 / 74 通过**，`failed = []`；脚本 `qa/qish_nest_v10_6_qa.py`，逐项见 `qa-report.json` 的 `v10_6_regression`（公开 HTTPS 见发布后的 `v10_6_public_regression`）。
+- **结果**：`site-version=qish-nest-v10.6`，本地 **74 / 74**、公开 HTTPS **74 / 74**（合计 **148 / 148**）通过，`failed = []`；脚本 `qa/qish_nest_v10_6_qa.py`，逐项见 `qa-report.json` 的 `v10_6_regression` / `v10_6_public_regression`。
 - **数据来源 / 数目**：616.sb 的公开目录 API（`https://api.616.sb/api/public/apps`，2026-12-27 读取）返回 43 个条目，不含玩法分类字段。逐项核对后：
   - 2 条不是音游：`Heaven Burns Red`（WFS/Key 的戏剧性 RPG）、`Phigros: Glaciaxion World`（萌娘百科等资料显示为视觉小说同人）。它们被写入 `excluded` 并在页面注记，不进入卡池。
   - 41 个是音游：新增 37 张卡 + 原有 Arcaea / DEEMO / Project SEKAI / osu! 4 张覆盖（osu!lazer 与 osu! 合并）。

@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-27",
-  "site_version": "qish-nest-v10.5",
+  "site_version": "qish-nest-v10.6",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 138,
-    "total": 138,
+    "passed": 148,
+    "total": 148,
     "failed": []
   },
   "suites": {
@@ -8589,17 +8589,2820 @@
       "passed": 69,
       "total": 69,
       "finished": "2026-12-27 17:46:39"
+    },
+    "v10_6_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-27 18:13:02",
+      "checks": [
+        {
+          "name": "v10.6 build marker, ten slides, eight nav items and 01/10 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.6",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all ten pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 9,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 7,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "desk pet gently leans toward the cursor and the tilt is rAF-smoothed through GPU-friendly CSS vars",
+          "pass": true,
+          "detail": {
+            "right": {
+              "tilt": {
+                "x": 3.5603657638033996,
+                "y": -2.173751469077979,
+                "r": 3.1647695678252443
+              },
+              "tx": 3.56,
+              "rot": 3.16
+            },
+            "left": {
+              "tilt": {
+                "x": -0.8812031837559909,
+                "y": -2.1998140709216925,
+                "r": -0.7832917188942142
+              },
+              "tx": -0.88,
+              "rot": -0.78
+            }
+          }
+        },
+        {
+          "name": "desk pet can nap quietly and wakes on hover with a wave and a short line",
+          "pass": true,
+          "detail": {
+            "nap": {
+              "asleep": true,
+              "pose": "sleep",
+              "cls": "desk-pet is-asleep",
+              "label": "桌宠梓正在打盹：点一下叫醒她"
+            },
+            "wake": {
+              "asleep": false,
+              "pose": "wave",
+              "message": "唔…我醒啦！",
+              "speaking": true
+            }
+          }
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.232,
+              "gy": 0.317,
+              "hx": 4.519,
+              "hy": 4.705,
+              "hz": 0.36,
+              "bx": 3.54,
+              "by": 1.654,
+              "bz": -1.022
+            },
+            "target": {
+              "bx": 3.347,
+              "by": 1.916,
+              "bz": -1.414
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.4 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.434,
+              "gy": -0.318,
+              "hx": -7.175,
+              "hy": -4.699,
+              "hz": -3.421,
+              "bx": -6.81,
+              "by": -1.623,
+              "bz": 0.296
+            },
+            "target": {
+              "bx": -5.759,
+              "by": -1.926,
+              "bz": 2.432
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.335,
+            "end_gx": -0.434,
+            "mid_hx": -3.64,
+            "end_hx": -7.18
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 361.4
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 534
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 10,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "06 音游窝 is the sixth of ten slides, with 50 game cards in the expanded library, 3 recommended results and 3 radio rows",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "active": "rhythm",
+            "total": 10,
+            "count": "06/10",
+            "games": 50,
+            "grid": 50,
+            "results": 3,
+            "radio": 3,
+            "radioTitles": [
+              "窗边的晚自习",
+              "翻页的午后",
+              "星屑与八音盒"
+            ],
+            "titles": [
+              "Phigros",
+              "Arcaea",
+              "Muse Dash",
+              "Cytus II",
+              "DEEMO",
+              "Rotaeno",
+              "初音未来：缤纷舞台",
+              "maimai DX",
+              "CHUNITHM",
+              "太鼓之达人",
+              "osu!",
+              "Rhythm Doctor",
+              "冰与火之舞",
+              "Aeclis",
+              "Anoawa",
+              "Asterhythm",
+              "BanG Dream! Girls Band Party!",
+              "BanG Dream! Our Notes",
+              "Beatmania IIDX Ultimate Mobile",
+              "Berry Melody",
+              "Bleap",
+              "ChainBeeT",
+              "Cytoid",
+              "Cytus",
+              "DanceRail3",
+              "D4DJ Groovy Mix",
+              "DEEMO II",
+              "Dynamix",
+              "ELLIA",
+              "Hexa Hysteria",
+              "hololive Dreams",
+              "jubeat",
+              "KALPA",
+              "Lanota",
+              "Liminality",
+              "Lyrica",
+              "Milthm",
+              "NOISZ STARLIVHT",
+              "osu!droid",
+              "OverRapid",
+              "Paradigm: Reboot",
+              "Phira",
+              "Pianista",
+              "polytone",
+              "Protocol:hyperspace Diver",
+              "RAVON",
+              "Rhythm Hive",
+              "Rizline",
+              "TAKUMI³",
+              "VOEZ"
+            ],
+            "linksOk": true,
+            "filterCount": 4,
+            "kindFilterCount": 10,
+            "kindQuestionCount": 10,
+            "hasRandom": false,
+            "excluded": [
+              "Heaven Burns Red",
+              "Phigros: Glaciaxion World"
+            ],
+            "countText": "当前显示 50 / 50 款",
+            "hasRandomText": false
+          }
+        },
+        {
+          "name": "音游安利所 has no random pick left: button gone, no random API, no 随便摇一款 copy, same answers return the same picks",
+          "pass": true,
+          "detail": {
+            "hasRandom": false,
+            "hasRandomText": false
+          }
+        },
+        {
+          "name": "rhythm history round-trips in the existing profile envelope, filters empty games, clamps fields and caps at 12",
+          "pass": true,
+          "detail": {
+            "prefix": true,
+            "bio": "节奏测试",
+            "cover": "preset:grid",
+            "rhythm": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.42",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "",
+                "favorite": "Grievous Lady",
+                "note": ""
+              },
+              {
+                "game": "坏状态",
+                "status": "playing",
+                "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "favorite": "y",
+                "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              }
+            ],
+            "count": 3,
+            "last": {
+              "game": "坏状态",
+              "status": "playing",
+              "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "favorite": "y",
+              "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            },
+            "long": 12,
+            "legacy": {
+              "bio": "旧简介",
+              "cover": ""
+            }
+          }
+        },
+        {
+          "name": "音游安利所 filters by device and ranks 3 matching picks with a live rationale",
+          "pass": true,
+          "detail": {
+            "results": [
+              "phigros",
+              "cytus2",
+              "rotaeno"
+            ],
+            "count": 3,
+            "status": "按「手机 · 认真推分 · 会一点 · 不限玩法」挑了 3 款。",
+            "devices": [
+              "phone",
+              "phone",
+              "phone"
+            ],
+            "names": [
+              "Phigros",
+              "Cytus II",
+              "Rotaeno"
+            ]
+          }
+        },
+        {
+          "name": "the fourth recommender question filters by gameplay kind: 手机 + 放松 + 刚入坑 + 圆形旋转 gives Rotaeno / Lanota / Hexa Hysteria",
+          "pass": true,
+          "detail": {
+            "results": [
+              "rotaeno",
+              "lanota",
+              "hexahysteria"
+            ],
+            "count": 3,
+            "status": "按「手机 · 放松一下 · 刚入坑 · 圆形旋转」挑了 3 款。",
+            "devices": [
+              "phone",
+              "phone",
+              "phone"
+            ],
+            "kinds": [
+              "circular experiment",
+              "circular story",
+              "circular story"
+            ],
+            "names": [
+              "Rotaeno",
+              "Lanota",
+              "Hexa Hysteria"
+            ]
+          }
+        },
+        {
+          "name": "an impossible tag combination returns 0 deterministic results with a helpful message (no random fallback)",
+          "pass": true,
+          "detail": {
+            "results": [],
+            "count": 0,
+            "status": "按「街机 · 放松一下 · 刚入坑 · 社区谱面」挑了 0 款——这一组标签暂时没有完全匹配的游戏，换一下设备或玩法再试。"
+          }
+        },
+        {
+          "name": "玩法类型 filter covers all nine gameplay kinds with exact counts and matching cards",
+          "pass": true,
+          "detail": {
+            "falling": {
+              "count": 20,
+              "kinds": [
+                "falling",
+                "falling",
+                "falling story",
+                "falling",
+                "falling community",
+                "falling",
+                "falling story",
+                "falling story",
+                "keys falling",
+                "falling story",
+                "falling",
+                "falling story",
+                "falling keys",
+                "falling story",
+                "falling experiment",
+                "community falling",
+                "falling experiment",
+                "falling",
+                "falling story",
+                "falling keys"
+              ],
+              "pressed": [
+                "falling"
+              ],
+              "filter": "falling",
+              "countText": "当前显示 20 / 50 款"
+            },
+            "touch": {
+              "count": 12,
+              "kinds": [
+                "touch experiment",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch story",
+                "touch",
+                "touch experiment",
+                "touch story"
+              ],
+              "pressed": [
+                "touch"
+              ],
+              "filter": "touch",
+              "countText": "当前显示 12 / 50 款"
+            },
+            "circular": {
+              "count": 5,
+              "kinds": [
+                "circular experiment",
+                "circular keys",
+                "circular story",
+                "circular story",
+                "circular experiment"
+              ],
+              "pressed": [
+                "circular"
+              ],
+              "filter": "circular",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "keys": {
+              "count": 11,
+              "kinds": [
+                "circular keys",
+                "keys",
+                "community keys",
+                "keys falling",
+                "keys",
+                "falling keys",
+                "keys",
+                "community keys",
+                "keys",
+                "keys",
+                "falling keys"
+              ],
+              "pressed": [
+                "keys"
+              ],
+              "filter": "keys",
+              "countText": "当前显示 11 / 50 款"
+            },
+            "percussion": {
+              "count": 1,
+              "kinds": [
+                "percussion"
+              ],
+              "pressed": [
+                "percussion"
+              ],
+              "filter": "percussion",
+              "countText": "当前显示 1 / 50 款"
+            },
+            "onekey": {
+              "count": 2,
+              "kinds": [
+                "onekey story",
+                "onekey experiment"
+              ],
+              "pressed": [
+                "onekey"
+              ],
+              "filter": "onekey",
+              "countText": "当前显示 2 / 50 款"
+            },
+            "story": {
+              "count": 18,
+              "kinds": [
+                "touch story",
+                "touch story",
+                "falling story",
+                "onekey story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "touch story",
+                "touch story",
+                "circular story",
+                "story",
+                "circular story",
+                "touch story",
+                "falling story",
+                "experiment story",
+                "falling story",
+                "touch story"
+              ],
+              "pressed": [
+                "story"
+              ],
+              "filter": "story",
+              "countText": "当前显示 18 / 50 款"
+            },
+            "community": {
+              "count": 5,
+              "kinds": [
+                "community keys",
+                "falling community",
+                "community",
+                "community keys",
+                "community falling"
+              ],
+              "pressed": [
+                "community"
+              ],
+              "filter": "community",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "experiment": {
+              "count": 10,
+              "kinds": [
+                "touch experiment",
+                "circular experiment",
+                "onekey experiment",
+                "touch experiment",
+                "touch experiment",
+                "circular experiment",
+                "experiment story",
+                "falling experiment",
+                "falling experiment",
+                "touch experiment"
+              ],
+              "pressed": [
+                "experiment"
+              ],
+              "filter": "experiment",
+              "countText": "当前显示 10 / 50 款"
+            }
+          }
+        },
+        {
+          "name": "resetting the gameplay-kind filter restores all 50 game cards",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "the device filter narrows the 50-game library to the five PC games and keeps aria-pressed in sync",
+          "pass": true,
+          "detail": {
+            "count": 5,
+            "devices": [
+              "phone pc",
+              "phone pc",
+              "pc",
+              "pc",
+              "pc"
+            ],
+            "pressed": [
+              "all=false",
+              "phone=false",
+              "pc=true",
+              "arcade=false"
+            ],
+            "filter": "pc"
+          }
+        },
+        {
+          "name": "device + gameplay-kind filters intersect: PC + 社区谱面 leaves only osu!",
+          "pass": true,
+          "detail": {
+            "count": 1,
+            "names": [
+              "osu!"
+            ],
+            "kinds": [
+              "community keys"
+            ],
+            "filter": "pc",
+            "kindFilter": "community",
+            "countText": "当前显示 1 / 50 款"
+          }
+        },
+        {
+          "name": "resetting both filters restores all 50 game cards and the live count",
+          "pass": true,
+          "detail": {
+            "count": 50,
+            "countText": "当前显示 50 / 50 款",
+            "filter": "all",
+            "kindFilter": "any"
+          }
+        },
+        {
+          "name": "音游电台 row sends the first local track to NEST RADIO and expands the player in place",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "title": "窗边的晚自习",
+            "mode": "expanded",
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "从第一首开播 also starts playback through the same local radio",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "logged-out rhythm history shows a login prompt and an edit button that invites login",
+          "pass": true,
+          "detail": {
+            "summary": "登录后，你的音游履历会公开挂在个人主页上，访客点头像就能看到。",
+            "label": "登录后填写我的履历",
+            "items": 0
+          }
+        },
+        {
+          "name": "clicking the rhythm-history edit button while logged out opens the existing login dialog",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "msg": "登录后才能保存音游履历。"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "profile cover codec round-trips preset covers inside qish_profile.bio, keeps legacy bios, and rejects unsafe values",
+          "pass": true,
+          "detail": {
+            "encodedPrefix": true,
+            "roundtrip": {
+              "bio": "hello <b>",
+              "cover": "preset:dusk"
+            },
+            "legacy": {
+              "bio": "old plain bio",
+              "cover": ""
+            },
+            "badCover": "",
+            "dataOk": "data:image/webp;base64,AAAA",
+            "badOk": "",
+            "display": "preset:ink"
+          }
+        },
+        {
+          "name": "uploading a cover crops it to 960×320 WebP, stays under the size cap, and renders as custom / preset preview",
+          "pass": true,
+          "detail": {
+            "prefix": "data:image/webp;base64,UklGRrxOA",
+            "len": 26911,
+            "custom": {
+              "cover": "custom",
+              "bg": true
+            },
+            "dusk": "dusk",
+            "back": "ink"
+          }
+        },
+        {
+          "name": "profile editor exposes four cover presets and a validated wide-image upload control",
+          "pass": true,
+          "detail": {
+            "preview": "ink",
+            "presets": [
+              "ink=true",
+              "paper=false",
+              "grid=false",
+              "dusk=false"
+            ],
+            "uploadDisabled": true,
+            "fileAccept": "image/*",
+            "dialogExists": true,
+            "personDialogExists": true
+          }
+        },
+        {
+          "name": "chat sender avatars are real buttons carrying their profile user id and an accessible label",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "tag": "BUTTON",
+            "label": "查看 1369310673 的个人主页",
+            "user": "a9bd58d9-a93e-4a75-8c65-a67aeee51b96",
+            "name": "1369310673"
+          }
+        },
+        {
+          "name": "clicking a chat sender's avatar opens a QQ-style homepage with cover, avatar, name, bio, recent footprints and no edit button",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "name": "1369310673",
+            "bio": "这个人还没有写简介。",
+            "nameMatches": true,
+            "cover": "ink",
+            "coverBg": "radial-gradient(rgba(255, 255, 255, 0.24",
+            "avatarHas": true,
+            "avatarBg": "url(\"data:image/webp;base64,Uk",
+            "recentCount": 2,
+            "recentHidden": false,
+            "editHidden": true,
+            "self": false,
+            "petVisibility": "hidden"
+          }
+        },
+        {
+          "name": "closing the homepage clears the dialog / body lock and the desk pet returns",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "pet": "visible",
+            "active": "chat-avatar chat-avatar-btn has-avatar"
+          }
+        },
+        {
+          "name": "guestbook sender avatars open the same personal homepage",
+          "pass": true,
+          "detail": {
+            "avatar": {
+              "count": 1,
+              "tag": "BUTTON",
+              "label": "查看 1369310673 的个人主页"
+            },
+            "person": {
+              "open": true,
+              "name": "1369310673",
+              "cover": "ink"
+            }
+          }
+        },
+        {
+          "name": "Escape closes the personal homepage and releases the modal lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "logged-in rhythm history renders saved entries and the edit button",
+          "pass": true,
+          "detail": {
+            "summary": "正在玩 1想玩 0已退坑 0Phigros",
+            "items": 1,
+            "first": "Phigros\n正在玩\n\n成绩：13.42 · 最爱：Spasmodic\n\n读谱练习中",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "editing a logged-in rhythm history opens the dedicated dialog with the draft list",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "drafts": 1,
+            "title": "记下你打过的歌。"
+          }
+        },
+        {
+          "name": "pressing 编辑 fills the existing entry into the form and reveals 保存修改",
+          "pass": true,
+          "detail": {
+            "game": "Phigros",
+            "rank": "13.42",
+            "status": "playing",
+            "submit": "保存修改",
+            "cancelHidden": false
+          }
+        },
+        {
+          "name": "editing and adding draft entries updates the local list without saving yet",
+          "pass": true,
+          "detail": {
+            "drafts": 2,
+            "text": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中\n\n编辑\n删除",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战\n\n编辑\n删除"
+            ],
+            "msg": "已加入「Arcaea」，点「保存履历」后才会公开。"
+          }
+        },
+        {
+          "name": "保存履历 sends the two draft entries to the account layer, closes the dialog and renders the refreshed public log",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "saved": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.50",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "未来 PTT 11",
+                "favorite": "Grievous Lady",
+                "note": "等有能力再挑战"
+              }
+            ],
+            "history": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战"
+            ],
+            "summary": "正在玩 1想玩 1已退坑 0Phigros 等 2 款",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "rhythm history editor run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "public personal homepage shows the sender's rhythm history decoded from the existing profile envelope",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "bio": "主页简介（回放）",
+            "cover": "dusk",
+            "hidden": false,
+            "count": 2,
+            "items": [
+              "Phigros\n正在玩\n\n成绩：试跑 13.50 · 最爱：Spasmodic\n\n在读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT · 最爱：Grievous Lady\n\n想尝试立体轨道"
+            ],
+            "recent": 2
+          }
+        },
+        {
+          "name": "public rhythm-profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "mobile 06 音游窝 fits 390px: single-column cards and no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "columns": 1,
+            "cardW": 324,
+            "cardL": 33,
+            "cardR": 357,
+            "finderL": 18,
+            "finderR": 372,
+            "editL": 33,
+            "editR": 357,
+            "grid": 50,
+            "results": 3
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings, pet tilt / naps and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            },
+            "petTilt": {
+              "x": 0,
+              "y": 0,
+              "r": 0
+            },
+            "petAsleep": false
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-home-1440-v10_6.png",
+        "qa\\review_v10\\fixed-deskpet-click-v10_6.png",
+        "qa\\review_v10\\fixed-schedule-1440-v10_6.png",
+        "qa\\review_v10\\fixed-rhythm-hub-v10_6.png",
+        "qa\\review_v10\\fixed-rhythm-history-editor-v10_6.png",
+        "qa\\review_v10\\fixed-rhythm-public-profile-v10_6.png",
+        "qa\\review_v10\\fixed-rhythm-mobile-v10_6.png"
+      ],
+      "passed": 74,
+      "total": 74,
+      "finished": "2026-12-27 18:14:43"
+    },
+    "v10_6_public_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-27 18:25:34",
+      "checks": [
+        {
+          "name": "v10.6 build marker, ten slides, eight nav items and 01/10 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v10.6",
+            "total": 10,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "page": 0,
+            "count": "01/10",
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "guestbook",
+              "chat"
+            ],
+            "ends": [
+              "endcard",
+              "footer"
+            ]
+          }
+        },
+        {
+          "name": "endcard / footer have stable ids for hash + refresh",
+          "pass": true,
+          "detail": [
+            "endcard",
+            "footer"
+          ]
+        },
+        {
+          "name": "v10.3 desk pet is a fixed bottom-left widget outside the pager",
+          "pass": true,
+          "detail": {
+            "exists": true,
+            "pose": "wave",
+            "parentInMain": false,
+            "position": "fixed",
+            "left": 23,
+            "bottom": 22,
+            "width": 118,
+            "visible": "visible",
+            "opacity": "1",
+            "z": "470"
+          }
+        },
+        {
+          "name": "desk pet stays visible at the same bottom-left anchor across all ten pages",
+          "pass": true,
+          "detail": [
+            {
+              "i": 0,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 1,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 2,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 3,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 4,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 5,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 6,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 7,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 8,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            },
+            {
+              "i": 9,
+              "visible": "visible",
+              "opacity": "1",
+              "left": 23,
+              "bottom": 22
+            }
+          ]
+        },
+        {
+          "name": "clicking the desk pet cycles its 梓 pose, shows a speech bubble and floats hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "speaking": true,
+            "message": "抱紧猫猫～呼噜呼噜，心情变好了。",
+            "hearts": 1,
+            "bubble": "visible",
+            "bouncing": true
+          }
+        },
+        {
+          "name": "desk pet keeps its current 梓 pose and stays on screen after switching to another page",
+          "pass": true,
+          "detail": {
+            "i": 7,
+            "pose": "cat",
+            "visible": "visible",
+            "opacity": "1"
+          }
+        },
+        {
+          "name": "desk pet is keyboard-activatable and cycles through all four poses",
+          "pass": true,
+          "detail": [
+            "cat",
+            "question",
+            "sleep",
+            "wave"
+          ]
+        },
+        {
+          "name": "desk pet gently leans toward the cursor and the tilt is rAF-smoothed through GPU-friendly CSS vars",
+          "pass": true,
+          "detail": {
+            "right": {
+              "tilt": {
+                "x": 3.5603657638033996,
+                "y": -2.173751469077979,
+                "r": 3.1647695678252443
+              },
+              "tx": 3.56,
+              "rot": 3.16
+            },
+            "left": {
+              "tilt": {
+                "x": -0.8801271171296815,
+                "y": -2.199811543859848,
+                "r": -0.7823352152263836
+              },
+              "tx": -0.88,
+              "rot": -0.78
+            }
+          }
+        },
+        {
+          "name": "desk pet can nap quietly and wakes on hover with a wave and a short line",
+          "pass": true,
+          "detail": {
+            "nap": {
+              "asleep": true,
+              "pose": "sleep",
+              "cls": "desk-pet is-asleep",
+              "label": "桌宠梓正在打盹：点一下叫醒她"
+            },
+            "wake": {
+              "asleep": false,
+              "pose": "wave",
+              "message": "唔…我醒啦！",
+              "speaking": true
+            }
+          }
+        },
+        {
+          "name": "Live2D follow is visibly stronger toward the right/top (gaze + head + body target)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": 0.237,
+              "gy": 0.308,
+              "hx": 4.241,
+              "hy": 4.713,
+              "hz": -0.12,
+              "bx": 4.831,
+              "by": 1.681,
+              "bz": 1.602
+            },
+            "target": {
+              "bx": 3.347,
+              "by": 1.916,
+              "bz": -1.414
+            }
+          }
+        },
+        {
+          "name": "Live2D body follow reverses clearly toward the left/bottom (v10.4 torso boost)",
+          "pass": true,
+          "detail": {
+            "applied": {
+              "gx": -0.437,
+              "gy": -0.328,
+              "hx": -7.389,
+              "hy": -4.947,
+              "hz": -3.79,
+              "bx": -4.802,
+              "by": -2.476,
+              "bz": 4.376
+            },
+            "target": {
+              "bx": -5.759,
+              "by": -1.926,
+              "bz": 2.432
+            }
+          }
+        },
+        {
+          "name": "follow eases into place (an early sample differs from the settled pose instead of snapping)",
+          "pass": true,
+          "detail": {
+            "mid_gx": -0.332,
+            "end_gx": -0.437,
+            "mid_hx": -3.91,
+            "end_hx": -7.39
+          }
+        },
+        {
+          "name": "mouse movement shows an ink dot + trailing ring above the page without blocking clicks",
+          "pass": true,
+          "detail": {
+            "active": true,
+            "cls": "cursor-fx is-on",
+            "pointerEvents": "none",
+            "z": "2147482000",
+            "opacity": "1",
+            "lag": 361.4
+          }
+        },
+        {
+          "name": "the trailing ring settles smoothly on the pointer and the rAF loop stops naturally",
+          "pass": true,
+          "detail": {
+            "t": {
+              "x": 720,
+              "y": 450
+            },
+            "r": {
+              "x": 720,
+              "y": 450
+            },
+            "cls": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "the cursor ring expands over links / buttons and returns over plain paper",
+          "pass": true,
+          "detail": {
+            "hover": "cursor-fx is-on is-link",
+            "away": "cursor-fx is-on"
+          }
+        },
+        {
+          "name": "a mouse press shrinks the ring + drops a one-shot click pop ring; release clears the pressed state",
+          "pass": true,
+          "detail": {
+            "pressed": {
+              "down": true,
+              "rings": 1,
+              "page": 0
+            },
+            "released": {
+              "down": false,
+              "rings": 0,
+              "page": 0
+            }
+          }
+        },
+        {
+          "name": "slim edge arrows never overlap hero title / lead at 1440–861px",
+          "pass": true,
+          "detail": [
+            {
+              "width": 1440,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 64,
+              "lead": 64,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 1024,
+              "arrow": [
+                0,
+                38
+              ],
+              "title": 41,
+              "lead": 41,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 940,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 38,
+              "lead": 38,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            },
+            {
+              "width": 861,
+              "arrow": [
+                0,
+                28
+              ],
+              "title": 34,
+              "lead": 34,
+              "hitTitle": false,
+              "hitLead": false,
+              "count": "01/10"
+            }
+          ]
+        },
+        {
+          "name": "resizing on 关于我 keeps its nav highlight (no jump to chat)",
+          "pass": true,
+          "detail": {
+            "index": 1,
+            "active": [
+              "about"
+            ]
+          }
+        },
+        {
+          "name": "PageDown scrolls the active page first when it has room",
+          "pass": true,
+          "detail": {
+            "before": {
+              "i": 2,
+              "top": 0
+            },
+            "after": {
+              "i": 2,
+              "top": 534
+            }
+          }
+        },
+        {
+          "name": "PageDown flips to the next page once the current page is at its bottom",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "03 番剧 is one merged page: 番剧架 tab active by default, 新番表 hidden and lazy before opening",
+          "pass": true,
+          "detail": {
+            "i": 2,
+            "total": 10,
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true,
+            "schedItems": 0,
+            "tablistRole": "tablist",
+            "tabs": [
+              "01 我的番剧架SEARCH · FAVORITES",
+              "02 新番时间表AIRING THIS WEEK"
+            ]
+          }
+        },
+        {
+          "name": "clicking 新番时间表 swaps the pane in place, updates aria-selected and resets scroll to top",
+          "pass": true,
+          "detail": {
+            "tab": "schedule",
+            "shelfHidden": true,
+            "schedHidden": false,
+            "selected": "true",
+            "scroll": 0
+          }
+        },
+        {
+          "name": "merged 新番表 no longer labels every anime WEB; rows carry only real 首播 info",
+          "pass": true,
+          "detail": {
+            "items": 27,
+            "firstMeta": "首播 2026-10-04",
+            "state": "刚刚更新",
+            "sample": [
+              "首播 2026-10-04",
+              "首播 2026-10-04",
+              "首播 2026-10-25",
+              "首播 2026-10-04"
+            ]
+          }
+        },
+        {
+          "name": "merged 新番表 covers and subject links are https; no http image requests were made",
+          "pass": true,
+          "detail": {
+            "cover": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "link": "https://bgm.tv/subject/536270"
+          }
+        },
+        {
+          "name": "tablist supports ←/→: schedule ← shelf → schedule, focus follows, panes swap",
+          "pass": true,
+          "detail": {
+            "left": {
+              "tab": "shelf",
+              "focus": "bangumi-tab-shelf",
+              "shelfHidden": false
+            },
+            "right": {
+              "tab": "schedule",
+              "focus": "bangumi-tab-schedule",
+              "schedHidden": false
+            }
+          }
+        },
+        {
+          "name": "clicking 我的番剧架 returns to the search/shelf pane and hides the schedule pane",
+          "pass": true,
+          "detail": {
+            "tab": "shelf",
+            "shelfHidden": false,
+            "schedHidden": true
+          }
+        },
+        {
+          "name": "Space on the focused 退出阅览 button closes the manga dialog without turning the page",
+          "pass": true,
+          "detail": {
+            "before": {
+              "open": true,
+              "count": "01",
+              "active": "manga-dialog-close"
+            },
+            "after": {
+              "open": false,
+              "count": "01"
+            }
+          }
+        },
+        {
+          "name": "ArrowRight on the manga progress slider advances exactly one page (no bubble double-step)",
+          "pass": true,
+          "detail": {
+            "before": "01",
+            "after": "02"
+          }
+        },
+        {
+          "name": "clicking 下一页 moves keyboard focus to the page summary after results re-render",
+          "pass": true,
+          "detail": {
+            "active": "bgm-page-summary",
+            "page": 2,
+            "note": "找到 19 部动画 · 第 2 / 2 页 · 共 2 页"
+          }
+        },
+        {
+          "name": "06 音游窝 is the sixth of ten slides, with 50 game cards in the expanded library, 3 recommended results and 3 radio rows",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "active": "rhythm",
+            "total": 10,
+            "count": "06/10",
+            "games": 50,
+            "grid": 50,
+            "results": 3,
+            "radio": 3,
+            "radioTitles": [
+              "窗边的晚自习",
+              "翻页的午后",
+              "星屑与八音盒"
+            ],
+            "titles": [
+              "Phigros",
+              "Arcaea",
+              "Muse Dash",
+              "Cytus II",
+              "DEEMO",
+              "Rotaeno",
+              "初音未来：缤纷舞台",
+              "maimai DX",
+              "CHUNITHM",
+              "太鼓之达人",
+              "osu!",
+              "Rhythm Doctor",
+              "冰与火之舞",
+              "Aeclis",
+              "Anoawa",
+              "Asterhythm",
+              "BanG Dream! Girls Band Party!",
+              "BanG Dream! Our Notes",
+              "Beatmania IIDX Ultimate Mobile",
+              "Berry Melody",
+              "Bleap",
+              "ChainBeeT",
+              "Cytoid",
+              "Cytus",
+              "DanceRail3",
+              "D4DJ Groovy Mix",
+              "DEEMO II",
+              "Dynamix",
+              "ELLIA",
+              "Hexa Hysteria",
+              "hololive Dreams",
+              "jubeat",
+              "KALPA",
+              "Lanota",
+              "Liminality",
+              "Lyrica",
+              "Milthm",
+              "NOISZ STARLIVHT",
+              "osu!droid",
+              "OverRapid",
+              "Paradigm: Reboot",
+              "Phira",
+              "Pianista",
+              "polytone",
+              "Protocol:hyperspace Diver",
+              "RAVON",
+              "Rhythm Hive",
+              "Rizline",
+              "TAKUMI³",
+              "VOEZ"
+            ],
+            "linksOk": true,
+            "filterCount": 4,
+            "kindFilterCount": 10,
+            "kindQuestionCount": 10,
+            "hasRandom": false,
+            "excluded": [
+              "Heaven Burns Red",
+              "Phigros: Glaciaxion World"
+            ],
+            "countText": "当前显示 50 / 50 款",
+            "hasRandomText": false
+          }
+        },
+        {
+          "name": "音游安利所 has no random pick left: button gone, no random API, no 随便摇一款 copy, same answers return the same picks",
+          "pass": true,
+          "detail": {
+            "hasRandom": false,
+            "hasRandomText": false
+          }
+        },
+        {
+          "name": "rhythm history round-trips in the existing profile envelope, filters empty games, clamps fields and caps at 12",
+          "pass": true,
+          "detail": {
+            "prefix": true,
+            "bio": "节奏测试",
+            "cover": "preset:grid",
+            "rhythm": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.42",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "",
+                "favorite": "Grievous Lady",
+                "note": ""
+              },
+              {
+                "game": "坏状态",
+                "status": "playing",
+                "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "favorite": "y",
+                "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              }
+            ],
+            "count": 3,
+            "last": {
+              "game": "坏状态",
+              "status": "playing",
+              "rank": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "favorite": "y",
+              "note": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            },
+            "long": 12,
+            "legacy": {
+              "bio": "旧简介",
+              "cover": ""
+            }
+          }
+        },
+        {
+          "name": "音游安利所 filters by device and ranks 3 matching picks with a live rationale",
+          "pass": true,
+          "detail": {
+            "results": [
+              "phigros",
+              "cytus2",
+              "rotaeno"
+            ],
+            "count": 3,
+            "status": "按「手机 · 认真推分 · 会一点 · 不限玩法」挑了 3 款。",
+            "devices": [
+              "phone",
+              "phone",
+              "phone"
+            ],
+            "names": [
+              "Phigros",
+              "Cytus II",
+              "Rotaeno"
+            ]
+          }
+        },
+        {
+          "name": "the fourth recommender question filters by gameplay kind: 手机 + 放松 + 刚入坑 + 圆形旋转 gives Rotaeno / Lanota / Hexa Hysteria",
+          "pass": true,
+          "detail": {
+            "results": [
+              "rotaeno",
+              "lanota",
+              "hexahysteria"
+            ],
+            "count": 3,
+            "status": "按「手机 · 放松一下 · 刚入坑 · 圆形旋转」挑了 3 款。",
+            "devices": [
+              "phone",
+              "phone",
+              "phone"
+            ],
+            "kinds": [
+              "circular experiment",
+              "circular story",
+              "circular story"
+            ],
+            "names": [
+              "Rotaeno",
+              "Lanota",
+              "Hexa Hysteria"
+            ]
+          }
+        },
+        {
+          "name": "an impossible tag combination returns 0 deterministic results with a helpful message (no random fallback)",
+          "pass": true,
+          "detail": {
+            "results": [],
+            "count": 0,
+            "status": "按「街机 · 放松一下 · 刚入坑 · 社区谱面」挑了 0 款——这一组标签暂时没有完全匹配的游戏，换一下设备或玩法再试。"
+          }
+        },
+        {
+          "name": "玩法类型 filter covers all nine gameplay kinds with exact counts and matching cards",
+          "pass": true,
+          "detail": {
+            "falling": {
+              "count": 20,
+              "kinds": [
+                "falling",
+                "falling",
+                "falling story",
+                "falling",
+                "falling community",
+                "falling",
+                "falling story",
+                "falling story",
+                "keys falling",
+                "falling story",
+                "falling",
+                "falling story",
+                "falling keys",
+                "falling story",
+                "falling experiment",
+                "community falling",
+                "falling experiment",
+                "falling",
+                "falling story",
+                "falling keys"
+              ],
+              "pressed": [
+                "falling"
+              ],
+              "filter": "falling",
+              "countText": "当前显示 20 / 50 款"
+            },
+            "touch": {
+              "count": 12,
+              "kinds": [
+                "touch experiment",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch",
+                "touch story",
+                "touch story",
+                "touch experiment",
+                "touch story",
+                "touch",
+                "touch experiment",
+                "touch story"
+              ],
+              "pressed": [
+                "touch"
+              ],
+              "filter": "touch",
+              "countText": "当前显示 12 / 50 款"
+            },
+            "circular": {
+              "count": 5,
+              "kinds": [
+                "circular experiment",
+                "circular keys",
+                "circular story",
+                "circular story",
+                "circular experiment"
+              ],
+              "pressed": [
+                "circular"
+              ],
+              "filter": "circular",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "keys": {
+              "count": 11,
+              "kinds": [
+                "circular keys",
+                "keys",
+                "community keys",
+                "keys falling",
+                "keys",
+                "falling keys",
+                "keys",
+                "community keys",
+                "keys",
+                "keys",
+                "falling keys"
+              ],
+              "pressed": [
+                "keys"
+              ],
+              "filter": "keys",
+              "countText": "当前显示 11 / 50 款"
+            },
+            "percussion": {
+              "count": 1,
+              "kinds": [
+                "percussion"
+              ],
+              "pressed": [
+                "percussion"
+              ],
+              "filter": "percussion",
+              "countText": "当前显示 1 / 50 款"
+            },
+            "onekey": {
+              "count": 2,
+              "kinds": [
+                "onekey story",
+                "onekey experiment"
+              ],
+              "pressed": [
+                "onekey"
+              ],
+              "filter": "onekey",
+              "countText": "当前显示 2 / 50 款"
+            },
+            "story": {
+              "count": 18,
+              "kinds": [
+                "touch story",
+                "touch story",
+                "falling story",
+                "onekey story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "falling story",
+                "touch story",
+                "touch story",
+                "circular story",
+                "story",
+                "circular story",
+                "touch story",
+                "falling story",
+                "experiment story",
+                "falling story",
+                "touch story"
+              ],
+              "pressed": [
+                "story"
+              ],
+              "filter": "story",
+              "countText": "当前显示 18 / 50 款"
+            },
+            "community": {
+              "count": 5,
+              "kinds": [
+                "community keys",
+                "falling community",
+                "community",
+                "community keys",
+                "community falling"
+              ],
+              "pressed": [
+                "community"
+              ],
+              "filter": "community",
+              "countText": "当前显示 5 / 50 款"
+            },
+            "experiment": {
+              "count": 10,
+              "kinds": [
+                "touch experiment",
+                "circular experiment",
+                "onekey experiment",
+                "touch experiment",
+                "touch experiment",
+                "circular experiment",
+                "experiment story",
+                "falling experiment",
+                "falling experiment",
+                "touch experiment"
+              ],
+              "pressed": [
+                "experiment"
+              ],
+              "filter": "experiment",
+              "countText": "当前显示 10 / 50 款"
+            }
+          }
+        },
+        {
+          "name": "resetting the gameplay-kind filter restores all 50 game cards",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "the device filter narrows the 50-game library to the five PC games and keeps aria-pressed in sync",
+          "pass": true,
+          "detail": {
+            "count": 5,
+            "devices": [
+              "phone pc",
+              "phone pc",
+              "pc",
+              "pc",
+              "pc"
+            ],
+            "pressed": [
+              "all=false",
+              "phone=false",
+              "pc=true",
+              "arcade=false"
+            ],
+            "filter": "pc"
+          }
+        },
+        {
+          "name": "device + gameplay-kind filters intersect: PC + 社区谱面 leaves only osu!",
+          "pass": true,
+          "detail": {
+            "count": 1,
+            "names": [
+              "osu!"
+            ],
+            "kinds": [
+              "community keys"
+            ],
+            "filter": "pc",
+            "kindFilter": "community",
+            "countText": "当前显示 1 / 50 款"
+          }
+        },
+        {
+          "name": "resetting both filters restores all 50 game cards and the live count",
+          "pass": true,
+          "detail": {
+            "count": 50,
+            "countText": "当前显示 50 / 50 款",
+            "filter": "all",
+            "kindFilter": "any"
+          }
+        },
+        {
+          "name": "音游电台 row sends the first local track to NEST RADIO and expands the player in place",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "title": "窗边的晚自习",
+            "mode": "expanded",
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "从第一首开播 also starts playback through the same local radio",
+          "pass": true,
+          "detail": {
+            "playing": true,
+            "index": 0,
+            "status": "正在播放《窗边的晚自习》· 右下角收音机已展开。"
+          }
+        },
+        {
+          "name": "logged-out rhythm history shows a login prompt and an edit button that invites login",
+          "pass": true,
+          "detail": {
+            "summary": "登录后，你的音游履历会公开挂在个人主页上，访客点头像就能看到。",
+            "label": "登录后填写我的履历",
+            "items": 0
+          }
+        },
+        {
+          "name": "clicking the rhythm-history edit button while logged out opens the existing login dialog",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "msg": "登录后才能保存音游履历。"
+          }
+        },
+        {
+          "name": "endcard and footer update the hash and receive focus",
+          "pass": true,
+          "detail": {
+            "end": {
+              "i": 8,
+              "hash": "#endcard",
+              "active": "endcard"
+            },
+            "footer": {
+              "i": 9,
+              "hash": "#footer",
+              "active": "footer"
+            }
+          }
+        },
+        {
+          "name": "refreshing on the footer stays on the footer via #footer",
+          "pass": true,
+          "detail": {
+            "i": 9,
+            "hash": "#footer"
+          }
+        },
+        {
+          "name": "main desktop run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "profile cover codec round-trips preset covers inside qish_profile.bio, keeps legacy bios, and rejects unsafe values",
+          "pass": true,
+          "detail": {
+            "encodedPrefix": true,
+            "roundtrip": {
+              "bio": "hello <b>",
+              "cover": "preset:dusk"
+            },
+            "legacy": {
+              "bio": "old plain bio",
+              "cover": ""
+            },
+            "badCover": "",
+            "dataOk": "data:image/webp;base64,AAAA",
+            "badOk": "",
+            "display": "preset:ink"
+          }
+        },
+        {
+          "name": "uploading a cover crops it to 960×320 WebP, stays under the size cap, and renders as custom / preset preview",
+          "pass": true,
+          "detail": {
+            "prefix": "data:image/webp;base64,UklGRrxOA",
+            "len": 26911,
+            "custom": {
+              "cover": "custom",
+              "bg": true
+            },
+            "dusk": "dusk",
+            "back": "ink"
+          }
+        },
+        {
+          "name": "profile editor exposes four cover presets and a validated wide-image upload control",
+          "pass": true,
+          "detail": {
+            "preview": "ink",
+            "presets": [
+              "ink=true",
+              "paper=false",
+              "grid=false",
+              "dusk=false"
+            ],
+            "uploadDisabled": true,
+            "fileAccept": "image/*",
+            "dialogExists": true,
+            "personDialogExists": true
+          }
+        },
+        {
+          "name": "chat sender avatars are real buttons carrying their profile user id and an accessible label",
+          "pass": true,
+          "detail": {
+            "count": 3,
+            "tag": "BUTTON",
+            "label": "查看 1369310673 的个人主页",
+            "user": "a9bd58d9-a93e-4a75-8c65-a67aeee51b96",
+            "name": "1369310673"
+          }
+        },
+        {
+          "name": "clicking a chat sender's avatar opens a QQ-style homepage with cover, avatar, name, bio, recent footprints and no edit button",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "name": "1369310673",
+            "bio": "这个人还没有写简介。",
+            "nameMatches": true,
+            "cover": "ink",
+            "coverBg": "radial-gradient(rgba(255, 255, 255, 0.24",
+            "avatarHas": true,
+            "avatarBg": "url(\"data:image/webp;base64,Uk",
+            "recentCount": 2,
+            "recentHidden": false,
+            "editHidden": true,
+            "self": false,
+            "petVisibility": "hidden"
+          }
+        },
+        {
+          "name": "closing the homepage clears the dialog / body lock and the desk pet returns",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "pet": "visible",
+            "active": "chat-avatar chat-avatar-btn has-avatar"
+          }
+        },
+        {
+          "name": "guestbook sender avatars open the same personal homepage",
+          "pass": true,
+          "detail": {
+            "avatar": {
+              "count": 1,
+              "tag": "BUTTON",
+              "label": "查看 1369310673 的个人主页"
+            },
+            "person": {
+              "open": true,
+              "name": "1369310673",
+              "cover": "ink"
+            }
+          }
+        },
+        {
+          "name": "Escape closes the personal homepage and releases the modal lock",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "logged-in rhythm history renders saved entries and the edit button",
+          "pass": true,
+          "detail": {
+            "summary": "正在玩 1想玩 0已退坑 0Phigros",
+            "items": 1,
+            "first": "Phigros\n正在玩\n\n成绩：13.42 · 最爱：Spasmodic\n\n读谱练习中",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "editing a logged-in rhythm history opens the dedicated dialog with the draft list",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "modal": true,
+            "drafts": 1,
+            "title": "记下你打过的歌。"
+          }
+        },
+        {
+          "name": "pressing 编辑 fills the existing entry into the form and reveals 保存修改",
+          "pass": true,
+          "detail": {
+            "game": "Phigros",
+            "rank": "13.42",
+            "status": "playing",
+            "submit": "保存修改",
+            "cancelHidden": false
+          }
+        },
+        {
+          "name": "editing and adding draft entries updates the local list without saving yet",
+          "pass": true,
+          "detail": {
+            "drafts": 2,
+            "text": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中\n\n编辑\n删除",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战\n\n编辑\n删除"
+            ],
+            "msg": "已加入「Arcaea」，点「保存履历」后才会公开。"
+          }
+        },
+        {
+          "name": "保存履历 sends the two draft entries to the account layer, closes the dialog and renders the refreshed public log",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "modal": false,
+            "saved": [
+              {
+                "game": "Phigros",
+                "status": "playing",
+                "rank": "13.50",
+                "favorite": "Spasmodic",
+                "note": "读谱练习中"
+              },
+              {
+                "game": "Arcaea",
+                "status": "want",
+                "rank": "未来 PTT 11",
+                "favorite": "Grievous Lady",
+                "note": "等有能力再挑战"
+              }
+            ],
+            "history": [
+              "Phigros\n正在玩\n\n成绩：13.50 · 最爱：Spasmodic\n\n读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT 11 · 最爱：Grievous Lady\n\n等有能力再挑战"
+            ],
+            "summary": "正在玩 1想玩 1已退坑 0Phigros 等 2 款",
+            "label": "编辑我的音游履历"
+          }
+        },
+        {
+          "name": "rhythm history editor run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "public personal homepage shows the sender's rhythm history decoded from the existing profile envelope",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "bio": "主页简介（回放）",
+            "cover": "dusk",
+            "hidden": false,
+            "count": 2,
+            "items": [
+              "Phigros\n正在玩\n\n成绩：试跑 13.50 · 最爱：Spasmodic\n\n在读谱练习中",
+              "Arcaea\n想玩\n\n成绩：未来 PTT · 最爱：Grievous Lady\n\n想尝试立体轨道"
+            ],
+            "recent": 2
+          }
+        },
+        {
+          "name": "public rhythm-profile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "an existing v10 calendar cache renders without WEB labels and with https assets (no forced refetch)",
+          "pass": true,
+          "detail": {
+            "meta": "首播 2026-01-01",
+            "src": "https://lain.bgm.tv/pic/cover/c/3e/fc/536270_51P45.jpg",
+            "href": "https://bgm.tv/subject/990007",
+            "state": "缓存 1 分钟前"
+          }
+        },
+        {
+          "name": "old-cache context has no page errors",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile desk pet is visible at bottom-left, above the radio dock and clear of chat / page counter",
+          "pass": true,
+          "detail": {
+            "pet": {
+              "l": 8,
+              "t": 685,
+              "r": 86,
+              "b": 768,
+              "w": 78,
+              "h": 83
+            },
+            "music": {
+              "l": 8,
+              "t": 788,
+              "r": 243,
+              "b": 836,
+              "w": 235,
+              "h": 48
+            },
+            "chat": {
+              "l": 338,
+              "t": 734,
+              "r": 382,
+              "b": 778,
+              "w": 44,
+              "h": 44
+            },
+            "count": {
+              "l": 170,
+              "t": 771,
+              "r": 220,
+              "b": 790,
+              "w": 50,
+              "h": 20
+            },
+            "visible": "visible",
+            "overlapMusic": false,
+            "overlapChat": false,
+            "overlapCount": false,
+            "pose": "wave"
+          }
+        },
+        {
+          "name": "mobile 06 音游窝 fits 390px: single-column cards and no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 5,
+            "hash": "#rhythm",
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "columns": 1,
+            "cardW": 324,
+            "cardL": 33,
+            "cardR": 357,
+            "finderL": 18,
+            "finderR": 372,
+            "editL": 33,
+            "editR": 357,
+            "grid": 50,
+            "results": 3
+          }
+        },
+        {
+          "name": "with the mobile menu open, → does not turn the page behind it",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "index": 0,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "tapping a mobile nav link closes the menu with aria-expanded=false and moves to 关于我",
+          "pass": true,
+          "detail": {
+            "open": false,
+            "index": 1,
+            "expanded": "false",
+            "label": "打开导航",
+            "active": "about",
+            "count": "02/10",
+            "sw": 390,
+            "iw": 390
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "prefers-reduced-motion disables pointer trail / click rings, pet tilt / naps and keeps Live2D pointer follow at rest",
+          "pass": true,
+          "detail": {
+            "fx": false,
+            "reduced": true,
+            "rings": 0,
+            "applied": {
+              "eye": 1,
+              "gx": 0,
+              "gy": 0,
+              "hx": 0,
+              "hy": 0,
+              "hz": 0,
+              "bx": 0,
+              "by": 0,
+              "bz": 0,
+              "breath": 0.46
+            },
+            "petTilt": {
+              "x": 0,
+              "y": 0,
+              "r": 0
+            },
+            "petAsleep": false
+          }
+        },
+        {
+          "name": "reduced-motion keeps the desk pet click dialogue/pose but removes bob, hop and hearts",
+          "pass": true,
+          "detail": {
+            "pose": "cat",
+            "hearts": 0,
+            "anim": "none",
+            "visible": "visible",
+            "speaking": true
+          }
+        },
+        {
+          "name": "reduced-motion context has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 74,
+      "total": 74,
+      "finished": "2026-12-27 18:27:15"
     }
   },
   "notes": [
-    "Current build: qish-nest-v10.5. Top-level summary covers ONLY the v10.5 regression: local 69/69 + public HTTPS 69/69 = 138/138.",
-    "v10.5 adds the 06 音游窝 slide between manga and guestbook: nav is 8 items, deck is 10 slides, initial counter 01/10; guestbook/chat chapter numbers become 07/08. The rhythm slide has 13 game cards, a 3-question recommender (device/mood/experience), random pick, device filter and 3 rhythm-radio rows; all 13 official links are https + target=_blank + noopener (HEAD checks were 200 on 2026-12-27).",
-    "音游电台: the three rows map to the existing local AI-generated instrumentals assets/music/track-01..03.m4a via new __QISH_MUSIC__.open/selectAndOpen; the same-track guard resumes without resetting src. No commercial rhythm-game audio is used; UI says so explicitly and points to official links.",
-    "我的音游履历: up to 12 entries {game,status,rank,favorite,note}; editor dialog allows add/edit/delete drafts and an explicit save. Account layer stores it in the existing qish_profile.bio QISH_PROFILE_V2 envelope alongside bio+cover; legacy plain bio and cover-only envelopes still decode. No new SQL/column/table.",
-    "v10.5 QA does NOT write the real cloud: the editor flow was tested with in-page mocked user/rhythm getters and a mock saveRhythm (captured two entries); public profile rhythm rendering was tested by route-replacing qish_profile?select=bio… with a synthetic envelope. Real logged-in saveRhythm upsert and cross-device read still need a manual pass after login.",
-    "v10.1 fixes, v10.2 pointer/Live2D motion, v10.3 merged bangumi/schedule tabs and ten-page desk pet persistence, v10.4 personal homepage/cover/avatar clicks and pet polish all pass inside the same 69-check local and public runs. Test script: qa/qish_nest_v10_5_qa.py; reports qa/review_v10/v10_5_report.json and v10_5_public_report.json.",
-    "QA harness treats net::ERR_ABORTED as a browser cancellation (navigation/reload/pause) rather than a failed request; real page/console failures and the dedicated playback checks are still enforced.",
-    "Not done / limitations: ~6.7MB first load not optimized; public chat/guestbook has no rate limits/moderation; game prices/platforms/availability are curated hints and may become stale; no new licensed audio added."
+    "Current build: qish-nest-v10.6. Top-level summary covers ONLY the v10.6 regression: local 74/74 + public HTTPS 74/74 = 148/148.",
+    "v10.6 expands the 06 音游库 from 13 to 50 cards. Source catalogue: https://api.616.sb/api/public/apps (43 entries read 2026-12-27; it carries no gameplay-category field). 37 new rhythm games added; Arcaea, DEEMO, Project SEKAI and osu! (osu!lazer merged) cover 4 existing entries; Heaven Burns Red (RPG) and Phigros: Glaciaxion World (visual novel) are listed in data.excluded and not recommended; 9 older non-616 games are kept. 50 unique ids and 50 unique https links; all 50 returned HTTP 200 on HEAD check.",
+    "v10.6 kinds: falling/touch/circular/keys/percussion/onekey/story/community/experiment with counts 20/12/5/11/1/2/18/5/10. Cards show 玩法 · …; the library has device + gameplay-kind filters that intersect and a live 当前显示 N / 50 款 count. The recommender has a fourth 想玩哪种玩法 question; labels are editorial, not an official taxonomy.",
+    "v10.6 removes all randomness: no #rhythm-random button, no 随便摇一款 copy, no random member on __QISH_RHYTHM__, no Math.random in rhythm.js. Same tags return the same ranked top 3; impossible tag combinations return 0 with an explanatory message instead of a random fallback.",
+    "v10.1–v10.5 regressions all pass inside the same 74 checks locally and publicly: 10 slides / 8 nav / 01-10 counter, merged bangumi/schedule tabs, desk pet all pages, Live2D, pointer FX, personal homepage/cover, rhythm history/radio, mock online editor and route-mocked public profile log. Real account writes remain untested (no real login/cloud write).",
+    "QA harness treats net::ERR_ABORTED as a browser cancellation (navigation/reload/pause) rather than a failed request; real page/console failures and dedicated playback checks still run. Test script: qa/qish_nest_v10_6_qa.py; reports qa/review_v10/v10_6_report.json and v10_6_public_report.json.",
+    "Not done / limitations: ~6.7MB first load not optimized; public chat/guestbook has no rate limits/moderation; game prices/platforms/availability and editorial level/mood/kind tags may become stale; no game icons, screenshots, audio or APK files were imported."
   ],
-  "latest_site_version": "qish-nest-v10.5"
+  "latest_site_version": "qish-nest-v10.6"
 }

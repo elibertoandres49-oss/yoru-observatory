@@ -1397,9 +1397,9 @@
     cur.hx += (px * 7.4 - cur.hx) * followHead;
     cur.hy += (py * 4.8 - cur.hy) * followHead;
     cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
-    cur.bx += (px * 4.4 - cur.bx) * followBody;
-    cur.by += (py * 1.5 - cur.by) * followBody;
-    cur.bz += (-px * 1.8 - cur.bz) * followBody;
+    cur.bx += (px * 5.8 - cur.bx) * followBody;
+    cur.by += (py * 1.95 - cur.by) * followBody;
+    cur.bz += (-px * 2.45 - cur.bz) * followBody;
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1427,9 +1427,9 @@
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(cur.bx + bodyWave * 1.15, -6.4, 6.4);
-    var appliedBy = clamp(cur.by + soft * 0.38, -3.2, 3.2);
-    var appliedBz = clamp(cur.bz + bodyWave * 2.35, -5.8, 5.8);
+    var appliedBx = clamp(cur.bx + bodyWave * 1.55, -8.4, 8.4);
+    var appliedBy = clamp(cur.by + soft * 0.55, -4.2, 4.2);
+    var appliedBz = clamp(cur.bz + bodyWave * 3.15, -7.4, 7.4);
     var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);

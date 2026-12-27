@@ -30,6 +30,10 @@
   var MAX_BIO = 80;
   var MAX_CHAT_CONTENT = 300;
   var AVATAR_SIZE = 160;
+  var PROFILE_BIO_PREFIX = "QISH_PROFILE_V2\n";
+  var COVER_PRESETS = ["ink", "paper", "grid", "dusk"];
+  var COVER_SIZE = [960, 320];
+  var MAX_COVER_CHARS = 520000;
   var CHAT_POLL = 8000;
   var PUSH_DELAY = 1400;
   var MISSING_TABLE_HINT = "云端表还没建：先在 Supabase 里跑一次 supabase/account-setup.sql 和 supabase/v9-profile-chat.sql，再回来刷新。";
@@ -44,7 +48,9 @@
     profile: null,
     bio: "",
     avatar: "",
+    cover: "",
     pendingAvatar: null,
+    pendingCover: null,
     profiles: {},
     authMode: "login",
     busy: false,
@@ -65,6 +71,7 @@
   };
 
   var els = {};
+  var personState = { userId: "", name: "", bio: "", avatar: "", cover: "", self: false, loading: false, trigger: null };
 
   /* ---------------------------------------------------------------- utils */
 
@@ -91,6 +98,45 @@
   function initialOf(name) {
     var value = String(name || "访").trim();
     return value ? value.slice(0, 1).toUpperCase() : "访";
+  }
+
+  /* v10.4 · no SQL migration: the existing qish_profile.bio text stores an
+     optional profile-v2 envelope for the public cover. Legacy plain bios stay
+     readable, and old clients simply see the envelope as text. */
+  function cleanCover(value) {
+    var text = String(value || "");
+    if (COVER_PRESETS.indexOf(text.replace(/^preset:/, "")) >= 0 && text.indexOf("preset:") === 0) return text;
+    if (/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(text) && text.length <= MAX_COVER_CHARS) return text;
+    return "";
+  }
+  function coverForDisplay(value) {
+    return cleanCover(value) || "preset:ink";
+  }
+  function encodeProfileBio(bio, cover) {
+    var safeCover = cleanCover(cover);
+    if (!safeCover) return String(bio || "");
+    return PROFILE_BIO_PREFIX + JSON.stringify({ bio: String(bio || ""), cover: safeCover });
+  }
+  function decodeProfileBio(raw) {
+    var text = String(raw == null ? "" : raw);
+    if (text.indexOf(PROFILE_BIO_PREFIX) === 0) {
+      try {
+        var parsed = JSON.parse(text.slice(PROFILE_BIO_PREFIX.length));
+        if (parsed && typeof parsed === "object") return { bio: String(parsed.bio || "").slice(0, MAX_BIO), cover: cleanCover(parsed.cover) };
+      } catch (error) { /* fall through to plain text */ }
+    }
+    return { bio: text, cover: "" };
+  }
+  function paintCover(el, cover) {
+    if (!el) return;
+    var value = coverForDisplay(cover);
+    if (/^data:image\//.test(value)) {
+      el.dataset.cover = "custom";
+      el.style.backgroundImage = 'url("' + value.replace(/"/g, "%22") + '")';
+    } else {
+      el.dataset.cover = value.slice(7);
+      el.style.backgroundImage = "";
+    }
   }
 
   function paintAvatar(el, url, fallback) {
@@ -128,6 +174,7 @@
       nickname: patch.nickname != null ? patch.nickname : (current.nickname || ""),
       bio: patch.bio != null ? patch.bio : (current.bio || ""),
       avatar: patch.avatar != null ? patch.avatar : (current.avatar || ""),
+      cover: patch.cover != null ? patch.cover : (current.cover || ""),
       at: Date.now()
     };
     try { localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(next)); } catch (error) { /* private mode */ }
@@ -139,6 +186,7 @@
     if (!cache || !app.user || cache.id !== app.user.id) return;
     app.bio = cache.bio || "";
     app.avatar = cache.avatar || "";
+    app.cover = cleanCover(cache.cover || "");
     app.profile = { nickname: cache.nickname || "" };
   }
 
@@ -147,14 +195,16 @@
     var missing = ids.filter(function (id) { return id && !app.profiles[id]; });
     if (!missing.length) return false;
     try {
-      var res = await app.sb.from(BIO_TABLE).select("user_id, bio, avatar").in("user_id", missing);
+      /* list views only need the avatar; the full public profile (bio + cover)
+         is fetched lazily when a person homepage is actually opened. */
+      var res = await app.sb.from(BIO_TABLE).select("user_id, avatar").in("user_id", missing);
       if (!res.error && Array.isArray(res.data)) {
         res.data.forEach(function (row) {
-          app.profiles[row.user_id] = { bio: row.bio || "", avatar: row.avatar || "" };
+          app.profiles[row.user_id] = { bio: "", avatar: row.avatar || "", cover: "", nickname: "" };
         });
       }
       missing.forEach(function (id) {
-        if (!app.profiles[id]) app.profiles[id] = { bio: "", avatar: "" };
+        if (!app.profiles[id]) app.profiles[id] = { bio: "", avatar: "", cover: "", nickname: "" };
       });
       return true;
     } catch (error) { return false; }
@@ -281,6 +331,42 @@
     return Number(b.at || 0) > Number(a.at || 0) ? b : a;
   }
 
+  /* v10.4 · crop a wide homepage cover in the browser: 960 × 320, WebP 0.72 */
+  function shrinkCover(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error("只能选图片文件。")); return; }
+      if (file.size > 16 * 1024 * 1024) { reject(new Error("图片太大了，16MB 以内。")); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      function render(width, height) {
+        var canvas = document.createElement("canvas");
+        canvas.width = width; canvas.height = height;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, width, height);
+        var scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+        var sw = width / scale, sh = height / scale;
+        var sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+        return canvas;
+      }
+      img.onload = function () {
+        try {
+          var out = render(COVER_SIZE[0], COVER_SIZE[1]).toDataURL("image/webp", 0.72);
+          if (!/^data:image\/webp/.test(out)) out = render(COVER_SIZE[0], COVER_SIZE[1]).toDataURL("image/jpeg", 0.78);
+          if (out.length > 320000) {
+            out = render(720, 240).toDataURL("image/webp", 0.65);
+            if (!/^data:image\/webp/.test(out)) out = render(720, 240).toDataURL("image/jpeg", 0.7);
+          }
+          URL.revokeObjectURL(url);
+          if (out.length > MAX_COVER_CHARS) { reject(new Error("背景图还是有点大，换一张简单一点的图试试。")); return; }
+          resolve(out);
+        } catch (error) { URL.revokeObjectURL(url); reject(error); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("这张图读不出来，换一张试试。")); };
+      img.src = url;
+    });
+  }
+
   /* ---------------------------------------------------------------- client */
 
   function initClient() {
@@ -319,7 +405,7 @@
   }
 
   function lockBody(on) {
-    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog"].some(function (sel) {
+    var others = ["#photo-dialog", "#manga-dialog", "#auth-dialog", "#profile-dialog", "#person-dialog"].some(function (sel) {
       var el = $(sel);
       return el && el.open;
     });
@@ -356,7 +442,9 @@
     app.profile = null;
     app.bio = "";
     app.avatar = "";
+    app.cover = "";
     app.pendingAvatar = null;
+    app.pendingCover = null;
     renderAccount();
     renderGuestbookState();
     renderGuestbook();
@@ -376,13 +464,36 @@
       var ext = await app.sb.from(BIO_TABLE).select("bio, avatar").eq("user_id", app.user.id).maybeSingle();
       if (!ext.error && ext.data) extra = ext.data;
     } catch (error) { /* 简介表还没建也不阻塞登录 */ }
-    app.bio = extra ? String(extra.bio || "") : app.bio || "";
-    app.avatar = extra ? String(extra.avatar || "") : app.avatar || "";
-    if (app.user && (app.bio || app.avatar)) {
-      app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar };
+    if (extra) {
+      var decoded = decodeProfileBio(extra.bio);
+      app.bio = decoded.bio;
+      app.cover = decoded.cover;
+      app.avatar = String(extra.avatar || "");
     }
-    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar });
+    if (app.user && (app.bio || app.avatar || app.cover)) {
+      app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, nickname: nickname };
+    }
+    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover });
     return { nickname: nickname };
+  }
+
+  async function loadPersonProfile(userId) {
+    var client = app.sb || initClient();
+    if (!client) return app.profiles[userId] || null;
+    var entry = app.profiles[userId] || { bio: "", avatar: "", cover: "", nickname: "" };
+    try {
+      var ext = await client.from(BIO_TABLE).select("bio, avatar").eq("user_id", userId).maybeSingle();
+      if (!ext.error && ext.data) {
+        var decoded = decodeProfileBio(ext.data.bio);
+        entry.bio = decoded.bio;
+        entry.cover = decoded.cover;
+        entry.avatar = String(ext.data.avatar || entry.avatar || "");
+      }
+      var nickRes = await client.from(PROFILE_TABLE).select("nickname").eq("user_id", userId).maybeSingle();
+      if (!nickRes.error && nickRes.data && nickRes.data.nickname) entry.nickname = String(nickRes.data.nickname).slice(0, 24);
+      app.profiles[userId] = entry;
+      return entry;
+    } catch (error) { return entry; }
   }
 
   async function pullState() {
@@ -487,6 +598,7 @@
         : "登录后同步番剧架与阅读进度";
     }
     if (els.menuLogout) els.menuLogout.hidden = !logged;
+    if (els.menuHome) els.menuHome.hidden = !logged;
     if (els.menuProfile) els.menuProfile.textContent = logged ? "我的资料 / 云端同步" : "登录 / 注册";
     renderSyncInfo();
     renderProfileDialog();
@@ -530,6 +642,18 @@
     if (els.profileSave) els.profileSave.disabled = !logged;
     if (els.profilePush) els.profilePush.disabled = !logged;
     if (els.profilePull) els.profilePull.disabled = !logged;
+    renderProfileCoverControls();
+  }
+
+  function renderProfileCoverControls() {
+    var value = app.pendingCover != null ? app.pendingCover : app.cover;
+    paintCover(els.profileCoverPreview, value);
+    var shown = coverForDisplay(value);
+    $$("[data-cover-preset]", els.profileDialog || document).forEach(function (button) {
+      button.setAttribute("aria-pressed", String("preset:" + button.getAttribute("data-cover-preset") === shown));
+    });
+    if (els.profileCoverUpload) els.profileCoverUpload.disabled = !app.user;
+    if (els.profileCoverClear) els.profileCoverClear.disabled = !app.user;
   }
 
   function renderGuestbookState() {
@@ -684,12 +808,103 @@
     lockBody(false);
   }
 
+  /* v10.4 · personal homepage dialog (cover + avatar + nickname + bio + recent public posts) */
+  function recentFootprints(userId) {
+    var rows = [];
+    (app.chat || []).forEach(function (item) {
+      if (item && item.user_id === userId) rows.push({ kind: "聊天", text: String(item.content || ""), at: item.created_at });
+    });
+    (app.guestbook || []).forEach(function (item) {
+      if (item && item.user_id === userId) rows.push({ kind: "留言", text: String(item.content || ""), at: item.created_at });
+    });
+    rows.sort(function (a, b) { return new Date(b.at || 0).getTime() - new Date(a.at || 0).getTime(); });
+    return rows.slice(0, 3);
+  }
+
+  function renderPersonPage() {
+    if (!els.personDialog) return;
+    var name = personState.name || "窝内成员";
+    if (els.personName) els.personName.textContent = name;
+    if (els.personBio) {
+      var bioText = personState.bio || (personState.loading ? "正在打开公开主页…" : (personState.self ? "还没有写简介，去「编辑我的主页」写一句吧。" : "这个人还没有写简介。"));
+      els.personBio.textContent = bioText;
+    }
+    paintAvatar(els.personAvatar, personState.avatar, initialOf(name));
+    paintCover(els.personCover, personState.cover);
+    if (els.personHomeNote) els.personHomeNote.textContent = personState.self ? "你的主页 · 背景可自定义" : "公开主页 · 头像可以点进来";
+    if (els.personEdit) els.personEdit.hidden = !personState.self;
+    var rows = recentFootprints(personState.userId);
+    if (els.personRecent) els.personRecent.hidden = rows.length === 0;
+    if (els.personRecentList) {
+      els.personRecentList.replaceChildren();
+      rows.forEach(function (row) {
+        var li = document.createElement("li");
+        li.className = "person-foot";
+        var kind = document.createElement("span");
+        kind.className = "person-foot-kind";
+        kind.textContent = row.kind;
+        var text = document.createElement("p");
+        text.className = "person-foot-text";
+        text.textContent = row.text;
+        var time = document.createElement("time");
+        time.className = "person-foot-time";
+        time.textContent = formatTime(row.at);
+        li.appendChild(kind); li.appendChild(text); li.appendChild(time);
+        els.personRecentList.appendChild(li);
+      });
+    }
+  }
+
+  async function openPersonPage(userId, fallbackName) {
+    userId = String(userId || "");
+    if (!userId) return;
+    closeMenu();
+    if (document.activeElement && document.activeElement.focus) personState.trigger = document.activeElement;
+    var self = !!(app.user && app.user.id === userId);
+    var known = self ? { nickname: nickOf(app.user, app.profile), bio: app.bio, avatar: app.avatar, cover: app.cover } : (app.profiles[userId] || {});
+    personState = {
+      userId: userId,
+      name: String(known.nickname || fallbackName || "窝内成员").slice(0, 24),
+      bio: String(known.bio || ""),
+      avatar: String(known.avatar || ""),
+      cover: cleanCover(known.cover || ""),
+      self: self,
+      loading: !self,
+      trigger: personState.trigger || null
+    };
+    if (!els.personDialog) return;
+    renderPersonPage();
+    if (!els.personDialog.open) {
+      if (typeof els.personDialog.showModal === "function") els.personDialog.showModal();
+      else els.personDialog.setAttribute("open", "");
+    }
+    lockBody(true);
+    window.setTimeout(function () { if (els.personCloseX) els.personCloseX.focus({ preventScroll: true }); }, 60);
+    if (self) { personState.loading = false; return; }
+    var entry = await loadPersonProfile(userId);
+    if (personState.userId !== userId) return;
+    if (entry) {
+      personState.name = String(entry.nickname || personState.name || "窝内成员").slice(0, 24);
+      personState.bio = String(entry.bio || "");
+      personState.avatar = String(entry.avatar || "");
+      personState.cover = cleanCover(entry.cover || "");
+    }
+    personState.loading = false;
+    if (els.personDialog && els.personDialog.open) renderPersonPage();
+  }
+
+  function closePersonPage() {
+    if (els.personDialog && els.personDialog.open) els.personDialog.close();
+    lockBody(false);
+  }
+
   async function saveProfile() {
     if (!app.sb || !app.user) return;
     var nickname = String(els.profileNickname && els.profileNickname.value || "").trim().slice(0, 20);
     var bio = String(els.profileBio && els.profileBio.value || "").trim().slice(0, MAX_BIO);
     if (!nickname) { setProfileMessage("昵称不能为空。", "error"); return; }
     var avatar = app.pendingAvatar != null ? app.pendingAvatar : app.avatar;
+    var cover = app.pendingCover != null ? app.pendingCover : app.cover;
     if (els.profileSave) els.profileSave.disabled = true;
     if (els.profileSave) {
       var label = els.profileSave.querySelector("span");
@@ -706,32 +921,38 @@
     try {
       var extRes = await app.sb.from(BIO_TABLE).upsert({
         user_id: app.user.id,
-        bio: bio,
+        bio: encodeProfileBio(bio, cover),
         avatar: avatar || null,
         updated_at: new Date().toISOString()
       }, { onConflict: "user_id" });
       if (extRes.error) {
-        problems.push("简介 / 头像：" + friendly(extRes.error));
+        problems.push("简介 / 头像 / 背景：" + friendly(extRes.error));
       } else {
         app.bio = bio;
         app.avatar = avatar || "";
+        app.cover = cleanCover(cover);
         app.pendingAvatar = null;
+        app.pendingCover = null;
       }
-    } catch (error) { problems.push("简介 / 头像：" + friendly(error)); }
+    } catch (error) { problems.push("简介 / 头像 / 背景：" + friendly(error)); }
 
-    if (app.user) app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar };
-    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar });
+    if (app.user) app.profiles[app.user.id] = { bio: app.bio, avatar: app.avatar, cover: app.cover, nickname: nickname };
+    writeProfileCache({ nickname: nickname, bio: app.bio, avatar: app.avatar, cover: app.cover });
     renderAccount();
     renderProfileDialog();
     renderChat();
     renderGuestbook();
+    if (els.personDialog && els.personDialog.open && personState.userId === app.user.id) {
+      personState.name = nickname; personState.bio = app.bio; personState.avatar = app.avatar; personState.cover = app.cover;
+      renderPersonPage();
+    }
     if (els.profileSave) {
       els.profileSave.disabled = false;
       var back = els.profileSave.querySelector("span");
       if (back) back.textContent = "保存资料";
     }
     if (problems.length) setProfileMessage(problems.join("；"), "error");
-    else setProfileMessage("资料已保存，聊天和留言里的头像也一起换了。", "ok");
+    else setProfileMessage("资料已保存，头像、聊天留言里的我，还有个人主页背景都一起换了。", "ok");
   }
 
   function pickAvatar() {
@@ -752,6 +973,41 @@
     } catch (error) {
       setProfileMessage(error && error.message ? error.message : "这张图处理不了，换一张试试。", "error");
     }
+  }
+
+  function chooseCoverPreset(name) {
+    if (!app.user) return;
+    if (COVER_PRESETS.indexOf(name) < 0) return;
+    app.pendingCover = "preset:" + name;
+    renderProfileDialog();
+    setProfileMessage("已选「" + ({ ink: "墨纹", paper: "白纸", grid: "网格", dusk: "暮色" }[name] || name) + "」主页背景，点「保存资料」后生效。", "ok");
+  }
+
+  function pickCover() {
+    if (!els.profileCoverFile) return;
+    els.profileCoverFile.value = "";
+    els.profileCoverFile.click();
+  }
+
+  async function onCoverPicked() {
+    var file = els.profileCoverFile && els.profileCoverFile.files && els.profileCoverFile.files[0];
+    if (!file) return;
+    setProfileMessage("正在把这张图裁成 960 × 320 的主页背景…");
+    try {
+      var data = await shrinkCover(file);
+      app.pendingCover = data;
+      renderProfileDialog();
+      setProfileMessage("背景图准备好了，点「保存资料」才会写入你的公开主页。", "ok");
+    } catch (error) {
+      setProfileMessage(error && error.message ? error.message : "这张图处理不了，换一张试试。", "error");
+    }
+  }
+
+  function clearCover() {
+    if (!app.user) return;
+    app.pendingCover = "";
+    renderProfileDialog();
+    setProfileMessage("已恢复默认墨纹主页背景，点「保存资料」后生效。", "ok");
   }
 
   function setProfileMessage(message, tone) {
@@ -855,9 +1111,20 @@
     var avatarUrl = avatarOf(item.user_id);
     var name = String(item.nickname || "无名氏").slice(0, 24);
 
-    var avatar = document.createElement("span");
-    avatar.className = "chat-avatar";
-    avatar.setAttribute("aria-hidden", "true");
+    var avatar;
+    if (item.user_id) {
+      avatar = document.createElement("button");
+      avatar.type = "button";
+      avatar.className = "chat-avatar chat-avatar-btn";
+      avatar.setAttribute("data-profile-user", String(item.user_id));
+      avatar.setAttribute("data-profile-name", name);
+      avatar.setAttribute("aria-label", "查看 " + name + " 的个人主页");
+      avatar.title = "查看 " + name + " 的个人主页";
+    } else {
+      avatar = document.createElement("span");
+      avatar.className = "chat-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+    }
     paintAvatar(avatar, avatarUrl, initialOf(name));
 
     var body = document.createElement("div");
@@ -1136,9 +1403,20 @@
       var head = document.createElement("div");
       head.className = "gb-item-head";
 
-      var badge = document.createElement("span");
-      badge.className = "gb-item-badge";
-      badge.setAttribute("aria-hidden", "true");
+      var badge;
+      if (item.user_id) {
+        badge = document.createElement("button");
+        badge.type = "button";
+        badge.className = "gb-item-badge gb-item-badge-btn";
+        badge.setAttribute("data-profile-user", String(item.user_id));
+        badge.setAttribute("data-profile-name", String(item.nickname || "无名氏").slice(0, 24));
+        badge.setAttribute("aria-label", "查看 " + String(item.nickname || "无名氏").slice(0, 24) + " 的个人主页");
+        badge.title = "查看个人主页";
+      } else {
+        badge = document.createElement("span");
+        badge.className = "gb-item-badge";
+        badge.setAttribute("aria-hidden", "true");
+      }
       paintAvatar(badge, avatarOf(item.user_id), initialOf(item.nickname));
 
       var who = document.createElement("div");
@@ -1229,6 +1507,7 @@
     els.menuName = $("#account-menu-name");
     els.menuSub = $("#account-menu-sub");
     els.menuProfile = $("#account-menu-profile");
+    els.menuHome = $("#account-menu-home");
     els.menuLogout = $("#account-menu-logout");
 
     els.authDialog = $("#auth-dialog");
@@ -1259,6 +1538,22 @@
     els.syncShelf = $("#profile-sync-shelf");
     els.syncManga = $("#profile-sync-manga");
     els.syncTime = $("#profile-sync-time");
+    els.profileCoverPreview = $("#profile-cover-preview");
+    els.profileCoverFile = $("#profile-cover-file");
+    els.profileCoverUpload = $("#profile-cover-upload");
+    els.profileCoverClear = $("#profile-cover-clear");
+
+    els.personDialog = $("#person-dialog");
+    els.personCover = $("#person-cover");
+    els.personAvatar = $("#person-avatar");
+    els.personName = $("#person-name");
+    els.personBio = $("#person-bio");
+    els.personHomeNote = $("#person-home-note");
+    els.personRecent = $("#person-recent");
+    els.personRecentList = $("#person-recent-list");
+    els.personEdit = $("#person-edit");
+    els.personClose = $("#person-close");
+    els.personCloseX = $("#person-close-x");
 
     els.chatCount = $("#chat-count");
     els.chatStateNode = $("#chat-state");
@@ -1318,6 +1613,12 @@
         else openAuthDialog("login");
       });
     }
+    if (els.menuHome) {
+      els.menuHome.addEventListener("click", function () {
+        if (app.user) openPersonPage(app.user.id);
+        else openAuthDialog("login");
+      });
+    }
     if (els.menuLogout) els.menuLogout.addEventListener("click", signOut);
 
     $$("[data-auth-tab]").forEach(function (tab) {
@@ -1338,6 +1639,12 @@
     if (els.profileSave) els.profileSave.addEventListener("click", saveProfile);
     if (els.profileAvatarBtn) els.profileAvatarBtn.addEventListener("click", pickAvatar);
     if (els.profileAvatarFile) els.profileAvatarFile.addEventListener("change", onAvatarPicked);
+    $$("[data-cover-preset]").forEach(function (button) {
+      button.addEventListener("click", function () { chooseCoverPreset(button.getAttribute("data-cover-preset")); });
+    });
+    if (els.profileCoverUpload) els.profileCoverUpload.addEventListener("click", pickCover);
+    if (els.profileCoverFile) els.profileCoverFile.addEventListener("change", onCoverPicked);
+    if (els.profileCoverClear) els.profileCoverClear.addEventListener("click", clearCover);
     if (els.profileBio) {
       els.profileBio.addEventListener("input", function () {
         if (els.profileBioCount) els.profileBioCount.textContent = String(els.profileBio.value.length) + " / " + MAX_BIO;
@@ -1358,6 +1665,33 @@
         else setProfileMessage(friendly(res.error), "error");
       });
     }
+
+    if (els.personClose) els.personClose.addEventListener("click", closePersonPage);
+    if (els.personCloseX) els.personCloseX.addEventListener("click", closePersonPage);
+    if (els.personEdit) {
+      els.personEdit.addEventListener("click", function () {
+        closePersonPage();
+        openProfileDialog();
+      });
+    }
+    if (els.personDialog) {
+      els.personDialog.addEventListener("click", function (event) { if (event.target === els.personDialog) closePersonPage(); });
+      els.personDialog.addEventListener("close", function () {
+        lockBody(false);
+        var trigger = personState.trigger;
+        personState.trigger = null;
+        if (trigger && document.contains(trigger) && trigger.offsetParent !== null && typeof trigger.focus === "function") trigger.focus({ preventScroll: true });
+      });
+      els.personDialog.addEventListener("cancel", function () { lockBody(false); });
+    }
+    /* v10.4 · click a chat / guestbook avatar to open that sender's homepage */
+    document.addEventListener("click", function (event) {
+      var trigger = event.target && event.target.closest && event.target.closest("[data-profile-user]");
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openPersonPage(trigger.getAttribute("data-profile-user"), trigger.getAttribute("data-profile-name") || "");
+    });
 
     if (els.gbForm) els.gbForm.addEventListener("submit", postMessage);
     if (els.gbRefresh) {
@@ -1473,7 +1807,10 @@
     get nickname() { return app.user ? nickOf(app.user, app.profile) : null; },
     get bio() { return app.bio || ""; },
     get avatar() { return app.avatar || ""; },
+    get cover() { return app.cover || ""; },
     get pendingAvatar() { return app.pendingAvatar; },
+    get pendingCover() { return app.pendingCover; },
+    get person() { return { userId: personState.userId, name: personState.name, bio: personState.bio, avatar: personState.avatar, cover: personState.cover, self: personState.self, loading: personState.loading }; },
     get guestbook() { return app.guestbook.slice(); },
     get guestState() { return app.guestState; },
     get chat() { return app.chat.slice(); },
@@ -1483,6 +1820,8 @@
     get lastSyncAt() { return app.lastSyncAt; },
     openAuth: openAuthDialog,
     openProfile: openProfileDialog,
+    openPerson: openPersonPage,
+    profileCodec: { encode: encodeProfileBio, decode: decodeProfileBio, cleanCover: cleanCover, coverForDisplay: coverForDisplay, shrinkCover: shrinkCover, previewCover: function (cover) { app.pendingCover = cleanCover(cover); renderProfileDialog(); } },
     openChat: openDock,
     closeChat: closeDock,
     reloadGuestbook: function () { app.guestState = "idle"; return loadGuestbook(true); },

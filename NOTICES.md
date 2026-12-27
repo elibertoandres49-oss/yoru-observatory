@@ -30,6 +30,7 @@
 
 - **v10.3 桌宠图**：`assets/desk-pet/wave.webp`、`cat.webp`、`question.webp`、`sleep.webp` 四张透明小图是从用户提供的「梓」角色表情设定图（1440 × 906 的参考图）裁切、去白底并缩成 WebP 的展示用 chibi 图，不是本项目原创美术；角色 / 插画权利属于原权利人。它们只按用户要求用于网站左下角桌宠的换姿势展示，随站点文件一并提供；若需另作他用，请先确认原图授权。
 
+- **v10.4 个人主页 / 封面**：昵称、头像、简介、主页背景和最近 3 条公开足迹会通过站内的「我的个人主页」对任何访客公开（聊天 / 留言头像可点入）。主页背景保存在 `qish_profile.bio` 的 v2 envelope 内，可以是四个 CSS 预设（墨纹 / 白纸 / 网格 / 暮色）之一或你在浏览器里裁成 960 × 320 WebP 后得到的 data URL；**不要上传含有住址、证件、私人联系方式等敏感信息的背景图**。上传前可随时换成预设或恢复默认，公开数据可在个人资料窗口更新。
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

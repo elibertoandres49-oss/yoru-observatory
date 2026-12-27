@@ -1,5 +1,16 @@
 # QA 报告 · QISHの窝
 
+## v10.4 个人主页 + 自定义封面 + 桌宠 / 身体增强验收（2026-12-27）
+
+- **结果**：`site-version=qish-nest-v10.4`，本地 **50 / 50 通过**，`failed = []`；脚本 `qa/qish_nest_v10_4_qa.py`，逐项见 `qa-report.json` 的 `v10_4_regression`（公开 HTTPS 见发布后补充的 `v10_4_public_regression`）。
+- **个人主页与头像入口**：真实打开聊天的 `#chat-list .chat-avatar-btn`（2 个）和留言的 `#gb-list .gb-item-badge-btn`（1 个）都是 `BUTTON`、`aria-label="查看 … 的个人主页"`；点第一条聊天头像后 `#person-dialog[open]=true`、`modal-open=true`、姓名与消息昵称一致、封面 `data-cover=ink` 且有背景、`person-avatar.has-avatar=true` 且背景为真实头像 data URL、页面有 `recentCount=2` 条最近足迹可见、`person-edit` 对别人隐藏；关闭后 dialog 关闭、`modal-open=false`、桌宠恢复 visible。留言头像走同一条 home page；Esc 关闭并释放 modal lock。
+- **自定义背景**：`profileCodec.encode('hello <b>', 'preset:dusk')` → 以 `QISH_PROFILE_V2` 前缀的 JSON 包装，decode 回 `bio:"hello <b>" / cover:"preset:dusk"`；旧纯文本 `decode("old plain bio")` → `{bio:"old plain bio", cover:""}`；`javascript:` 被拒、`data:image/webp;base64,AAAA` 被接受、空值显示 `preset:ink`。用 1440×906 上传测试图（`character_ref.jpg`）调用 `shrinkCover`，输出为 `data:image/webp;base64,…` 且 ≤ 520000 字符，预览 `dataset.cover=custom` 且背景含 data URL；切 `preset:dusk`→`dusk`，回默认→`ink`。资料弹窗存在 4 个预设（ink 选中，其余未选中）和 `accept=image/*` 上传 input；未登录时上传禁用。
+- **存储兼容**：没有新增 SQL / 列；背景保存在 `qish_profile.bio` 的 v2 envelope 中，`loadProfiles` 列表查询只取 `user_id, avatar`，打开他人主页才用 `loadPersonProfile` 取 `bio, avatar`，并顺带读 `public_user_list.nickname`；旧纯文本简介保持可读。QA 未登录 / 未写云端数据，所以真实写入需要登录后手动确认。
+- **桌宠 v10.4**：鼠标指向右侧时 `tilt.x=3.50 / tx=3.50px / rot=3.11°`，移到左侧后 `x=−0.77 / tx=−0.77px / rot=−0.68°`，显示 CSS 变量随 rAF 缓动；`nap()` 后 `asleep=true / pose=sleep / is-asleep / label 有打盹`，鼠标移到桌宠上后 `asleep=false / pose=wave / message"唔…我醒啦！" / speaking=true`。`prefers-reduced-motion` 下 tilt=(0,0,0)、不自动 nap、点击仍换姿势 / 说话，但爱心 0、动画 none。
+- **Live2D v10.4**：右上 applied `bx=4.771, by=1.986, bz=1.696`，目标 `current bx=3.259 / by=1.888 / bz=−1.377`；左下 applied `bx=−4.338, by=−2.265, bz=5.172`，目标 `bx=−5.698 / by=−1.894 / bz=2.407`（v10.3 约右 3.31 / 左 −3.17，待机波动计入 applied）。眼 `gx`、头 `hx/hy`、身体 `bx/by/bz` 仍分别缓动；早采样与稳定值有差异。
+- **保留回归**：v10.3 的 9 页 deck / 7 项导航 / 番剧合并 tab / 懒加载 / 键盘切换 / 桌宠 9 页常驻、v10.2 的鼠标墨点 / 拖尾环 / 点击扩散 / 减弱动效、v10.1 的 19 项修复与全部 9 页宽度测试在本轮 50 项里全部通过。
+- **未做**：首屏约 6.7MB 体积优化；公开留言 / 聊天频控 / 管理。真实登录写入（保存资料 / 上传背景 / 跨用户查看）需要在有登录态时手工确认——本机 QA 只测了现有匿名读取、DOM、编解码、裁图与界面入口，没有创建一个真实账号或写入云端。
+
 ## v10.3 合并布局 + 桌宠 + 身体动效验收（2026-12-27）
 
 - **范围**：03 番剧架 + 新番时间表合并、9 页 deck / 7 项导航、页内标签与键盘切换、左下角常驻桌宠（四姿势 / 对白 / 爱心 / 手机布局）、Live2D 身体跟随二次加强；桌面 1440×900、手机 390×844、`prefers-reduced-motion: reduce`；Microsoft Edge / Playwright。

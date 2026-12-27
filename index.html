@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.3">
+  <meta name="site-version" content="qish-nest-v10.4">
   <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
   <title>QISHの窝 · 个人博客</title>
   <meta property="og:type" content="website">
@@ -78,6 +78,7 @@
               <strong id="account-menu-name">本机访客</strong>
               <span id="account-menu-sub">登录后同步番剧架与阅读进度</span>
             </p>
+            <button class="account-menu-item" id="account-menu-home" type="button">我的个人主页</button>
             <button class="account-menu-item" id="account-menu-profile" type="button">我的资料 / 云端同步</button>
             <button class="account-menu-item" id="account-menu-logout" type="button" hidden>退出登录</button>
           </div>
@@ -858,6 +859,27 @@
         <textarea id="profile-bio" class="profile-bio-input" rows="2" maxlength="80" placeholder="一句话介绍自己，会出现在头像旁和聊天里"></textarea>
       </label>
 
+      <fieldset class="profile-cover-field">
+        <legend>主页背景 <span class="field-count">显示在个人主页顶部</span></legend>
+        <div class="profile-cover-layout">
+          <div class="profile-cover-preview" id="profile-cover-preview" data-cover="ink" aria-hidden="true"></div>
+          <div class="profile-cover-side">
+            <div class="profile-cover-presets" role="group" aria-label="预设主页背景">
+              <button class="cover-preset" type="button" data-cover-preset="ink" aria-pressed="true">墨纹</button>
+              <button class="cover-preset" type="button" data-cover-preset="paper" aria-pressed="false">白纸</button>
+              <button class="cover-preset" type="button" data-cover-preset="grid" aria-pressed="false">网格</button>
+              <button class="cover-preset" type="button" data-cover-preset="dusk" aria-pressed="false">暮色</button>
+            </div>
+            <div class="profile-cover-btns">
+              <button class="btn btn-outline" id="profile-cover-upload" type="button">上传背景图</button>
+              <button class="btn btn-outline" id="profile-cover-clear" type="button">恢复默认</button>
+            </div>
+            <p class="profile-cover-note">横图居中裁成 960 × 320，背景和简介一样公开显示。</p>
+          </div>
+        </div>
+        <input class="profile-file" id="profile-cover-file" type="file" accept="image/*" hidden>
+      </fieldset>
+
       <div class="profile-sync">
         <div class="profile-sync-row"><span>番剧架</span><b id="profile-sync-shelf">未连接</b></div>
         <div class="profile-sync-row"><span>阅读进度</span><b id="profile-sync-manga">未连接</b></div>
@@ -870,8 +892,40 @@
         <button class="btn btn-outline" id="profile-pull" type="button">拉回云端</button>
       </div>
       <p class="auth-msg" id="profile-msg" role="status" aria-live="polite"></p>
-      <p class="auth-note">头像会缩到 160 × 160 再上传，和昵称、简介一起公开显示；云端只存番剧 id / 标题 / 封面链接与漫画页码，不存相册照片、不存密码、不存邮箱。</p>
+      <p class="auth-note">头像会缩到 160 × 160、主页背景裁成 960 × 320 再上传，和昵称、简介一起公开显示；云端只存番剧 id / 标题 / 封面链接与漫画页码，不存相册照片、不存密码、不存邮箱。</p>
     </div>
+  </dialog>
+
+  <!-- v10.4 · personal homepage (opened from account menu / message avatars) -->
+  <dialog class="person-dialog" id="person-dialog" aria-labelledby="person-name">
+    <article class="person-page">
+      <header class="person-cover" id="person-cover" data-cover="ink">
+        <span class="person-cover-kicker">QISHの窝 <i>·</i> PERSONAL HOMEPAGE</span>
+        <button class="photo-dialog-close person-close-x" id="person-close-x" type="button" aria-label="关闭个人主页">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="person-body">
+        <div class="person-avatar" id="person-avatar" aria-hidden="true">梓</div>
+        <div class="person-headline">
+          <p class="person-kicker">MEMBER PROFILE · 个人主页</p>
+          <h3 id="person-name">—</h3>
+          <p class="person-bio" id="person-bio"></p>
+        </div>
+        <div class="person-chips">
+          <span class="person-chip">QISHの窝 · 窝内成员</span>
+          <span class="person-chip" id="person-home-note">公开主页</span>
+        </div>
+        <section class="person-recent" id="person-recent" hidden>
+          <h4>最近的公开足迹</h4>
+          <ul id="person-recent-list"></ul>
+        </section>
+        <div class="person-actions">
+          <button class="btn btn-pop" id="person-edit" type="button" hidden>编辑我的主页</button>
+          <button class="btn btn-outline" id="person-close" type="button">收起</button>
+        </div>
+      </div>
+    </article>
   </dialog>
 
   <!-- v10.3 · persistent desk pet 梓 (lives outside the pager so every page keeps it) -->

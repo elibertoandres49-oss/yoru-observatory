@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-27",
-  "site_version": "qish-nest-v10.9",
+  "generated": "2026-12-28",
+  "site_version": "qish-nest-v11.1",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 194,
-    "total": 194,
+    "passed": 98,
+    "total": 98,
     "failed": []
   },
   "suites": {
@@ -22079,16 +22079,6195 @@
       "passed": 97,
       "total": 97,
       "finished": "2026-12-27 20:55:30"
+    },
+    "v11_1_regression": {
+      "url": "http://127.0.0.1:8766/",
+      "started": "2026-12-28 12:43:02",
+      "checks": [
+        {
+          "name": "v11.1 build marker, eleven slides, nine nav items and 01/11 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v11.1",
+            "total": 11,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat"
+            ],
+            "count": "01/11"
+          }
+        },
+        {
+          "name": "07 抽卡 is slide 07 of 11 and shows five tabs: 开卡包 / 图鉴 / 收藏 / 卡包铺 / 成就",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "count": "07/11",
+            "active": "gacha",
+            "tabs": [
+              "开卡包",
+              "图鉴",
+              "收藏",
+              "卡包铺",
+              "成就"
+            ],
+            "state": {
+              "version": 3,
+              "opened": 0,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798432985860,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {},
+                "n": {},
+                "kinds": [],
+                "day": "",
+                "streak": 0,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "total": 41899,
+            "packsText": "10",
+            "packCount": "×10",
+            "packName": "卡包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "hint": "41,899 张卡就位。点卡包或向右拖封口。",
+            "timer": "距下 20 包 01:57 · 最多 100 包",
+            "allHidden": true,
+            "tenHidden": true,
+            "hasOpenOne": false,
+            "paneShop": true,
+            "paneTrophy": true,
+            "kinds": [
+              {
+                "id": "base",
+                "name": "基础包",
+                "count": 41899,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "rare",
+                "name": "稀有包",
+                "count": 41899,
+                "tiers": "R / SR / SSR / UR",
+                "weights": [
+                  0,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "blue"
+              },
+              {
+                "id": "superRare",
+                "name": "超稀有包",
+                "count": 41899,
+                "tiers": "SR / SSR / UR",
+                "weights": [
+                  0,
+                  0,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "gold",
+                "name": "黄金包",
+                "count": 41899,
+                "tiers": "SSR",
+                "weights": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "shelf": "gold"
+              },
+              {
+                "id": "animation",
+                "name": "动画包",
+                "count": 29915,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "game",
+                "name": "游戏包",
+                "count": 6747,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "book",
+                "name": "书籍包",
+                "count": 5237,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "ancient",
+                "name": "1989年及以前包",
+                "count": 1060,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "antiquity",
+                "name": "90年代包",
+                "count": 4757,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "medieval",
+                "name": "00年代包",
+                "count": 9711,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "earlymodern",
+                "name": "10年代包",
+                "count": 20207,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "modern",
+                "name": "20年代包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "women",
+                "name": "女性包",
+                "count": 20261,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "men",
+                "name": "男性包",
+                "count": 18136,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "kid",
+                "name": "新番包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "youth",
+                "name": "热门作品包",
+                "count": 4872,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "elder",
+                "name": "经典老番包",
+                "count": 6319,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "strong",
+                "name": "战力包",
+                "count": 158,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "genius",
+                "name": "智力包",
+                "count": 151,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "happy",
+                "name": "羁绊包",
+                "count": 160,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "beauty",
+                "name": "魅力包",
+                "count": 171,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "lucky",
+                "name": "幸运包",
+                "count": 152,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              }
+            ],
+            "trophies": 26
+          }
+        },
+        {
+          "name": "fresh v3 save: 10 base packs, currentPack=base, trophy/shelf initialized and initialized migration marker",
+          "pass": true,
+          "detail": {
+            "version": 3,
+            "opened": 0,
+            "packs": {
+              "base": 10
+            },
+            "lastRefill": 1798432985860,
+            "cards": {},
+            "order": [],
+            "fav": [],
+            "duplicates": 0,
+            "currentPack": "base",
+            "trophy": {
+              "seen": {},
+              "n": {},
+              "kinds": [],
+              "day": "",
+              "streak": 0,
+              "hot": 0,
+              "initialized": true
+            },
+            "shelf": {
+              "slot": "5994776",
+              "offers": [
+                "game",
+                "rare",
+                "women",
+                "earlymodern",
+                "book",
+                "modern"
+              ],
+              "claimed": []
+            }
+          }
+        },
+        {
+          "name": "fresh pack stack shows ×10, click/drag hint, +20/2min timer, and hides 全开 / 十连 before the first pack",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "count": "07/11",
+            "active": "gacha",
+            "tabs": [
+              "开卡包",
+              "图鉴",
+              "收藏",
+              "卡包铺",
+              "成就"
+            ],
+            "state": {
+              "version": 3,
+              "opened": 0,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798432985860,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {},
+                "n": {},
+                "kinds": [],
+                "day": "",
+                "streak": 0,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "total": 41899,
+            "packsText": "10",
+            "packCount": "×10",
+            "packName": "卡包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "hint": "41,899 张卡就位。点卡包或向右拖封口。",
+            "timer": "距下 20 包 01:57 · 最多 100 包",
+            "allHidden": true,
+            "tenHidden": true,
+            "hasOpenOne": false,
+            "paneShop": true,
+            "paneTrophy": true,
+            "kinds": [
+              {
+                "id": "base",
+                "name": "基础包",
+                "count": 41899,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "rare",
+                "name": "稀有包",
+                "count": 41899,
+                "tiers": "R / SR / SSR / UR",
+                "weights": [
+                  0,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "blue"
+              },
+              {
+                "id": "superRare",
+                "name": "超稀有包",
+                "count": 41899,
+                "tiers": "SR / SSR / UR",
+                "weights": [
+                  0,
+                  0,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "gold",
+                "name": "黄金包",
+                "count": 41899,
+                "tiers": "SSR",
+                "weights": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "shelf": "gold"
+              },
+              {
+                "id": "animation",
+                "name": "动画包",
+                "count": 29915,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "game",
+                "name": "游戏包",
+                "count": 6747,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "book",
+                "name": "书籍包",
+                "count": 5237,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "ancient",
+                "name": "1989年及以前包",
+                "count": 1060,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "antiquity",
+                "name": "90年代包",
+                "count": 4757,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "medieval",
+                "name": "00年代包",
+                "count": 9711,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "earlymodern",
+                "name": "10年代包",
+                "count": 20207,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "modern",
+                "name": "20年代包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "women",
+                "name": "女性包",
+                "count": 20261,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "men",
+                "name": "男性包",
+                "count": 18136,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "kid",
+                "name": "新番包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "youth",
+                "name": "热门作品包",
+                "count": 4872,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "elder",
+                "name": "经典老番包",
+                "count": 6319,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "strong",
+                "name": "战力包",
+                "count": 158,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "genius",
+                "name": "智力包",
+                "count": 151,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "happy",
+                "name": "羁绊包",
+                "count": 160,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "beauty",
+                "name": "魅力包",
+                "count": 171,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "lucky",
+                "name": "幸运包",
+                "count": 152,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              }
+            ],
+            "trophies": 26
+          }
+        },
+        {
+          "name": "22 pack kinds are exposed: base, rarity, media, eras, gender, age and attribute packs all have cards and a tier spread",
+          "pass": true,
+          "detail": [
+            {
+              "id": "base",
+              "name": "基础包",
+              "count": 41899,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "rare",
+              "name": "稀有包",
+              "count": 41899,
+              "tiers": "R / SR / SSR / UR",
+              "weights": [
+                0,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "blue"
+            },
+            {
+              "id": "superRare",
+              "name": "超稀有包",
+              "count": 41899,
+              "tiers": "SR / SSR / UR",
+              "weights": [
+                0,
+                0,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            {
+              "id": "gold",
+              "name": "黄金包",
+              "count": 41899,
+              "tiers": "SSR",
+              "weights": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "shelf": "gold"
+            },
+            {
+              "id": "animation",
+              "name": "动画包",
+              "count": 29915,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "game",
+              "name": "游戏包",
+              "count": 6747,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "book",
+              "name": "书籍包",
+              "count": 5237,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "ancient",
+              "name": "1989年及以前包",
+              "count": 1060,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            }
+          ]
+        },
+        {
+          "name": "pack filters have the expected pool sizes (animation 29,915 / game 6,747 / book 5,237 / ancient 1,060; gold only SSR; strong only SSR-UR)",
+          "pass": true,
+          "detail": {
+            "base": {
+              "id": "base",
+              "name": "基础包",
+              "count": 41899,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "rare": {
+              "id": "rare",
+              "name": "稀有包",
+              "count": 41899,
+              "tiers": "R / SR / SSR / UR",
+              "weights": [
+                0,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "blue"
+            },
+            "superRare": {
+              "id": "superRare",
+              "name": "超稀有包",
+              "count": 41899,
+              "tiers": "SR / SSR / UR",
+              "weights": [
+                0,
+                0,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "gold": {
+              "id": "gold",
+              "name": "黄金包",
+              "count": 41899,
+              "tiers": "SSR",
+              "weights": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "shelf": "gold"
+            },
+            "animation": {
+              "id": "animation",
+              "name": "动画包",
+              "count": 29915,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "game": {
+              "id": "game",
+              "name": "游戏包",
+              "count": 6747,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "book": {
+              "id": "book",
+              "name": "书籍包",
+              "count": 5237,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "ancient": {
+              "id": "ancient",
+              "name": "1989年及以前包",
+              "count": 1060,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "antiquity": {
+              "id": "antiquity",
+              "name": "90年代包",
+              "count": 4757,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "medieval": {
+              "id": "medieval",
+              "name": "00年代包",
+              "count": 9711,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "earlymodern": {
+              "id": "earlymodern",
+              "name": "10年代包",
+              "count": 20207,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "modern": {
+              "id": "modern",
+              "name": "20年代包",
+              "count": 6164,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "women": {
+              "id": "women",
+              "name": "女性包",
+              "count": 20261,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "men": {
+              "id": "men",
+              "name": "男性包",
+              "count": 18136,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "kid": {
+              "id": "kid",
+              "name": "新番包",
+              "count": 6164,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "youth": {
+              "id": "youth",
+              "name": "热门作品包",
+              "count": 4872,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "elder": {
+              "id": "elder",
+              "name": "经典老番包",
+              "count": 6319,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "strong": {
+              "id": "strong",
+              "name": "战力包",
+              "count": 158,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "genius": {
+              "id": "genius",
+              "name": "智力包",
+              "count": 151,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "happy": {
+              "id": "happy",
+              "name": "羁绊包",
+              "count": 160,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "beauty": {
+              "id": "beauty",
+              "name": "魅力包",
+              "count": 171,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "lucky": {
+              "id": "lucky",
+              "name": "幸运包",
+              "count": 152,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            }
+          }
+        },
+        {
+          "name": "26 achievement tracks are present and initially empty",
+          "pass": true,
+          "detail": 26
+        },
+        {
+          "name": "pack visibly rips first: gacha-rip on the pack and spinning aura before the card appears",
+          "pass": true,
+          "detail": {
+            "ripping": true,
+            "anim": "gacha-rip",
+            "aura": "gacha-fx-spin"
+          }
+        },
+        {
+          "name": "first pack: guaranteed N, NEW badge, six stats, N · 普通 quality, one base pack consumed (×9)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packTop": "9",
+            "packCount": "×9",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "cardAnim": "gacha-card-flip",
+            "toast": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包",
+            "toastCount": 1
+          }
+        },
+        {
+          "name": "first reveal: N · 普通 quality labels and live flip/flash/tier animations are applied",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packTop": "9",
+            "packCount": "×9",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "cardAnim": "gacha-card-flip",
+            "toast": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包",
+            "toastCount": 1
+          }
+        },
+        {
+          "name": "first pack unlocks the 尝鲜 achievement and queues its toast",
+          "pass": true,
+          "detail": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包"
+        },
+        {
+          "name": "revealed card loads its character art from ani-img via no-referrer in a large art window with descriptive alt",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img1.linxy.dev/33535.webp",
+            "w": 207,
+            "h": 577,
+            "alt": "穗村千夏 的角色立绘",
+            "ref": "no-referrer",
+            "boxH": 313
+          }
+        },
+        {
+          "name": "收藏 on reveal toggles the saved favorite and topbar count",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "label": "♥ 已收藏",
+            "pressed": "true"
+          }
+        },
+        {
+          "name": "下一包 returns to the stack (no auto draw): ×9 remains, 全开 visible after first pack, 十连 hidden below 10, new +20/2min timer shown",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "count": "×9",
+            "top": "9",
+            "allHidden": false,
+            "tenHidden": true,
+            "hint": "再点卡包，或直接全开。",
+            "timer": "距下 20 包 01:54 · 最多 100 包",
+            "revealHidden": true
+          }
+        },
+        {
+          "name": "dragging the seal right 35px shows live tear progress and does not open yet",
+          "pass": true,
+          "detail": {
+            "pulling": true,
+            "tear": 0.389,
+            "progress": "39%",
+            "opened": 1
+          }
+        },
+        {
+          "name": "right-drag 110px opens a forced UR: tier-UR inverted card, UR · 极稀有, NEW and base pack consumption to 8",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 2,
+              "packs": {
+                "base": 8
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "UR",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.225002",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "UR reveal escalates FX: reveal wrapper flip, huge UR watermark / rays at stronger opacity",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 2,
+              "packs": {
+                "base": 8
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "UR",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.225002",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "UR art is loaded from a different ani-img host bucket",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "same forced UR again becomes a duplicate ×2, adds no NEW badge, increments the duplicate counter and consumes another pack (base=7)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 3,
+              "packs": {
+                "base": 7
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 2,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "status": "重复卡 ×2 · UR 极稀有「我妻由乃」已有，重复 +1。",
+            "newBadge": 0,
+            "owned": "已拥有 ×2",
+            "dupText": "1"
+          }
+        },
+        {
+          "name": "全开 available with 7 packs; 基础包十连 stays hidden below 10",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 3,
+              "packs": {
+                "base": 7
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 2,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "allHidden": false,
+            "allDisabled": false,
+            "tenHidden": true,
+            "count": "×7"
+          }
+        },
+        {
+          "name": "全开 consumes all 7 held base packs in one go, renders 7 ten-cards and shows a live batch summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {},
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            },
+            "count": 7,
+            "cards": 7,
+            "status": "全开 7 包：NEW 1 张 · 重复 6 张 · 最高 N 普通。",
+            "title": "全开 7 包。",
+            "openedText": "10",
+            "collectedText": "3",
+            "dupText": "7",
+            "packsText": "0",
+            "packHidden": true,
+            "revealHidden": true,
+            "tiers": [
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N"
+            ]
+          }
+        },
+        {
+          "name": "全开 hides 全开/十连 when empty, disables 再来十连, and the ten grid enters staggered (gacha-ten-in + 55ms)",
+          "pass": true,
+          "detail": {
+            "allHidden": true,
+            "tenHidden": true,
+            "tenNextDisabled": true,
+            "tenFx": "none",
+            "itemAnim": "gacha-ten-in",
+            "itemDelay": "0.055s"
+          }
+        },
+        {
+          "name": "all 7 全开 cards display loaded character thumbnails",
+          "pass": true,
+          "detail": {
+            "count": 7,
+            "ok": 7,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/89072.webp"
+            ]
+          }
+        },
+        {
+          "name": "图鉴 after the three unique pulls shows 3 mini cards, 3/41,899 and six rarity filters",
+          "pass": true,
+          "detail": {
+            "minis": 3,
+            "count": "已收集 3 / 41,899",
+            "rarities": 6
+          }
+        },
+        {
+          "name": "UR filter + mini detail opens with the UR full card, six stats and character art",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "name": "我妻由乃",
+            "tier": "UR",
+            "stats": 6,
+            "art": true
+          }
+        },
+        {
+          "name": "成就 tab lists all 26 ladders with a consistent mastered/max header, progress bars and names including UR / 尝鲜 / 奖杯",
+          "pass": true,
+          "detail": {
+            "rows": 26,
+            "countText": "已达成 2 / 123",
+            "got": 2,
+            "max": 123,
+            "names": [
+              "开包",
+              "收藏",
+              "R",
+              "SR",
+              "SSR",
+              "UR",
+              "全家福",
+              "环游",
+              "同好会",
+              "全收集",
+              "穿越",
+              "怀旧",
+              "新番",
+              "编年",
+              "心头好",
+              "尝鲜",
+              "豪气",
+              "淘金",
+              "识货",
+              "常客",
+              "夜猫子",
+              "早起",
+              "常来",
+              "欧气",
+              "双喜",
+              "奖杯"
+            ],
+            "progress": 2,
+            "barWidths": [
+              "20%",
+              "6%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "40%",
+              "15%",
+              "3%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "12%",
+              "20%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "50%",
+              "67%",
+              "0%",
+              "17%"
+            ],
+            "ur": {
+              "id": "ur",
+              "name": "UR",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 3,
+              "goal": "拥有 3 张 UR"
+            },
+            "kinds": {
+              "id": "kinds",
+              "name": "尝鲜",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  16,
+                  3
+                ],
+                [
+                  22,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 4,
+              "goal": "开过 4 种卡包"
+            },
+            "total": {
+              "id": "total",
+              "name": "奖杯",
+              "reached": 0,
+              "steps": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  31,
+                  1
+                ],
+                [
+                  56,
+                  2
+                ],
+                [
+                  87,
+                  3
+                ],
+                [
+                  118,
+                  4
+                ]
+              ],
+              "value": 2,
+              "next": 12,
+              "goal": "获得 12 个奖杯"
+            }
+          }
+        },
+        {
+          "name": "UR and 尝鲜 ladders advanced: UR value 1 / next 3 and kinds value 1; total ladder is still below its first rung",
+          "pass": true,
+          "detail": {
+            "ur": {
+              "id": "ur",
+              "name": "UR",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 3,
+              "goal": "拥有 3 张 UR"
+            },
+            "kinds": {
+              "id": "kinds",
+              "name": "尝鲜",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  16,
+                  3
+                ],
+                [
+                  22,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 4,
+              "goal": "开过 4 种卡包"
+            },
+            "total": {
+              "id": "total",
+              "name": "奖杯",
+              "reached": 0,
+              "steps": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  31,
+                  1
+                ],
+                [
+                  56,
+                  2
+                ],
+                [
+                  87,
+                  3
+                ],
+                [
+                  118,
+                  4
+                ]
+              ],
+              "value": 2,
+              "next": 12,
+              "goal": "获得 12 个奖杯"
+            }
+          }
+        },
+        {
+          "name": "卡包铺 shows six unclaimed shelf offers + the 22-kind collection picker and a 5-minute restock countdown",
+          "pass": true,
+          "detail": {
+            "offers": [
+              {
+                "name": "游戏包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "稀有包",
+                "meta": "R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "女性包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "10年代包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "书籍包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "20年代包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              }
+            ],
+            "kinds": 22,
+            "timer": "下次换货 01:41",
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {},
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": []
+              }
+            }
+          }
+        },
+        {
+          "name": "领取 the first pack adds ×1 of its kind, marks the offer claimed, sets it as current and counts a market visit",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {
+                "game": 1
+              },
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "game",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": [
+                  0
+                ]
+              }
+            },
+            "btn": "已领取",
+            "disabled": true,
+            "use": "去开 ×1"
+          }
+        },
+        {
+          "name": "去开 switches to 开卡包 with the claimed pack kind selected (name, sigil, ×1 and kind-specific count/tier footer)",
+          "pass": true,
+          "detail": {
+            "tab": "open",
+            "name": "游戏包",
+            "count": "×1",
+            "kind": "game",
+            "foot": "6,747 CARDS · N / R / SR / SSR / UR",
+            "hint": "游戏包 ×1，点卡包开一张。"
+          }
+        },
+        {
+          "name": "opening the claimed pack consumes that kind and records it in 尝鲜; opened rises to 11",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {},
+              "lastRefill": 1798432985860,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "60521": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "game",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base",
+                  "game"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "game",
+                  "rare",
+                  "women",
+                  "earlymodern",
+                  "book",
+                  "modern"
+                ],
+                "claimed": [
+                  0
+                ]
+              }
+            },
+            "tier": "N",
+            "name": "雪中美人",
+            "pack": "game"
+          }
+        },
+        {
+          "name": "an outdated shelf slot is rolled over on reload: new slot, six offers and claimed reset",
+          "pass": true,
+          "detail": {
+            "slot": "5994776",
+            "offers": [
+              "base",
+              "women",
+              "earlymodern",
+              "rare",
+              "animation",
+              "beauty"
+            ],
+            "claimed": []
+          }
+        },
+        {
+          "name": "2-minute refill adds exactly 20 base packs (10 → 30), shows ×30 and '距下 20 包', and makes 全开/十连 available",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {
+                "base": 30
+              },
+              "lastRefill": 1798433004850,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "60521": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base",
+                  "game"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "count": "×30",
+            "timer": "距下 20 包 01:56 · 最多 100 包",
+            "allHidden": false,
+            "tenHidden": false
+          }
+        },
+        {
+          "name": "no refill before the 2-minute mark: base stays 30 after 60 seconds",
+          "pass": true,
+          "detail": {
+            "base": 30
+          }
+        },
+        {
+          "name": "refill clamps to the 100-pack cap (99 + 20 → 100) and shows 基础包满了",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {
+                "base": 100
+              },
+              "lastRefill": 1798433018740,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "60521": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base",
+                  "game"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "timer": "基础包满了 · 每 2 分钟补 20 包",
+            "count": "×100"
+          }
+        },
+        {
+          "name": "two elapsed 2-minute cycles add 20 each (10 → 50), not just one tick",
+          "pass": true,
+          "detail": {
+            "base": 50
+          }
+        },
+        {
+          "name": "with 20 base packs after the first pack, 十连 and 全开 are both visible",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 20,
+              "packs": {
+                "base": 20
+              },
+              "lastRefill": 1798433023635,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "60521": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base",
+                  "game"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "tenHidden": false,
+            "allHidden": false
+          }
+        },
+        {
+          "name": "十连 consumes exactly 10 base packs (20 → 10) and draws 10 UR cards under forced random, with the 十连 result title and UR summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 30,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433023635,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "60521": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 10,
+                  "market": 1,
+                  "ten": 1,
+                  "twin": 1
+                },
+                "kinds": [
+                  "base",
+                  "game"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 10,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "count": 10,
+            "title": "十连结果。",
+            "status": "基础包十连 10 包：NEW 0 张 · 重复 10 张 · 最高 UR 极稀有。",
+            "tiers": [
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR"
+            ],
+            "toast": "杯\n成就解锁 · 豪气\n开启 1 次十连"
+          }
+        },
+        {
+          "name": "十连 records trophy.n.ten=1, advances the 十连 milestone and posts new achievement toast(s)",
+          "pass": true,
+          "detail": {
+            "ten": 1,
+            "toast": "杯\n成就解锁 · 豪气\n开启 1 次十连"
+          }
+        },
+        {
+          "name": "selecting 黄金包 repaints the pack plate (金, ×1, SSR only) without changing other inventory",
+          "pass": true,
+          "detail": {
+            "name": "黄金包",
+            "count": "×1",
+            "kind": "gold",
+            "foot": "41,899 CARDS · SSR"
+          }
+        },
+        {
+          "name": "opening the seeded 黄金包 gives an SSR, consumes gold, and advances 淘金 trophy counter to 1",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 31,
+              "packs": {
+                "base": 10,
+                "strong": 1
+              },
+              "lastRefill": 1798433028646,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "60521": 1,
+                "87974": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17,
+              "currentPack": "gold",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 11,
+                  "market": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "game",
+                  "gold"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 11,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "SSR",
+            "name": "山田凉"
+          }
+        },
+        {
+          "name": "kind picker in 卡包铺 selects 战力包 (×1) and returns to 开卡包",
+          "pass": true,
+          "detail": {
+            "tab": "open",
+            "name": "战力包",
+            "count": "×1",
+            "kind": "strong"
+          }
+        },
+        {
+          "name": "opening the seeded 战力包 only uses SSR/UR and the drawn card's 战力 stat is >= 85",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433028646,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "60521": 1,
+                "87974": 2,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "currentPack": "strong",
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 12,
+                  "market": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "game",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 12,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994776",
+                "offers": [
+                  "base",
+                  "women",
+                  "earlymodern",
+                  "rare",
+                  "animation",
+                  "beauty"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "SSR",
+            "stats": [
+              "战力 85",
+              "智力 65",
+              "羁绊 76",
+              "人气 80",
+              "魅力 64",
+              "幸运 70"
+            ],
+            "name": "山田凉"
+          }
+        },
+        {
+          "name": "reload restores the v3 mixed-pack save, current kind and achievement progress (same collection, inventory and trophy state)",
+          "pass": true,
+          "detail": {
+            "before": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "currentPack": "strong",
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 12,
+                  "market": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "game",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 12,
+                "initialized": true
+              }
+            },
+            "after": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "currentPack": "strong",
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "60521",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 12,
+                  "market": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "game",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 12,
+                "initialized": true
+              }
+            }
+          }
+        },
+        {
+          "name": "desktop QA run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile 07 抽卡 fits 390px: five tabs, the pack plate and shell stay in the viewport with no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "pack": {
+              "l": 77,
+              "r": 313,
+              "w": 236
+            },
+            "sheet": {
+              "l": 18,
+              "r": 372,
+              "w": 354
+            },
+            "tabs": {
+              "l": 20,
+              "r": 370,
+              "w": 350
+            },
+            "tabsCount": 5,
+            "packText": "卡包",
+            "ready": true,
+            "total": 41899
+          }
+        },
+        {
+          "name": "mobile 卡包铺 fits: six offer cards wrap in a 2-column grid, all 22 kinds stay inside the viewport, no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "offers": 6,
+            "columns": 2,
+            "gridL": 34,
+            "gridR": 356,
+            "kindsL": 34,
+            "kindsR": 356,
+            "kindCount": 22,
+            "paneSW": 350,
+            "paneCW": 350
+          }
+        },
+        {
+          "name": "mobile 成就 fits: all 26 trophy rows in one column inside the viewport",
+          "pass": true,
+          "detail": {
+            "rows": 26,
+            "sw": 390,
+            "iw": 390,
+            "paneSW": 350,
+            "paneCW": 350,
+            "gridL": 34,
+            "gridR": 356,
+            "columns": 1
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [
+        "qa\\review_v10\\fixed-gacha-reveal-v11_1.png",
+        "qa\\review_v10\\fixed-gacha-ur-v11_1.png",
+        "qa\\review_v10\\fixed-gacha-ten-v11_1.png",
+        "qa\\review_v10\\fixed-gacha-trophy-v11_1.png",
+        "qa\\review_v10\\fixed-gacha-mobile-v11_1.png",
+        "qa\\review_v10\\fixed-gacha-trophy-mobile-v11_1.png"
+      ],
+      "passed": 49,
+      "total": 49,
+      "finished": "2026-12-28 12:44:09"
+    },
+    "v11_1_public_regression": {
+      "url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
+      "started": "2026-12-28 12:53:09",
+      "checks": [
+        {
+          "name": "v11.1 build marker, eleven slides, nine nav items and 01/11 counter",
+          "pass": true,
+          "detail": {
+            "version": "qish-nest-v11.1",
+            "total": 11,
+            "slides": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat",
+              "endcard",
+              "footer"
+            ],
+            "nav": [
+              "home",
+              "about",
+              "bangumi",
+              "gallery",
+              "manga",
+              "rhythm",
+              "gacha",
+              "guestbook",
+              "chat"
+            ],
+            "count": "01/11"
+          }
+        },
+        {
+          "name": "07 抽卡 is slide 07 of 11 and shows five tabs: 开卡包 / 图鉴 / 收藏 / 卡包铺 / 成就",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "count": "07/11",
+            "active": "gacha",
+            "tabs": [
+              "开卡包",
+              "图鉴",
+              "收藏",
+              "卡包铺",
+              "成就"
+            ],
+            "state": {
+              "version": 3,
+              "opened": 0,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433593944,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {},
+                "n": {},
+                "kinds": [],
+                "day": "",
+                "streak": 0,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "total": 41899,
+            "packsText": "10",
+            "packCount": "×10",
+            "packName": "卡包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "hint": "41,899 张卡就位。点卡包或向右拖封口。",
+            "timer": "距下 20 包 01:57 · 最多 100 包",
+            "allHidden": true,
+            "tenHidden": true,
+            "hasOpenOne": false,
+            "paneShop": true,
+            "paneTrophy": true,
+            "kinds": [
+              {
+                "id": "base",
+                "name": "基础包",
+                "count": 41899,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "rare",
+                "name": "稀有包",
+                "count": 41899,
+                "tiers": "R / SR / SSR / UR",
+                "weights": [
+                  0,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "blue"
+              },
+              {
+                "id": "superRare",
+                "name": "超稀有包",
+                "count": 41899,
+                "tiers": "SR / SSR / UR",
+                "weights": [
+                  0,
+                  0,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "gold",
+                "name": "黄金包",
+                "count": 41899,
+                "tiers": "SSR",
+                "weights": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "shelf": "gold"
+              },
+              {
+                "id": "animation",
+                "name": "动画包",
+                "count": 29915,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "game",
+                "name": "游戏包",
+                "count": 6747,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "book",
+                "name": "书籍包",
+                "count": 5237,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "ancient",
+                "name": "1989年及以前包",
+                "count": 1060,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "antiquity",
+                "name": "90年代包",
+                "count": 4757,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "medieval",
+                "name": "00年代包",
+                "count": 9711,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "earlymodern",
+                "name": "10年代包",
+                "count": 20207,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "modern",
+                "name": "20年代包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "women",
+                "name": "女性包",
+                "count": 20261,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "men",
+                "name": "男性包",
+                "count": 18136,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "kid",
+                "name": "新番包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "youth",
+                "name": "热门作品包",
+                "count": 4872,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "elder",
+                "name": "经典老番包",
+                "count": 6319,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "strong",
+                "name": "战力包",
+                "count": 158,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "genius",
+                "name": "智力包",
+                "count": 151,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "happy",
+                "name": "羁绊包",
+                "count": 160,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "beauty",
+                "name": "魅力包",
+                "count": 171,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "lucky",
+                "name": "幸运包",
+                "count": 152,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              }
+            ],
+            "trophies": 26
+          }
+        },
+        {
+          "name": "fresh v3 save: 10 base packs, currentPack=base, trophy/shelf initialized and initialized migration marker",
+          "pass": true,
+          "detail": {
+            "version": 3,
+            "opened": 0,
+            "packs": {
+              "base": 10
+            },
+            "lastRefill": 1798433593944,
+            "cards": {},
+            "order": [],
+            "fav": [],
+            "duplicates": 0,
+            "currentPack": "base",
+            "trophy": {
+              "seen": {},
+              "n": {},
+              "kinds": [],
+              "day": "",
+              "streak": 0,
+              "hot": 0,
+              "initialized": true
+            },
+            "shelf": {
+              "slot": "5994778",
+              "offers": [
+                "rare",
+                "kid",
+                "antiquity",
+                "gold",
+                "animation",
+                "women"
+              ],
+              "claimed": []
+            }
+          }
+        },
+        {
+          "name": "fresh pack stack shows ×10, click/drag hint, +20/2min timer, and hides 全开 / 十连 before the first pack",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "hash": "#gacha",
+            "count": "07/11",
+            "active": "gacha",
+            "tabs": [
+              "开卡包",
+              "图鉴",
+              "收藏",
+              "卡包铺",
+              "成就"
+            ],
+            "state": {
+              "version": 3,
+              "opened": 0,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433593944,
+              "cards": {},
+              "order": [],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {},
+                "n": {},
+                "kinds": [],
+                "day": "",
+                "streak": 0,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "total": 41899,
+            "packsText": "10",
+            "packCount": "×10",
+            "packName": "卡包",
+            "packLabel": "点击开包，或向右拖动封口",
+            "hint": "41,899 张卡就位。点卡包或向右拖封口。",
+            "timer": "距下 20 包 01:57 · 最多 100 包",
+            "allHidden": true,
+            "tenHidden": true,
+            "hasOpenOne": false,
+            "paneShop": true,
+            "paneTrophy": true,
+            "kinds": [
+              {
+                "id": "base",
+                "name": "基础包",
+                "count": 41899,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "rare",
+                "name": "稀有包",
+                "count": 41899,
+                "tiers": "R / SR / SSR / UR",
+                "weights": [
+                  0,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "blue"
+              },
+              {
+                "id": "superRare",
+                "name": "超稀有包",
+                "count": 41899,
+                "tiers": "SR / SSR / UR",
+                "weights": [
+                  0,
+                  0,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "gold",
+                "name": "黄金包",
+                "count": 41899,
+                "tiers": "SSR",
+                "weights": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "shelf": "gold"
+              },
+              {
+                "id": "animation",
+                "name": "动画包",
+                "count": 29915,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "game",
+                "name": "游戏包",
+                "count": 6747,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "book",
+                "name": "书籍包",
+                "count": 5237,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "ancient",
+                "name": "1989年及以前包",
+                "count": 1060,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "antiquity",
+                "name": "90年代包",
+                "count": 4757,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "medieval",
+                "name": "00年代包",
+                "count": 9711,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "earlymodern",
+                "name": "10年代包",
+                "count": 20207,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "modern",
+                "name": "20年代包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "women",
+                "name": "女性包",
+                "count": 20261,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "men",
+                "name": "男性包",
+                "count": 18136,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "kid",
+                "name": "新番包",
+                "count": 6164,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "youth",
+                "name": "热门作品包",
+                "count": 4872,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "elder",
+                "name": "经典老番包",
+                "count": 6319,
+                "tiers": "N / R / SR / SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "normal"
+              },
+              {
+                "id": "strong",
+                "name": "战力包",
+                "count": 158,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "genius",
+                "name": "智力包",
+                "count": 151,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "happy",
+                "name": "羁绊包",
+                "count": 160,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "beauty",
+                "name": "魅力包",
+                "count": 171,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              },
+              {
+                "id": "lucky",
+                "name": "幸运包",
+                "count": 152,
+                "tiers": "SSR / UR",
+                "weights": [
+                  1000,
+                  500,
+                  100,
+                  10,
+                  1
+                ],
+                "shelf": "purple"
+              }
+            ],
+            "trophies": 26
+          }
+        },
+        {
+          "name": "22 pack kinds are exposed: base, rarity, media, eras, gender, age and attribute packs all have cards and a tier spread",
+          "pass": true,
+          "detail": [
+            {
+              "id": "base",
+              "name": "基础包",
+              "count": 41899,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "rare",
+              "name": "稀有包",
+              "count": 41899,
+              "tiers": "R / SR / SSR / UR",
+              "weights": [
+                0,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "blue"
+            },
+            {
+              "id": "superRare",
+              "name": "超稀有包",
+              "count": 41899,
+              "tiers": "SR / SSR / UR",
+              "weights": [
+                0,
+                0,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            {
+              "id": "gold",
+              "name": "黄金包",
+              "count": 41899,
+              "tiers": "SSR",
+              "weights": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "shelf": "gold"
+            },
+            {
+              "id": "animation",
+              "name": "动画包",
+              "count": 29915,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "game",
+              "name": "游戏包",
+              "count": 6747,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "book",
+              "name": "书籍包",
+              "count": 5237,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            {
+              "id": "ancient",
+              "name": "1989年及以前包",
+              "count": 1060,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            }
+          ]
+        },
+        {
+          "name": "pack filters have the expected pool sizes (animation 29,915 / game 6,747 / book 5,237 / ancient 1,060; gold only SSR; strong only SSR-UR)",
+          "pass": true,
+          "detail": {
+            "base": {
+              "id": "base",
+              "name": "基础包",
+              "count": 41899,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "rare": {
+              "id": "rare",
+              "name": "稀有包",
+              "count": 41899,
+              "tiers": "R / SR / SSR / UR",
+              "weights": [
+                0,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "blue"
+            },
+            "superRare": {
+              "id": "superRare",
+              "name": "超稀有包",
+              "count": 41899,
+              "tiers": "SR / SSR / UR",
+              "weights": [
+                0,
+                0,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "gold": {
+              "id": "gold",
+              "name": "黄金包",
+              "count": 41899,
+              "tiers": "SSR",
+              "weights": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "shelf": "gold"
+            },
+            "animation": {
+              "id": "animation",
+              "name": "动画包",
+              "count": 29915,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "game": {
+              "id": "game",
+              "name": "游戏包",
+              "count": 6747,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "book": {
+              "id": "book",
+              "name": "书籍包",
+              "count": 5237,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "ancient": {
+              "id": "ancient",
+              "name": "1989年及以前包",
+              "count": 1060,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "antiquity": {
+              "id": "antiquity",
+              "name": "90年代包",
+              "count": 4757,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "medieval": {
+              "id": "medieval",
+              "name": "00年代包",
+              "count": 9711,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "earlymodern": {
+              "id": "earlymodern",
+              "name": "10年代包",
+              "count": 20207,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "modern": {
+              "id": "modern",
+              "name": "20年代包",
+              "count": 6164,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "women": {
+              "id": "women",
+              "name": "女性包",
+              "count": 20261,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "men": {
+              "id": "men",
+              "name": "男性包",
+              "count": 18136,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "kid": {
+              "id": "kid",
+              "name": "新番包",
+              "count": 6164,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "youth": {
+              "id": "youth",
+              "name": "热门作品包",
+              "count": 4872,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "elder": {
+              "id": "elder",
+              "name": "经典老番包",
+              "count": 6319,
+              "tiers": "N / R / SR / SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "normal"
+            },
+            "strong": {
+              "id": "strong",
+              "name": "战力包",
+              "count": 158,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "genius": {
+              "id": "genius",
+              "name": "智力包",
+              "count": 151,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "happy": {
+              "id": "happy",
+              "name": "羁绊包",
+              "count": 160,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "beauty": {
+              "id": "beauty",
+              "name": "魅力包",
+              "count": 171,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            },
+            "lucky": {
+              "id": "lucky",
+              "name": "幸运包",
+              "count": 152,
+              "tiers": "SSR / UR",
+              "weights": [
+                1000,
+                500,
+                100,
+                10,
+                1
+              ],
+              "shelf": "purple"
+            }
+          }
+        },
+        {
+          "name": "26 achievement tracks are present and initially empty",
+          "pass": true,
+          "detail": 26
+        },
+        {
+          "name": "pack visibly rips first: gacha-rip on the pack and spinning aura before the card appears",
+          "pass": true,
+          "detail": {
+            "ripping": true,
+            "anim": "gacha-rip",
+            "aura": "gacha-fx-spin"
+          }
+        },
+        {
+          "name": "first pack: guaranteed N, NEW badge, six stats, N · 普通 quality, one base pack consumed (×9)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packTop": "9",
+            "packCount": "×9",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "cardAnim": "gacha-card-flip",
+            "toast": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包",
+            "toastCount": 1
+          }
+        },
+        {
+          "name": "first reveal: N · 普通 quality labels and live flip/flash/tier animations are applied",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "N",
+            "name": "穗村千夏",
+            "status": "NEW · N 普通「穗村千夏」已收入图鉴。",
+            "stats": 6,
+            "newBadge": 1,
+            "openedText": "1",
+            "collectedText": "1",
+            "packTop": "9",
+            "packCount": "×9",
+            "quality": "N · 普通",
+            "cardQuality": "普通",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "N",
+            "cardAnim": "gacha-card-flip",
+            "toast": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包",
+            "toastCount": 1
+          }
+        },
+        {
+          "name": "first pack unlocks the 尝鲜 achievement and queues its toast",
+          "pass": true,
+          "detail": "杯\n成就解锁 · 尝鲜\n开过 1 种卡包"
+        },
+        {
+          "name": "revealed card loads its character art from ani-img via no-referrer in a large art window with descriptive alt",
+          "pass": true,
+          "detail": {
+            "src": "https://ani-img1.linxy.dev/33535.webp",
+            "w": 207,
+            "h": 577,
+            "alt": "穗村千夏 的角色立绘",
+            "ref": "no-referrer",
+            "boxH": 262
+          }
+        },
+        {
+          "name": "收藏 on reveal toggles the saved favorite and topbar count",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "label": "♥ 已收藏",
+            "pressed": "true"
+          }
+        },
+        {
+          "name": "下一包 returns to the stack (no auto draw): ×9 remains, 全开 visible after first pack, 十连 hidden below 10, new +20/2min timer shown",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 1,
+              "packs": {
+                "base": 9
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "33535": 1
+              },
+              "order": [
+                "33535"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1
+                },
+                "n": {
+                  "streakMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "count": "×9",
+            "top": "9",
+            "allHidden": false,
+            "tenHidden": true,
+            "hint": "再点卡包，或直接全开。",
+            "timer": "距下 20 包 01:54 · 最多 100 包",
+            "revealHidden": true
+          }
+        },
+        {
+          "name": "dragging the seal right 35px shows live tear progress and does not open yet",
+          "pass": true,
+          "detail": {
+            "pulling": true,
+            "tear": 0.389,
+            "progress": "39%",
+            "opened": 1
+          }
+        },
+        {
+          "name": "right-drag 110px opens a forced UR: tier-UR inverted card, UR · 极稀有, NEW and base pack consumption to 8",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 2,
+              "packs": {
+                "base": 8
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "UR",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.273078",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "UR reveal escalates FX: reveal wrapper flip, huge UR watermark / rays at stronger opacity",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 2,
+              "packs": {
+                "base": 8
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 1,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 0,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "name": "我妻由乃",
+            "status": "NEW · UR 极稀有「我妻由乃」已收入图鉴。",
+            "newBadge": 1,
+            "urClass": true,
+            "quality": "UR · 极稀有",
+            "cardQuality": "极稀有",
+            "revealClass": "gacha-reveal is-revealing",
+            "fxTier": "UR",
+            "cardAnim": "gacha-card-flip",
+            "tierOpacity": "0.273078",
+            "raysOpacity": "0.7"
+          }
+        },
+        {
+          "name": "UR art is loaded from a different ani-img host bucket",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "same forced UR again becomes a duplicate ×2, adds no NEW badge, increments the duplicate counter and consumes another pack (base=7)",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 3,
+              "packs": {
+                "base": 7
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 2,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "UR",
+            "status": "重复卡 ×2 · UR 极稀有「我妻由乃」已有，重复 +1。",
+            "newBadge": 0,
+            "owned": "已拥有 ×2",
+            "dupText": "1"
+          }
+        },
+        {
+          "name": "全开 available with 7 packs; 基础包十连 stays hidden below 10",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 3,
+              "packs": {
+                "base": 7
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1
+              },
+              "order": [
+                "33535",
+                "671"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 1,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 2,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "allHidden": false,
+            "allDisabled": false,
+            "tenHidden": true,
+            "count": "×7"
+          }
+        },
+        {
+          "name": "全开 consumes all 7 held base packs in one go, renders 7 ten-cards and shows a live batch summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {},
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            },
+            "count": 7,
+            "cards": 7,
+            "status": "全开 7 包：NEW 1 张 · 重复 6 张 · 最高 N 普通。",
+            "title": "全开 7 包。",
+            "openedText": "10",
+            "collectedText": "3",
+            "dupText": "7",
+            "packsText": "0",
+            "packHidden": true,
+            "revealHidden": true,
+            "tiers": [
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N",
+              "N"
+            ]
+          }
+        },
+        {
+          "name": "全开 hides 全开/十连 when empty, disables 再来十连, and the ten grid enters staggered (gacha-ten-in + 55ms)",
+          "pass": true,
+          "detail": {
+            "allHidden": true,
+            "tenHidden": true,
+            "tenNextDisabled": true,
+            "tenFx": "none",
+            "itemAnim": "gacha-ten-in",
+            "itemDelay": "0.055s"
+          }
+        },
+        {
+          "name": "all 7 全开 cards display loaded character thumbnails",
+          "pass": true,
+          "detail": {
+            "count": 7,
+            "ok": 7,
+            "urls": [
+              "https://ani-img2.linxy.dev/89072.webp",
+              "https://ani-img2.linxy.dev/89072.webp"
+            ]
+          }
+        },
+        {
+          "name": "图鉴 after the three unique pulls shows 3 mini cards, 3/41,899 and six rarity filters",
+          "pass": true,
+          "detail": {
+            "minis": 3,
+            "count": "已收集 3 / 41,899",
+            "rarities": 6
+          }
+        },
+        {
+          "name": "UR filter + mini detail opens with the UR full card, six stats and character art",
+          "pass": true,
+          "detail": {
+            "open": true,
+            "name": "我妻由乃",
+            "tier": "UR",
+            "stats": 6,
+            "art": true
+          }
+        },
+        {
+          "name": "成就 tab lists all 26 ladders with a consistent mastered/max header, progress bars and names including UR / 尝鲜 / 奖杯",
+          "pass": true,
+          "detail": {
+            "rows": 26,
+            "countText": "已达成 2 / 123",
+            "got": 2,
+            "max": 123,
+            "names": [
+              "开包",
+              "收藏",
+              "R",
+              "SR",
+              "SSR",
+              "UR",
+              "全家福",
+              "环游",
+              "同好会",
+              "全收集",
+              "穿越",
+              "怀旧",
+              "新番",
+              "编年",
+              "心头好",
+              "尝鲜",
+              "豪气",
+              "淘金",
+              "识货",
+              "常客",
+              "夜猫子",
+              "早起",
+              "常来",
+              "欧气",
+              "双喜",
+              "奖杯"
+            ],
+            "progress": 2,
+            "barWidths": [
+              "20%",
+              "6%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "40%",
+              "15%",
+              "3%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "12%",
+              "20%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "0%",
+              "50%",
+              "67%",
+              "0%",
+              "17%"
+            ],
+            "ur": {
+              "id": "ur",
+              "name": "UR",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 3,
+              "goal": "拥有 3 张 UR"
+            },
+            "kinds": {
+              "id": "kinds",
+              "name": "尝鲜",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  16,
+                  3
+                ],
+                [
+                  22,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 4,
+              "goal": "开过 4 种卡包"
+            },
+            "total": {
+              "id": "total",
+              "name": "奖杯",
+              "reached": 0,
+              "steps": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  31,
+                  1
+                ],
+                [
+                  56,
+                  2
+                ],
+                [
+                  87,
+                  3
+                ],
+                [
+                  118,
+                  4
+                ]
+              ],
+              "value": 2,
+              "next": 12,
+              "goal": "获得 12 个奖杯"
+            }
+          }
+        },
+        {
+          "name": "UR and 尝鲜 ladders advanced: UR value 1 / next 3 and kinds value 1; total ladder is still below its first rung",
+          "pass": true,
+          "detail": {
+            "ur": {
+              "id": "ur",
+              "name": "UR",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 3,
+              "goal": "拥有 3 张 UR"
+            },
+            "kinds": {
+              "id": "kinds",
+              "name": "尝鲜",
+              "reached": 1,
+              "steps": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  16,
+                  3
+                ],
+                [
+                  22,
+                  4
+                ]
+              ],
+              "value": 1,
+              "next": 4,
+              "goal": "开过 4 种卡包"
+            },
+            "total": {
+              "id": "total",
+              "name": "奖杯",
+              "reached": 0,
+              "steps": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  31,
+                  1
+                ],
+                [
+                  56,
+                  2
+                ],
+                [
+                  87,
+                  3
+                ],
+                [
+                  118,
+                  4
+                ]
+              ],
+              "value": 2,
+              "next": 12,
+              "goal": "获得 12 个奖杯"
+            }
+          }
+        },
+        {
+          "name": "卡包铺 shows six unclaimed shelf offers + the 22-kind collection picker and a 5-minute restock countdown",
+          "pass": true,
+          "detail": {
+            "offers": [
+              {
+                "name": "稀有包",
+                "meta": "R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "新番包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "90年代包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "黄金包",
+                "meta": "SSR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "动画包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              },
+              {
+                "name": "女性包",
+                "meta": "N / R / SR / SSR / UR",
+                "btn": "领取",
+                "disabled": false
+              }
+            ],
+            "kinds": 22,
+            "timer": "下次换货 01:32",
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {},
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": []
+              }
+            }
+          }
+        },
+        {
+          "name": "领取 the first pack adds ×1 of its kind, marks the offer claimed, sets it as current and counts a market visit",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 10,
+              "packs": {
+                "rare": 1
+              },
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "rare",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1
+                },
+                "kinds": [
+                  "base"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 0,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": [
+                  0
+                ]
+              }
+            },
+            "btn": "已领取",
+            "disabled": true,
+            "use": "去开 ×1"
+          }
+        },
+        {
+          "name": "去开 switches to 开卡包 with the claimed pack kind selected (name, sigil, ×1 and kind-specific count/tier footer)",
+          "pass": true,
+          "detail": {
+            "tab": "open",
+            "name": "稀有包",
+            "count": "×1",
+            "kind": "rare",
+            "foot": "41,899 CARDS · R / SR / SSR / UR",
+            "hint": "稀有包 ×1，点卡包开一张。"
+          }
+        },
+        {
+          "name": "opening the claimed pack consumes that kind and records it in 尝鲜; opened rises to 11",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {},
+              "lastRefill": 1798433593944,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "39891": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "rare",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1,
+                  "blue": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "kid",
+                  "antiquity",
+                  "gold",
+                  "animation",
+                  "women"
+                ],
+                "claimed": [
+                  0
+                ]
+              }
+            },
+            "tier": "R",
+            "name": "关口伊绪里",
+            "pack": "rare"
+          }
+        },
+        {
+          "name": "an outdated shelf slot is rolled over on reload: new slot, six offers and claimed reset",
+          "pass": true,
+          "detail": {
+            "slot": "5994778",
+            "offers": [
+              "rare",
+              "medieval",
+              "earlymodern",
+              "ancient",
+              "game",
+              "kid"
+            ],
+            "claimed": []
+          }
+        },
+        {
+          "name": "2-minute refill adds exactly 20 base packs (10 → 30), shows ×30 and '距下 20 包', and makes 全开/十连 available",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {
+                "base": 30
+              },
+              "lastRefill": 1798433614111,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "39891": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1,
+                  "blue": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "count": "×30",
+            "timer": "距下 20 包 01:56 · 最多 100 包",
+            "allHidden": false,
+            "tenHidden": false
+          }
+        },
+        {
+          "name": "no refill before the 2-minute mark: base stays 30 after 60 seconds",
+          "pass": true,
+          "detail": {
+            "base": 30
+          }
+        },
+        {
+          "name": "refill clamps to the 100-pack cap (99 + 20 → 100) and shows 基础包满了",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 11,
+              "packs": {
+                "base": 100
+              },
+              "lastRefill": 1798433627756,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "39891": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1,
+                  "blue": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "timer": "基础包满了 · 每 2 分钟补 20 包",
+            "count": "×100"
+          }
+        },
+        {
+          "name": "two elapsed 2-minute cycles add 20 each (10 → 50), not just one tick",
+          "pass": true,
+          "detail": {
+            "base": 50
+          }
+        },
+        {
+          "name": "with 20 base packs after the first pack, 十连 and 全开 are both visible",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 20,
+              "packs": {
+                "base": 20
+              },
+              "lastRefill": 1798433632652,
+              "cards": {
+                "671": 2,
+                "33535": 1,
+                "39891": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 7,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 2,
+                  "market": 1,
+                  "blue": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 1,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "tenHidden": false,
+            "allHidden": false
+          }
+        },
+        {
+          "name": "十连 consumes exactly 10 base packs (20 → 10) and draws 10 UR cards under forced random, with the 十连 result title and UR summary",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 30,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433632652,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "39891": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17,
+              "currentPack": "base",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 11,
+                  "market": 1,
+                  "blue": 1,
+                  "ten": 1,
+                  "twin": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 11,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "count": 10,
+            "title": "十连结果。",
+            "status": "基础包十连 10 包：NEW 0 张 · 重复 10 张 · 最高 UR 极稀有。",
+            "tiers": [
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR",
+              "UR"
+            ],
+            "toast": "杯\n成就解锁 · 豪气\n开启 1 次十连"
+          }
+        },
+        {
+          "name": "十连 records trophy.n.ten=1, advances the 十连 milestone and posts new achievement toast(s)",
+          "pass": true,
+          "detail": {
+            "ten": 1,
+            "toast": "杯\n成就解锁 · 豪气\n开启 1 次十连"
+          }
+        },
+        {
+          "name": "selecting 黄金包 repaints the pack plate (金, ×1, SSR only) without changing other inventory",
+          "pass": true,
+          "detail": {
+            "name": "黄金包",
+            "count": "×1",
+            "kind": "gold",
+            "foot": "41,899 CARDS · SSR"
+          }
+        },
+        {
+          "name": "opening the seeded 黄金包 gives an SSR, consumes gold, and advances 淘金 trophy counter to 1",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 31,
+              "packs": {
+                "base": 10,
+                "strong": 1
+              },
+              "lastRefill": 1798433637706,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "39891": 1,
+                "87974": 1,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 17,
+              "currentPack": "gold",
+              "trophy": {
+                "seen": {
+                  "kinds": 1,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 12,
+                  "market": 1,
+                  "blue": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare",
+                  "gold"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 12,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "SSR",
+            "name": "山田凉"
+          }
+        },
+        {
+          "name": "kind picker in 卡包铺 selects 战力包 (×1) and returns to 开卡包",
+          "pass": true,
+          "detail": {
+            "tab": "open",
+            "name": "战力包",
+            "count": "×1",
+            "kind": "strong"
+          }
+        },
+        {
+          "name": "opening the seeded 战力包 only uses SSR/UR and the drawn card's 战力 stat is >= 85",
+          "pass": true,
+          "detail": {
+            "state": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "lastRefill": 1798433637706,
+              "cards": {
+                "671": 12,
+                "33535": 1,
+                "39891": 1,
+                "87974": 2,
+                "89072": 7
+              },
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "currentPack": "strong",
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 13,
+                  "market": 1,
+                  "blue": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 13,
+                "initialized": true
+              },
+              "shelf": {
+                "slot": "5994778",
+                "offers": [
+                  "rare",
+                  "medieval",
+                  "earlymodern",
+                  "ancient",
+                  "game",
+                  "kid"
+                ],
+                "claimed": []
+              }
+            },
+            "tier": "SSR",
+            "stats": [
+              "战力 85",
+              "智力 65",
+              "羁绊 76",
+              "人气 80",
+              "魅力 64",
+              "幸运 70"
+            ],
+            "name": "山田凉"
+          }
+        },
+        {
+          "name": "reload restores the v3 mixed-pack save, current kind and achievement progress (same collection, inventory and trophy state)",
+          "pass": true,
+          "detail": {
+            "before": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "currentPack": "strong",
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 13,
+                  "market": 1,
+                  "blue": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 13,
+                "initialized": true
+              }
+            },
+            "after": {
+              "version": 3,
+              "opened": 32,
+              "packs": {
+                "base": 10
+              },
+              "currentPack": "strong",
+              "order": [
+                "33535",
+                "671",
+                "89072",
+                "39891",
+                "87974"
+              ],
+              "fav": [
+                "33535"
+              ],
+              "duplicates": 18,
+              "trophy": {
+                "seen": {
+                  "kinds": 2,
+                  "ur": 1,
+                  "ten": 1,
+                  "hot": 5,
+                  "twin": 1,
+                  "ssr": 1,
+                  "gold": 1,
+                  "total": 1
+                },
+                "n": {
+                  "streakMax": 1,
+                  "hotMax": 13,
+                  "market": 1,
+                  "blue": 1,
+                  "ten": 1,
+                  "twin": 1,
+                  "gold": 1
+                },
+                "kinds": [
+                  "base",
+                  "rare",
+                  "gold",
+                  "strong"
+                ],
+                "day": "2026-12-28",
+                "streak": 1,
+                "hot": 13,
+                "initialized": true
+              }
+            }
+          }
+        },
+        {
+          "name": "desktop QA run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mobile 07 抽卡 fits 390px: five tabs, the pack plate and shell stay in the viewport with no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "i": 6,
+            "sw": 390,
+            "iw": 390,
+            "slideSW": 390,
+            "slideCW": 390,
+            "pack": {
+              "l": 77,
+              "r": 313,
+              "w": 236
+            },
+            "sheet": {
+              "l": 18,
+              "r": 372,
+              "w": 354
+            },
+            "tabs": {
+              "l": 20,
+              "r": 370,
+              "w": 350
+            },
+            "tabsCount": 5,
+            "packText": "卡包",
+            "ready": true,
+            "total": 41899
+          }
+        },
+        {
+          "name": "mobile 卡包铺 fits: six offer cards wrap in a 2-column grid, all 22 kinds stay inside the viewport, no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "sw": 390,
+            "iw": 390,
+            "offers": 6,
+            "columns": 2,
+            "gridL": 34,
+            "gridR": 356,
+            "kindsL": 34,
+            "kindsR": 356,
+            "kindCount": 22,
+            "paneSW": 350,
+            "paneCW": 350
+          }
+        },
+        {
+          "name": "mobile 成就 fits: all 26 trophy rows in one column inside the viewport",
+          "pass": true,
+          "detail": {
+            "rows": 26,
+            "sw": 390,
+            "iw": 390,
+            "paneSW": 350,
+            "paneCW": 350,
+            "gridL": 34,
+            "gridR": 356,
+            "columns": 1
+          }
+        },
+        {
+          "name": "mobile run has no page errors or failed requests",
+          "pass": true,
+          "detail": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "failed": [],
+      "screenshots": [],
+      "passed": 49,
+      "total": 49,
+      "finished": "2026-12-28 12:54:15"
     }
   },
   "notes": [
-    "Current build: qish-nest-v10.9. Top-level summary covers ONLY v10.9: local 97/97 + public HTTPS 97/97 = 194/194.",
-    "v10.9 changes the 07 gacha opening flow toward ani.linxy.dev and the MIT 100bcards project: start with 10 base packs (×10); fresh state hides secondary controls; click/Enter/drag right seal opens; 下一包 returns to pack stack without drawing; 全开 appears after first pack and consumes all held packs; 基础包十连 appears only with >=10 packs and opened>0 and consumes exactly 10; base packs refill one per 2 minutes up to 10 with a live countdown.",
-    "Drag: pointerdown + right move 35px yields --tear≈.33 and visible progress without opening; 110px opens UR in QA. A drag suppresses the trailing click to avoid double consumption. touch-action:none is set on the pack.",
-    "localStorage qish-gacha-v1 upgraded to version 2 with packs / lastRefill. v10.8 version-1 saves migrate to 10 packs while keeping collection. Collected / favorites / duplicate counts, card art (ani-img no-referrer hotlink), rarity quality labels, reveal/ten animations all remain.",
-    "100bcards MIT license is bundled at assets/gacha/LICENSE-100bcards.txt and attribution at assets/gacha/THIRD_PARTY.md. No 100bcards human data, pixel avatars, text or card art is used. Character text data and art remain from ani.linxy.dev / Bangumi with rights at originals.",
-    "Still not implemented: market 5-minute shelf, 3 gifts/day, trophy/level/experience/chest, share card, save import/export, level-scaled odds; only the base-pack opening primary flow is ported. Art relies on third-party ani-img hotlink; real account writes untested.",
-    "Test scripts: qa/qish_nest_v10_9_qa.py. Reports: qa/review_v10/v10_9_report.json, v10_9_public_report.json. All earlier v10.1-v10.8 classes are covered by the same 97-check suite."
+    "Current build: qish-nest-v11.1. Top-level summary covers the v11.1 gacha QA: local 49/49 + public HTTPS 49/49 = 98/98. Older v10.9 suites remain in suites as history; they were not rerun after the user's v11 copy and other-page edits.",
+    "User v11 copy and screenshots preserved. site-version v11.1. 07 gacha now has five tabs: 开卡包 / 图鉴 / 收藏 / 卡包铺 / 成就; 11 slides / 9 nav unchanged.",
+    "Supply: initial 10 base packs; every 2 minutes (120000 ms) adds 20 base packs up to a cap of 100, with multiple elapsed cycles handled. Other pack kinds are obtained from the card shop.",
+    "22 pack kinds in __QISH_GACHA__.kinds: base, rare, superRare, gold, animation, game, book, ancient, antiquity, medieval, earlymodern, modern, women, men, kid, youth, elder, strong, genius, happy, beauty, lucky. Each has own tier weights and filter over the 41,899-card pool. Card counts tested include animation 29,915; game 6,747; book 5,237; ancient 1,060; strong 158 SSR/UR.",
+    "卡包铺: 5-minute shelf slot; six distinct free offers with claim state; claim adds one pack of that kind, sets currentPack and increments trophy.n.market; 我的卡包 lists all 22 kinds with count/tier range; 去开 switches to open tab and resets any stale ten/reveal subview (bug fixed).",
+    "Achievements: 26 ladders / 123 rungs from ani-style tracks adapted to local data: open, cards, rarity R/SR/SSR/UR, rainbow, places, home, done, eras, old, now, roles, fav, kinds, ten, gold, blue, market, night, dawn, streak, hot, twin, total. Progress persisted in save.trophy seen/n/kinds. New unlocks queue toast notifications. Old v1/v2 numeric-packs saves migrate to version 3 per-kind inventory.",
+    "Animations: pack rip 720ms + spinning aura; card flip/flash/ring/tier watermark/quality pop; tier-timed hold N1.1 R1.5 SR2.1 SSR3.2 UR4.4s; UR/SSR breathing ring; ten-pull beam sweep and 55ms staggered cards; achievement toast. Reduced-motion CSS still disables these.",
+    "Art: character pictures still hotlinked from ani-img{id%3}.linxy.dev with referrerpolicy=no-referrer; no images or audio bundled. 100bcards MIT license is still bundled; v11.1 pack-kind / achievement concepts reference ani.linxy.dev public modules; wording/filters/implementation are adapted, not a full clone.",
+    "Not implemented: ani work-specific/past/namesake/famous/country/warrior packs, stardust exchange shop, daily gifts, refresh button, sharing, save import/export, sound effects; some ani achievement tracks (level, talents, fame ranks etc) omitted. See README 仍未接入.",
+    "Gacha QA filter note: after many reloads in the same Playwright context, headless Edge occasionally logs Live2D/WebGL context noise (QISH mascot Live2D / WebGL2RenderingContext / pixi-live2d). This gacha-only QA ignores exactly those messages in its error bag; other page errors, console errors and failed requests still fail. No gacha JS errors occurred."
   ],
-  "latest_site_version": "qish-nest-v10.9"
+  "latest_site_version": "qish-nest-v11.1"
 }

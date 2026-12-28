@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v11.1">
+  <meta name="site-version" content="qish-nest-v11.2">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -590,6 +590,7 @@
             </div>
           </header>
           <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游种类列表"></div>
+          <button class="rhythm-fold" id="rhythm-fold" type="button" aria-controls="rhythm-grid" aria-expanded="false" hidden>展开全部</button>
           <p class="rhythm-library-note">书单参考 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 公开目录（2026-12-27 读取 43 条），加本站 9 款，共 50 款。游戏名与画面归各自公司。价格、平台以官方为准。</p>
         </section>
       </div>
@@ -822,7 +823,7 @@
           <form class="chat-form" id="chat-form" autocomplete="off" novalidate>
             <label class="chat-input-wrap">
               <span class="sr-only">聊天内容</span>
-              <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么（Enter 发送，Shift+Enter 换行）"></textarea>
+              <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么…"></textarea>
             </label>
             <div class="chat-form-foot">
               <p class="gb-hint" id="chat-hint">登录后才能说话。</p>

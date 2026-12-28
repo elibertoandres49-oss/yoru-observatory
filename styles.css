@@ -5788,3 +5788,130 @@ html.pager-on #main-content > .about > .container {
 
 .gacha-pack.has-long-name .gacha-pack-name { max-width: 100%; padding: 0 2px; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.18; letter-spacing: 0; overflow-wrap: anywhere; }
 .gacha-pack.has-long-name .gacha-pack-sigil { width: 116px; height: 116px; margin: 3px 0; font-size: 68px; }
+/* ==========================================================================
+   v11.2 · 手机端优化（≤900 / ≤600）
+   1) 封面条幅回文档流，别压在梓身上
+   2) 底部浮层（音乐条 / 桌宠 / 聊天钮）留白，内容不再被盖
+   3) 小字提级、点击区加大
+   4) 漫画两列、卡包缩身、音游列表可折叠
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  html.pager-on #main-content > .hero > .marquee { position: static; }
+  html.pager-on #main-content > .hero { padding-bottom: 64px; }
+  .hero { min-height: 0; }
+  .hero-grid { min-height: 0; }
+
+  html.pager-on #main-content > section:not(.hero):not(#chat),
+  html.pager-on #main-content > .site-footer {
+    padding-bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  /* ── 浮层收小，别抢内容 ─────────────────────────────── */
+  .desk-pet { width: 62px; left: 10px; bottom: 64px; }
+  .desk-pet-bubble { max-width: 180px; font-size: 10.5px; }
+  .chat-dock { right: 10px; bottom: 70px; }
+  .chat-bubble { width: 44px; height: 44px; }
+  .music-dock { left: 8px; bottom: 8px; max-width: calc(100vw - 84px); }
+
+  /* ── 小字往上提一级 ─────────────────────────────────── */
+  .kicker { font-size: 10.5px; letter-spacing: 0.06em; }
+  .k-en { font-size: 8.5px; letter-spacing: 0.1em; }
+  .hero-meta { font-size: 9.5px; }
+  .hero-note { font-size: 10px; }
+  .hero-desc { font-size: 13.5px; }
+  .section-side { font-size: 13.5px; line-height: 1.8; }
+  .panel-index small { font-size: 7.5px; }
+  .mascot-sticker span { font-size: 8.5px; }
+  .speech-bubble { font-size: 11.5px; }
+  .footer-col h3 { font-size: 9px; margin-bottom: 6px; }
+  .footer-col li { font-size: 12.5px; }
+  .footer-bottom { font-size: 8px; }
+  .gallery-privacy { font-size: 11px; }
+
+  /* ── 点击区至少 34–38，手指点得准 ───────────────────── */
+  .profile-social a { min-height: 38px; padding: 0 12px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 34px; }
+  .bgm-quick button { min-height: 34px; padding: 0 13px; }
+  .rhythm-filter-btn { min-height: 34px; padding: 0 13px; font-size: 11.5px; }
+  .rhythm-card-link { display: inline-flex; align-items: center; min-height: 32px; }
+  .rhythm-radio-play { min-height: 34px; }
+  .gacha-tab { min-height: 42px; font-size: 12.5px; }
+  .photo-zoom, .photo-remove { width: 32px; height: 32px; }
+
+  /* ── 漫画：两列，缩略图看得清 ───────────────────────── */
+  .manga-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+  /* ── 抽卡：卡包瘦一点，按钮别沉底 ───────────────────── */
+  .gacha-open-stage { min-height: 0; padding: 12px 0 4px; }
+  .gacha-pack { width: min(63vw, 228px); padding: 22px 14px 19px; }
+  .gacha-pack-sigil { width: 108px; height: 108px; font-size: 62px; }
+  .gacha-pack-name { font-size: 26px; }
+  .gacha-pack-hint { font-size: 11px; }
+
+  /* ── 音游：默认只铺 8 款，剩下按需展开 ─────────────── */
+  .rhythm-grid[data-fold="closed"] > .rhythm-card:nth-child(n + 9) { display: none; }
+  .rhythm-card { padding: 12px 12px 10px; }
+  .rhythm-card-name { font-size: 19.5px; }
+  .rhythm-card-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+  .rhythm-card-by, .rhythm-card-index, .rhythm-card-level, .rhythm-card-no { font-size: 10px; }
+  .rhythm-library-note { font-size: 11.5px; }
+
+  /* ── 关于我：标题和卡片别隔太远 ─────────────────────── */
+  html.pager-on #main-content > .about > .container { gap: 10px; }
+  .about .section-head { margin-bottom: 6px; }
+}
+
+/* 折叠按钮：桌面完全不出现 */
+.rhythm-fold {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin: 10px 0 2px;
+  border: 2px dashed var(--t-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-fg);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.rhythm-fold:hover { border-color: var(--t-strong); background: var(--t-surface); }
+.rhythm-fold[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .rhythm-fold:not([hidden]) { display: flex; }
+}
+
+/* v11.2 补丁 · 聊天页要留给底部音乐条一格空间，不然输入框被压住 */
+@media (max-width: 900px) {
+  html.pager-on #main-content > .chatroom { padding-bottom: calc(122px + env(safe-area-inset-bottom, 0px)); }
+  /* 封面条幅抬到桌宠和聊天钮上面，别再被压一半 */
+  html.pager-on #main-content > .hero { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  /* 聊天是一屏应用，桌宠在这页只会挡输入框 */
+  body.at-chat .desk-pet { opacity: 0; pointer-events: none; }
+  /* 手机不给长按提示，输入框提示语短一点 */
+  .chat-input { font-size: 13px; }
+}
+/* v11.2 补丁 2 · 封面两个按钮并排，别各占一整行 */
+@media (max-width: 600px) {
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions .btn { width: 100%; }
+}

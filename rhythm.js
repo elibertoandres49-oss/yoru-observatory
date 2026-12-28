@@ -20,6 +20,8 @@
   var MAX_ENTRIES = 12;
   var els = {};
   var activeKind = "any";
+  var foldOpen = false;
+  var lastListCount = 0;
   var draft = [];
   var editingIndex = -1;
   var dialogTrigger = null;
@@ -104,6 +106,26 @@
     });
     if (els.libraryTitle) els.libraryTitle.textContent = games.length + " 款音游";
     if (els.libraryCount) els.libraryCount.textContent = "当前显示 " + list.length + " / " + games.length + " 款";
+    lastListCount = list.length;
+    syncFold();
+  }
+
+  /* 手机上先摆 8 款，两个手指滑不完的那种长度收起来 */
+  function syncFold() {
+    if (!els.grid) return;
+    var narrow = window.matchMedia("(max-width: 600px)").matches;
+    var needFold = narrow && lastListCount > 8;
+    if (els.fold) {
+      els.fold.hidden = !needFold;
+      els.fold.textContent = foldOpen ? "收起，只看前 8 款" : "展开全部 " + lastListCount + " 款";
+      els.fold.setAttribute("aria-expanded", String(needFold && foldOpen));
+    }
+    if (!needFold) {
+      els.grid.removeAttribute("data-fold");
+      foldOpen = false;
+      return;
+    }
+    els.grid.setAttribute("data-fold", foldOpen ? "open" : "closed");
   }
 
   /* ---------------------------------------------------------------- rhythm radio */
@@ -401,6 +423,7 @@
     els.kindFilter = $("#rhythm-kind-filter");
     els.libraryTitle = $("#rhythm-library-title");
     els.libraryCount = $("#rhythm-library-count");
+    els.fold = $("#rhythm-fold");
     els.radioList = $("#rhythm-radio-list");
     els.radioStatus = $("#rhythm-radio-status");
     els.radioPlayall = $("#rhythm-radio-playall");
@@ -445,6 +468,13 @@
         renderLibrary();
       });
     }
+    if (els.fold) {
+      els.fold.addEventListener("click", function () {
+        foldOpen = !foldOpen;
+        syncFold();
+      });
+    }
+    window.addEventListener("resize", function () { syncFold(); });
     if (els.radioList) {
       els.radioList.addEventListener("click", function (event) {
         var button = event.target.closest("[data-rhythm-track]");

@@ -699,7 +699,7 @@
     if (els.gbSubmit) els.gbSubmit.disabled = !logged || app.busy;
     if (els.gbInput) {
       els.gbInput.disabled = !logged;
-      els.gbInput.placeholder = logged ? "想说什么（500 字内）" : "登录后能留言…";
+      els.gbInput.placeholder = "想说什么（500 字内）";
     }
     if (els.gbHint) {
       els.gbHint.textContent = logged
@@ -1180,7 +1180,7 @@
     [els.chatInput, els.chatDockInput].forEach(function (input) {
       if (!input) return;
       input.disabled = !logged;
-      input.placeholder = logged ? "说点什么…" : "登录之后才能说话…";
+      input.placeholder = "说点什么…";
     });
     [els.chatForm, els.chatDockForm].forEach(function (form) {
       if (!form) return;

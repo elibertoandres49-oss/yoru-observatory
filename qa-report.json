@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-28",
-  "site_version": "qish-nest-v11.1",
+  "site_version": "qish-nest-v11.2",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
     "passed": 98,
@@ -28255,6 +28255,24 @@
       "passed": 49,
       "total": 49,
       "finished": "2026-12-28 12:54:15"
+    },
+    "v11_2_mobile_qa": {
+      "script": "qa/qish_nest_v11_2_mobile_qa.py",
+      "viewport": [
+        "390x844",
+        "360x740",
+        "1440x900"
+      ],
+      "passed": 62,
+      "total": 62,
+      "failed": [],
+      "notes": [
+        "11 页 × 2 档手机：滚到底后正文最低点都在音乐条顶边之上（390: 722 < 788；360: 618 < 684）",
+        "无「无祖先裁切」的横向溢出元素",
+        "音游默认 8 款 + 「展开全部 50 款」，展开后 50 款；手机页高 11682 → 3489",
+        "聊天 #chat-form 底边 690 < 音乐条 788；body.at-chat 隐藏桌宠",
+        "桌面 11 页高度、条幅位置、音游 50 款与 v11.1 一致，0 pageerror / 0 console error"
+      ]
     }
   },
   "notes": [

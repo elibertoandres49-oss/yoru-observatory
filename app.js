@@ -189,8 +189,8 @@
   var GALLERY_STORE = "photos";
   var MAX_PHOTOS = 60;
   var MAX_FILE_SIZE = 20 * 1024 * 1024;
-  var PRIVACY_DEFAULT = "你的照片只保存在当前浏览器的本地存储中，不会上传到服务器，也不会被其他人看到。清除浏览器数据后将不再保留。";
-  var PRIVACY_SESSION_ONLY = "当前浏览器无法使用本地存储：照片只在本次打开期间保留，刷新后会消失。";
+  var PRIVACY_DEFAULT = "照片只在本机，别人看不到。清浏览器数据就没了。";
+  var PRIVACY_SESSION_ONLY = "浏览器存不了：照片这次能看到，刷新就没了。";
   var ALLOWED_MIME = { "image/jpeg": true, "image/jpg": true, "image/png": true, "image/webp": true, "image/gif": true, "image/avif": true, "image/bmp": true };
   var ALLOWED_EXT = { jpg: true, jpeg: true, png: true, webp: true, gif: true, avif: true, bmp: true };
 
@@ -333,7 +333,7 @@
     openButton.className = "photo-open";
     openButton.setAttribute("data-photo-open", photo.id);
     openButton.setAttribute("aria-label", "放大查看照片 " + (index + 1) + "：" + photo.name);
-    openButton.title = "点击放大查看";
+    openButton.title = "点开看大图";
 
     var image = document.createElement("img");
     image.src = photo.url;
@@ -341,7 +341,7 @@
     image.draggable = false;
     image.decoding = "async";
     image.loading = "lazy";
-    image.addEventListener("error", function () { image.alt = "这张照片无法在浏览器中显示"; });
+    image.addEventListener("error", function () { image.alt = "这张图显示不了"; });
 
     var zoom = document.createElement("span");
     zoom.className = "photo-zoom";
@@ -395,7 +395,7 @@
       if (button) button.disabled = busy;
     });
     var label = galleryAdd ? galleryAdd.querySelector("span") : null;
-    if (label) label.textContent = busy ? "正在导入…" : "添加照片";
+    if (label) label.textContent = busy ? "导入中…" : "添加照片";
   }
   function findPhotoIndex(id) {
     for (var i = 0; i < gallery.photos.length; i += 1) {
@@ -441,18 +441,18 @@
         gallery.photos = accepted.slice().reverse().concat(gallery.photos);
         renderGallery();
         var parts = ["已添加 " + accepted.length + " 张照片" + (saved ? "" : "。浏览器未能持久保存，仅本次打开可见")];
-        if (rejected.limit) parts.push("已达到 " + MAX_PHOTOS + " 张上限，另有 " + rejected.limit + " 张未导入");
-        if (rejected.types) parts.push(rejected.types + " 个文件不是支持的图片格式");
-        if (rejected.sizes) parts.push(rejected.sizes + " 张超过 20 MB");
-        if (rejected.decode) parts.push(rejected.decode + " 个文件无法解码");
+        if (rejected.limit) parts.push("最多 " + MAX_PHOTOS + " 张，另外 " + rejected.limit + " 张没进");
+        if (rejected.types) parts.push(rejected.types + " 个文件格式不对");
+        if (rejected.sizes) parts.push(rejected.sizes + " 张超过 20MB");
+        if (rejected.decode) parts.push(rejected.decode + " 个文件读不出来");
         showToast(parts.join("；"), false);
       } else {
         var reasons = [];
-        if (rejected.limit) reasons.push("相册已达到 " + MAX_PHOTOS + " 张上限，请先删除一些照片");
-        if (rejected.types) reasons.push(rejected.types + " 个文件不是支持的图片格式");
-        if (rejected.sizes) reasons.push(rejected.sizes + " 张超过 20 MB");
-        if (rejected.decode) reasons.push(rejected.decode + " 个文件无法解码");
-        showToast(reasons.length ? reasons.join("；") : "没有可导入的照片", true);
+        if (rejected.limit) reasons.push("相册最多 " + MAX_PHOTOS + " 张，先删几张");
+        if (rejected.types) reasons.push(rejected.types + " 个文件格式不对");
+        if (rejected.sizes) reasons.push(rejected.sizes + " 张超过 20MB");
+        if (rejected.decode) reasons.push(rejected.decode + " 个文件读不出来");
+        showToast(reasons.length ? reasons.join("；") : "没有能导入的照片", true);
       }
     } finally {
       setGalleryBusy(false);
@@ -477,17 +477,17 @@
   }
   async function clearAllPhotos() {
     if (gallery.importing || !gallery.photos.length) return;
-    if (!window.confirm("确定清空相册里的 " + gallery.photos.length + " 张照片吗？此操作无法撤销。")) return;
+    if (!window.confirm("清空相册里的 " + gallery.photos.length + " 张照片？删了就没了。")) return;
     if (gallery.persistent && gallery.db) {
       try { await clearGalleryRecords(); }
-      catch (error) { showToast("清空失败：浏览器本地存储暂时不可用，请稍后重试。", true); return; }
+      catch (error) { showToast("清空失败，稍后再试。", true); return; }
     }
     var removed = gallery.photos.slice();
     gallery.photos = [];
     removed.forEach(function (photo) { try { URL.revokeObjectURL(photo.url); } catch (error) { /* ignore */ } });
     if (photoDialog.open) photoDialog.close();
     renderGallery();
-    showToast("相册已清空", false);
+    showToast("相册空了", false);
     window.setTimeout(function () {
       var fallback = gallery.photos.length ? $(".photo-open", galleryGrid) : galleryPick;
       if (fallback) fallback.focus({ preventScroll: true });
@@ -502,7 +502,7 @@
     photoDialogImg.alt = photo.name;
     photoDialogCount.textContent = pad2(gallery.dialogIndex + 1) + " / " + pad2(gallery.photos.length);
     photoDialogTitle.textContent = photo.name;
-    photoDialogSub.textContent = (photo.width && photo.height ? photo.width + " × " + photo.height + " px · " : "") + "仅保存在此浏览器";
+    photoDialogSub.textContent = (photo.width && photo.height ? photo.width + " × " + photo.height + " px · " : "") + "只存本机";
     var single = gallery.photos.length < 2;
     photoDialog.classList.toggle("is-single", single);
     photoPrev.disabled = single;
@@ -705,7 +705,7 @@
   var BGM_SEARCH_LIMIT = 12;
   var BGM_MAX_SHELF = 300;
   var BGM_TONES = ["sky", "pink", "yellow", "mint", "lav"];
-  var BGM_TYPE_LABELS = { 0: "窝内收藏", 1: "想看", 2: "看过", 3: "在看", 4: "搁置", 5: "抛弃" };
+  var BGM_TYPE_LABELS = { 0: "本机收藏", 1: "想看", 2: "看过", 3: "在看", 4: "搁置", 5: "抛弃" };
 
   var bgmEmpty = $("#bgm-empty");
   var bgmGrid = $("#bgm-grid");
@@ -1037,11 +1037,11 @@
     bgmRenderPagination();
   }
   function bgmErrorText(error) {
-    if (error && Number(error.status) === 404) return "没有找到这个 Bangumi 用户名";
-    if (error && Number(error.status) === 429) return "请求有点快，请稍等一下再试";
-    if (error && (error.name === "AbortError" || /abort|timeout/i.test(String(error.message || "")))) return "Bangumi 回应得有点慢，请稍后再试";
-    if (error && error.name === "TypeError") return "网络好像没有连上 Bangumi";
-    return "Bangumi 暂时没有回应，请稍后再试";
+    if (error && Number(error.status) === 404) return "没找到这个用户";
+    if (error && Number(error.status) === 429) return "太快了，等一下再试";
+    if (error && (error.name === "AbortError" || /abort|timeout/i.test(String(error.message || "")))) return "Bangumi 有点慢，稍后再试";
+    if (error && error.name === "TypeError") return "连不上 Bangumi";
+    return "Bangumi 没回应，稍后再试";
   }
   async function bgmFetch(url, options, timeoutMs) {
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -1065,7 +1065,7 @@
     bgmState.searching = busy;
     bgmSearchButton.disabled = busy;
     var label = bgmSearchButton.querySelector("span");
-    if (label) label.textContent = busy ? "翻目录中…" : "搜索 Bangumi";
+    if (label) label.textContent = busy ? "搜索中…" : "搜索 Bangumi";
   }
   function bgmInitFilters() {
     var currentYear = new Date().getFullYear();
@@ -1128,7 +1128,7 @@
   async function bgmRunSearch(params, pageNumber, focusAfterPage) {
     bgmState.focusAfterPage = !!focusAfterPage;
     if (!params || !params.hasCriteria) {
-      bgmSearchNote.textContent = "输入关键词，或至少选择类型 / 年份 / 最低评分 / 标签中的一项，再搜一次。";
+      bgmSearchNote.textContent = "输入关键词，或选一个筛选条件。";
       bgmSearchInput.focus();
       return;
     }
@@ -1138,7 +1138,7 @@
     var seq = bgmState.searchSeq;
     bgmSearchBusy(true);
     bgmPagination.hidden = true;
-    bgmSearchNote.textContent = "正在翻 Bangumi 的番剧目录…";
+    bgmSearchNote.textContent = "正在搜索…";
     try {
       var data = await bgmFetch(BGM_API + "/v0/search/subjects?limit=" + BGM_SEARCH_LIMIT + "&offset=" + offset, {
         method: "POST",
@@ -1168,7 +1168,7 @@
       if (!items.length) {
         bgmResults.replaceChildren();
         bgmPagination.hidden = true;
-        bgmSearchNote.textContent = total > 0 ? "这一页没有可显示的动画，换一页或调整条件试试。" : "没有找到符合条件的动画，换个关键词或放宽筛选试试。";
+        bgmSearchNote.textContent = total > 0 ? "这页没有番，换一页或改条件。" : "没找到，换个关键词试试。";
       } else {
         bgmSearchNote.textContent = "找到 " + total.toLocaleString("zh-CN") + " 部动画 · 第 " + requestedPage + " / " + pages + " 页 · 共 " + pages + " 页";
         bgmRenderResults();
@@ -1187,7 +1187,7 @@
       bgmResults.replaceChildren();
       bgmPagination.hidden = true;
       bgmSearchNote.textContent = bgmErrorText(error) + "。";
-      showToast("Bangumi 搜索没有成功：" + bgmErrorText(error), true);
+      showToast("搜索失败：" + bgmErrorText(error), true);
       if (bgmState.focusAfterPage) {
         bgmState.focusAfterPage = false;
         bgmSearchNote.setAttribute("tabindex", "-1");
@@ -1243,7 +1243,7 @@
   });
   bgmFilterReset.addEventListener("click", function () {
     bgmResetFilterControls();
-    bgmSearchNote.textContent = "筛选已重置。输入关键词，或选择条件重新搜索。";
+    bgmSearchNote.textContent = "筛选已重置。";
   });
   bgmPagination.addEventListener("click", function (event) {
     var numberButton = event.target.closest ? event.target.closest("[data-bgm-page]") : null;
@@ -1286,13 +1286,13 @@
   });
   bgmClear.addEventListener("click", function () {
     if (!bgmState.shelf.length) return;
-    if (!window.confirm("确定清空本机番剧架里的 " + bgmState.shelf.length + " 部番剧收藏吗？此操作不会影响你的 Bangumi 账号。")) return;
+    if (!window.confirm("清空本机 " + bgmState.shelf.length + " 部番剧？不影响 Bangumi 账号。")) return;
     bgmState.shelf = [];
     bgmState.shelfVisible = 15;
     try { localStorage.removeItem(BGM_SHELF_KEY); } catch (error) { /* ignore */ }
     bgmRenderShelf();
     bgmRefreshAddButtons();
-    showToast("本机番剧架已清空", false);
+    showToast("番剧架空了", false);
   });
   document.addEventListener("click", function (event) {
     var quick = event.target.closest ? event.target.closest("[data-bgm-query]") : null;
@@ -1498,7 +1498,7 @@
     console.error("QISH mascot Live2D:", error);
     $("#model-loader").style.display = "none";
     errorBox.hidden = false;
-    errorText.textContent = "模型未能载入：" + message + "。请刷新页面重试，或通过本地 start_site.bat 打开。";
+    errorText.textContent = "梓加载失败：" + message + "。刷新页面，或用 start_site.bat。";
     document.documentElement.dataset.modelError = message;
   }
 
@@ -1699,7 +1699,7 @@
     });
     img.addEventListener("error", function () {
       loading.hidden = true;
-      showToast("这一页没加载出来，检查一下 assets/manga/ 里的文件。", true);
+      showToast("这页没加载出来，检查 assets/manga/。", true);
     });
 
     grid.addEventListener("click", function (event) {
@@ -1956,7 +1956,7 @@
       if (promise && promise.catch) {
         promise.catch(function () {
           setPlaying(false);
-          showToast("浏览器挡住了自动播放，点一下播放键就好。", true);
+          showToast("浏览器拦了自动播放，点播放。", true);
         });
       }
     }
@@ -2085,7 +2085,7 @@
           navigator.mediaSession.metadata = new window.MediaMetadata({
             title: tracks[player.index].title.trim(),
             artist: (tracks[player.index].artist || "QISHの窝").trim(),
-            album: "窝内收音机"
+            album: "收音机"
           });
         } catch (error) { /* older browsers */ }
       }
@@ -2107,7 +2107,7 @@
       player.failures += 1;
       if (!player.warned) {
         player.warned = true;
-        showToast("这首曲子没找到：把音频放进 assets/music/ 并在 playlist.js 登记一下。", true);
+        showToast("找不到这首歌，放 assets/music/ 并登记。", true);
       }
       if (player.failures >= tracks.length) {
         setPlaying(false);
@@ -2219,7 +2219,7 @@
         var images = bgm.images || {};
         return {
           id: bgm.id,
-          name: bgm.name_cn || bgm.name || "未知番组",
+          name: bgm.name_cn || bgm.name || "未知番",
           nameJp: bgm.name_cn ? bgm.name || "" : "",
           cover: schedHttps(images.common || images.medium || images.grid || images.small || ""),
           score: bgm.rating && bgm.rating.score ? Number(bgm.rating.score) : 0,
@@ -2319,7 +2319,7 @@
       var meta = document.createElement("span");
       var bits = [];
       if (item.date) bits.push("首播 " + item.date);
-      meta.textContent = bits.length ? bits.join(" · ") : "放送日待定";
+      meta.textContent = bits.length ? bits.join(" · ") : "待定";
       sub.appendChild(meta);
       body.appendChild(sub);
 
@@ -2381,7 +2381,7 @@
       schedRenderTabs();
       schedRenderList();
       var mins = Math.max(1, Math.round((Date.now() - cached.at) / 60000));
-      schedSetState(fresh ? "缓存 " + mins + " 分钟前" : "缓存偏旧，正在刷新");
+      schedSetState(fresh ? "缓存 " + mins + " 分钟前" : "正在刷新");
       if (fresh) return;
       sched.loading = true;
       if (schedList.classList.contains("sched-skel") === false) {
@@ -2410,13 +2410,13 @@
       if (sched.days) {
         schedRenderTabs();
         schedRenderList();
-        schedSetState("刷新失败，先看缓存");
+        schedSetState("刷新失败，先看旧数据");
       } else {
         schedList.classList.remove("sched-skel");
         schedList.innerHTML = "";
         if (schedEmptyEl) schedEmptyEl.hidden = true;
         if (schedCountEl) schedCountEl.textContent = "00";
-        schedSetState("抓不到数据");
+        schedSetState("没拿到数据");
         var li = document.createElement("li");
         li.className = "sched-item";
         var box = document.createElement("div");
@@ -2425,7 +2425,7 @@
         box.style.justifyItems = "start";
         var tip = document.createElement("span");
         tip.className = "sched-name";
-        tip.textContent = "Bangumi 这次没回话，网络或接口限制都可能，等一会儿再试。";
+        tip.textContent = "Bangumi 没回应，等会儿再试。";
         var retry = document.createElement("button");
         retry.type = "button";
         retry.className = "btn btn-outline";

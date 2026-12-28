@@ -1,5 +1,20 @@
 # QA 报告 · QISHの窝
 
+## v11.1 卡包铺 / 22 包 / +20 补给 / 26 条成就验收（2026-12-28）
+
+- **结果**：`site-version=qish-nest-v11.1`，本地 **49 / 49**、公开 HTTPS **49 / 49**（合计 **98 / 98**）通过，`failed = []`；脚本 `qa/qish_nest_v11_1_qa.py`，逐项见 `qa-report.json` 的 `v11_1_regression` / `v11_1_public_regression`。这是本次抽卡专项验收；旧 97 项 v10.9 全站脚本因用户当晚改了文案 / 其它页面，不再作为 v11.1 数字。用户新增 v11 截图与文案已保留。
+- **启动与数据**：`qish-nest-v11.1`，11 页 / 9 导航 / 01-11；07 抽卡有 5 个 tab（开卡包 / 图鉴 / 收藏 / 卡包铺 / 成就）。新档 version 3：opened0、packs `{base:10}`、currentPack base、trophy initialized、shelf 6 个不重复 kind、claimed []、lastRefill >0。`__QISH_GACHA__.kinds` 返回 22 个种类：base、rare、superRare、gold、animation、game、book、ancient、antiquity、medieval、earlymodern、modern、women、men、kid、youth、elder、strong、genius、happy、beauty、lucky。
+- **种类过滤 / 权重**：基础 41,899；动画 29,915；游戏 6,747；书籍 5,237；1989 及以前 1,060；gold 的 tiers 仅 SSR、strong 仅 SSR/UR；稀有 R / SR / SSR / UR；超稀有 SR / SSR / UR。用强制随机实际开关：黄金包得到 SSR，战力包得到 SSR 且抽到的卡「战力 85」；属性包只在 SSR/UR 中抽（这是本站六维 generate 分布决定）。
+- **第一包 / 拖动 / 品质 / 立绘 / 动画**：fresh 隐藏全开和十连；点卡包 720ms 的 gacha-rip 与旋转光环；首包必 N、六 stats、NEW、N · 普通、opened1/base9 / ×9；第一次开包立即解锁「尝鲜」并显示 `成就解锁 · 尝鲜 — 开过 1 种卡包` toast。下一包返回卡包堆（不自动抽）。拖动 35px 时 is-pulling / --tear .33 / 进度条 / opened 仍1；继续到 110px 开 UR：data-tier=UR、UR · 极稀有、tier-UR、NEW、base8；翻牌 / 闪白 / 扩环 / 巨字 / rays .7 与 art（不同 ani-img 桶）正常；重复 UR ×2 后 base7 / dup1。旧 1.5s hold 改 tier 时长（N 1.1s / UR 4.4s），QA 等 UR 大字的 opacity 出现后验证 >.2。
+- **全开**：base7 时全开可见、十连隐藏；点全开出 7 张、opened10、base0、duplicates7、order3；标题 / 摘要「全开 7 包」；`gacha-ten-in` stagger 55ms、光束 class `is-revealing`、7 张图全加载；用完后 allOpen/ten 隐藏、tenNext 禁用。随后图鉴 3 张、UR 筛选详情六维/立绘、Esc 关闭通过。
+- **成就 26 条**：`__QISH_GACHA__.trophies` 26；成就页 `.gacha-trophy-row` 26，头「已达成 2 / 123」，有 progress 的行 ≥2，条内进度宽度非 0；进度 names 含开包 / 收藏 / UR / 全家福 / 尝鲜 / 奖杯。UR value1、next3、reached1；尝鲜 value1；total reached0。实现 categories：开包、收藏、R / SR / SSR / UR、全家福、环游、同好会、全收集、穿越、怀旧、新番、编年、心头好、尝鲜、豪气、淘金、识货、常客、夜猫子、早起、常来、欧气、双喜、奖杯；见 README 详细表。toast 由 checkTrophies 根据 seen 新等级队列；旧档首次静默初始化。
+- **卡包铺 / 我的卡包**：切 shop tab 后 6 个 .gacha-offer 均未领取、每张有名称 / 稀有度范围 / 领取按钮，`#gacha-kind-grid .gacha-kind` 22 个、timer 含「下次换货」。领取第一张（稀有包）：packs `{rare:1}`、currentPack rare、claimed [0]、trophy.n.market1，按钮变「已领取」并出现「去开 ×1」；点去开后 activeTab open、卡包名稀有包、×1、data-kind rare、footer 41,899 CARDS · R / SR / SSR / UR；开该包后 opened11、rare 清零、trophy.kinds 包含 rare。把 shelf.slot 改为 old-slot 后重载：新 slot、6 个 offers、claimed 空。
+- **+20 / 2 分钟补给**：base10 / lastRefill 121s 前重载 → 30、×30、timer「距下 20 包」、全开与十连都可见；60s 前 → 仍 30；base99 / 121s → 100、×100、timer「基础包满了 · 每 2 分钟补 20 包」；base10 / 250s → 50（2 周期 ×20）。初始化 fresh 的 timer 为「距下 20 包 01:xx · 最多 100 包」。用户要求的「每2分钟给20包」生效。
+- **十连**：base20 / opened20 / lastRefill=now 重载后十连+全开可见；强制随机 .9999 下点十连 → opened30、base10（正好消耗10）、10 张全部为 UR（ten2 tiers 全 UR）、标题「十连结果。」、摘要「基础包十连 10 包：…最高 UR 极稀有。」、trophy.n.ten≥1 / seen.ten≥1、toast「成就解锁」。没有 N 保底冲突。
+- **持久化 / 响动**：黄金、战力包之后最后状态（opened32、packs base10、currentPack strong）reload：version/opened/packs/currentPack/cards/order/fav/duplicates/trophy 完全一致。桌面 QA error bag 无非-Live2D pageerror；请求失败空。QA 过滤掉多次 reload 后出现的 `QISH mascot Live2D` / `WebGL2RenderingContext` / `pixi-live2d` 日志（headless WebGL)，gacha 自身无 console error。
+- **A11y / 移动端**：390×844 下 07 页 5 个 tab / 外壳 / 卡包在视口内、无水平滚动，pack 宽 ≤240，名称「卡包」；卡包铺 6 offers 两列、我的卡包 22 个、pane 不横向溢出；成就 26 行单列不溢出。移动端整段无错误 / 失败请求。
+- **未接入 / 限制**：见 README 末尾「仍未接入」；动画不是 ani 的 3D WebGL 卡包与音效复刻，而是本站原有纸卡动画的加长/加光束/加奖杯 toast；成就数 26（ani 约 40+，部分依赖 aini 的等级 / 天赋 / 名人榜等未搬）；包种 22 不是 ani 全部（作品专属 / 前世 / 同名 / 名人 / 国家等未做）；星尘商店、礼物、分享、导入导出、刷新货架仍未接入。
+
 ## v10.9 ani.linxy.dev / 100bcards 开包流程重做验收（2026-12-27）
 
 - **结果**：`site-version=qish-nest-v10.9`，本地 **97 / 97**、公开 HTTPS **97 / 97**（合计 **194 / 194**）通过，`failed = []`；脚本 `qa/qish_nest_v10_9_qa.py`，逐项见 `qa-report.json` 的 `v10_9_regression` / `v10_9_public_regression`。旧的 90 项 v10.8 / 81 项 v10.7 检查全部包含并仍通过。

@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v10.9">
-  <meta name="description" content="QISHの窝——QISH 的个人博客。流动的黑白漫画墙、漫画册阅览、Bangumi 番剧收藏架与新番时间表、窝内收音机，动画、漫画、游戏与日常。">
-  <title>QISHの窝 · 个人博客</title>
+  <meta name="site-version" content="qish-nest-v11.1">
+  <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
+  <title>QISHの窝</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="QISHの窝">
   <meta property="og:title" content="QISHの窝 · 个人博客">
-  <meta property="og:description" content="流动的黑白漫画墙、Bangumi 番剧收藏架，还有一点不想长大的日常。欢迎来到 QISHの窝。">
+  <meta property="og:description" content="黑白漫画风的个人博客：漫画、番剧、音游、抽卡。">
   <meta property="og:image" content="./assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="750">
-  <meta property="og:image:alt" content="QISHの窝个人博客首页封面">
+  <meta property="og:image:alt" content="QISHの窝首页封面">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QISHの窝 · 个人博客">
-  <meta name="twitter:description" content="动画、漫画、游戏、代码，还有一点不想长大的日常。">
+  <meta name="twitter:description" content="黑白漫画风的个人博客。">
   <meta name="twitter:image" content="./assets/og-cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f2f2f0'/%3E%3Cpath d='M11 14h42v28H32l-10 9v-9H11z' fill='%23141414'/%3E%3Cpath d='m32 20 3.1 6.5 7.1.9-5.2 4.9 1.3 7L32 35.8 25.7 39.3l1.3-7-5.2-4.9 7.1-.9L32 20Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
@@ -117,22 +117,22 @@
             <span class="title-qish">QISH</span><span class="title-no" lang="ja">の</span><span class="title-main-text">窝</span><span class="title-star" aria-hidden="true">★</span><span class="title-bang" aria-hidden="true">!</span>
           </h1>
 
-          <p class="hero-lead">你好，我是 <strong>QISH</strong>。<br>这里是我的二次元小窝。</p>
-          <p class="hero-desc">一个喜欢动画、漫画、游戏和音乐的普通人。窝里有我的番剧收藏架、乱七八糟的小爱好，还有一点不想长大的放学后心情。</p>
+          <p class="hero-lead">我是 <strong>QISH</strong>。<br></p>
+          <p class="hero-desc">一个臭打音游的。</p>
 
           <div class="hero-actions">
-            <sakuga-button class="hero-sakuga" data-goto="bangumi" aria-label="去番剧架翻翻">去番剧架翻翻</sakuga-button>
-            <sakuga-button class="hero-sakuga" data-goto="about" variant="secondary" aria-label="先认识我一下">先认识我一下</sakuga-button>
+            <sakuga-button class="hero-sakuga" data-goto="bangumi" aria-label="去看番剧">看番剧</sakuga-button>
+            <sakuga-button class="hero-sakuga" data-goto="about" variant="secondary" aria-label="去关于我">关于我</sakuga-button>
           </div>
 
           <div class="hero-note">
-            <span class="note-star" aria-hidden="true">✦</span><span>窝门常开</span><i>·</i><span>永远在补番的路上</span>
+            <span class="note-star" aria-hidden="true">✦</span><span>awa</span><i>·</i><span>ovo</span>
           </div>
         </div>
 
         <div class="hero-visual">
           <div class="mascot-panel">
-            <div class="mascot-stage" id="model-stage" aria-label="看板娘梓的实时 Live2D 舞台">
+            <div class="mascot-stage" id="model-stage" aria-label="梓的 Live2D 舞台">
               <div class="mascot-backdrop" aria-hidden="true"></div>
               <div class="mascot-rays" aria-hidden="true"></div>
               <span class="panel-halftone" aria-hidden="true"></span>
@@ -140,11 +140,11 @@
               <svg class="panel-star star-two" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1c1.8 11 7 16.2 18 19-11 2.8-16.2 8-18 19-1.8-11-7-16.2-18-19 11-2.8 16.2-8 18-19Z"/></svg>
               <span class="panel-squiggle" aria-hidden="true">〰</span>
               <div class="ground-glow" aria-hidden="true"></div>
-              <canvas id="live-canvas" role="img" aria-label="看板娘梓的实时 Live2D 立绘。移动光标时她会转动视线并轻轻偏头，点击舞台会眨眼。"></canvas>
+              <canvas id="live-canvas" role="img" aria-label="梓的 Live2D 立绘。鼠标移动会看她，点舞台会眨眼。"></canvas>
 
-              <div class="panel-label"><span>看板娘</span><b>梓</b></div>
+              <div class="panel-label"><span>单眼娘</span><b>梓</b></div>
               <div class="panel-index" aria-hidden="true"><b>01</b><small>LOOKING<br>AT YOU</small></div>
-              <div class="speech-bubble">欢迎回来～<br>今天也来窝里坐坐吧！</div>
+              <div class="speech-bubble">你好。<br>随便看看。</div>
               <button class="mascot-blink" id="mascot-blink" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M2.8 12c2.6-4 5.8-6 9.2-6s6.6 2 9.2 6c-2.6 4-5.8 6-9.2 6s-6.6-2-9.2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
                 <span>眨一下眼</span>
@@ -152,17 +152,17 @@
 
               <div class="model-loader" id="model-loader" role="status" aria-live="polite">
                 <div class="loader-burst" aria-hidden="true"><i>梓</i></div>
-                <p>正在把梓叫进窝里</p>
+                <p>正在加载梓</p>
                 <small>LOADING MASCOT · LIVE2D</small>
               </div>
               <div class="model-error" id="model-error" role="alert" hidden>
-                <strong>看板娘暂时走丢了</strong>
-                <p id="model-error-text">请刷新页面重试，或通过本地 start_site.bat 打开。</p>
+                <strong>梓没出来</strong>
+                <p id="model-error-text">刷新页面，或用 start_site.bat 打开。</p>
               </div>
             </div>
           </div>
           <div class="mascot-sticker" aria-hidden="true">
-            <span>看板娘</span><b>梓</b><i>只负责打招呼</i>
+            <span>单眼娘</span><b>梓</b><i>喵</i>
           </div>
           <span class="hero-doodle doodle-a" aria-hidden="true">✦</span>
           <span class="hero-doodle doodle-b" aria-hidden="true">✿</span>
@@ -175,10 +175,10 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>新版：翻页 · 新番表 · 漫画册</span><i>✦</i><span>欢迎来玩</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>新版：翻页 · 新番表 · 漫画册</span><i>✦</i><span>欢迎来玩</span><i>✦</i>
         </div>
         <div class="marquee-group">
-          <span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>个人博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>NEW: 新番时间表上线 · 横向翻页 · 漫画册开张</span><i>✦</i><span>欢迎来窝里坐坐！</span><i>✦</i>
+          <span>QISHの窝</span><i>✦</i><span>博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>新版：翻页 · 新番表 · 漫画册</span><i>✦</i><span>欢迎来玩</span><i>✦</i><span>QISHの窝</span><i>✦</i><span>博客</span><i>✦</i><span>动画 / 漫画 / 游戏 / 代码 / 日常</span><i>✦</i><span>新版：翻页 · 新番表 · 漫画册</span><i>✦</i><span>欢迎来玩</span><i>✦</i>
         </div>
       </div>
     </div>
@@ -189,9 +189,8 @@
         <header class="section-head">
           <div>
             <p class="kicker" data-reveal><span class="k-num">02</span><span>关于我</span><span class="k-line" aria-hidden="true"></span><span class="k-en">ABOUT ME</span></p>
-            <h2 class="section-title" id="about-title" data-reveal>你好，<br>我是 <span class="hl">QISH</span>。</h2>
+            <h2 class="section-title" id="about-title" data-reveal><span class="hl">QISH</span></h2>
           </div>
-          <p class="section-side" data-reveal>网名 QISH，口头禅 ovo。喜欢二次元，也喜欢把脑子里的小点子做成真的能点开的东西。</p>
         </header>
 
         <div class="about-grid">
@@ -202,15 +201,8 @@
               <div class="profile-avatar" aria-hidden="true"><span>Q</span><i>ovo</i></div>
               <div>
                 <h3>QISH</h3>
-                <p>二次元住民 / 业余开发者</p>
               </div>
             </div>
-            <dl class="profile-facts">
-              <div><dt>属性</dt><dd>动画宅 · 游戏玩家</dd></div>
-              <div><dt>喜欢</dt><dd>动画 / 漫画 / 游戏 / 音乐</dd></div>
-              <div><dt>正在做</dt><dd>博客 · 小游戏 · 各种小玩意</dd></div>
-              <div><dt>更新频率</dt><dd>随缘，想到了就写</dd></div>
-            </dl>
             <div class="profile-social" aria-label="社交链接">
               <a href="https://github.com/elibertoandres49-oss/QISH.github.io" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               <a href="https://space.bilibili.com/594604605" target="_blank" rel="noopener noreferrer">bilibili <span aria-hidden="true">↗</span></a>
@@ -219,36 +211,6 @@
             <span class="profile-stamp" aria-hidden="true">ovo</span>
           </aside>
 
-          <div class="about-body">
-            <p class="about-lead" data-reveal>你好，我是 <strong>QISH</strong>。一个喜欢动画、漫画、游戏和音乐的人，偶尔也写代码。</p>
-            <p data-reveal>QISHの窝是我的放学后基地：摆着在追的番、在玩的游戏和做出来的小玩意，也收着一些突然冒出来的日常。这里不赶稿，想到什么就添一点什么。</p>
-
-            <div class="about-chapters">
-              <article data-reveal>
-                <span class="chapter-no" aria-hidden="true">01</span>
-                <div>
-                  <h3>动画与漫画</h3>
-                  <p>喜欢 2010 年代那种明快、热闹的作品：大分镜、网点纸、夸张的拟声词，还有一点不嫌幼稚的热血。这个博客的审美，大概就停在那个时候。</p>
-                </div>
-              </article>
-              <article data-reveal style="--reveal-delay:.06s">
-                <span class="chapter-no" aria-hidden="true">02</span>
-                <div>
-                  <h3>游戏与音乐</h3>
-                  <p>手速不一定跟得上，但很爱玩音游和那些能随手打开的小游戏。Rhythm 4K 就是某天突然想做，于是真的做出来了。<a class="inline-link" href="#rhythm">去 06 音游窝坐一会儿 →</a></p>
-                </div>
-              </article>
-              <article data-reveal style="--reveal-delay:.12s">
-                <span class="chapter-no" aria-hidden="true">03</span>
-                <div>
-                  <h3>代码与折腾</h3>
-                  <p>不是正经程序员，但很喜欢把脑洞做成能点开的小东西。追番表、聊天室、合成大千世，还有你正在逛的这个 QISHの窝。</p>
-                </div>
-              </article>
-            </div>
-
-            <p class="about-sign" data-reveal>如果你也喜欢二次元，或者只是路过，都欢迎随便逛逛。<span>— QISH</span></p>
-          </div>
         </div>
       </div>
     </section>
@@ -258,20 +220,20 @@
       <div class="container">
         <header class="section-head bangumi-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF + AIRING NOW</span></p>
-            <h2 class="section-title" id="bangumi-title" data-reveal>想看的番，<br><span class="hl hl-pink">都放在这一页。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF + AIRING NOW</span></p>
+            <h2 class="section-title" id="bangumi-title" data-reveal><span class="hl hl-pink">我的番剧</span></h2>
           </div>
-          <p class="section-side" data-reveal>我的番剧架和这一季的新番表，现在在同一页。搜索、筛选、收藏，或按星期看看今天该追哪几部。资料实时来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划</a>。</p>
+          <p class="section-side" data-reveal>番剧和每周新番。数据来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi</a>。</p>
         </header>
 
         <div class="bangumi-tabs" role="tablist" aria-label="番剧分区">
           <button class="bangumi-tab is-active" id="bangumi-tab-shelf" type="button" role="tab" aria-selected="true" aria-controls="bangumi-pane-shelf" data-bgm-tab="shelf">
             <span class="bangumi-tab-num">01</span>
-            <span class="bangumi-tab-label"><strong>我的番剧架</strong><small>SEARCH · FAVORITES</small></span>
+            <span class="bangumi-tab-label"><strong>我的番剧</strong><small>SEARCH · FAVORITES</small></span>
           </button>
           <button class="bangumi-tab" id="bangumi-tab-schedule" type="button" role="tab" aria-selected="false" aria-controls="bangumi-pane-schedule" data-bgm-tab="schedule" tabindex="-1">
             <span class="bangumi-tab-num">02</span>
-            <span class="bangumi-tab-label"><strong>新番时间表</strong><small>AIRING THIS WEEK</small></span>
+            <span class="bangumi-tab-label"><strong>新番表</strong><small>AIRING THIS WEEK</small></span>
           </button>
         </div>
 
@@ -280,15 +242,15 @@
           <div class="bgm-head">
             <div class="bgm-count-block">
               <span class="bgm-small-label">MY ANIME SHELF</span>
-              <p class="bgm-count"><strong id="bgm-count">00</strong><span>部收藏</span></p>
+              <p class="bgm-count"><strong id="bgm-count">00</strong><span>部</span></p>
             </div>
             <div class="bgm-head-tools">
               <span class="bgm-source-chip">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                收藏存在此浏览器
+                存在本机
               </span>
               <a class="btn btn-bgm-site" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">
-                <span>去 Bangumi</span>
+                <span>Bangumi</span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -313,10 +275,10 @@
             </div>
             <div class="bgm-empty-copy">
               <span class="bgm-small-label">YOUR SHELF IS WAITING</span>
-              <h3>架子还空着。</h3>
-              <p>在下面搜番名，或按类型、年份、评分、标签筛选。找到喜欢的番点一下「收藏」，它就会出现在这里。搭一面只属于自己的番剧架吧。</p>
+              <h3>还没有番。</h3>
+              <p>搜一部番，点一下「收藏」</p>
               <div class="bgm-quick" aria-label="快捷搜索">
-                <span>试试搜：</span>
+                <span>试试：</span>
                 <button type="button" data-bgm-query="孤独摇滚">孤独摇滚</button>
                 <button type="button" data-bgm-query="命运石之门">命运石之门</button>
                 <button type="button" data-bgm-query="夏目友人帐">夏目友人帐</button>
@@ -328,37 +290,37 @@
           <div class="bgm-grid-wrap" id="bgm-grid-wrap" hidden>
             <div class="bgm-grid" id="bgm-grid" role="list" aria-label="我的 Bangumi 番剧收藏"></div>
             <div class="bgm-shelf-more" id="bgm-shelf-more-wrap" hidden>
-              <button class="btn bgm-more" id="bgm-shelf-more" type="button">再摆几部</button>
+              <button class="btn bgm-more" id="bgm-shelf-more" type="button">多看几部</button>
               <span id="bgm-shelf-progress"></span>
             </div>
           </div>
 
           <div class="bgm-actions" id="bgm-actions" hidden>
-            <p>收藏保存在此浏览器里，不会上传；点标题可以跳到 Bangumi 看条目详情。</p>
-            <button class="bgm-clear" id="bgm-clear" type="button">清空本机番剧架</button>
+            <p>点标题去 Bangumi 看详情。</p>
+            <button class="bgm-clear" id="bgm-clear" type="button">清空番剧</button>
           </div>
 
           <div class="bgm-search-block">
             <div class="bgm-block-head">
               <div>
                 <span class="bgm-small-label">FIND ANIME · SEARCH BANGUMI</span>
-                <h3>搜一部番，放进窝里。</h3>
+                <h3>搜番剧</h3>
               </div>
               <span class="bgm-powered">POWERED BY <b>Bangumi</b></span>
             </div>
             <form class="bgm-search-form" id="bgm-search-form" role="search">
               <div class="bgm-search-main">
-                <label class="sr-only" for="bgm-search-input">搜索 Bangumi 番剧关键词（可以留空，仅使用筛选）</label>
+                <label class="sr-only" for="bgm-search-input">番剧关键词（可留空）</label>
                 <div class="bgm-input-wrap">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="m15.4 15.4 4.3 4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-                  <input id="bgm-search-input" type="search" name="keyword" placeholder="番名 / 别名 / 关键词（可留空）" autocomplete="off" maxlength="80" aria-describedby="bgm-search-note">
+                  <input id="bgm-search-input" type="search" name="keyword" placeholder="番名或关键词（可留空）" autocomplete="off" maxlength="80" aria-describedby="bgm-search-note">
                 </div>
-                <button class="btn btn-pop bgm-search-btn" id="bgm-search-btn" type="submit"><span>搜索 Bangumi</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="btn btn-pop bgm-search-btn" id="bgm-search-btn" type="submit"><span>搜索</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
               <div class="bgm-search-filters" role="group" aria-label="Bangumi 搜索筛选与排序">
                 <label class="bgm-filter" for="bgm-filter-kind"><span>类型</span>
                   <select id="bgm-filter-kind">
-                    <option value="">全部动画</option>
+                    <option value="">全部</option>
                     <option value="TV">TV</option>
                     <option value="剧场版">剧场版</option>
                     <option value="OVA">OVA</option>
@@ -370,9 +332,9 @@
                 <label class="bgm-filter" for="bgm-filter-year"><span>年份</span>
                   <select id="bgm-filter-year"><option value="">全部年份</option></select>
                 </label>
-                <label class="bgm-filter" for="bgm-filter-rating"><span>最低评分</span>
+                <label class="bgm-filter" for="bgm-filter-rating"><span>评分</span>
                   <select id="bgm-filter-rating">
-                    <option value="">不限评分</option>
+                    <option value="">不限</option>
                     <option value="9">9.0 分以上</option>
                     <option value="8.5">8.5 分以上</option>
                     <option value="8">8.0 分以上</option>
@@ -383,34 +345,34 @@
                 </label>
                 <label class="bgm-filter" for="bgm-filter-sort"><span>排序</span>
                   <select id="bgm-filter-sort">
-                    <option value="match">相关度优先</option>
-                    <option value="heat">热度优先</option>
-                    <option value="rank">排名优先</option>
-                    <option value="score">评分优先</option>
+                    <option value="match">相关度</option>
+                    <option value="heat">热度</option>
+                    <option value="rank">排名</option>
+                    <option value="score">评分</option>
                   </select>
                 </label>
                 <label class="bgm-filter bgm-filter--tags" for="bgm-filter-tags"><span>标签</span>
-                  <input id="bgm-filter-tags" type="text" placeholder="如：恋爱、校园（可留空）" autocomplete="off" maxlength="80">
+                  <input id="bgm-filter-tags" type="text" placeholder="如 恋爱、校园" autocomplete="off" maxlength="80">
                 </label>
-                <button class="bgm-filter-reset" id="bgm-filter-reset" type="button">重置筛选</button>
+                <button class="bgm-filter-reset" id="bgm-filter-reset" type="button">重置</button>
               </div>
             </form>
-            <p class="bgm-search-note" id="bgm-search-note" role="status" aria-live="polite">关键词可留空；按类型、年份、最低评分或标签筛选，像 Bangumi 一样找番。数据来自 Bangumi 动画检索。</p>
+            <p class="bgm-search-note" id="bgm-search-note" role="status" aria-live="polite">关键词可留空</p>
             <div class="bgm-results" id="bgm-results" role="list" aria-label="Bangumi 搜索结果"></div>
             <div class="bgm-pagination" id="bgm-pagination" aria-label="搜索结果分页" hidden>
               <p class="bgm-page-summary" id="bgm-page-summary"></p>
               <div class="bgm-page-controls">
-                <button class="bgm-page-nav" type="button" data-bgm-page-nav="first" aria-label="第一页">« 首页</button>
-                <button class="bgm-page-nav" type="button" data-bgm-page-nav="prev" aria-label="上一页">‹ 上一页</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="first" aria-label="第一页">首页</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="prev" aria-label="上一页">上一页</button>
                 <span class="bgm-page-numbers" id="bgm-page-numbers"></span>
-                <button class="bgm-page-nav" type="button" data-bgm-page-nav="next" aria-label="下一页">下一页 ›</button>
-                <button class="bgm-page-nav" type="button" data-bgm-page-nav="last" aria-label="最后一页">末页 »</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="next" aria-label="下一页">下一页</button>
+                <button class="bgm-page-nav" type="button" data-bgm-page-nav="last" aria-label="最后一页">末页</button>
               </div>
               <form class="bgm-page-jump" id="bgm-page-jump">
                 <label for="bgm-page-input">跳到第</label>
                 <input id="bgm-page-input" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="要跳到的页码">
                 <span>页</span>
-                <button class="btn bgm-page-go" id="bgm-page-go" type="submit"><span>前往</span></button>
+                <button class="btn bgm-page-go" id="bgm-page-go" type="submit"><span>跳</span></button>
               </form>
             </div>
           </div>
@@ -421,20 +383,20 @@
         <div class="bangumi-pane-head">
           <div>
             <span class="bgm-small-label">AIRING NOW · WEEKLY CALENDAR</span>
-            <h3 id="schedule-title">这一季，哪天有得看。</h3>
+            <h3 id="schedule-title">这周播什么</h3>
           </div>
-          <p class="bangumi-pane-side">按星期一…星期日排的放送表，数据来自 Bangumi 的公开日历。点上面任一天翻那一日的片单，片子点进 Bangumi 自己看简介。具体几点开播以官方公告为准，这里只负责「今天该追哪几部」。</p>
+          <p class="bangumi-pane-side"></p>
         </div>
           <div class="sched-shell" data-reveal>
             <div class="sched-bar">
               <div class="sched-tabs" id="sched-tabs" role="tablist" aria-label="按星期看放送表"></div>
-              <p class="sched-meta"><strong id="sched-count">00</strong><span>部</span><i aria-hidden="true">✦</i><span id="sched-state">等加载</span></p>
+              <p class="sched-meta"><strong id="sched-count">00</strong><span>部</span><i aria-hidden="true">✦</i><span id="sched-state">加载中</span></p>
             </div>
             <ol class="sched-list" id="sched-list" aria-live="polite"></ol>
-            <p class="gb-empty" id="sched-empty" hidden>这一天暂时没有排片，换一天看看。</p>
+            <p class="gb-empty" id="sched-empty" hidden>这天没有番，换一天看看。</p>
             <p class="gb-note">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>放送信息来自 Bangumi 的每日放送接口，封面、番名与资料版权归各自权利人。本机只缓存 6 小时，不转存、不改图。</span>
+              <span>数据来自 Bangumi。只在本机缓存 6 小时。</span>
             </p>
           </div>
       </div>
@@ -447,22 +409,22 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">04</span><span>图片分区</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
-            <h2 class="section-title" id="gallery-title" data-reveal>把喜欢的瞬间，<br><span class="hl">贴在这里。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">04</span><span>图片</span><span class="k-line" aria-hidden="true"></span><span class="k-en">SNAPSHOTS</span></p>
+            <h2 class="section-title" id="gallery-title" data-reveal><span class="hl">我的图片</span></h2>
           </div>
-          <p class="section-side" data-reveal>这里是我的图片分区。把想留住的生活切片拖进来，拼成一本只属于你的放学后相册。照片只保存在你的浏览器里，不会上传。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="gallery-shell" id="gallery-shell" data-reveal>
           <div class="gallery-toolbar">
             <div class="gallery-count-block">
               <span class="gallery-count-label">MY SNAPSHOTS</span>
-              <p class="gallery-count"><strong id="gallery-count">00</strong><span>张照片</span></p>
+              <p class="gallery-count"><strong id="gallery-count">00</strong><span>张</span></p>
             </div>
             <div class="gallery-toolbar-actions">
               <span class="gallery-local-chip">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                仅保存在此浏览器
+                只存本机
               </span>
               <button class="btn btn-add" id="gallery-add" type="button" hidden>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -497,8 +459,8 @@
               </div>
               <div class="drop-copy">
                 <span class="drop-overline">DROP YOUR SNAPSHOTS HERE</span>
-                <h3>把生活的小片段，<br>丢进这里。</h3>
-                <p id="gallery-drop-desc">拖入照片，或点击选择。支持一次导入多张；点开任意一张就能放大查看，也可以随时删除或继续添加。</p>
+                <h3>拖照片进来</h3>
+                <p id="gallery-drop-desc">拖进来，或点下面选。可以多选，点开能放大。</p>
                 <button class="btn btn-pop drop-pick" id="gallery-pick" type="button">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.7" cy="10" r="1.5" fill="currentColor"/><path d="m5 17 4.7-4.4 3.4 3 2.4-2 3.5 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span>选择照片</span>
@@ -512,16 +474,16 @@
             <div class="gallery-grid" id="gallery-grid" role="list" aria-label="我的照片"></div>
             <button class="gallery-add-tile" id="gallery-add-tile" type="button">
               <span class="gallery-add-icon" aria-hidden="true">+</span>
-              <span>继续添加照片</span>
-              <small>也可以把照片直接拖进来</small>
+              <span>再加照片</span>
+              <small>也可以拖进来</small>
             </button>
           </div>
 
           <p class="gallery-privacy">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>你的照片只保存在当前浏览器的本地存储中，不会上传到服务器，也不会被其他人看到。清除浏览器数据后将不再保留。</span>
+            <span>照片只在本机，别人看不到。清浏览器数据就没了。</span>
           </p>
-          <div class="gallery-drop-overlay" aria-hidden="true"><span>松手，把照片放进相册！</span></div>
+          <div class="gallery-drop-overlay" aria-hidden="true"><span>松手就放进相册</span></div>
         </div>
       </div>
     </section>
@@ -531,21 +493,21 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">05</span><span>漫画册</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
-            <h2 class="section-title" id="manga-title" data-reveal>墙上那本漫画，<br><span class="hl">一页页翻。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">05</span><span>漫画</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
+            <h2 class="section-title" id="manga-title" data-reveal><span class="hl">漫画</span></h2>
           </div>
-          <p class="section-side" data-reveal>背景墙上流动的分镜，原本就是从这本漫画里裁下来的。现在它也上了书架：点开任意一页进入阅览，方向键或点左右两侧翻页，按 Esc 回窝。</p>
+          <p class="section-side" data-reveal>点一页开始看。← → 翻页，Esc 退出。</p>
         </header>
 
         <div class="manga-shell" data-reveal>
           <div class="manga-head">
             <div class="manga-head-info">
               <span class="manga-small-label">READING COPY <i>·</i> 本机翻页</span>
-              <p class="manga-title-line"><strong id="manga-count">00</strong><span>页</span><i aria-hidden="true">✦</i><span id="manga-chapter">第 42 话</span></p>
+              <p class="manga-title-line"><strong id="manga-count">00</strong><span>页</span><i aria-hidden="true">✦</i><span id="manga-chapter">漫画</span></p>
             </div>
             <div class="manga-head-tools">
               <button class="btn btn-pop manga-start" id="manga-start" type="button">
-                <span>从第一页开始读</span>
+                <span>从第一页看</span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h8.2v14H4v-14Zm8.2 0H20v14h-7.8v-14Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.2 5.5v14" stroke="currentColor" stroke-width="1.7"/></svg>
               </button>
             </div>
@@ -555,7 +517,7 @@
 
           <p class="manga-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>这些页面就是背景墙的素材来源，著作权属于原作者与汉化组，本站只作个人收藏式的同页展示，不提供下载、不做商业使用。扫描件文件名是乱码，页序按印刷页码整理，少数没印页码的页按空位补齐。</span>
+            <span>版权归原作者与汉化组。只作个人收藏展示，不提供下载。</span>
           </p>
         </div>
       </div>
@@ -567,36 +529,36 @@
       <div class="container">
         <header class="section-head rhythm-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游窝</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
-            <h2 class="section-title" id="rhythm-title" data-reveal>手速可以练，<br><span class="hl hl-pink">快乐现在就有。</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
+            <h2 class="section-title" id="rhythm-title" data-reveal><span class="hl hl-pink">音游</span></h2>
           </div>
-          <p class="section-side" data-reveal>这里是我的音游小客厅：音游书单按玩法种类慢慢翻，登录后可以记下自己的音游履历，累了就去「音游电台」听两首热身。书单是私心整理，平台、曲包和价格请以官方为准。</p>
+          <p class="section-side" data-reveal>音游书单和电台。平台与价格以官方为准。</p>
         </header>
 
         <div class="rhythm-top">
           <aside class="rhythm-panel rhythm-history" aria-labelledby="rhythm-history-title">
             <header class="rhythm-panel-head">
               <span class="rhythm-small-label">MY RHYTHM LOG <i>·</i> 我的音游履历</span>
-              <h3 id="rhythm-history-title">我的音游成绩单</h3>
-              <p>玩过什么、现在卡在哪、最爱的曲子——记在这里，也会出现在你的个人主页上。</p>
+              <h3 id="rhythm-history-title">我的履历</h3>
+              <p>记下玩过的游戏和成绩。</p>
             </header>
             <div class="rhythm-history-summary" id="rhythm-history-summary"></div>
             <div class="rhythm-history-list" id="rhythm-history-list"></div>
             <div class="rhythm-history-actions">
-              <button class="btn btn-pop" id="rhythm-history-edit" type="button"><span>编辑我的音游履历</span></button>
+              <button class="btn btn-pop" id="rhythm-history-edit" type="button"><span>编辑履历</span></button>
             </div>
-            <p class="rhythm-history-note">履历只保存游戏名、状态、段位/成绩、最爱曲目与一句短评，公开在你的个人主页；和简介一起存在现有云端资料里。</p>
+            <p class="rhythm-history-note">公开在个人主页，存在云端。</p>
           </aside>
         </div>
 
         <section class="rhythm-panel rhythm-radio" aria-labelledby="rhythm-radio-title">
           <header class="rhythm-panel-head rhythm-radio-head">
             <div>
-              <span class="rhythm-small-label">RHYTHM RADIO <i>·</i> 音游电台</span>
-              <h3 id="rhythm-radio-title">打累了，先把耳朵交给梓。</h3>
-              <p>从窝内收音机借来三首原创示例器乐，当作热身、换气和收尾。它们不是任何商业音游的曲目；想听游戏原曲，请从音游卡片的官网入口去听正版。</p>
+              <span class="rhythm-small-label">RHYTHM RADIO <i>·</i> </span>
+              <h3 id="rhythm-radio-title"></h3>
+              <p>。</p>
             </div>
-            <button class="btn btn-outline" id="rhythm-radio-playall" type="button">从第一首开播</button>
+            <button class="btn btn-outline" id="rhythm-radio-playall" type="button">从第一首放</button>
           </header>
           <ol class="rhythm-radio-list" id="rhythm-radio-list" aria-label="音游电台练习曲"></ol>
           <p class="rhythm-radio-status" id="rhythm-radio-status" role="status" aria-live="polite"></p>
@@ -606,7 +568,7 @@
           <header class="rhythm-library-head">
             <div>
               <span class="rhythm-small-label">THE SHELF <i>·</i> 音游种类库</span>
-              <h3 id="rhythm-library-title">50 款音游，按玩法挑。</h3>
+              <h3 id="rhythm-library-title">音游</h3>
               <p class="rhythm-library-count" id="rhythm-library-count" role="status" aria-live="polite">当前显示 50 / 50 款</p>
             </div>
             <div class="rhythm-filter-stack">
@@ -628,7 +590,7 @@
             </div>
           </header>
           <div class="rhythm-grid" id="rhythm-grid" role="list" aria-label="音游种类列表"></div>
-          <p class="rhythm-library-note">这份书单以 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 的公开目录为底（2026-12-27 读取 43 个条目，其中 Heaven Burns Red 是 RPG、Phigros: Glaciaxion World 是视觉小说，没有混进音游书单；osu!lazer 与 osu! 合并），再加上本站原有的 9 款 PC / 街机 / 主机向作品，共 50 款。以上是私心整理，不是排行榜或实时价格表；游戏名、画面与音乐等权利归各自公司 / 作者所有，入口仅作指路，价格、平台和运营状态以官方为准。</p>
+          <p class="rhythm-library-note">书单参考 <a class="inline-link" href="https://616.sb/" target="_blank" rel="noopener noreferrer">616.sb</a> 公开目录（2026-12-27 读取 43 条），加本站 9 款，共 50 款。游戏名与画面归各自公司。价格、平台以官方为准。</p>
         </section>
       </div>
     </section>
@@ -639,17 +601,17 @@
       <div class="container">
         <header class="section-head gacha-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>窝内抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
-            <h2 class="section-title" id="gacha-title" data-reveal>四万分之一，<br><span class="hl hl-pink">下一张会是谁？</span></h2>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
+            <h2 class="section-title" id="gacha-title" data-reveal><span class="hl hl-pink">抽卡</span></h2>
           </div>
-          <p class="section-side" data-reveal>把喜欢的二次元角色抽回家。撕开一包黑白文字卡，看看今天的手气；角色与作品资料来自公开卡池，角色立绘从原站图床实时加载，卡面排版和数值是本站重做的。抽到的卡、收藏与进度只留在本机浏览器里。</p>
+          <p class="section-side" data-reveal>抽角色卡。资料来自公开卡池，卡面是本机做的。卡包铺里还有稀有 / 黄金 / 动画 / 游戏 / 书籍 / 年代 / 性别 / 属性等 22 种卡包，每种的筛选范围、概率和外观都不同。进度只存本机。</p>
         </header>
 
         <div class="gacha-shell" data-reveal>
           <div class="gacha-topbar">
             <div class="gacha-brand">
-              <span class="gacha-brand-mark">四万分之一</span>
-              <span class="gacha-brand-sub">QISHの窝 <i>×</i> 文字卡包</span>
+              <span class="gacha-brand-mark">抽卡</span>
+              <span class="gacha-brand-sub">QISHの窝 <i>×</i> 卡包</span>
             </div>
             <dl class="gacha-stats">
               <div><dt>已开包</dt><dd id="gacha-opened">0</dd></div>
@@ -664,6 +626,8 @@
             <button class="gacha-tab" id="gacha-tab-open" type="button" role="tab" aria-selected="true" aria-controls="gacha-pane-open" data-gacha-tab="open">开卡包</button>
             <button class="gacha-tab" id="gacha-tab-binder" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-binder" data-gacha-tab="binder" tabindex="-1">图鉴</button>
             <button class="gacha-tab" id="gacha-tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-favorites" data-gacha-tab="favorites" tabindex="-1">收藏</button>
+            <button class="gacha-tab" id="gacha-tab-shop" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-shop" data-gacha-tab="shop" tabindex="-1">卡包铺</button>
+            <button class="gacha-tab" id="gacha-tab-trophy" type="button" role="tab" aria-selected="false" aria-controls="gacha-pane-trophy" data-gacha-tab="trophy" tabindex="-1">成就</button>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-open" role="tabpanel" aria-labelledby="gacha-tab-open">
@@ -673,14 +637,14 @@
                   <span class="gacha-pack-stripes" aria-hidden="true"></span>
                   <span class="gacha-pack-top">QISHの窝 <i>×</i> 四万分之一</span>
                   <span class="gacha-pack-sigil" aria-hidden="true"><i>四</i></span>
-                  <strong class="gacha-pack-name">窝内卡包</strong>
-                  <span class="gacha-pack-foot">41,899 CARDS <i>·</i> 1 CARD INSIDE</span>
+                  <strong class="gacha-pack-name">卡包</strong>
+                  <span class="gacha-pack-foot" id="gacha-pack-foot">41,899 CARDS <i>·</i> 1 CARD INSIDE</span>
                   <span class="gacha-pack-progress" aria-hidden="true"><i id="gacha-pack-progress"></i></span>
                 </button>
                 <div class="gacha-pack-meta"><strong class="gacha-pack-count" id="gacha-pack-count">×10</strong><span class="gacha-pack-timer" id="gacha-pack-timer" role="status" aria-live="polite">每 2 分钟补 1 包</span></div>
-                <p class="gacha-pack-hint" id="gacha-pack-hint">正在把 41,899 张卡搬进窝里……</p>
+                <p class="gacha-pack-hint" id="gacha-pack-hint">正在加载 41,899 张卡…</p>
                 <div class="gacha-pack-actions">
-                  <button class="btn btn-pop" id="gacha-open-ten" type="button" hidden><span>基础包十连</span></button>
+                  <button class="btn btn-pop" id="gacha-open-ten" type="button" hidden><span>十连</span></button>
                   <button class="btn btn-outline" id="gacha-all-open" type="button" hidden>全开</button>
                 </div>
               </div>
@@ -707,7 +671,7 @@
                 <header class="gacha-ten-head">
                   <div>
                     <span class="rhythm-small-label">TEN PACKS <i>·</i> 连开十包</span>
-                    <h3 id="gacha-ten-title">十包连拆，看看出了什么。</h3>
+                    <h3 id="gacha-ten-title">十包结果</h3>
                   </div>
                   <button class="btn btn-outline" id="gacha-ten-back" type="button">回到卡包</button>
                 </header>
@@ -718,14 +682,14 @@
                 </div>
               </div>
             </div>
-            <p class="gacha-odds">基础包 1 张 · 各档权重 N 1000 / R 500 / SR 100 / SSR 10 / UR 1（约 N 62.07% · R 31.04% · SR 6.21% · SSR 0.62% · UR 0.06%）。品质从低到高：N 普通 / R 精良 / SR 稀有 / SSR 超稀有 / UR 极稀有。第一次抽卡必出 N 卡，之后不加概率、不设保底。角色与作品名称来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 的公开卡池 / Bangumi；角色立绘从原站图床实时加载；点击 / 向右拖动封口、下一包回主页、全开与基础包十连按 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">ani.linxy.dev</a> / <a class="inline-link" href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener noreferrer">100bcards</a>（MIT）的流程改写；卡面排版、六维数值与动画为本站自制。抽卡不消耗任何资源，想开就开；进度只记在本机浏览器。</p>
+            <p class="gacha-odds">一包 1 张。概率 N 62%、R 31%、SR 6.2%、SSR 0.6%、UR 0.06%。第一次一定给 N，没有保底。卡名来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 和 Bangumi，图从原站加载。开包玩法照 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">ani.linxy.dev</a> / <a class="inline-link" href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener noreferrer">100bcards</a>（MIT）改，卡面和数值是本机做的。进度只存本机。</p>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-binder" role="tabpanel" aria-labelledby="gacha-tab-binder" hidden>
             <div class="gacha-collection-head">
               <div>
                 <span class="rhythm-small-label">MY BINDER <i>·</i> 图鉴</span>
-                <h3 id="gacha-binder-title">抽到的角色都会住在这里。</h3>
+                <h3 id="gacha-binder-title">抽到的卡</h3>
               </div>
               <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
             </div>
@@ -738,23 +702,53 @@
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="N" aria-pressed="false">N <i id="gacha-rarity-N">0</i></button>
             </div>
             <div class="gacha-binder-grid" id="gacha-binder-grid"></div>
-            <p class="gacha-empty" id="gacha-binder-empty" hidden>这个格子里还空着。先去撕一包吧。</p>
-            <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>再看一些</button>
+            <p class="gacha-empty" id="gacha-binder-empty" hidden>还没有卡，先去开包。</p>
+            <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>多看一些</button>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-favorites" role="tabpanel" aria-labelledby="gacha-tab-favorites" hidden>
             <div class="gacha-collection-head">
               <div>
                 <span class="rhythm-small-label">MY FAVORITES <i>·</i> 收藏</span>
-                <h3 id="gacha-fav-title">把喜欢的角色别在书页上。</h3>
+                <h3 id="gacha-fav-title">我的收藏</h3>
               </div>
               <p class="gacha-collection-count" id="gacha-fav-count" role="status" aria-live="polite">收藏 0 张</p>
             </div>
             <div class="gacha-binder-grid" id="gacha-fav-grid"></div>
-            <p class="gacha-empty" id="gacha-fav-empty" hidden>还没有收藏。打开一张卡的详情，点一下 ♥ 就好。</p>
+            <p class="gacha-empty" id="gacha-fav-empty" hidden>还没有收藏，点卡里的 ♥。</p>
+          </div>
+
+          <div class="gacha-pane" id="gacha-pane-shop" role="tabpanel" aria-labelledby="gacha-tab-shop" hidden>
+            <div class="gacha-collection-head">
+              <div>
+                <span class="rhythm-small-label">PACK SHELF <i>·</i> 卡包铺</span>
+                <h3>今天有这些包</h3>
+              </div>
+              <p class="gacha-collection-count" id="gacha-shop-timer" role="status" aria-live="polite">下次换货 --:--</p>
+            </div>
+            <p class="gacha-shop-lead">每 5 分钟换 6 包货，点「领取」放进卡包堆；下面还能切换手上的全部卡包种类。</p>
+            <div class="gacha-shop-grid" id="gacha-shop-grid"></div>
+            <div class="gacha-shop-all-head">
+              <span class="rhythm-small-label">MY PACKS <i>·</i> 我的卡包</span>
+              <h4>换一种包开</h4>
+            </div>
+            <div class="gacha-kind-grid" id="gacha-kind-grid"></div>
+          </div>
+
+          <div class="gacha-pane" id="gacha-pane-trophy" role="tabpanel" aria-labelledby="gacha-tab-trophy" hidden>
+            <div class="gacha-collection-head">
+              <div>
+                <span class="rhythm-small-label">ACHIEVEMENTS <i>·</i> 成就</span>
+                <h3>窝内奖杯柜</h3>
+              </div>
+              <p class="gacha-collection-count" id="gacha-trophy-count" role="status" aria-live="polite">0 / 0</p>
+            </div>
+            <p class="gacha-trophy-note">开包、收集、稀有度、作品、连击、时段……每一条天梯都会自动记录，点亮全部格子。</p>
+            <div class="gacha-trophy-grid" id="gacha-trophy-grid"></div>
           </div>
         </div>
-        <p class="gacha-footnote">本机存档 · <code>localStorage["qish-gacha-v1"]</code> · 不会上传任何抽卡记录。想重新开始可在浏览器里清掉这一项。</p>
+        <div class="gacha-trophy-stack" id="gacha-trophy-stack" aria-live="polite" aria-atomic="false"></div>
+        <p class="gacha-footnote">只存本机 · <code>localStorage["qish-gacha-v1"]</code>。清掉它就重来。</p>
       </div>
     </section>
 
@@ -764,36 +758,36 @@
         <header class="section-head">
           <div>
             <p class="kicker" data-reveal><span class="k-num">08</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
-            <h2 class="section-title" id="guestbook-title" data-reveal>窝门常开，<br><span class="hl">留句话再走。</span></h2>
+            <h2 class="section-title" id="guestbook-title" data-reveal><span class="hl">留言</span></h2>
           </div>
-          <p class="section-side" data-reveal>登录后就能留言，账号和 QISH 小站是同一个——在那边注册过的邮箱直接登就行。留言公开可见，自己的留言可以随时删掉。</p>
+          <p class="section-side" data-reveal>登录能留言，和 QISH 小站同一账号。留言公开，自己能删。</p>
         </header>
 
         <div class="gb-shell" data-reveal>
           <div class="gb-head">
             <div class="gb-head-info">
-              <span class="gb-small-label">GUESTBOOK <i>·</i> 窝内留言</span>
+              <span class="gb-small-label">GUESTBOOK <i>·</i> 留言</span>
               <p class="gb-title-line"><strong id="gb-count">00</strong><span>条</span><i aria-hidden="true">✦</i><span id="gb-state">客人</span></p>
             </div>
-            <button class="gb-refresh" id="gb-refresh" type="button">刷新留言</button>
+            <button class="gb-refresh" id="gb-refresh" type="button">刷新</button>
           </div>
 
           <form class="gb-form" id="gb-form" autocomplete="off" novalidate>
             <label class="gb-input-wrap">
               <span class="sr-only">留言内容</span>
-              <textarea class="gb-input" id="gb-input" rows="3" maxlength="500" placeholder="想说的话，500 字以内…"></textarea>
+              <textarea class="gb-input" id="gb-input" rows="3" maxlength="500" placeholder="想说什么（500 字内）"></textarea>
             </label>
             <div class="gb-form-foot">
               <p class="gb-hint" id="gb-hint">登录后才能发。</p>
-              <button class="btn btn-pop gb-submit" id="gb-submit" type="submit" disabled><span>发出去</span></button>
+              <button class="btn btn-pop gb-submit" id="gb-submit" type="submit" disabled><span>发送</span></button>
             </div>
           </form>
 
           <ol class="gb-list" id="gb-list" aria-live="polite"></ol>
-          <p class="gb-empty" id="gb-empty" hidden>还没有人留言，你可以当第一个。</p>
+          <p class="gb-empty" id="gb-empty" hidden>还没人留言，来第一条。</p>
           <p class="gb-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>留言存在 QISH 的 Supabase 项目里，公开可见；只保存昵称，不显示邮箱。想删就点自己那条右下角的「删」。</span>
+            <span>存在云端，公开可见。只存昵称，不存邮箱。</span>
           </p>
         </div>
       </div>
@@ -805,15 +799,15 @@
         <header class="section-head">
           <div>
             <p class="kicker" data-reveal><span class="k-num">09</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
-            <h2 class="section-title" id="chat-title" data-reveal>茶室的门，<br><span class="hl">一直开着。</span></h2>
+            <h2 class="section-title" id="chat-title" data-reveal><span class="hl">聊天</span></h2>
           </div>
-          <p class="section-side" data-reveal>像在群里聊天那样，说一句就走也没关系。登录后能发言，记录公开可见，自己的话可以随时撤回。右下角那颗气泡也能随时把这里叫出来。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="chat-shell" data-reveal>
           <div class="chat-head">
             <div class="chat-head-info">
-              <span class="gb-small-label">LIVE CHAT <i>·</i> 窝内茶室</span>
+              <span class="gb-small-label">LIVE CHAT <i>·</i> 聊天</span>
               <p class="gb-title-line"><strong id="chat-count">00</strong><span>句</span><i aria-hidden="true">✦</i><span id="chat-state">客人</span></p>
             </div>
             <div class="chat-head-tools">
@@ -823,25 +817,25 @@
           </div>
 
           <ol class="chat-list" id="chat-list" aria-live="polite" aria-label="聊天记录"></ol>
-          <p class="gb-empty" id="chat-empty" hidden>还没有人说话，你可以先打个招呼。</p>
+          <p class="gb-empty" id="chat-empty" hidden>还没人说话，来第一句。</p>
 
           <form class="chat-form" id="chat-form" autocomplete="off" novalidate>
             <label class="chat-input-wrap">
               <span class="sr-only">聊天内容</span>
-              <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+              <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么（Enter 发送，Shift+Enter 换行）"></textarea>
             </label>
             <div class="chat-form-foot">
               <p class="gb-hint" id="chat-hint">登录后才能说话。</p>
               <div class="chat-form-actions">
                 <span class="chat-remain" id="chat-remain">300</span>
-                <button class="btn btn-pop gb-submit" id="chat-send" type="submit" disabled><span>说出去</span></button>
+                <button class="btn btn-pop gb-submit" id="chat-send" type="submit" disabled><span>发送</span></button>
               </div>
             </div>
           </form>
 
           <p class="gb-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>聊天记录同样存在 QISH 的 Supabase 项目里，公开可见；只显示昵称与头像，不显示邮箱。这里不归档、不长期保存，右上角只拉最近 60 句。</span>
+            <span>存在云端，公开可见。只显示昵称和头像。</span>
           </p>
         </div>
       </div>
@@ -849,10 +843,10 @@
 
     <!-- ───────────────────────── END CARD ───────────────────────── -->    <section class="endcard" id="endcard" tabindex="-1" aria-labelledby="end-title">
       <div class="container endcard-inner">
-        <span class="endcard-kicker" data-reveal>— 本回完 —</span>
-        <h2 id="end-title" data-reveal>窝里见<span class="end-dot">。</span></h2>
-        <p data-reveal>QISHの窝 · 下次更新见！</p>
-        <a class="btn btn-pop" href="#home" data-reveal><span>回到封面</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 20V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <span class="endcard-kicker" data-reveal>— 完 —</span>
+        <h2 id="end-title" data-reveal>下次见<span class="end-dot">。</span></h2>
+        <p data-reveal>QISHの窝 · 有新东西再来</p>
+        <a class="btn btn-pop" href="#home" data-reveal><span>回首页</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 20V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="endcard-stars" aria-hidden="true"><i>✦</i><i>★</i><i>✦</i></div>
       </div>
     </section>
@@ -870,16 +864,16 @@
             </span>
             <span class="brand-copy"><strong>QISHの窝</strong><small>QISH'S COZY CORNER</small></span>
           </a>
-          <p>一个普通人的二次元日常记录本。<br>动画、漫画、游戏、代码，还有一点不想长大的心情。</p>
+          <p>我的个人博客。<br>动画、漫画、游戏、代码。</p>
         </div>
         <nav class="footer-col" aria-label="页脚导航">
           <h3>去逛逛 / EXPLORE</h3>
           <ul>
-            <li><a href="#home">封面</a></li>
+            <li><a href="#home">首页</a></li>
             <li><a href="#about">关于我</a></li>
-            <li><a href="#bangumi">番剧架</a></li>
-            <li><a href="#gallery">图片分区</a></li>
-            <li><a href="#manga">漫画册</a></li>
+            <li><a href="#bangumi">番剧</a></li>
+            <li><a href="#gallery">图片</a></li>
+            <li><a href="#manga">漫画</a></li>
           </ul>
         </nav>
         <div class="footer-col">
@@ -892,7 +886,7 @@
         </div>
         <div class="footer-col footer-note">
           <h3>关于本站 / ABOUT</h3>
-          <p>个人博客，纯手工 HTML / CSS / JS。看板娘：梓。番剧资料来自 Bangumi。照片只保存在你自己的浏览器里，不上传服务器。</p>
+          <p>纯 HTML / CSS / JS。看板娘：梓。番剧数据来自 Bangumi。照片只存本机。</p>
         </div>
       </div>
       <div class="footer-badges" aria-hidden="true">
@@ -952,7 +946,7 @@
       <div class="manga-dialog-top">
         <div class="manga-dialog-meta">
           <span class="manga-dialog-kicker">READING <i>·</i> 漫画册</span>
-          <h3 id="manga-dialog-title">第 42 话</h3>
+          <h3 id="manga-dialog-title">漫画</h3>
         </div>
         <p class="manga-dialog-count"><strong id="manga-dialog-count">01</strong><span>/</span><span id="manga-dialog-total">36</span><span>页</span></p>
         <div class="manga-dialog-tools">
@@ -971,7 +965,7 @@
         <button class="manga-nav manga-nav-next" id="manga-next" type="button" aria-label="下一页">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <div class="manga-loading" id="manga-loading" hidden>翻页中…</div>
+        <div class="manga-loading" id="manga-loading" hidden>载入…</div>
       </div>
 
       <div class="manga-dialog-foot">
@@ -988,8 +982,8 @@
     <div class="auth-shell">
       <div class="auth-top">
         <div class="auth-meta">
-          <span class="auth-kicker">ACCOUNT <i>·</i> 窝内账号</span>
-          <h3 id="auth-dialog-title">登录 QISHの窝</h3>
+          <span class="auth-kicker">ACCOUNT <i>·</i> 账号</span>
+          <h3 id="auth-dialog-title">登录</h3>
         </div>
         <button class="photo-dialog-close" id="auth-close" type="button" aria-label="关闭登录窗口">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1004,7 +998,7 @@
       <form class="auth-form" id="auth-form" novalidate>
         <label class="auth-field" id="auth-nickname-field" hidden>
           <span>昵称</span>
-          <input id="auth-nickname" type="text" maxlength="20" placeholder="给自己起个名字" autocomplete="nickname">
+          <input id="auth-nickname" type="text" maxlength="20" placeholder="你的名字" autocomplete="nickname">
         </label>
         <label class="auth-field">
           <span>邮箱</span>
@@ -1018,7 +1012,7 @@
         <p class="auth-msg" id="auth-msg" role="status" aria-live="polite"></p>
       </form>
 
-      <p class="auth-note">账号与 <a href="https://elibertoandres49-oss.github.io/QISH.github.io/auth.html" target="_blank" rel="noopener noreferrer">QISH 小站</a> 互通，同一项目同一套账号。密码由 Supabase 托管，本站看不到也存不到。</p>
+      <p class="auth-note">和 <a href="https://elibertoandres49-oss.github.io/QISH.github.io/auth.html" target="_blank" rel="noopener noreferrer">QISH 小站</a> 同一个账号。密码由 Supabase 保管。</p>
     </div>
   </dialog>
 
@@ -1028,7 +1022,7 @@
       <div class="auth-top">
         <div class="auth-meta">
           <span class="auth-kicker">PROFILE <i>·</i> 我的资料</span>
-          <h3 id="profile-dialog-title">窝内档案</h3>
+          <h3 id="profile-dialog-title">我的资料</h3>
         </div>
         <button class="photo-dialog-close" id="profile-close" type="button" aria-label="关闭资料窗口">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1050,16 +1044,16 @@
 
       <label class="auth-field">
         <span>昵称</span>
-        <input id="profile-nickname" type="text" maxlength="20" placeholder="1—20 个字">
+        <input id="profile-nickname" type="text" maxlength="20" placeholder="1–20 字">
       </label>
 
       <label class="auth-field">
         <span>简介 <i class="field-count" id="profile-bio-count">0 / 80</i></span>
-        <textarea id="profile-bio" class="profile-bio-input" rows="2" maxlength="80" placeholder="一句话介绍自己，会出现在头像旁和聊天里"></textarea>
+        <textarea id="profile-bio" class="profile-bio-input" rows="2" maxlength="80" placeholder="一句话介绍自己"></textarea>
       </label>
 
       <fieldset class="profile-cover-field">
-        <legend>主页背景 <span class="field-count">显示在个人主页顶部</span></legend>
+        <legend>主页背景 <span class="field-count">显示在主页顶部</span></legend>
         <div class="profile-cover-layout">
           <div class="profile-cover-preview" id="profile-cover-preview" data-cover="ink" aria-hidden="true"></div>
           <div class="profile-cover-side">
@@ -1073,7 +1067,7 @@
               <button class="btn btn-outline" id="profile-cover-upload" type="button">上传背景图</button>
               <button class="btn btn-outline" id="profile-cover-clear" type="button">恢复默认</button>
             </div>
-            <p class="profile-cover-note">横图居中裁成 960 × 320，背景和简介一样公开显示。</p>
+            <p class="profile-cover-note">裁成 960 × 320，公开显示。</p>
           </div>
         </div>
         <input class="profile-file" id="profile-cover-file" type="file" accept="image/*" hidden>
@@ -1087,11 +1081,11 @@
 
       <div class="auth-actions">
         <button class="btn btn-pop" id="profile-save" type="button"><span>保存资料</span></button>
-        <button class="btn btn-outline" id="profile-push" type="button">上传本机</button>
-        <button class="btn btn-outline" id="profile-pull" type="button">拉回云端</button>
+        <button class="btn btn-outline" id="profile-push" type="button">上传</button>
+        <button class="btn btn-outline" id="profile-pull" type="button">拉回</button>
       </div>
       <p class="auth-msg" id="profile-msg" role="status" aria-live="polite"></p>
-      <p class="auth-note">头像会缩到 160 × 160、主页背景裁成 960 × 320 再上传，和昵称、简介一起公开显示；云端只存番剧 id / 标题 / 封面链接与漫画页码，不存相册照片、不存密码、不存邮箱。</p>
+      <p class="auth-note">头像 160 × 160，背景 960 × 320。云里只存番剧和页码，不存照片、密码、邮箱。</p>
     </div>
   </dialog>
 
@@ -1107,7 +1101,7 @@
       <div class="person-body">
         <div class="person-avatar" id="person-avatar" aria-hidden="true">梓</div>
         <div class="person-headline">
-          <p class="person-kicker">MEMBER PROFILE · 个人主页</p>
+          <p class="person-kicker">MEMBER PROFILE · 主页</p>
           <h3 id="person-name">—</h3>
           <p class="person-bio" id="person-bio"></p>
         </div>
@@ -1116,7 +1110,7 @@
           <span class="person-chip" id="person-home-note">公开主页</span>
         </div>
         <section class="person-recent" id="person-recent" hidden>
-          <h4>最近的公开足迹</h4>
+          <h4>最近动态</h4>
           <ul id="person-recent-list"></ul>
         </section>
         <section class="person-rhythm" id="person-rhythm" hidden>
@@ -1124,7 +1118,7 @@
           <div class="person-rhythm-list" id="person-rhythm-list"></div>
         </section>
         <div class="person-actions">
-          <button class="btn btn-pop" id="person-edit" type="button" hidden>编辑我的主页</button>
+          <button class="btn btn-pop" id="person-edit" type="button" hidden>编辑主页</button>
           <button class="btn btn-outline" id="person-close" type="button">收起</button>
         </div>
       </div>
@@ -1137,18 +1131,18 @@
       <div class="auth-top">
         <div class="auth-meta">
           <span class="auth-kicker">RHYTHM LOG <i>·</i> 我的音游履历</span>
-          <h3 id="rhythm-history-dialog-title">记下你打过的歌。</h3>
+          <h3 id="rhythm-history-dialog-title">记下你玩的游戏</h3>
         </div>
         <button class="photo-dialog-close" id="rhythm-history-close" type="button" aria-label="关闭音游履历编辑">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <p class="rhythm-dialog-hint">最多 12 条。每一条都会公开显示在你的个人主页，访客点头像就能看到。</p>
+      <p class="rhythm-dialog-hint">最多 12 条，公开在主页。</p>
       <div class="rhythm-draft" id="rhythm-history-draft" aria-live="polite"></div>
       <form class="rhythm-entry-form" id="rhythm-history-form" novalidate>
         <label class="auth-field">
           <span>游戏 <i class="field-count" id="rhythm-entry-game-count">0 / 28</i></span>
-          <input id="rhythm-entry-game" type="text" maxlength="28" list="rhythm-game-options" placeholder="从安利所里选，或直接打游戏名" autocomplete="off" required>
+          <input id="rhythm-entry-game" type="text" maxlength="28" list="rhythm-game-options" placeholder="选一个或直接输入" autocomplete="off" required>
           <datalist id="rhythm-game-options"></datalist>
         </label>
         <label class="auth-field">
@@ -1162,16 +1156,16 @@
         <div class="rhythm-entry-two">
           <label class="auth-field">
             <span>段位 / 成绩 <i class="field-count">可留空</i></span>
-            <input id="rhythm-entry-rank" type="text" maxlength="28" placeholder="如：PTT 12.34 / 某谱 FC" autocomplete="off">
+            <input id="rhythm-entry-rank" type="text" maxlength="28" placeholder="如 PTT 12.34" autocomplete="off">
           </label>
           <label class="auth-field">
             <span>最爱曲目 <i class="field-count">可留空</i></span>
-            <input id="rhythm-entry-favorite" type="text" maxlength="28" placeholder="如：某首曲子" autocomplete="off">
+            <input id="rhythm-entry-favorite" type="text" maxlength="28" placeholder="如 某首曲子" autocomplete="off">
           </label>
         </div>
         <label class="auth-field">
-          <span>一句短评 <i class="field-count">可留空</i></span>
-          <input id="rhythm-entry-note" type="text" maxlength="44" placeholder="吐槽、安利或今天的手感" autocomplete="off">
+          <span>短评 <i class="field-count">可留空</i></span>
+          <input id="rhythm-entry-note" type="text" maxlength="44" placeholder="一句话" autocomplete="off">
         </label>
         <div class="rhythm-entry-actions">
           <button class="btn btn-pop" id="rhythm-entry-submit" type="submit"><span>添加到履历</span></button>
@@ -1181,7 +1175,7 @@
       <p class="rhythm-dialog-msg" id="rhythm-history-msg" role="status" aria-live="polite"></p>
       <div class="rhythm-dialog-actions">
         <button class="btn btn-pop" id="rhythm-history-save" type="button"><span>保存履历</span></button>
-        <button class="btn btn-outline" id="rhythm-history-cancel" type="button">先不改</button>
+        <button class="btn btn-outline" id="rhythm-history-cancel" type="button">取消</button>
       </div>
     </div>
   </dialog>
@@ -1211,7 +1205,7 @@
   <aside class="music-dock" id="music-dock" data-mode="collapsed" aria-label="窝内收音机">
     <div class="music-panel" id="music-panel" hidden>
       <div class="music-panel-head">
-        <span class="music-panel-title">PLAYLIST <i>·</i> 窝内歌单</span>
+        <span class="music-panel-title">PLAYLIST <i>·</i> 歌单</span>
         <button class="music-panel-close" id="music-panel-close" type="button" aria-label="收起歌单">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -1224,14 +1218,14 @@
         </label>
         <button class="music-mode" id="music-mode" type="button" aria-pressed="false">列表循环</button>
       </div>
-      <p class="music-panel-note">曲目放在 <code>assets/music/</code>，在 <code>playlist.js</code> 里登记就能换。清空浏览器数据会重置音量与进度。</p>
+      <p class="music-panel-note">音频放 <code>assets/music/</code>，在 <code>playlist.js</code> 登记。</p>
     </div>
 
     <div class="music-bar">
       <span class="music-disc" id="music-disc" aria-hidden="true"><i></i></span>
       <div class="music-info">
-        <span class="music-label">NEST RADIO <i>·</i> 窝内收音机</span>
-        <strong class="music-title" id="music-title">还没放碟</strong>
+        <span class="music-label">NEST RADIO <i>·</i> 收音机</span>
+        <strong class="music-title" id="music-title">未播放</strong>
       </div>
       <div class="music-tools">
         <button class="music-btn music-skip" id="music-prev" type="button" aria-label="上一首">
@@ -1274,7 +1268,7 @@
 
     <div class="chat-panel" id="chat-panel" hidden>
       <div class="chat-panel-head">
-        <span class="chat-panel-title">NEST CHAT <i>·</i> 窝内茶室</span>
+        <span class="chat-panel-title">NEST CHAT <i>·</i> 聊天</span>
         <button class="music-panel-close" id="chat-panel-close" type="button" aria-label="收起聊天">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>

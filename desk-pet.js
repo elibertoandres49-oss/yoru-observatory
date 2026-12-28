@@ -18,10 +18,10 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var poses = [
-    { name: "wave", src: "./assets/desk-pet/wave.webp", width: 220, height: 300, line: "你好呀，我是梓。今天也来窝里坐坐吧。" },
-    { name: "cat", src: "./assets/desk-pet/cat.webp", width: 206, height: 259, line: "抱紧猫猫～呼噜呼噜，心情变好了。" },
-    { name: "question", src: "./assets/desk-pet/question.webp", width: 217, height: 285, line: "唔……今天想看哪部番？" },
-    { name: "sleep", src: "./assets/desk-pet/sleep.webp", width: 311, height: 191, line: "摸鱼五分钟，马上回来……" }
+    { name: "wave", src: "./assets/desk-pet/wave.webp", width: 220, height: 300, line: "你好，我是梓。" },
+    { name: "cat", src: "./assets/desk-pet/cat.webp", width: 206, height: 259, line: "抱一下，心情好了。" },
+    { name: "question", src: "./assets/desk-pet/question.webp", width: 217, height: 285, line: "今天想看哪部番？" },
+    { name: "sleep", src: "./assets/desk-pet/sleep.webp", width: 311, height: 191, line: "走开一下，马上回来。" }
   ];
   var index = 0;
   var bubbleTimer = 0;
@@ -82,8 +82,8 @@
   }
 
   function sleepLabel(on) {
-    button.setAttribute("aria-label", on ? "桌宠梓正在打盹：点一下叫醒她" : "桌宠梓：点一下和她互动");
-    button.title = on ? "梓正在打盹…" : "点一下，和梓互动";
+    button.setAttribute("aria-label", on ? "梓在打盹，点一下叫醒" : "桌宠梓：点一下和她互动");
+    button.title = on ? "梓在打盹…" : "点一下，和梓互动";
   }
 
   function armIdle() {
@@ -107,14 +107,14 @@
     root.classList.remove("is-asleep");
     setPose(0);
     sleepLabel(false);
-    if (withBubble) { speak("唔…我醒啦！", 2200); bounce(); }
+    if (withBubble) { speak("我醒了。", 2200); bounce(); }
     armIdle();
     return true;
   }
 
   function nextPose() {
     if (wake(false)) {
-      speak("唔…我醒啦！", 2200);
+      speak("我醒了。", 2200);
       bounce();
       heart();
       armIdle();
@@ -176,14 +176,14 @@
   button.addEventListener("click", nextPose);
   button.addEventListener("pointerenter", function () {
     if (wake(false)) {
-      speak("唔…我醒啦！", 2200);
+      speak("我醒了。", 2200);
       bounce();
       armIdle();
     }
     armIdle();
   });
   button.addEventListener("focus", function () {
-    if (wake(false)) speak("唔…我醒啦！", 2200);
+    if (wake(false)) speak("我醒了。", 2200);
     armIdle();
   });
   window.addEventListener("pointermove", function (event) {

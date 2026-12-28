@@ -41,6 +41,8 @@
 
 - **v10.9 开包流程参考 100bcards（MIT）**：v10.9 的「初始 10 个基础包、点击或向右拖动封口、下一包回卡包堆、第一包之后出现全开 / 基础包十连、每 2 分钟补 1 包」交互，参考了 **100bcards · 1000亿分之一**（<https://github.com/eric-thy/100bcards>，MIT License，Copyright (c) 2026 eric-thy）与 **ani.linxy.dev · 四万分之一** 的实际开包流程。MIT 许可全文与来源说明随包放在 `assets/gacha/LICENSE-100bcards.txt`、`assets/gacha/THIRD_PARTY.md`。本项目的抽卡数据仍是 41,899 个二次元角色的文字卡池，卡面排版、六维、动画与 UI 为本站自写；**没有使用 100bcards 的人物资料、文案、像素头像、卡面或任何人类内容**。100bcards README 指出其人物内容与素材不属于 MIT 许可，本站在此再次注明未使用该部分。
 
+- **v11.1 卡包种类与成就**：22 种卡包的种类名称、过滤维度（媒介 / 年代 / 性别 / 年龄 / 属性）与部分成就名称 / 天梯结构参考 [ani.linxy.dev](https://ani.linxy.dev/) 的 `anime-pool.js` / `anime-trophy.js` 公开玩法；具体过滤、卡数、概率和实现以 QISHの窝自己的 41,899 字卡池与代码为准。成就进度只保存在本机 `localStorage["qish-gacha-v1"]`。未新增打包任何原站图片 / 音效；角色立绘仍是 ani-img 图床外链；100bcards MIT 许可仍见 `assets/gacha/LICENSE-100bcards.txt`。
+
 ## 4. Bangumi 番剧资料与服务
 
 - 「03 番剧架」通过 **Bangumi 番组计划** 公开 API 获取动画条目：`POST https://api.bgm.tv/v0/search/subjects?limit=12&offset=…`，关键词由用户在搜索框输入，`filter.type=[2]` 筛选动画、`nsfw=false`；封面 URL 来自 API 的 `images` 字段（`https://lain.bgm.tv/r/400/...`）；标题链接到 `https://bgm.tv/subject/{id}`。

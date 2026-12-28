@@ -36,7 +36,7 @@
   var MAX_COVER_CHARS = 520000;
   var CHAT_POLL = 8000;
   var PUSH_DELAY = 1400;
-  var MISSING_TABLE_HINT = "云端表还没建：先在 Supabase 里跑一次 supabase/account-setup.sql 和 supabase/v9-profile-chat.sql，再回来刷新。";
+  var MISSING_TABLE_HINT = "云端表还没建，先跑 supabase 里的 SQL。";
 
   function $(selector, root) { return (root || document).querySelector(selector); }
   function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
@@ -286,7 +286,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        reject(new Error("这张图读不出来，换一张试试。"));
+        reject(new Error("这张图读不出来，换一张。"));
       };
       img.src = url;
     });
@@ -301,23 +301,23 @@
   }
 
   function friendly(error) {
-    if (!error) return "操作失败，请稍后重试。";
+    if (!error) return "失败了，稍后再试。";
     var message = String(error.message || error.error_description || error || "");
     var code = String(error.code || "");
     if (code === "42P01" || code === "PGRST205" || /relation .* does not exist/i.test(message) || /Could not find the table/i.test(message)) {
       return MISSING_TABLE_HINT;
     }
     if (/Invalid login credentials/i.test(message)) return "邮箱或密码不对，再试一次。";
-    if (/Email not confirmed/i.test(message)) return "邮箱还没验证：先去邮箱点确认链接。";
-    if (/User already registered/i.test(message)) return "这个邮箱注册过了，直接登录吧。";
+    if (/Email not confirmed/i.test(message)) return "邮箱没验证，先点邮件链接。";
+    if (/User already registered/i.test(message)) return "邮箱已注册，直接登录。";
     if (/Password should be at least/i.test(message)) return "密码至少 6 位。";
-    if (/rate limit|too many requests/i.test(message)) return "试得太快了，等一分钟再来。";
+    if (/rate limit|too many requests/i.test(message)) return "太快了，等一分钟。";
     if (/Failed to fetch|NetworkError|network|Load failed|fetch failed/i.test(message)) return "连不上 Supabase，检查一下网络或代理。";
-    if (/denied|permission|row-level security/i.test(message)) return "这行数据没有权限（检查 SQL 里的 policy / grant）。";
+    if (/denied|permission|row-level security/i.test(message)) return "没权限，检查 SQL 策略。";
     if (!code && (/^\s*</.test(message) || message === "" || error.status === 0 || error.status === 404)) {
       return "连不上 Supabase，检查一下网络或代理。";
     }
-    return message || "操作失败，请稍后重试。";
+    return message || "失败了，稍后再试。";
   }
 
   function readShelf() {
@@ -390,11 +390,11 @@
             if (!/^data:image\/webp/.test(out)) out = render(720, 240).toDataURL("image/jpeg", 0.7);
           }
           URL.revokeObjectURL(url);
-          if (out.length > MAX_COVER_CHARS) { reject(new Error("背景图还是有点大，换一张简单一点的图试试。")); return; }
+          if (out.length > MAX_COVER_CHARS) { reject(new Error("背景图太大，换一张。")); return; }
           resolve(out);
         } catch (error) { URL.revokeObjectURL(url); reject(error); }
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("这张图读不出来，换一张试试。")); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("这张图读不出来，换一张。")); };
       img.src = url;
     });
   }
@@ -482,7 +482,7 @@
     renderGuestbookState();
     renderGuestbook();
     renderChat();
-    toast("已退出登录，本机数据还留着。");
+    toast("已退出，本机数据还在。");
   }
 
   async function loadProfile() {
@@ -626,16 +626,16 @@
     if (els.avatar) paintAvatar(els.avatar, logged ? app.avatar : "", logged ? initialOf(name) : "访");
     if (els.name) els.name.textContent = name.length > 8 ? name.slice(0, 8) + "…" : name;
     els.trigger.classList.toggle("is-logged", logged);
-    els.trigger.setAttribute("aria-label", logged ? "账号：" + name + "，打开账号菜单" : "登录或注册账号");
+    els.trigger.setAttribute("aria-label", logged ? "账号：" + name + "，打开账号菜单" : "登录或注册");
     if (els.menuName) els.menuName.textContent = logged ? name : "本机访客";
     if (els.menuSub) {
       els.menuSub.textContent = logged
         ? (app.user.email || "已登录")
-        : "登录后同步番剧架与阅读进度";
+        : "登录后同步番剧和进度";
     }
     if (els.menuLogout) els.menuLogout.hidden = !logged;
     if (els.menuHome) els.menuHome.hidden = !logged;
-    if (els.menuProfile) els.menuProfile.textContent = logged ? "我的资料 / 云端同步" : "登录 / 注册";
+    if (els.menuProfile) els.menuProfile.textContent = logged ? "我的资料" : "登录 / 注册";
     renderSyncInfo();
     renderProfileDialog();
     renderGuestbookState();
@@ -699,12 +699,12 @@
     if (els.gbSubmit) els.gbSubmit.disabled = !logged || app.busy;
     if (els.gbInput) {
       els.gbInput.disabled = !logged;
-      els.gbInput.placeholder = logged ? "想说的话，500 字以内…" : "登录之后才能留言…";
+      els.gbInput.placeholder = logged ? "想说什么（500 字内）" : "登录后能留言…";
     }
     if (els.gbHint) {
       els.gbHint.textContent = logged
-        ? "以「" + nickOf(app.user, app.profile) + "」的名义留言，发出去所有人都能看到。"
-        : "登录后才能发。账号和 QISH 小站通用。";
+        ? "用「" + nickOf(app.user, app.profile) + "」留言，所有人都能看到。"
+        : "登录后才能发。";
     }
   }
 
@@ -761,7 +761,7 @@
     if (app.busy) return;
     var client = initClient();
     if (!client) {
-      setAuthMessage("登录组件没加载出来，检查一下 vendor/supabase.min.js 是否存在。", "error");
+      setAuthMessage("登录组件没加载，检查 vendor/supabase.min.js。", "error");
       return;
     }
     var email = String(els.authEmail && els.authEmail.value || "").trim();
@@ -769,7 +769,7 @@
     var nickname = String(els.authNickname && els.authNickname.value || "").trim();
     if (!email || !password) { setAuthMessage("邮箱和密码都要填。", "error"); return; }
     if (password.length < 6) { setAuthMessage("密码至少 6 位。", "error"); return; }
-    if (app.authMode === "register" && !nickname) { setAuthMessage("注册时给自己起个昵称吧。", "error"); return; }
+    if (app.authMode === "register" && !nickname) { setAuthMessage("起个昵称吧。", "error"); return; }
 
     app.busy = true;
     if (els.authSubmit) els.authSubmit.disabled = true;
@@ -780,7 +780,7 @@
       if (app.authMode === "login") {
         var login = await client.auth.signInWithPassword({ email: email, password: password });
         if (login.error) throw login.error;
-        setAuthMessage("登录成功，正在同步云端档案…", "ok");
+        setAuthMessage("登录成功，正在同步…", "ok");
       } else {
         var signup = await client.auth.signUp({
           email: email,
@@ -792,16 +792,16 @@
         });
         if (signup.error) throw signup.error;
         if (!signup.data || !signup.data.user) {
-          setAuthMessage("如果这个邮箱还没注册过，验证邮件马上就到，去邮箱点一下。", "info");
+          setAuthMessage("验证邮件已发出，去邮箱点链接。", "info");
         } else if (!signup.data.session) {
-          setAuthMessage("注册好了，去邮箱点验证链接，然后回来登录。", "info");
+          setAuthMessage("去邮箱点验证链接，再回来登录。", "info");
         } else {
           app.user = signup.data.user;
           try {
             await client.from(PROFILE_TABLE).upsert({ user_id: signup.data.user.id, nickname: nickname }, { onConflict: "user_id" });
           } catch (error) { /* 昵称存不上不阻塞 */ }
           await afterSignIn();
-          setAuthMessage("注册成功，欢迎进窝。", "ok");
+          setAuthMessage("注册好了。", "ok");
         }
       }
     } catch (error) {
@@ -828,7 +828,7 @@
   }
 
   function openProfileDialog() {
-    if (!app.user) { openAuthDialog("login", "先登录，才有云端档案。"); return; }
+    if (!app.user) { openAuthDialog("login", "先登录。"); return; }
     closeMenu();
     if (!els.profileDialog) return;
     renderProfileDialog();
@@ -860,15 +860,15 @@
 
   function renderPersonPage() {
     if (!els.personDialog) return;
-    var name = personState.name || "窝内成员";
+    var name = personState.name || "成员";
     if (els.personName) els.personName.textContent = name;
     if (els.personBio) {
-      var bioText = personState.bio || (personState.loading ? "正在打开公开主页…" : (personState.self ? "还没有写简介，去「编辑我的主页」写一句吧。" : "这个人还没有写简介。"));
+      var bioText = personState.bio || (personState.loading ? "正在打开主页…" : (personState.self ? "还没写简介。" : "没写简介。"));
       els.personBio.textContent = bioText;
     }
     paintAvatar(els.personAvatar, personState.avatar, initialOf(name));
     paintCover(els.personCover, personState.cover);
-    if (els.personHomeNote) els.personHomeNote.textContent = personState.self ? "你的主页 · 背景可自定义" : "公开主页 · 头像可以点进来";
+    if (els.personHomeNote) els.personHomeNote.textContent = personState.self ? "你的主页" : "公开主页";
     if (els.personEdit) els.personEdit.hidden = !personState.self;
     var rows = recentFootprints(personState.userId);
     if (els.personRecent) els.personRecent.hidden = rows.length === 0;
@@ -937,7 +937,7 @@
     var known = self ? { nickname: nickOf(app.user, app.profile), bio: app.bio, avatar: app.avatar, cover: app.cover, rhythm: app.rhythm } : (app.profiles[userId] || {});
     personState = {
       userId: userId,
-      name: String(known.nickname || fallbackName || "窝内成员").slice(0, 24),
+      name: String(known.nickname || fallbackName || "成员").slice(0, 24),
       bio: String(known.bio || ""),
       avatar: String(known.avatar || ""),
       cover: cleanCover(known.cover || ""),
@@ -958,7 +958,7 @@
     var entry = await loadPersonProfile(userId);
     if (personState.userId !== userId) return;
     if (entry) {
-      personState.name = String(entry.nickname || personState.name || "窝内成员").slice(0, 24);
+      personState.name = String(entry.nickname || personState.name || "成员").slice(0, 24);
       personState.bio = String(entry.bio || "");
       personState.avatar = String(entry.avatar || "");
       personState.cover = cleanCover(entry.cover || "");
@@ -1027,7 +1027,7 @@
       if (back) back.textContent = "保存资料";
     }
     if (problems.length) setProfileMessage(problems.join("；"), "error");
-    else setProfileMessage("资料已保存，头像、聊天留言里的我，还有个人主页背景都一起换了。", "ok");
+    else setProfileMessage("已保存。", "ok");
   }
 
   function pickAvatar() {
@@ -1039,14 +1039,14 @@
   async function onAvatarPicked() {
     var file = els.profileAvatarFile && els.profileAvatarFile.files && els.profileAvatarFile.files[0];
     if (!file) return;
-    setProfileMessage("正在把这张图缩成头像…");
+    setProfileMessage("正在做头像…");
     try {
       var data = await shrinkImage(file);
       app.pendingAvatar = data;
       renderProfileDialog();
-      setProfileMessage("头像准备好了，点「保存资料」才会生效。", "ok");
+      setProfileMessage("头像好了，记得保存。", "ok");
     } catch (error) {
-      setProfileMessage(error && error.message ? error.message : "这张图处理不了，换一张试试。", "error");
+      setProfileMessage(error && error.message ? error.message : "处理不了，换一张。", "error");
     }
   }
 
@@ -1055,7 +1055,7 @@
     if (COVER_PRESETS.indexOf(name) < 0) return;
     app.pendingCover = "preset:" + name;
     renderProfileDialog();
-    setProfileMessage("已选「" + ({ ink: "墨纹", paper: "白纸", grid: "网格", dusk: "暮色" }[name] || name) + "」主页背景，点「保存资料」后生效。", "ok");
+    setProfileMessage("已选「" + ({ ink: "墨纹", paper: "白纸", grid: "网格", dusk: "暮色" }[name] || name) + "」，记得保存。", "ok");
   }
 
   function pickCover() {
@@ -1067,14 +1067,14 @@
   async function onCoverPicked() {
     var file = els.profileCoverFile && els.profileCoverFile.files && els.profileCoverFile.files[0];
     if (!file) return;
-    setProfileMessage("正在把这张图裁成 960 × 320 的主页背景…");
+    setProfileMessage("正在裁背景…");
     try {
       var data = await shrinkCover(file);
       app.pendingCover = data;
       renderProfileDialog();
-      setProfileMessage("背景图准备好了，点「保存资料」才会写入你的公开主页。", "ok");
+      setProfileMessage("背景好了，记得保存。", "ok");
     } catch (error) {
-      setProfileMessage(error && error.message ? error.message : "这张图处理不了，换一张试试。", "error");
+      setProfileMessage(error && error.message ? error.message : "处理不了，换一张。", "error");
     }
   }
 
@@ -1082,7 +1082,7 @@
     if (!app.user) return;
     app.pendingCover = "";
     renderProfileDialog();
-    setProfileMessage("已恢复默认墨纹主页背景，点「保存资料」后生效。", "ok");
+    setProfileMessage("恢复默认，记得保存。", "ok");
   }
 
   /* v10.5 · public rhythm history is stored in the same qish_profile.bio
@@ -1189,13 +1189,13 @@
     });
     if (els.chatHint) {
       els.chatHint.textContent = logged
-        ? "以「" + name + "」的身份发言，Enter 发送。"
-        : "登录后才能说话。账号和 QISH 小站通用。";
+        ? "用「" + name + "」发言，Enter 发送。"
+        : "登录后才能说话。";
     }
     if (els.chatPanelNote) {
       els.chatPanelNote.textContent = logged
-        ? "以「" + name + "」的身份发言 · 记录公开"
-        : "登录后才能说话，点右上角「登录」。";
+        ? "用「" + name + "」· 记录公开"
+        : "登录后才能说话（右上角登录）。";
     }
     if (els.chatBadge) {
       var unread = Number(app.chatUnread) || 0;
@@ -1274,9 +1274,9 @@
     var showEmpty = list.length === 0 && app.chatState !== "loading" && app.chatState !== "idle";
     [els.chatEmpty, els.chatDockEmpty].forEach(function (node) {
       if (!node) return;
-      if (app.chatState === "error") node.textContent = app.chatError || "云端没连上，点刷新再试一次。";
+      if (app.chatState === "error") node.textContent = app.chatError || "云端没连上，刷新试试。";
       else if (app.user) node.textContent = "还没有人说话，你可以先打个招呼。";
-      else node.textContent = "还没有人说话。登录之后可以来聊。";
+      else node.textContent = "还没人说话，登录来聊。";
       node.hidden = !showEmpty;
     });
 
@@ -1348,7 +1348,7 @@
       });
       if (res.error) { if (hint) hint.textContent = friendly(res.error); return; }
       if (input) input.value = "";
-      if (hint) hint.textContent = "说出去了。";
+      if (hint) hint.textContent = "发出去了。";
       updateChatCounter();
       await loadChat(true);
       markChatSeen();
@@ -1459,7 +1459,7 @@
     if (!client) { renderGuestbookState(); return; }
     if (app.guestState === "loading") return;
     app.guestState = "loading";
-    if (els.gbHint && !app.user) els.gbHint.textContent = "正在翻留言…";
+    if (els.gbHint && !app.user) els.gbHint.textContent = "正在加载留言…";
     try {
       var res = await client.from(GUEST_TABLE).select("id, user_id, nickname, content, created_at")
         .order("created_at", { ascending: false }).limit(MAX_MESSAGES);
@@ -1491,11 +1491,11 @@
     if (els.gbCount) els.gbCount.textContent = list.length < 10 ? "0" + list.length : String(list.length);
     if (els.gbEmpty) {
       if (app.guestState === "error") {
-        els.gbEmpty.textContent = app.guestError || "云端没连上，点右上角「刷新留言」再试一次。";
+        els.gbEmpty.textContent = app.guestError || "云端没连上，刷新试试。";
       } else if (app.user) {
         els.gbEmpty.textContent = "还没有人留言，你可以当第一个。";
       } else {
-        els.gbEmpty.textContent = "还没有留言。登录之后可以在这里留一句。";
+        els.gbEmpty.textContent = "还没留言，登录来一句。";
       }
       els.gbEmpty.hidden = list.length > 0 || app.guestState === "loading" || app.guestState === "idle";
     }
@@ -1761,14 +1761,14 @@
       els.profilePush.addEventListener("click", async function () {
         setProfileMessage("正在上传…");
         var res = await pushState(false);
-        setProfileMessage(res.ok ? "本机档案已上传。" : "上传失败，看上面的提示。", res.ok ? "ok" : "error");
+        setProfileMessage(res.ok ? "已上传。" : "上传失败。", res.ok ? "ok" : "error");
       });
     }
     if (els.profilePull) {
       els.profilePull.addEventListener("click", async function () {
-        setProfileMessage("正在拉取…");
+        setProfileMessage("正在拉回…");
         var res = await pullState();
-        if (res.ok) setProfileMessage("已从云端合并：" + res.shelf + " 部番剧 · 第 " + (res.manga ? res.manga + 1 : "—") + " 页。", "ok");
+        if (res.ok) setProfileMessage("从云端合并：" + res.shelf + " 部番剧 · 第 " + (res.manga ? res.manga + 1 : "—") + " 页。", "ok");
         else setProfileMessage(friendly(res.error), "error");
       });
     }

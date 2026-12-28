@@ -102,7 +102,7 @@
     $$(".rhythm-filter-btn", els.kindFilter).forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.rhythmKindFilter === activeKind));
     });
-    if (els.libraryTitle) els.libraryTitle.textContent = games.length + " 款音游，按玩法挑。";
+    if (els.libraryTitle) els.libraryTitle.textContent = games.length + " 款音游";
     if (els.libraryCount) els.libraryCount.textContent = "当前显示 " + list.length + " / " + games.length + " 款";
   }
 
@@ -131,11 +131,11 @@
       button.type = "button";
       button.dataset.rhythmTrack = String(index);
       button.dataset.rhythmMeta = String(metaIndex);
-      button.setAttribute("aria-label", "在窝内收音机播放 " + track.title);
+      button.setAttribute("aria-label", "在收音机播放 " + track.title);
       li.appendChild(button);
       els.radioList.appendChild(li);
     });
-    if (!shown) els.radioList.appendChild(node("p", "rhythm-radio-empty", "电台曲目暂时没接上，稍后再来看看。"));
+    if (!shown) els.radioList.appendChild(node("p", "rhythm-radio-empty", "电台还没接上，稍后再来。"));
     if (els.radioPlayall) els.radioPlayall.disabled = !shown;
   }
 
@@ -147,17 +147,17 @@
   function playRhythmTrack(index) {
     var music = window.__QISH_MUSIC__;
     if (!music || typeof music.selectAndOpen !== "function") {
-      if (els.radioStatus) els.radioStatus.textContent = "收音机还在载入，稍等一秒再点一次。";
+      if (els.radioStatus) els.radioStatus.textContent = "收音机在载入，稍等再点。";
       return;
     }
     music.selectAndOpen(index);
-    if (els.radioStatus) els.radioStatus.textContent = "正在把《" + radioTitle(index) + "》放进窝内收音机……";
+    if (els.radioStatus) els.radioStatus.textContent = "把《" + radioTitle(index) + "》放进收音机…";
     window.setTimeout(function () {
       if (!els.radioStatus) return;
       var playing = window.__QISH_MUSIC__ && window.__QISH_MUSIC__.playing;
       els.radioStatus.textContent = playing
-        ? "正在播放《" + radioTitle(index) + "》· 右下角收音机已展开。"
-        : "《" + radioTitle(index) + "》已经放好；若没声音，点一下右下角收音机的播放键。";
+        ? "在放《" + radioTitle(index) + "》，右下角收音机。"
+        : "《" + radioTitle(index) + "》放好了；没声音就点播放。";
     }, 420);
   }
 
@@ -170,9 +170,9 @@
     if (els.historySummary) {
       els.historySummary.replaceChildren();
       if (!logged) {
-        els.historySummary.appendChild(node("p", "rhythm-history-empty", "登录后，你的音游履历会公开挂在个人主页上，访客点头像就能看到。"));
+        els.historySummary.appendChild(node("p", "rhythm-history-empty", "登录后履历会公开在主页。"));
       } else if (!entries.length) {
-        els.historySummary.appendChild(node("p", "rhythm-history-empty", "还没有填写。记下你正在玩的游戏、成绩和最爱的曲子吧。"));
+        els.historySummary.appendChild(node("p", "rhythm-history-empty", "还没填。记下玩过的游戏和成绩。"));
       } else {
         var counts = { playing: 0, want: 0, retired: 0 };
         entries.forEach(function (entry) { counts[entry.status] = (counts[entry.status] || 0) + 1; });
@@ -206,7 +206,7 @@
     }
     if (els.historyEdit) {
       var label = els.historyEdit.querySelector("span");
-      if (label) label.textContent = !logged ? "登录后填写我的履历" : (entries.length ? "编辑我的音游履历" : "填写我的音游履历");
+      if (label) label.textContent = !logged ? "登录后填写" : (entries.length ? "编辑履历" : "填写履历");
     }
   }
 
@@ -221,7 +221,7 @@
     if (!els.draft) return;
     els.draft.replaceChildren();
     if (!draft.length) {
-      els.draft.appendChild(node("p", "rhythm-draft-empty", "还没有条目。在下面填第一条吧。"));
+      els.draft.appendChild(node("p", "rhythm-draft-empty", "还没有条目，下面填一条。"));
       return;
     }
     var ol = node("ol", "rhythm-draft-list");
@@ -289,7 +289,7 @@
   function openHistoryDialog() {
     var account = acct();
     if (!account || !account.user) {
-      if (account && typeof account.openAuth === "function") account.openAuth("login", "登录后才能保存音游履历。");
+      if (account && typeof account.openAuth === "function") account.openAuth("login", "登录后才能保存。");
       return;
     }
     if (!els.dialog) return;
@@ -329,7 +329,7 @@
     event.preventDefault();
     var entry = readEntryForm();
     if (!entry.game) {
-      setDraftMessage("先填一个游戏名。可以写「Phigros」，也可以写自己的本命音游。", "error");
+      setDraftMessage("先填游戏名。", "error");
       if (els.entryGame) els.entryGame.focus({ preventScroll: true });
       return;
     }
@@ -338,7 +338,7 @@
       setDraftMessage("已修改「" + entry.game + "」，点「保存履历」后才会公开。", "ok");
     } else {
       if (draft.length >= MAX_ENTRIES) {
-        setDraftMessage("最多 12 条。先删掉一条，或者把同款游戏的成绩合并写在一条里。", "error");
+        setDraftMessage("最多 12 条，先删一条。", "error");
         return;
       }
       draft.push(entry);
@@ -369,24 +369,24 @@
         if (editingIndex === removeIndex) resetEntryForm();
         else if (editingIndex > removeIndex) editingIndex -= 1;
         renderDraft();
-        setDraftMessage("已从草稿里删掉「" + name + "」，点「保存履历」才会生效。", "info");
+        setDraftMessage("删了「" + name + "」，记得保存。", "info");
       }
     }
   }
 
   async function saveHistoryDialog() {
     var account = acct();
-    if (!account || !account.user) { setDraftMessage("登录状态失效了，请重新登录再保存。", "error"); return; }
-    if (typeof account.saveRhythm !== "function") { setDraftMessage("云端资料还在载入，稍后再试一次。", "error"); return; }
+    if (!account || !account.user) { setDraftMessage("登录失效，重新登录。", "error"); return; }
+    if (typeof account.saveRhythm !== "function") { setDraftMessage("云端在加载，稍后再试。", "error"); return; }
     if (els.historySave) { els.historySave.disabled = true; var label = els.historySave.querySelector("span"); if (label) label.textContent = "保存中…"; }
-    setDraftMessage("正在保存到云端…", "info");
+    setDraftMessage("正在保存…", "info");
     var result = await account.saveRhythm(draft);
     if (els.historySave) { els.historySave.disabled = false; var back = els.historySave.querySelector("span"); if (back) back.textContent = "保存履历"; }
     if (!result || !result.ok) {
-      setDraftMessage("保存失败：" + (result && result.error ? result.error : "云端暂时没有回应") + "（履历没有丢，可以稍后再试。）", "error");
+      setDraftMessage("保存失败：" + (result && result.error ? result.error : "云端暂时没有回应") + "（没丢，稍后再试。）", "error");
       return;
     }
-    setDraftMessage("已保存 " + result.count + " 条。访客点开你的头像就能看到这份履历了。", "ok");
+    setDraftMessage("已存 " + result.count + " 条，主页可见。", "ok");
     draft = [];
     editingIndex = -1;
     closeHistoryDialog();
@@ -464,7 +464,7 @@
     if (els.historyEdit) els.historyEdit.addEventListener("click", openHistoryDialog);
     if (els.draft) els.draft.addEventListener("click", onDraftClick);
     if (els.historyForm) els.historyForm.addEventListener("submit", addOrUpdateEntry);
-    if (els.entryCancel) els.entryCancel.addEventListener("click", function () { resetEntryForm(); setDraftMessage("已取消编辑。", "info"); });
+    if (els.entryCancel) els.entryCancel.addEventListener("click", function () { resetEntryForm(); setDraftMessage("已取消。", "info"); });
     if (els.entryGame) els.entryGame.addEventListener("input", function () {
       if (els.entryGameCount) els.entryGameCount.textContent = String(els.entryGame.value.length) + " / 28";
     });

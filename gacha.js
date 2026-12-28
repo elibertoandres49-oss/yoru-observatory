@@ -1,5 +1,5 @@
 /* ============================================================================
-   QISHの窝 · v10.7 四万分之一 · 窝内文字卡包
+   QISHの窝 · v11.1 四万分之一 · 窝内文字卡包
    - 41,899 个角色 / 2,728 部作品（2026-12-27 读取自 ani.linxy.dev 的公开卡池）
    - 文字资料来自公开卡池（角色名、作品、稀有度、编号）；角色立绘通过
      no-referrer 从原站图床 ani-img{id%3}.linxy.dev 实时加载，不打包进本站；
@@ -19,6 +19,42 @@
   var TIER_TOTAL = 1611;
   var STAT_NAMES = ["战力", "智力", "羁绊", "人气", "魅力", "幸运"];
   var PAGE_SIZE = 48;
+  var PACK_CAP = 100;
+  var REFILL_AMOUNT = 20;
+  var REFILL_INTERVAL = 120000;
+  var SHELF_INTERVAL = 300000;
+  var SHELF_WEIGHTS = [[30, "normal"], [12, "blue"], [6, "purple"], [2, "gold"]];
+
+  /* Pack kinds adapted from ani.linxy.dev (anime-pool.js / constants.js).
+     Every pack has its own filter over the same 41,899-card pool and its own
+     tier weights. All packs are one card; the five rarity weights are
+     N / R / SR / SSR / UR. */
+  var PACK_KINDS = [
+    { id: "base", name: "基础包", packLabel: "卡包", sigil: "四", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "all", note: "全卡池 · 首次必 N" },
+    { id: "rare", name: "稀有包", sigil: "稀", weights: [0, 500, 100, 10, 1], shelf: "blue", filter: "all", note: "没有 N · R 起步" },
+    { id: "superRare", name: "超稀有包", sigil: "超", weights: [0, 0, 100, 10, 1], shelf: "purple", filter: "all", note: "SR 起步 · 没有 N / R" },
+    { id: "gold", name: "黄金包", sigil: "金", weights: [0, 0, 0, 1, 0], shelf: "gold", filter: "all", note: "固定 1 张 SSR" },
+    { id: "animation", name: "动画包", sigil: "动", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "media", arg: 2, note: "只出动画作品角色" },
+    { id: "game", name: "游戏包", sigil: "游", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "media", arg: 4, note: "只出游戏作品角色" },
+    { id: "book", name: "书籍包", sigil: "书", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "media", arg: 1, note: "只出书籍作品角色" },
+    { id: "ancient", name: "1989年及以前包", sigil: "古", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearLt", arg: 1990, note: "1989 年及以前的作品" },
+    { id: "antiquity", name: "90年代包", sigil: "九", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearBetween", arg: [1990, 2000], note: "1990–1999 年作品" },
+    { id: "medieval", name: "00年代包", sigil: "零", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearBetween", arg: [2000, 2010], note: "2000–2009 年作品" },
+    { id: "earlymodern", name: "10年代包", sigil: "十", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearBetween", arg: [2010, 2020], note: "2010–2019 年作品" },
+    { id: "modern", name: "20年代包", sigil: "二", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearGte", arg: 2020, note: "2020 年及以后的作品" },
+    { id: "women", name: "女性包", sigil: "女", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "gender", arg: "F", note: "只出女性角色" },
+    { id: "men", name: "男性包", sigil: "男", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "gender", arg: "M", note: "只出男性角色" },
+    { id: "kid", name: "新番包", sigil: "新", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearGte", arg: 2020, note: "只看 2020 年后的新番" },
+    { id: "youth", name: "热门作品包", sigil: "热", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "youth", note: "只出最热门的 100 部作品" },
+    { id: "elder", name: "经典老番包", sigil: "经", weights: [1000, 500, 100, 10, 1], shelf: "normal", filter: "yearLte", arg: 2000, note: "2000 年及以前的经典" },
+    { id: "strong", name: "战力包", sigil: "战", weights: [1000, 500, 100, 10, 1], shelf: "purple", filter: "attr", arg: 0, note: "只出战力 ≥ 85 的角色" },
+    { id: "genius", name: "智力包", sigil: "智", weights: [1000, 500, 100, 10, 1], shelf: "purple", filter: "attr", arg: 1, note: "只出智力 ≥ 85 的角色" },
+    { id: "happy", name: "羁绊包", sigil: "绊", weights: [1000, 500, 100, 10, 1], shelf: "purple", filter: "attr", arg: 2, note: "只出羁绊 ≥ 85 的角色" },
+    { id: "beauty", name: "魅力包", sigil: "魅", weights: [1000, 500, 100, 10, 1], shelf: "purple", filter: "attr", arg: 4, note: "只出魅力 ≥ 85 的角色" },
+    { id: "lucky", name: "幸运包", sigil: "幸", weights: [1000, 500, 100, 10, 1], shelf: "purple", filter: "attr", arg: 5, note: "只出幸运 ≥ 85 的角色" }
+  ];
+  var PACK_BY_ID = {};
+  PACK_KINDS.forEach(function (kind) { PACK_BY_ID[kind.id] = kind; });
 
   var els = {};
   var data = null;
@@ -29,6 +65,8 @@
   var media = {};
   var byId = new Map();
   var tierBuckets = [[], [], [], [], []];
+  var kindBuckets = {};
+  var kindCardTotal = {};
   var workCounts = [];
   var total = 0;
   var save = freshSave();
@@ -47,7 +85,19 @@
     return el;
   }
   function number(n) { return Number(n).toLocaleString("en-US"); }
-  function freshSave() { return { version: 2, opened: 0, packs: 10, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0 }; }
+  function freshTrophy() { return { seen: {}, n: {}, kinds: [], day: "", streak: 0, hot: 0, initialized: false }; }
+  function freshShelf() { return { slot: "", offers: [], claimed: [] }; }
+  function freshSave() {
+    return { version: 3, opened: 0, packs: { base: 10 }, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0,
+      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf() };
+  }
+  function packCount(id) { return Math.max(0, Math.floor(Number(save.packs && save.packs[id]) || 0)); }
+  function setPackCount(id, n) {
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    if (!save.packs) save.packs = {};
+    if (n > 0) save.packs[id] = n; else delete save.packs[id];
+  }
+  function currentKind() { return PACK_BY_ID[save.currentPack] || PACK_BY_ID.base; }
   function sleep(ms) { return new Promise(function (resolve) { window.setTimeout(resolve, ms); }); }
   function tierName(index) { return TIER_NAMES[index] || "N"; }
   function padId(id) { return String(id).padStart(6, "0"); }
@@ -61,8 +111,36 @@
     if (!raw || typeof raw !== "object") return out;
     out.opened = Math.max(0, Number(raw.opened) || 0);
     out.duplicates = Math.max(0, Number(raw.duplicates) || 0);
-    out.packs = raw.packs == null ? 10 : Math.max(0, Math.min(10, Math.floor(Number(raw.packs) || 0)));
     out.lastRefill = Number(raw.lastRefill) > 0 ? Number(raw.lastRefill) : Date.now();
+    out.packs = {};
+    if (raw.packs && typeof raw.packs === "object" && !Array.isArray(raw.packs)) {
+      PACK_KINDS.forEach(function (kind) {
+        var count = Math.floor(Number(raw.packs[kind.id]) || 0);
+        if (count > 0) out.packs[kind.id] = Math.min(count, kind.id === "base" ? PACK_CAP : 999);
+      });
+    } else if (raw.packs != null) {
+      var legacyBase = Math.max(0, Math.min(PACK_CAP, Math.floor(Number(raw.packs) || 0)));
+      if (legacyBase > 0) out.packs.base = legacyBase;
+    } else {
+      out.packs.base = 10;
+    }
+    out.currentPack = raw.currentPack && PACK_BY_ID[raw.currentPack] ? raw.currentPack : "base";
+    if (raw.trophy && typeof raw.trophy === "object") {
+      var tr = raw.trophy;
+      if (tr.seen && typeof tr.seen === "object") Object.keys(tr.seen).forEach(function (key) { var v = Math.floor(Number(tr.seen[key]) || 0); if (v > 0) out.trophy.seen[key] = v; });
+      if (tr.n && typeof tr.n === "object") Object.keys(tr.n).forEach(function (key) { var v = Number(tr.n[key]); if (Number.isFinite(v) && v > 0) out.trophy.n[key] = v; });
+      if (Array.isArray(tr.kinds)) out.trophy.kinds = tr.kinds.filter(function (id, at, list) { return PACK_BY_ID[id] && list.indexOf(id) === at; });
+      out.trophy.day = typeof tr.day === "string" ? tr.day : "";
+      out.trophy.streak = Math.max(0, Number(tr.streak) || 0);
+      out.trophy.hot = Math.max(0, Number(tr.hot) || 0);
+      out.trophy.initialized = !!tr.initialized;
+    }
+    if (raw.shelf && typeof raw.shelf === "object") {
+      var sh = raw.shelf;
+      out.shelf.slot = typeof sh.slot === "string" ? sh.slot : "";
+      if (Array.isArray(sh.offers)) out.shelf.offers = sh.offers.filter(function (id) { return !!PACK_BY_ID[id]; });
+      if (Array.isArray(sh.claimed)) out.shelf.claimed = sh.claimed.map(Number).filter(function (n, at, list) { return Number.isFinite(n) && n >= 0 && list.indexOf(n) === at; });
+    }
     if (raw.cards && typeof raw.cards === "object") {
       Object.keys(raw.cards).forEach(function (id) {
         var count = Number(raw.cards[id]);
@@ -116,7 +194,13 @@
     var counted = 0;
     Object.keys(save.cards).forEach(function (id) { counted += save.cards[id]; });
     save.opened = Math.max(save.opened, counted);
-    save.packs = Math.max(0, Math.min(10, Number(save.packs) || 0));
+    var cleanPacks = {};
+    PACK_KINDS.forEach(function (kind) {
+      var count = Math.floor(Number(save.packs && save.packs[kind.id]) || 0);
+      if (count > 0) cleanPacks[kind.id] = Math.min(count, kind.id === "base" ? PACK_CAP : 999);
+    });
+    save.packs = cleanPacks;
+    if (!PACK_BY_ID[save.currentPack]) save.currentPack = "base";
   }
 
   /* ---------------------------------------------------------------- card pool */
@@ -128,7 +212,7 @@
   function ensureData() {
     if (data) return Promise.resolve(true);
     if (dataPromise) return dataPromise;
-    if (els.packHint) els.packHint.textContent = "正在把 41,899 张卡搬进窝里……";
+    if (els.packHint) els.packHint.textContent = "正在加载 41,899 张卡…";
     dataPromise = fetch("./assets/gacha/cards.json", { cache: "force-cache" })
       .then(function (response) {
         if (!response.ok) throw new Error("卡池读取失败（" + response.status + "）");
@@ -142,6 +226,8 @@
         total = cards.id.length;
         byId = new Map();
         tierBuckets = [[], [], [], [], []];
+        kindBuckets = {};
+        kindCardTotal = {};
         workCounts = new Array(works.length).fill(0);
         for (var i = 0; i < total; i += 1) {
           var id = cards.id[i];
@@ -152,15 +238,15 @@
           if (workCounts[wi] != null) workCounts[wi] += 1;
         }
         normalizeSaveWithData();
+        checkTrophies(true);
         persist();
         if (els.total) els.total.textContent = number(total);
-        if (els.packHint) els.packHint.textContent = number(total) + " 张角色卡已经搬好；点卡包或按钮，撕开今天的手气。";
         renderAll();
         return true;
       })
       .catch(function (error) {
-        dataError = error && error.message ? error.message : "卡池没有载入";
-        if (els.packHint) els.packHint.textContent = "卡池没搬下来：" + dataError + "。刷新页面再试一次。";
+        dataError = error && error.message ? error.message : "卡池没加载";
+        if (els.packHint) els.packHint.textContent = "卡池没加载：" + dataError + "。刷新再试。";
         dataPromise = null;
         return false;
       });
@@ -193,6 +279,50 @@
     return index == null ? null : cardOfIndex(index);
   }
 
+  /* ---------------------------------------------------------------- pack filters */
+
+  function kindMatches(kind, index) {
+    var w = works[Number(cards.work[index])] || [0, "", 0, 0];
+    var y = Number(w[3]) || 0;
+    switch (kind.filter) {
+      case "media": return Number(w[2]) === kind.arg;
+      case "yearLt": return y > 0 && y < kind.arg;
+      case "yearLte": return y > 0 && y <= kind.arg;
+      case "yearGte": return y >= kind.arg;
+      case "yearBetween": return y >= kind.arg[0] && y < kind.arg[1];
+      case "gender": return String(cards.gender[index] || "") === kind.arg;
+      case "attr": return statValue(cards.id[index], Number(cards.tier[index]) || 0, kind.arg) >= 85;
+      case "youth": return Number(cards.work[index]) < 100;
+      default: return true;
+    }
+  }
+
+  function getKindBuckets(id) {
+    if (kindBuckets[id]) return kindBuckets[id];
+    var kind = PACK_BY_ID[id] || PACK_BY_ID.base;
+    var buckets = [[], [], [], [], []];
+    for (var i = 0; i < total; i += 1) {
+      if (!kindMatches(kind, i)) continue;
+      var t = Number(cards.tier[i]) || 0;
+      if (buckets[t]) buckets[t].push(i);
+    }
+    kindBuckets[kind.id] = buckets;
+    kindCardTotal[kind.id] = buckets.reduce(function (sum, bucket) { return sum + bucket.length; }, 0);
+    return buckets;
+  }
+
+  function kindCount(id) {
+    getKindBuckets(id);
+    return kindCardTotal[id] || 0;
+  }
+
+  function kindTierSummary(kind) {
+    var buckets = getKindBuckets(kind.id);
+    var tiers = [];
+    for (var t = 0; t < TIER_NAMES.length; t += 1) if (kind.weights[t] > 0 && buckets[t].length) tiers.push(TIER_NAMES[t]);
+    return tiers.join(" / ") || "—";
+  }
+
   /* deterministic six stats per card id + tier: the editorial layer of our version */
   function statValue(id, tier, k) {
     var x = (Number(id) + (k + 1) * 2654435761) >>> 0;
@@ -209,20 +339,29 @@
     return base + Math.floor((x / 4294967296) * (span + 1));
   }
 
-  function drawCard() {
+  function drawCard(kindId) {
+    kindId = kindId || save.currentPack || "base";
+    var kind = PACK_BY_ID[kindId] || PACK_BY_ID.base;
+    var buckets = getKindBuckets(kind.id);
     var tier = 0;
-    if (save.opened > 0) {
-      var roll = Math.random() * TIER_TOTAL;
+    var forcedFirstN = save.opened === 0 && kind.id === "base";
+    if (!forcedFirstN) {
+      var weights = kind.weights.map(function (w, t) { return buckets[t] && buckets[t].length ? w : 0; });
+      if (!weights.some(function (w) { return w > 0; })) weights = TIER_WEIGHTS.map(function (w, t) { return buckets[t] && buckets[t].length ? w : 0; });
+      var totalWeight = weights.reduce(function (sum, w) { return sum + w; }, 0);
+      if (totalWeight <= 0) return null;
+      var roll = Math.random() * totalWeight;
       var acc = 0;
+      tier = TIER_NAMES.length - 1;
       for (var t = 0; t < TIER_NAMES.length; t += 1) {
-        acc += TIER_WEIGHTS[t];
-        if (roll < acc) { tier = t; break; }
+        acc += weights[t];
+        if (weights[t] > 0 && roll < acc) { tier = t; break; }
       }
     }
-    var bucket = tierBuckets[tier];
+    var bucket = buckets[tier];
     if (!bucket || !bucket.length) {
-      for (var fallback = tier - 1; fallback >= 0; fallback -= 1) {
-        if (tierBuckets[fallback] && tierBuckets[fallback].length) { bucket = tierBuckets[fallback]; break; }
+      for (var fallback = TIER_NAMES.length - 1; fallback >= 0; fallback -= 1) {
+        if (buckets[fallback] && buckets[fallback].length) { bucket = buckets[fallback]; break; }
       }
     }
     if (!bucket || !bucket.length) return null;
@@ -230,7 +369,8 @@
     return cardOfIndex(bucket[pick]);
   }
 
-  function collect(card) {
+  function collect(card, kindId) {
+    kindId = kindId || save.currentPack || "base";
     var key = String(card.id);
     var wasNew = !save.cards[key];
     if (wasNew) {
@@ -239,10 +379,10 @@
     } else {
       save.duplicates += 1;
     }
-    if ((Number(save.packs) || 0) >= 10) save.lastRefill = Date.now();
+    if (kindId === "base" && packCount("base") >= PACK_CAP) save.lastRefill = Date.now();
     save.cards[key] += 1;
     save.opened += 1;
-    save.packs = Math.max(0, (Number(save.packs) || 0) - 1);
+    setPackCount(kindId, packCount(kindId) - 1);
     return { isNew: wasNew, count: save.cards[key] };
   }
 
@@ -374,7 +514,7 @@
   }
 
   function showTab(name) {
-    if (["open", "binder", "favorites"].indexOf(name) < 0) return;
+    if (["open", "binder", "favorites", "shop", "trophy"].indexOf(name) < 0) return;
     activeTab = name;
     $$("[data-gacha-tab]", els.tabs).forEach(function (tab) {
       var on = tab.dataset.gachaTab === name;
@@ -385,9 +525,13 @@
     if (els.paneOpen) els.paneOpen.hidden = name !== "open";
     if (els.paneBinder) els.paneBinder.hidden = name !== "binder";
     if (els.paneFavorites) els.paneFavorites.hidden = name !== "favorites";
-    if (name === "binder" || name === "favorites") ensureData();
+    if (els.paneShop) els.paneShop.hidden = name !== "shop";
+    if (els.paneTrophy) els.paneTrophy.hidden = name !== "trophy";
+    if (name !== "open") ensureData();
     if (name === "open") renderPackState();
     if (data) renderTab();
+    else if (name === "trophy" && els.trophyCount) els.trophyCount.textContent = "加载中…";
+    else if (name === "shop" && els.shopTimer) els.shopTimer.textContent = "加载卡池中…";
   }
 
   function onTabsKeydown(event) {
@@ -404,9 +548,11 @@
   /* ---------------------------------------------------------------- render */
 
   function renderTop() {
+    var kind = currentKind();
+    var count = packCount(kind.id);
     if (els.opened) els.opened.textContent = number(save.opened);
-    if (els.packs) els.packs.textContent = number(save.packs);
-    if (els.packCount) els.packCount.textContent = "×" + number(save.packs);
+    if (els.packs) els.packs.textContent = number(count);
+    if (els.packCount) els.packCount.textContent = "×" + number(count);
     if (els.collected) els.collected.textContent = number(save.order.length);
     if (els.total) els.total.textContent = number(total || 41899);
     if (els.favcount) els.favcount.textContent = number(save.fav.length);
@@ -420,52 +566,221 @@
     return (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
   }
 
+  function renderPackVisual() {
+    if (!els.pack) return;
+    var kind = currentKind();
+    els.pack.dataset.kind = kind.id;
+    els.pack.dataset.shelf = kind.shelf || "normal";
+    els.pack.setAttribute("aria-label", packCount(kind.id) > 0 ? "点击开包，或向右拖动封口" : kind.name + "暂时没有，去卡包铺看看");
+    var nameEl = $(".gacha-pack-name", els.pack);
+    var shownName = kind.packLabel || kind.name;
+    if (nameEl) nameEl.textContent = shownName;
+    els.pack.classList.toggle("has-long-name", Array.from(shownName).length > 5);
+    var sig = $(".gacha-pack-sigil i", els.pack);
+    if (sig) sig.textContent = kind.sigil;
+    if (els.packFoot && data) {
+      els.packFoot.textContent = kind.id === "base" ? "41,899 CARDS · 1 CARD INSIDE" : number(kindCount(kind.id)) + " CARDS · " + kindTierSummary(kind);
+    }
+  }
+
   function renderPackState() {
     if (!els.pack) return;
-    if (els.packs) els.packs.textContent = number(save.packs);
-    if (els.packCount) els.packCount.textContent = "×" + number(save.packs);
-    els.pack.disabled = !!opening || save.packs <= 0;
+    var kind = currentKind();
+    var count = packCount(kind.id);
+    var base = packCount("base");
+    renderPackVisual();
+    els.pack.disabled = !!opening || count <= 0;
     els.pack.setAttribute("aria-busy", String(!!opening));
     if (els.openTen) {
-      els.openTen.hidden = save.opened === 0 || save.packs < 10;
-      els.openTen.disabled = !!opening || save.packs < 10;
+      els.openTen.hidden = save.opened === 0 || count < 10;
+      els.openTen.disabled = !!opening || count < 10;
     }
     if (els.allOpen) {
-      els.allOpen.hidden = save.opened === 0 || save.packs <= 0;
-      els.allOpen.disabled = !!opening || save.packs <= 0;
+      els.allOpen.hidden = save.opened === 0 || count <= 0;
+      els.allOpen.disabled = !!opening || count <= 0;
     }
-    if (els.tenNext) els.tenNext.disabled = !!opening || save.packs < 10;
+    if (els.tenNext) els.tenNext.disabled = !!opening || count < 10;
     if (els.next) {
       var label = els.next.querySelector("span");
-      if (label) label.textContent = save.packs > 0 ? "下一包" : "回到卡包";
+      if (label) label.textContent = count > 0 ? "下一包" : "回到卡包";
     }
-    var left = Math.max(0, 120000 - (Date.now() - (save.lastRefill || Date.now())));
-    if (els.packTimer) els.packTimer.textContent = save.packs >= 10 ? "卡包已满 · 每 2 分钟补 1 包" : "距下一包 " + formatCountdown(left) + " · 最多 10 包";
+    var left = Math.max(0, REFILL_INTERVAL - (Date.now() - (save.lastRefill || Date.now())));
+    if (els.packTimer) {
+      if (kind.id === "base") els.packTimer.textContent = base >= PACK_CAP ? "基础包满了 · 每 2 分钟补 20 包" : "距下 20 包 " + formatCountdown(left) + " · 最多 100 包";
+      else els.packTimer.textContent = "基础包补给 · " + (base >= PACK_CAP ? "已满" : formatCountdown(left));
+    }
     if (els.packHint && data) {
-      if (save.packs <= 0) els.packHint.textContent = "卡包用完了，下一包补给还要 " + formatCountdown(left) + "。";
-      else if (save.opened === 0) els.packHint.textContent = number(total) + " 张角色卡已就位。点击卡包，或按住向右拖动封口。";
-      else els.packHint.textContent = "再点卡包接着开；也可以直接全开。";
+      if (count <= 0) els.packHint.textContent = kind.id === "base" ? "基础包用完了，下一批 20 包还要 " + formatCountdown(left) + "。" : "这个卡包用完了，去卡包铺领新的。";
+      else if (save.opened === 0) els.packHint.textContent = number(total) + " 张卡就位。点卡包或向右拖封口。";
+      else els.packHint.textContent = kind.id === "base" ? "再点卡包，或直接全开。" : kind.name + " ×" + count + "，点卡包开一张。";
     }
   }
 
   function refillTick() {
     var now = Date.now();
     var gained = false;
-    if (save.packs < 10) {
-      if (!save.lastRefill) save.lastRefill = now;
+    if (!save.lastRefill) save.lastRefill = now;
+    var base = packCount("base");
+    if (base >= PACK_CAP) {
+      save.lastRefill = now;
+    } else {
       var elapsed = now - save.lastRefill;
-      if (elapsed >= 120000) {
-        var gain = Math.min(10 - save.packs, Math.floor(elapsed / 120000));
-        if (gain > 0) {
-          save.packs += gain;
-          save.lastRefill = save.packs >= 10 ? now : save.lastRefill + gain * 120000;
+      if (elapsed >= REFILL_INTERVAL) {
+        var cycles = Math.floor(elapsed / REFILL_INTERVAL);
+        var add = Math.min(PACK_CAP - base, cycles * REFILL_AMOUNT);
+        if (add > 0) {
+          setPackCount("base", base + add);
+          save.lastRefill = packCount("base") >= PACK_CAP ? now : save.lastRefill + cycles * REFILL_INTERVAL;
           gained = true;
           persist();
         }
       }
     }
+    ensureShelf(now);
     if (gained) renderTop();
     renderPackState();
+    if (activeTab === "shop") updateShopTimer();
+    if (activeTab === "trophy") refreshTrophyHeader();
+  }
+
+  /* ---------------------------------------------------------------- pack shelf */
+
+  function shelfSlot(now) { return String(Math.floor(now / SHELF_INTERVAL)); }
+
+  function rollShelf() {
+    var offers = [];
+    var used = {};
+    for (var i = 0; i < 6; i += 1) {
+      var roll = Math.random() * 50;
+      var acc = 0;
+      var cat = "normal";
+      for (var c = 0; c < SHELF_WEIGHTS.length; c += 1) { acc += SHELF_WEIGHTS[c][0]; if (roll < acc) { cat = SHELF_WEIGHTS[c][1]; break; } }
+      var pool = PACK_KINDS.filter(function (k) { return k.shelf === cat && !used[k.id]; });
+      if (!pool.length) pool = PACK_KINDS.filter(function (k) { return !used[k.id]; });
+      if (!pool.length) break;
+      var kind = pool[Math.min(pool.length - 1, Math.floor(Math.random() * pool.length))];
+      used[kind.id] = true;
+      offers.push(kind.id);
+    }
+    return offers;
+  }
+
+  function ensureShelf(now) {
+    var slot = shelfSlot(now || Date.now());
+    if (!save.shelf || save.shelf.slot !== slot || !Array.isArray(save.shelf.offers) || save.shelf.offers.length !== 6) {
+      save.shelf = freshShelf();
+      save.shelf.slot = slot;
+      save.shelf.offers = rollShelf();
+      persist();
+      if (activeTab === "shop" && data) renderShop();
+    }
+    return save.shelf;
+  }
+
+  function shopTick() {
+    var shelf = ensureShelf();
+    updateShopTimer(shelf);
+  }
+
+  function updateShopTimer(shelf) {
+    if (!els.shopTimer) return;
+    var left = SHELF_INTERVAL - (Date.now() % SHELF_INTERVAL);
+    els.shopTimer.textContent = "下次换货 " + formatCountdown(left);
+  }
+
+  function createOfferCard(kind, index, claimed) {
+    var card = node("article", "gacha-offer shelf-" + (kind.shelf || "normal") + (claimed ? " is-claimed" : ""));
+    card.style.setProperty("--i", String(index));
+    var glyph = node("span", "gacha-offer-glyph", kind.sigil);
+    glyph.setAttribute("aria-hidden", "true");
+    card.appendChild(glyph);
+    card.appendChild(node("strong", "gacha-offer-name", kind.name));
+    card.appendChild(node("span", "gacha-offer-meta", kindTierSummary(kind)));
+    card.appendChild(node("span", "gacha-offer-note", kind.note));
+    var actions = node("div", "gacha-offer-actions");
+    var claim = node("button", "btn btn-pop gacha-claim", claimed ? "已领取" : "领取");
+    claim.type = "button";
+    claim.dataset.gachaClaim = String(index);
+    claim.disabled = !!claimed || !!opening;
+    actions.appendChild(claim);
+    var count = packCount(kind.id);
+    if (count > 0) {
+      var use = node("button", "btn btn-outline gacha-use", "去开 ×" + number(count));
+      use.type = "button";
+      use.dataset.gachaUseKind = kind.id;
+      use.disabled = !!opening;
+      actions.appendChild(use);
+    }
+    card.appendChild(actions);
+    return card;
+  }
+
+  function renderKindGrid() {
+    if (!els.kindGrid) return;
+    els.kindGrid.replaceChildren();
+    PACK_KINDS.forEach(function (kind) {
+      var count = packCount(kind.id);
+      var button = node("button", "gacha-kind" + (count > 0 ? "" : " is-empty") + (save.currentPack === kind.id ? " is-current" : ""));
+      button.type = "button";
+      button.dataset.gachaPickKind = kind.id;
+      button.disabled = count <= 0 || !!opening;
+      button.setAttribute("aria-pressed", String(save.currentPack === kind.id));
+      var top = node("span", "gacha-kind-top");
+      top.appendChild(node("b", "gacha-kind-name", kind.name));
+      top.appendChild(node("span", "gacha-kind-count", "×" + number(count)));
+      button.appendChild(top);
+      button.appendChild(node("span", "gacha-kind-range", kindTierSummary(kind)));
+      button.appendChild(node("span", "gacha-kind-note", kind.note));
+      els.kindGrid.appendChild(button);
+    });
+  }
+
+  function renderShop() {
+    if (!els.shopGrid || !data) return;
+    var shelf = ensureShelf();
+    updateShopTimer(shelf);
+    els.shopGrid.replaceChildren();
+    shelf.offers.forEach(function (id, index) {
+      var kind = PACK_BY_ID[id];
+      if (kind) els.shopGrid.appendChild(createOfferCard(kind, index, shelf.claimed.indexOf(index) >= 0));
+    });
+    renderKindGrid();
+  }
+
+  function syncShopClaimState() {
+    if (activeTab !== "shop") return;
+    renderShop();
+  }
+
+  function claimShelfOffer(index) {
+    if (opening || !data) return;
+    var shelf = ensureShelf();
+    if (shelf.claimed.indexOf(index) >= 0) return;
+    var kindId = shelf.offers[index];
+    var kind = PACK_BY_ID[kindId];
+    if (!kind) return;
+    setPackCount(kindId, packCount(kindId) + 1);
+    shelf.claimed.push(index);
+    save.currentPack = kindId;
+    var n = save.trophy.n;
+    n.market = (Number(n.market) || 0) + 1;
+    persist();
+    renderTop();
+    renderPackState();
+    renderShop();
+    checkTrophies();
+  }
+
+  function pickKind(kindId) {
+    if (opening || !PACK_BY_ID[kindId] || packCount(kindId) <= 0) return;
+    save.currentPack = kindId;
+    persist();
+    showOpenSubview("pack");
+    resetTear();
+    renderTop();
+    renderPackState();
+    showTab("open");
+    if (els.pack) window.setTimeout(function () { els.pack.focus({ preventScroll: true }); }, 50);
   }
 
   function renderRarityButtons() {
@@ -498,12 +813,12 @@
     if (els.binderCount) els.binderCount.textContent = "已收集 " + number(save.order.length) + " / " + number(total) + (rarityFilter === "all" ? "" : " · " + rarityFilter + " " + number(ids.length) + " 张");
     if (els.binderEmpty) {
       els.binderEmpty.hidden = ids.length > 0;
-      els.binderEmpty.textContent = rarityFilter === "all" ? "还没有卡。先去撕一包，把角色们接回窝里吧。" : "这个稀有度还空着。换个档位看看，或先去撕一包。";
+      els.binderEmpty.textContent = rarityFilter === "all" ? "还没有卡，先去开一包。" : "这档还空着，换一档或去开包。";
     }
     if (els.binderMore) {
       var remain = ids.length - shown.length;
       els.binderMore.hidden = remain <= 0;
-      els.binderMore.textContent = remain > 0 ? "再看一些（还有 " + number(remain) + " 张）" : "";
+      els.binderMore.textContent = remain > 0 ? "多看一些（还有 " + number(remain) + " 张）" : "";
     }
   }
 
@@ -519,11 +834,245 @@
     if (els.favEmpty) els.favEmpty.hidden = ids.length > 0;
   }
 
+  /* ---------------------------------------------------------------- achievements / trophies */
+
+  var TROPHY_TRACKS_CACHE = null;
+  var trophyQueue = [];
+  var trophyBusy = false;
+
+  function fitSteps(steps, max) {
+    var top = steps[steps.length - 1][0];
+    if (top <= max) return steps.map(function (step) { return [step[0], step[1]]; });
+    return steps.map(function (step) { return [Math.max(1, Math.round(step[0] * max / top)), step[1]]; });
+  }
+
+  function trophyTracks() {
+    if (TROPHY_TRACKS_CACHE) return TROPHY_TRACKS_CACHE;
+    var tracks = [
+      { id: "open", name: "开包", steps: [[50, 0], [300, 1], [1000, 2], [2500, 3], [3600, 4]], goal: function (n) { return "开启 " + n + " 包"; }, value: function (s) { return s.opened; } },
+      { id: "cards", name: "收藏", steps: [[50, 0], [300, 1], [1000, 2], [2500, 3], [3600, 4]], goal: function (n) { return "拥有 " + n + " 张卡"; }, value: function (s) { return s.cards; } },
+      { id: "r", name: "R", steps: [[10, 0], [100, 1], [300, 2], [800, 3], [1200, 4]], goal: function (n) { return "拥有 " + n + " 张 R"; }, value: function (s) { return s.tiers[1]; } },
+      { id: "sr", name: "SR", steps: [[1, 0], [20, 1], [80, 2], [250, 3], [350, 4]], goal: function (n) { return "拥有 " + n + " 张 SR"; }, value: function (s) { return s.tiers[2]; } },
+      { id: "ssr", name: "SSR", steps: [[1, 1], [5, 2], [15, 3], [25, 4]], goal: function (n) { return "拥有 " + n + " 张 SSR"; }, value: function (s) { return s.tiers[3]; } },
+      { id: "ur", name: "UR", steps: [[1, 2], [3, 3], [6, 4]], goal: function (n) { return "拥有 " + n + " 张 UR"; }, value: function (s) { return s.tiers[4]; } },
+      { id: "rainbow", name: "全家福", steps: [[5, 2]], goal: function (n) { return "集齐 " + n + " 种稀有度"; }, value: function (s) { return s.rainbow; } },
+      { id: "places", name: "环游", steps: [[20, 0], [40, 1], [55, 2], [63, 3], [66, 4]], goal: function (n) { return "收集 " + n + " 部作品的角色"; }, value: function (s) { return s.places; } },
+      { id: "home", name: "同好会", steps: [[30, 0], [100, 1], [250, 2], [450, 3], [500, 4]], goal: function (n) { return "同一部作品收集 " + n + " 个角色"; }, value: function (s) { return s.home; } },
+      { id: "done", name: "全收集", steps: [[1, 0], [5, 0], [20, 1], [50, 1], [100, 2], [500, 2], [1000, 3], [2000, 3], [2728, 4]], goal: function (n) { return "集齐 " + n + " 部作品的全部角色"; }, value: function (s) { return s.done; } },
+      { id: "eras", name: "穿越", steps: [[10, 0], [50, 1], [150, 2], [350, 3], [480, 4]], goal: function (n) { return "五个年代各收集 " + n + " 个角色"; }, value: function (s) { return s.eraMin; } },
+      { id: "old", name: "怀旧", steps: [[10, 0], [50, 1], [150, 2], [400, 3], [480, 4]], goal: function (n) { return "收集 " + n + " 个 1990 年以前作品的角色"; }, value: function (s) { return s.old; } },
+      { id: "now", name: "新番", steps: [[10, 0], [40, 1], [120, 2], [300, 3], [350, 4]], goal: function (n) { return "收集 " + n + " 个 2020 年以后作品的角色"; }, value: function (s) { return s.now; } },
+      { id: "roles", name: "编年", steps: fitSteps([[40, 0], [80, 1], [110, 2], [135, 3], [145, 4]], 63), goal: function (n) { return "收集 " + n + " 个不同年份作品的角色"; }, value: function (s) { return s.roles; } },
+      { id: "fav", name: "心头好", steps: [[5, 0], [20, 1], [50, 2], [100, 3], [120, 4]], goal: function (n) { return "收藏 " + n + " 张卡"; }, value: function (s) { return s.fav; } },
+      { id: "kinds", name: "尝鲜", steps: fitSteps([[3, 0], [10, 1], [25, 2], [40, 3], [55, 4]], PACK_KINDS.length), goal: function (n) { return "开过 " + n + " 种卡包"; }, value: function (s) { return s.kinds; } },
+      { id: "ten", name: "豪气", steps: [[1, 1], [5, 2], [20, 3], [30, 4]], goal: function (n) { return "开启 " + n + " 次十连"; }, value: function (s) { return s.ten; } },
+      { id: "gold", name: "淘金", steps: [[1, 0], [5, 1], [15, 2], [30, 3], [36, 4]], goal: function (n) { return "开启 " + n + " 个黄金包"; }, value: function (s) { return s.gold; } },
+      { id: "blue", name: "识货", steps: [[3, 0], [15, 1], [50, 2], [120, 3], [150, 4]], goal: function (n) { return "开启 " + n + " 个稀有类卡包"; }, value: function (s) { return s.blue; } },
+      { id: "market", name: "常客", steps: [[10, 0], [40, 1], [100, 2], [250, 3], [300, 4]], goal: function (n) { return "在卡包铺领取 " + n + " 包"; }, value: function (s) { return s.market; } },
+      { id: "night", name: "夜猫子", steps: [[1, 1], [20, 2], [60, 3], [90, 4]], goal: function (n) { return "在凌晨 0–5 点开启 " + n + " 包"; }, value: function (s) { return s.night; } },
+      { id: "dawn", name: "早起", steps: [[1, 1], [20, 2], [60, 3], [90, 4]], goal: function (n) { return "在清晨 5–8 点开启 " + n + " 包"; }, value: function (s) { return s.dawn; } },
+      { id: "streak", name: "常来", steps: [[2, 0], [4, 1], [7, 2], [14, 3], [20, 4]], goal: function (n) { return "连续 " + n + " 天开包"; }, value: function (s) { return s.streak; } },
+      { id: "hot", name: "欧气", steps: [[3, 0], [5, 1], [7, 2], [9, 3], [10, 4]], goal: function (n) { return "连续 " + n + " 包都开出 R 以上"; }, value: function (s) { return s.hot; } },
+      { id: "twin", name: "双喜", steps: [[1, 1], [5, 2], [15, 3], [24, 4]], goal: function (n) { return n + " 次十连开出 2 张以上 SR"; }, value: function (s) { return s.twin; } }
+    ];
+    var maxTotal = tracks.reduce(function (sum, track) { return sum + track.steps.length; }, 0);
+    tracks.push({ id: "total", name: "奖杯", total: true, steps: fitSteps([[20, 0], [50, 1], [90, 2], [140, 3], [190, 4]], maxTotal), goal: function (n) { return "获得 " + n + " 个奖杯"; } });
+    TROPHY_TRACKS_CACHE = tracks;
+    return tracks;
+  }
+
+  function dayKey(date) {
+    date = date || new Date();
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+
+  function yesterdayKey() {
+    var date = new Date();
+    date.setDate(date.getDate() - 1);
+    return dayKey(date);
+  }
+
+  function trophyStats() {
+    var s = { opened: save.opened, cards: save.order.length, tiers: [0, 0, 0, 0, 0], fav: save.fav.length, kinds: save.trophy.kinds.length, old: 0, now: 0, places: 0, home: 0, eraMin: 0, done: 0, roles: 0 };
+    var byWork = {};
+    var years = {};
+    var eras = [0, 0, 0, 0, 0];
+    save.order.forEach(function (id) {
+      var c = cardById(id);
+      if (!c) return;
+      s.tiers[c.tier] += 1;
+      byWork[c.workIndex] = (byWork[c.workIndex] || 0) + 1;
+      var y = Number(c.workYear) || 0;
+      if (y > 0) {
+        years[y] = true;
+        if (y < 1990) s.old += 1;
+        if (y >= 2020) s.now += 1;
+      }
+      var era = y > 0 && y < 1990 ? 0 : y >= 1990 && y < 2000 ? 1 : y >= 2000 && y < 2010 ? 2 : y >= 2010 && y < 2020 ? 3 : y >= 2020 ? 4 : -1;
+      if (era >= 0) eras[era] += 1;
+    });
+    s.rainbow = s.tiers.filter(function (n) { return n > 0; }).length;
+    s.places = Object.keys(byWork).length;
+    s.home = Object.keys(byWork).reduce(function (max, wi) { return Math.max(max, byWork[wi]); }, 0);
+    s.eraMin = Math.min.apply(null, eras);
+    s.roles = Object.keys(years).length;
+    Object.keys(byWork).forEach(function (wi) { if (byWork[wi] >= (workCounts[wi] || 0)) s.done += 1; });
+    var n = save.trophy.n || {};
+    s.ten = Number(n.ten) || 0; s.gold = Number(n.gold) || 0; s.blue = Number(n.blue) || 0;
+    s.market = Number(n.market) || 0; s.night = Number(n.night) || 0; s.dawn = Number(n.dawn) || 0;
+    s.streak = Number(n.streakMax) || 0; s.hot = Number(n.hotMax) || 0; s.twin = Number(n.twin) || 0;
+    return s;
+  }
+
+  function stateFromTrack(track, value) {
+    var reached = 0;
+    for (var i = 0; i < track.steps.length; i += 1) if (value >= track.steps[i][0]) reached = i + 1;
+    var next = reached < track.steps.length ? track.steps[reached][0] : null;
+    var prev = reached > 0 ? track.steps[reached - 1][0] : 0;
+    var ratio = next == null ? 1 : Math.max(0, Math.min(1, (value - prev) / Math.max(1, next - prev)));
+    return { id: track.id, name: track.name, steps: track.steps, goal: track.goal, value: value, reached: reached, next: next, ratio: ratio };
+  }
+
+  function trophyStates() {
+    var stats = trophyStats();
+    var tracks = trophyTracks();
+    var states = [];
+    var earned = 0;
+    tracks.forEach(function (track) {
+      if (track.total) return;
+      var state = stateFromTrack(track, track.value(stats));
+      earned += state.reached;
+      states.push(state);
+    });
+    var totalTrack = tracks[tracks.length - 1];
+    states.push(stateFromTrack(totalTrack, earned));
+    return states;
+  }
+
+  function refreshTrophyHeader() {
+    if (!els.trophyCount || !data) return;
+    var states = trophyStates();
+    var got = states.reduce(function (sum, s) { return sum + s.reached; }, 0);
+    var max = states.reduce(function (sum, s) { return sum + s.steps.length; }, 0);
+    els.trophyCount.textContent = "已达成 " + got + " / " + max;
+  }
+
+  function renderTrophies() {
+    if (!els.trophyGrid || !data) return;
+    var states = trophyStates();
+    els.trophyGrid.replaceChildren();
+    var got = 0;
+    var max = 0;
+    states.forEach(function (state, index) {
+      got += state.reached;
+      max += state.steps.length;
+      var row = node("article", "gacha-trophy-row" + (state.reached >= state.steps.length ? " is-done" : "") + (state.reached > 0 ? " has-progress" : ""));
+      row.style.setProperty("--i", String(Math.min(index, 12)));
+      var grade = state.reached > 0 ? state.steps[state.reached - 1][1] : 0;
+      var medal = node("span", "gacha-trophy-medal grade-" + grade, "杯");
+      medal.setAttribute("aria-hidden", "true");
+      row.appendChild(medal);
+      var main = node("div", "gacha-trophy-main");
+      var head = node("div", "gacha-trophy-head");
+      head.appendChild(node("b", "gacha-trophy-name", state.name));
+      var pips = node("span", "gacha-trophy-pips");
+      state.steps.forEach(function (step, k) { pips.appendChild(node("i", k < state.reached ? "is-on" : "")); });
+      head.appendChild(pips);
+      main.appendChild(head);
+      var nextGoal = state.next == null ? state.steps[state.steps.length - 1][0] : state.next;
+      main.appendChild(node("p", "gacha-trophy-goal", state.next == null ? "已全部达成：" + state.goal(nextGoal) : state.goal(nextGoal)));
+      var bar = node("div", "gacha-trophy-bar");
+      var fill = node("i");
+      fill.style.width = Math.round(state.ratio * 100) + "%";
+      bar.appendChild(fill);
+      main.appendChild(bar);
+      row.appendChild(main);
+      row.appendChild(node("span", "gacha-trophy-count", state.reached + "/" + state.steps.length));
+      els.trophyGrid.appendChild(row);
+    });
+    if (els.trophyCount) els.trophyCount.textContent = "已达成 " + got + " / " + max;
+  }
+
+  function recordPackOpen(kindId, cards, isTen) {
+    var t = save.trophy;
+    var n = t.n;
+    var kind = PACK_BY_ID[kindId] || PACK_BY_ID.base;
+    if (t.kinds.indexOf(kindId) < 0) t.kinds.push(kindId);
+    if (kind.id === "gold") n.gold = (Number(n.gold) || 0) + 1;
+    if (kind.shelf === "blue") n.blue = (Number(n.blue) || 0) + 1;
+    if (isTen) n.ten = (Number(n.ten) || 0) + 1;
+    var hour = new Date().getHours();
+    cards.forEach(function (card) {
+      if (hour < 5) n.night = (Number(n.night) || 0) + 1;
+      else if (hour < 8) n.dawn = (Number(n.dawn) || 0) + 1;
+      if (card.tier >= 1) { t.hot = (Number(t.hot) || 0) + 1; n.hotMax = Math.max(Number(n.hotMax) || 0, t.hot); }
+      else t.hot = 0;
+    });
+    if (isTen && cards.filter(function (card) { return card.tier >= 2; }).length >= 2) n.twin = (Number(n.twin) || 0) + 1;
+    var today = dayKey();
+    if (t.day !== today) {
+      t.streak = t.day === yesterdayKey() ? (Number(t.streak) || 0) + 1 : 1;
+      t.day = today;
+      n.streakMax = Math.max(Number(n.streakMax) || 0, t.streak);
+    }
+  }
+
+  function nextTrophyToast() {
+    if (!els.trophyStack) { trophyBusy = false; return; }
+    if (!trophyQueue.length) { trophyBusy = false; return; }
+    trophyBusy = true;
+    var item = trophyQueue.shift();
+    var toast = node("div", "gacha-trophy-toast grade-" + item.grade);
+    var medal = node("span", "gacha-trophy-toast-medal", "杯");
+    medal.setAttribute("aria-hidden", "true");
+    toast.appendChild(medal);
+    var text = node("span", "gacha-trophy-toast-text");
+    text.appendChild(node("b", "", "成就解锁 · " + item.name));
+    text.appendChild(node("small", "", item.goal));
+    toast.appendChild(text);
+    els.trophyStack.appendChild(toast);
+    window.requestAnimationFrame(function () { toast.classList.add("is-in"); });
+    window.setTimeout(function () {
+      toast.classList.remove("is-in");
+      toast.classList.add("is-out");
+      window.setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); nextTrophyToast(); }, 340);
+    }, 2200);
+  }
+
+  function queueTrophies(items) {
+    items.forEach(function (item) { trophyQueue.push(item); });
+    if (!trophyBusy) nextTrophyToast();
+  }
+
+  function checkTrophies(silent) {
+    if (!data || !save.trophy) return;
+    var states = trophyStates();
+    var raised = [];
+    states.forEach(function (state) {
+      var seen = Number(save.trophy.seen[state.id] || 0);
+      if (state.reached > seen) {
+        if (!silent) {
+          for (var k = seen; k < state.reached; k += 1) {
+            raised.push({ id: state.id, name: state.name, goal: state.goal(state.steps[k][0]), grade: state.steps[k][1] });
+          }
+        }
+        save.trophy.seen[state.id] = state.reached;
+      }
+    });
+    save.trophy.initialized = true;
+    persist();
+    if (raised.length) queueTrophies(raised);
+    if (activeTab === "trophy") renderTrophies();
+    else refreshTrophyHeader();
+  }
+
   function renderTab() {
     if (!data) return;
     renderTop();
     if (activeTab === "binder") renderBinder();
     else if (activeTab === "favorites") renderFavorites();
+    else if (activeTab === "shop") renderShop();
+    else if (activeTab === "trophy") renderTrophies();
   }
 
   function renderAll() {
@@ -532,6 +1081,9 @@
     if (!data) return;
     if (activeTab === "binder") renderBinder();
     else if (activeTab === "favorites") renderFavorites();
+    else if (activeTab === "shop") renderShop();
+    else if (activeTab === "trophy") renderTrophies();
+    else refreshTrophyHeader();
     syncFavoriteButtons();
   }
 
@@ -550,7 +1102,8 @@
     void els.reveal.offsetWidth;
     els.reveal.classList.add("is-revealing");
     window.clearTimeout(revealTimer);
-    revealTimer = window.setTimeout(function () { if (els.reveal) els.reveal.classList.remove("is-revealing"); }, 1500);
+    var hold = card.tierName === "UR" ? 4400 : card.tierName === "SSR" ? 3200 : card.tierName === "SR" ? 2100 : card.tierName === "R" ? 1500 : 1100;
+    revealTimer = window.setTimeout(function () { if (els.reveal) els.reveal.classList.remove("is-revealing"); }, hold);
   }
 
   function startTenFx() {
@@ -559,7 +1112,7 @@
     void els.ten.offsetWidth;
     els.ten.classList.add("is-revealing");
     window.clearTimeout(tenTimer);
-    tenTimer = window.setTimeout(function () { if (els.ten) els.ten.classList.remove("is-revealing"); }, 1300);
+    tenTimer = window.setTimeout(function () { if (els.ten) els.ten.classList.remove("is-revealing"); }, 2200);
   }
 
   /* ---------------------------------------------------------------- draw actions */
@@ -580,7 +1133,7 @@
   }
 
   function packPointerDown(event) {
-    if (opening || save.packs <= 0 || activeTab !== "open") return;
+    if (opening || packCount(currentKind().id) <= 0 || activeTab !== "open") return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     packDrag = { id: event.pointerId, startX: event.clientX, moved: false, fired: false };
     try { els.pack.setPointerCapture(event.pointerId); } catch (error) { /* older browsers */ }
@@ -633,24 +1186,27 @@
     showOpenSubview("pack");
     resetTear();
     renderPackState();
-    if (save.packs > 0 && els.pack) window.setTimeout(function () { els.pack.focus({ preventScroll: true }); }, 50);
+    if (packCount(currentKind().id) > 0 && els.pack) window.setTimeout(function () { els.pack.focus({ preventScroll: true }); }, 50);
   }
 
   async function openOne() {
     if (opening) return null;
-    if (save.packs <= 0) { renderPackState(); return null; }
+    var kind = currentKind();
+    var kindId = kind.id;
+    if (packCount(kindId) <= 0) { renderPackState(); return null; }
     opening = true;
     renderPackState();
     var loaded = await ensureData();
     if (!loaded || !data) { opening = false; renderPackState(); return null; }
-    if (save.packs <= 0) { opening = false; renderPackState(); return null; }
+    if (packCount(kindId) <= 0) { opening = false; renderPackState(); return null; }
     if (els.packWrap) els.packWrap.classList.add("is-ripping");
     if (!reduceMotion()) await sleep(720);
     if (els.packWrap) els.packWrap.classList.remove("is-ripping");
     resetTear();
-    var card = drawCard();
+    var card = drawCard(kindId);
     if (!card) { opening = false; renderPackState(); return null; }
-    var result = collect(card);
+    var result = collect(card, kindId);
+    recordPackOpen(kindId, [card], false);
     persist();
     renderTop();
     renderPackState();
@@ -659,36 +1215,44 @@
       var quality = card.tierName + " " + (TIER_TITLES[card.tierName] || "");
       els.revealStatus.textContent = result.isNew
         ? "NEW · " + quality + "「" + card.name + "」已收入图鉴。"
-        : "重复卡 ×" + result.count + " · " + quality + "「" + card.name + "」已经拥有，重复计数 +1。";
+        : "重复卡 ×" + result.count + " · " + quality + "「" + card.name + "」已有，重复 +1。";
     }
     showOpenSubview("reveal");
     startRevealFx(card);
     opening = false;
     renderPackState();
+    checkTrophies();
     return { card: card, result: result };
   }
 
   async function openPacks(count, label) {
     if (opening) return [];
-    count = Math.min(Number(count) || 0, save.packs);
+    var kind = currentKind();
+    var kindId = kind.id;
+    count = Math.min(Number(count) || 0, packCount(kindId));
     if (count <= 0) { renderPackState(); return []; }
     opening = true;
     renderPackState();
     var loaded = await ensureData();
     if (!loaded || !data) { opening = false; renderPackState(); return []; }
+    if (packCount(kindId) <= 0) { opening = false; renderPackState(); return []; }
+    count = Math.min(count, packCount(kindId));
+    var drawnCards = [];
     var results = [];
     for (var i = 0; i < count; i += 1) {
-      var card = drawCard();
+      var card = drawCard(kindId);
       if (!card) continue;
-      results.push({ card: card, result: collect(card) });
+      drawnCards.push(card);
+      results.push({ card: card, result: collect(card, kindId) });
     }
+    recordPackOpen(kindId, drawnCards, label !== "全开" && drawnCards.length >= 10);
     persist();
     renderTop();
     renderPackState();
-    if (els.tenTitle) els.tenTitle.textContent = label === "全开" ? "全开 " + results.length + " 包，看看出了什么。" : "基础包十连，看看出了什么。";
+    if (els.tenTitle) els.tenTitle.textContent = label === "全开" ? "全开 " + results.length + " 包。" : "十连结果。";
     if (els.tenList) {
       els.tenList.replaceChildren();
-      results.forEach(function (entry) {
+      results.forEach(function (entry, at) {
         var li = node("li", "gacha-ten-item");
         var button = node("button", "gacha-ten-card tier-" + entry.card.tierName);
         button.type = "button";
@@ -704,7 +1268,7 @@
         button.appendChild(tenArt);
         button.appendChild(node("strong", "gacha-ten-name", entry.card.name));
         button.appendChild(node("span", "gacha-ten-work", entry.card.workTitle));
-        li.style.setProperty("--i", String(results.indexOf(entry)));
+        li.style.setProperty("--i", String(at));
         li.appendChild(button);
         els.tenList.appendChild(li);
       });
@@ -716,16 +1280,18 @@
     startTenFx();
     opening = false;
     renderPackState();
+    checkTrophies();
     return results;
   }
 
   async function openTen() {
-    if (save.packs < 10) { renderPackState(); return []; }
-    return openPacks(10, "基础包十连");
+    var kind = currentKind();
+    if (packCount(kind.id) < 10) { renderPackState(); return []; }
+    return openPacks(10, kind.name + "十连");
   }
 
   async function openAll() {
-    return openPacks(save.packs, "全开");
+    return openPacks(packCount(currentKind().id), "全开");
   }
 
   /* ---------------------------------------------------------------- detail / favorite */
@@ -762,6 +1328,7 @@
     renderTop();
     syncFavoriteButtons();
     if (activeTab === "favorites") renderFavorites();
+    checkTrophies();
   }
 
   /* ---------------------------------------------------------------- init */
@@ -784,7 +1351,16 @@
     els.packCount = $("#gacha-pack-count");
     els.packTimer = $("#gacha-pack-timer");
     els.packProgress = $("#gacha-pack-progress");
+    els.packFoot = $("#gacha-pack-foot");
     els.packs = $("#gacha-packs");
+    els.paneShop = $("#gacha-pane-shop");
+    els.paneTrophy = $("#gacha-pane-trophy");
+    els.shopGrid = $("#gacha-shop-grid");
+    els.shopTimer = $("#gacha-shop-timer");
+    els.kindGrid = $("#gacha-kind-grid");
+    els.trophyGrid = $("#gacha-trophy-grid");
+    els.trophyCount = $("#gacha-trophy-count");
+    els.trophyStack = $("#gacha-trophy-stack");
     els.openTen = $("#gacha-open-ten");
     els.allOpen = $("#gacha-all-open");
     els.tenTitle = $("#gacha-ten-title");
@@ -856,6 +1432,12 @@
         toggleFavorite(fav.dataset.gachaFav);
         return;
       }
+      var claim = target.closest("[data-gacha-claim]");
+      if (claim) { event.preventDefault(); claimShelfOffer(Number(claim.dataset.gachaClaim)); return; }
+      var pick = target.closest("[data-gacha-pick-kind]");
+      if (pick) { event.preventDefault(); pickKind(pick.dataset.gachaPickKind); return; }
+      var useKind = target.closest("[data-gacha-use-kind]");
+      if (useKind) { event.preventDefault(); pickKind(useKind.dataset.gachaUseKind); return; }
       var open = target.closest("[data-gacha-card]");
       if (open) {
         event.preventDefault();
@@ -878,6 +1460,7 @@
     if (!els.root) return;
     loadSave();
     bind();
+    ensureShelf();
     renderTop();
     renderPackState();
     refillTick();
@@ -892,7 +1475,11 @@
       openOne: openOne,
       openTen: openTen,
       openAll: openAll,
+      claimShelfOffer: claimShelfOffer,
+      pickKind: pickKind,
       showTab: showTab,
+      get kinds() { return PACK_KINDS.map(function (k) { return { id: k.id, name: k.name, shelf: k.shelf, weights: k.weights.slice(), note: k.note, count: kindCount(k.id), tiers: kindTierSummary(k) }; }); },
+      get trophies() { return trophyStates().map(function (s) { return { id: s.id, name: s.name, reached: s.reached, steps: s.steps.map(function (p) { return [p[0], p[1]]; }), value: s.value, next: s.next, goal: s.goal(s.next == null ? s.steps[s.steps.length - 1][0] : s.next) }; }); },
       openDetail: openDetail,
       closeDetail: closeDetail,
       weights: TIER_WEIGHTS.slice()

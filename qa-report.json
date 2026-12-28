@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-28",
-  "site_version": "qish-nest-v12.0",
+  "site_version": "qish-nest-v13.0",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 98,
-    "total": 98,
+    "passed": 181,
+    "total": 181,
     "failed": []
   },
   "suites": {
@@ -28293,6 +28293,30 @@
         "桌面 12 页高度、条幅贴底、音游 50 款与 v11.2 一致，0 pageerror",
         "塞入 6 条假留言后滚到底内容最底边 722 < 音乐条 788"
       ]
+    },
+    "v13_qa": {
+      "script": "qa/qish_nest_v13_qa.py",
+      "viewport": [
+        "390x844",
+        "360x740",
+        "1440x900",
+        "390x844 reduced-motion"
+      ],
+      "passed": 181,
+      "total": 181,
+      "failed": [],
+      "notes": [
+        "Pages 13 (home/about/bangumi/gallery/manga/posts/rhythm/gacha/guestbook/visits/chat/endcard/footer); nav 11 items 01-11 with 06 = 日志; site-version meta reads qish-nest-v13.0.",
+        "Per-page on 390x844 and 360x740: is current slide, no horizontal overflow, scroll-to-bottom not covered by fixed dock (dockTop 788 / 684, lowest content 722 / 618).",
+        "Touch gestures via CDP Input.dispatchTouchEvent: left swipe page 1->2, right swipe back, vertical swipe ignored, both arrows clickable.",
+        "Posts: 4 cards in 2 rows on desktop (rows 2, n 4), single column on phones; dialog opens with title + 2 headings + 6 paragraphs, arrow advances to next post, Esc closes; count shows 01 / 04.",
+        "Search: Ctrl+K opens, query 音游 returns 18 hits, Enter jumps to the rhythm slide, 四万 matches the post, Esc closes.",
+        "Visits: 35 heat cells with exactly one data-today, streak and best-day render digits, 7 bars intact.",
+        "Chat: 4 items each with a reply button, reply bar starts collapsed, emoji strip expands to 24 cells, clicking reply fills the quote with the nickname, cancel clears it.",
+        "No pageerror / console error in any viewport.",
+        "Screenshots for README live in screenshots/v13/.",
+        "Supabase side is optional: supabase/v13-chat-reply.sql adds reply columns, supabase/visits.sql (v13) returns streak/best_day/best_hits/last35; without them chat replies degrade to plain messages and visits shows local-only numbers."
+      ]
     }
   },
   "notes": [
@@ -28307,5 +28331,5 @@
     "Not implemented: ani work-specific/past/namesake/famous/country/warrior packs, stardust exchange shop, daily gifts, refresh button, sharing, save import/export, sound effects; some ani achievement tracks (level, talents, fame ranks etc) omitted. See README 仍未接入.",
     "Gacha QA filter note: after many reloads in the same Playwright context, headless Edge occasionally logs Live2D/WebGL context noise (QISH mascot Live2D / WebGL2RenderingContext / pixi-live2d). This gacha-only QA ignores exactly those messages in its error bag; other page errors, console errors and failed requests still fail. No gacha JS errors occurred."
   ],
-  "latest_site_version": "qish-nest-v11.1"
+  "latest_site_version": "qish-nest-v13.0"
 }

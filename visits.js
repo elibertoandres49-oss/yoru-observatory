@@ -104,10 +104,13 @@
     yesterday: $("#visit-yesterday"),
     week: $("#visit-week"),
     days: $("#visit-days"),
+    streak: $("#visit-streak"),
+    best: $("#visit-best"),
     device: $("#visit-device"),
     first: $("#visit-first"),
     state: $("#visit-state"),
     bars: $("#visit-bars"),
+    heat: $("#visit-heat"),
     legend: $("#visit-legend"),
     peak: $("#visit-peak")
   };
@@ -162,6 +165,61 @@
     return out;
   }
 
+  /* ---------------- 连续天数 / 最热闹 / 35 天热力 ---------------- */
+  function localStreak() {
+    var streak = 0;
+    var d = new Date();
+    // 今天没记就从昨天开始数，避免半夜刷新显示 0
+    if (!Number(local.days[todayKey(d)])) d.setDate(d.getDate() - 1);
+    while (Number(local.days[todayKey(d)])) {
+      streak += 1;
+      d.setDate(d.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function localBest() {
+    var bestDay = "";
+    var bestHits = 0;
+    Object.keys(local.days).forEach(function (key) {
+      var n = Number(local.days[key]) || 0;
+      if (n > bestHits) { bestHits = n; bestDay = key; }
+    });
+    return { day: bestDay, hits: bestHits };
+  }
+
+  function localHeat(days) {
+    var out = [];
+    for (var i = days - 1; i >= 0; i -= 1) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      var key = todayKey(d);
+      out.push({ d: key, n: Number(local.days[key]) || 0 });
+    }
+    return out;
+  }
+
+  function renderHeat(list) {
+    if (!els.heat) return;
+    var today = todayKey();
+    var max = 1;
+    list.forEach(function (item) {
+      if (Number(item.n) > max) max = Number(item.n);
+    });
+    var html = "";
+    list.forEach(function (item) {
+      var n = Number(item.n) || 0;
+      var level = n === 0 ? 0 : Math.min(3, Math.ceil((n / max) * 3));
+      html +=
+        '<li class="visit-heat-cell" data-level="' + level + '"' +
+        (item.d === today ? ' data-today="1"' : "") +
+        ' title="' + dayShort(item.d) + " · " + fmt(n) + ' 次">' +
+        '<span class="sr-only">' + dayShort(item.d) + " " + fmt(n) + " 次</span>" +
+        "</li>";
+    });
+    els.heat.innerHTML = html;
+  }
+
   function renderBars(list, peak) {
     if (!els.bars) return;
     var max = 1;
@@ -208,9 +266,30 @@
         }).concat([0])
       )
     );
+
+    // 连续天数 / 最热闹：云端有就先用，没有（旧 SQL）就用本机
+    var streak = typeof data.streak === "number" ? data.streak : localStreak();
+    if (els.streak) els.streak.textContent = fmt(streak);
+    var bestHits = Number(data.best_hits) || 0;
+    if (bestHits > 0) {
+      if (els.best) els.best.textContent = fmt(bestHits);
+      if (els.best) els.best.title = "最热闹的一天 · " + pretty(data.best_day);
+    } else {
+      var lb = localBest();
+      if (els.best) els.best.textContent = lb.hits ? fmt(lb.hits) : "—";
+      if (els.best) els.best.title = lb.day ? "最热闹的一天 · " + pretty(lb.day) : "";
+    }
+
+    var heat = Array.isArray(data.last35) && data.last35.length
+      ? data.last35.map(function (row) {
+          return { d: row.d || row.day, n: row.n || row.hits || 0 };
+        })
+      : localHeat(35);
+    renderHeat(heat);
+
     if (els.legend) {
       els.legend.textContent =
-        "全站每天 +1 一次（同一个人多刷新也算），下面是最近 7 天。";
+        "全站每天 +1 一次（同一个人多刷新也算）。上面 7 天是柱子，下面 35 天是格子。";
     }
   }
 
@@ -236,6 +315,13 @@
         }).concat([0])
       )
     );
+    if (els.streak) els.streak.textContent = fmt(localStreak());
+    var lb = localBest();
+    if (els.best) {
+      els.best.textContent = lb.hits ? fmt(lb.hits) : "—";
+      els.best.title = lb.day ? "最热闹的一天 · " + pretty(lb.day) : "";
+    }
+    renderHeat(localHeat(35));
     if (els.legend) els.legend.textContent = "云端还没接通，先看这台设备的记录。";
   }
 

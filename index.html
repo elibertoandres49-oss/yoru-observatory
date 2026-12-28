@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v12.0">
+  <meta name="site-version" content="qish-nest-v13.0">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -63,14 +63,19 @@
         <a href="#bangumi" data-nav="bangumi"><i>03</i><span>番剧</span></a>
         <a href="#gallery" data-nav="gallery"><i>04</i><span>图片</span></a>
         <a href="#manga" data-nav="manga"><i>05</i><span>漫画</span></a>
-        <a href="#rhythm" data-nav="rhythm"><i>06</i><span>音游</span></a>
-        <a href="#gacha" data-nav="gacha"><i>07</i><span>抽卡</span></a>
-        <a href="#guestbook" data-nav="guestbook"><i>08</i><span>留言</span></a>
-        <a href="#visits" data-nav="visits"><i>09</i><span>足迹</span></a>
-        <a href="#chat" data-nav="chat"><i>10</i><span>聊天</span></a>
+        <a href="#posts" data-nav="posts"><i>06</i><span>日志</span></a>
+        <a href="#rhythm" data-nav="rhythm"><i>07</i><span>音游</span></a>
+        <a href="#gacha" data-nav="gacha"><i>08</i><span>抽卡</span></a>
+        <a href="#guestbook" data-nav="guestbook"><i>09</i><span>留言</span></a>
+        <a href="#visits" data-nav="visits"><i>10</i><span>足迹</span></a>
+        <a href="#chat" data-nav="chat"><i>11</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
+        <button class="search-open" id="search-open" type="button" aria-label="全站搜索（Ctrl+K）" title="搜索 · Ctrl K">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="search-open-key" aria-hidden="true">Ctrl K</span>
+        </button>
         <div class="account-slot" id="account-slot">
           <button class="account-trigger" id="account-trigger" type="button" aria-expanded="false" aria-controls="account-menu" aria-haspopup="true">
             <span class="account-avatar" id="account-avatar" aria-hidden="true">访</span>
@@ -525,12 +530,32 @@
     </section>
 
 
-    <!-- ───────────────────────── 06 · RHYTHM GAME HUB ───────────────────────── -->
+    <!-- ───────────────────────── 06 · NOTES ───────────────────────── -->
+    <section class="posts" id="posts" aria-labelledby="posts-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">06</span><span>日志</span><span class="k-line" aria-hidden="true"></span><span class="k-en">NOTES</span></p>
+            <h2 class="section-title" id="posts-title" data-reveal><span class="hl">写的</span>东西</h2>
+          </div>
+          <p class="section-side" data-reveal>想到就写，短句为主。点开就是正文。</p>
+        </header>
+
+        <ol class="post-list" id="post-list" aria-label="日志列表"></ol>
+
+        <p class="gb-note post-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>纯静态：文章就在 <code>posts/posts-data.js</code> 里，加一条就是一篇。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 07 · RHYTHM GAME HUB ───────────────────────── -->
     <section class="rhythm" id="rhythm" aria-labelledby="rhythm-title" tabindex="-1">
       <div class="container">
         <header class="section-head rhythm-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">06</span><span>音游</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
+            <p class="kicker" data-reveal><span class="k-num">07</span><span>音游</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
             <h2 class="section-title" id="rhythm-title" data-reveal><span class="hl hl-pink">音游</span></h2>
           </div>
           <p class="section-side" data-reveal>音游书单和电台。平台与价格以官方为准。</p>
@@ -598,12 +623,12 @@
     </section>
 
 
-    <!-- ───────────────────────── 07 · FORTY-THOUSANDTH CARD GACHA ───────────────────────── -->
+    <!-- ───────────────────────── 08 · FORTY-THOUSANDTH CARD GACHA ───────────────────────── -->
     <section class="gacha" id="gacha" aria-labelledby="gacha-title" tabindex="-1">
       <div class="container">
         <header class="section-head gacha-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">07</span><span>抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">08</span><span>抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
             <h2 class="section-title" id="gacha-title" data-reveal><span class="hl hl-pink">抽卡</span></h2>
           </div>
           <p class="section-side" data-reveal>抽角色卡。资料来自公开卡池，卡面是本机做的。卡包铺里还有稀有 / 黄金 / 动画 / 游戏 / 书籍 / 年代 / 性别 / 属性等 22 种卡包，每种的筛选范围、概率和外观都不同。进度只存本机。</p>
@@ -754,12 +779,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 08 · GUESTBOOK ───────────────────────── -->
+    <!-- ───────────────────────── 09 · GUESTBOOK ───────────────────────── -->
     <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">08</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
+            <p class="kicker" data-reveal><span class="k-num">09</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal><span class="hl">留言</span></h2>
           </div>
           <p class="section-side" data-reveal>登录能留言，和 QISH 小站同一账号。留言公开，自己能删。</p>
@@ -795,12 +820,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 09 · VISITS ───────────────────────── -->
+    <!-- ───────────────────────── 10 · VISITS ───────────────────────── -->
     <section class="visits" id="visits" aria-labelledby="visits-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">09</span><span>足迹</span><span class="k-line" aria-hidden="true"></span><span class="k-en">TOTAL VISITS</span></p>
+            <p class="kicker" data-reveal><span class="k-num">10</span><span>足迹</span><span class="k-line" aria-hidden="true"></span><span class="k-en">TOTAL VISITS</span></p>
             <h2 class="section-title" id="visits-title" data-reveal><span class="hl">来过</span>多少次</h2>
           </div>
           <p class="section-side" data-reveal>只数次数，不认人。</p>
@@ -820,6 +845,8 @@
             <div class="visit-card"><dt>昨天</dt><dd id="visit-yesterday">0</dd></div>
             <div class="visit-card"><dt>近 7 天</dt><dd id="visit-week">0</dd></div>
             <div class="visit-card"><dt>来过几天</dt><dd id="visit-days">0</dd></div>
+            <div class="visit-card"><dt>连续天数</dt><dd id="visit-streak">0</dd></div>
+            <div class="visit-card"><dt>最热闹</dt><dd id="visit-best">—</dd></div>
             <div class="visit-card"><dt>这台设备</dt><dd id="visit-device">0</dd></div>
             <div class="visit-card"><dt>第一次</dt><dd id="visit-first">—</dd></div>
           </dl>
@@ -832,6 +859,14 @@
             <ol class="visit-bars" id="visit-bars" aria-hidden="true"></ol>
           </div>
 
+          <div class="visit-heat">
+            <div class="visit-chart-head">
+              <span>最近 35 天</span>
+              <span class="visit-heat-legend"><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i></span>
+            </div>
+            <ol class="visit-heat-grid" id="visit-heat" aria-label="最近 35 天每天的次数"></ol>
+          </div>
+
           <p class="visit-legend" id="visit-legend">全站每天 +1 一次。</p>
           <p class="gb-note">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -841,12 +876,12 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 10 · CHAT ROOM ───────────────────────── -->
+    <!-- ───────────────────────── 11 · CHAT ROOM ───────────────────────── -->
     <section class="chatroom" id="chat" aria-labelledby="chat-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">10</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">11</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal><span class="hl">聊天</span></h2>
           </div>
           <p class="section-side" data-reveal></p>
@@ -868,13 +903,20 @@
           <p class="gb-empty" id="chat-empty" hidden>还没人说话，来第一句。</p>
 
           <form class="chat-form" id="chat-form" autocomplete="off" novalidate>
+            <div class="chat-reply" id="chat-reply" hidden>
+              <span class="chat-reply-pin" aria-hidden="true">↩</span>
+              <span class="chat-reply-text" id="chat-reply-text"></span>
+              <button class="chat-reply-x" id="chat-reply-cancel" type="button" aria-label="取消回复">×</button>
+            </div>
             <label class="chat-input-wrap">
               <span class="sr-only">聊天内容</span>
               <textarea class="chat-input" id="chat-input" rows="1" maxlength="300" placeholder="说点什么…"></textarea>
             </label>
+            <div class="chat-emoji" id="chat-emoji" hidden aria-label="表情"></div>
             <div class="chat-form-foot">
               <p class="gb-hint" id="chat-hint">登录后才能说话。</p>
               <div class="chat-form-actions">
+                <button class="chat-emoji-btn" id="chat-emoji-toggle" type="button" aria-expanded="false" aria-controls="chat-emoji" aria-label="打开表情">☺</button>
                 <span class="chat-remain" id="chat-remain">300</span>
                 <button class="btn btn-pop gb-submit" id="chat-send" type="submit" disabled><span>发送</span></button>
               </div>
@@ -1241,7 +1283,48 @@
     </div>
   </dialog>
 
-  <!-- v10.3 · persistent desk pet 梓 (lives outside the pager so every page keeps it) -->
+  <!-- v13 · 日志阅读 -->
+  <dialog class="post-dialog" id="post-dialog" aria-labelledby="post-dialog-title">
+    <div class="post-dialog-shell">
+      <div class="post-dialog-top">
+        <span class="rhythm-small-label">NOTE <i>·</i> 日志</span>
+        <div class="post-dialog-tools">
+          <span class="post-dialog-count" id="post-dialog-count">01 / 04</span>
+          <button class="post-arrow" id="post-prev" type="button" aria-label="上一篇">←</button>
+          <button class="post-arrow" id="post-next" type="button" aria-label="下一篇">→</button>
+          <button class="photo-dialog-close" id="post-dialog-close" type="button" aria-label="关闭日志">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="post-dialog-body">
+        <h3 class="post-dialog-title" id="post-dialog-title">标题</h3>
+        <p class="post-dialog-meta" id="post-dialog-meta"></p>
+        <article class="post-body" id="post-dialog-body"></article>
+        <p class="post-dialog-foot">← → 换一篇 · Esc 关掉</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- v13 · 全站搜索 -->
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-shell">
+      <div class="search-top">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <input class="search-input" id="search-input" type="search" placeholder="搜页面、日志、漫画、音游、卡包…" autocomplete="off" aria-labelledby="search-title" aria-describedby="search-hint">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <h2 class="sr-only" id="search-title">全站搜索</h2>
+      <p class="search-hint" id="search-hint">↑ ↓ 选，Enter 去，Esc 关</p>
+      <ol class="search-results" id="search-results" aria-live="polite"></ol>
+      <p class="search-empty" id="search-empty" hidden>没找到。换个词试试。</p>
+    </div>
+  </dialog>
+
   <aside class="desk-pet" id="desk-pet" data-pose="wave" aria-label="网站桌宠 梓">
     <button class="desk-pet-btn" id="desk-pet-btn" type="button" aria-label="桌宠梓：点一下和她互动" title="点一下，和梓互动">
       <img class="desk-pet-art" id="desk-pet-art" src="./assets/desk-pet/wave.webp" width="220" height="300" alt="" draggable="false" decoding="async">
@@ -1324,6 +1407,11 @@
       <ol class="chat-list chat-list-dock" id="chat-dock-list" aria-live="polite" aria-label="聊天记录"></ol>
       <p class="gb-empty chat-dock-empty" id="chat-dock-empty" hidden>还没人说话，来打个招呼。</p>
       <form class="chat-panel-form" id="chat-dock-form" autocomplete="off" novalidate>
+        <div class="chat-reply chat-reply-dock" id="chat-dock-reply" hidden>
+          <span class="chat-reply-pin" aria-hidden="true">↩</span>
+          <span class="chat-reply-text" id="chat-dock-reply-text"></span>
+          <button class="chat-reply-x" id="chat-dock-reply-cancel" type="button" aria-label="取消回复">×</button>
+        </div>
         <textarea class="chat-input chat-input-dock" id="chat-dock-input" rows="1" maxlength="300" placeholder="说点什么…"></textarea>
         <button class="music-btn chat-dock-send" id="chat-dock-send" type="submit" aria-label="发送" disabled>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1343,6 +1431,8 @@
   <script src="./assets/music/playlist.js"></script>
   <script src="./vendor/supabase.min.js"></script>
   <script src="./app.js"></script>
+  <script src="./posts/posts-data.js"></script>
+  <script src="./posts.js"></script>
   <script src="./rhythm-data.js"></script>
   <script src="./account.js"></script>
   <script src="./rhythm.js"></script>
@@ -1400,6 +1490,7 @@
   </script>
   <script src="./pager.js"></script>
 <script src="./visits.js"></script>
+  <script src="./search.js"></script>
 <script src="./cursor.js"></script>
 <script src="./desk-pet.js"></script>
 </body>

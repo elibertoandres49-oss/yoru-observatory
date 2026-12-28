@@ -1484,7 +1484,7 @@
       closeDetail: closeDetail,
       weights: TIER_WEIGHTS.slice()
     };
-    if (window.location.hash === "#gacha" || (window.__QISH_PAGER__ && window.__QISH_PAGER__.index === 6)) ensureData();
+    if (window.location.hash === "#gacha" || (window.__QISH_PAGER__ && window.__QISH_PAGER__.slides[window.__QISH_PAGER__.index] && window.__QISH_PAGER__.slides[window.__QISH_PAGER__.index].id === "gacha")) ensureData();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

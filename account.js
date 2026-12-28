@@ -67,6 +67,8 @@
     chatUnread: 0,
     chatPoll: 0,
     chatChannel: null,
+    chatReply: null,
+    chatReplyOK: null,
     dockOpen: false,
     lastSyncAt: 0
   };
@@ -1207,12 +1209,82 @@
     }
   }
 
+  /* ---------------- v13 · 楼层回复 + 表情 ---------------- */
+  var CHAT_EMOJI = ["😂", "😭", "😡", "👍", "✨", "🎉", "🎮", "🎧", "🎵", "🐱", "🐶", "🌙", "⭐", "💤", "🔥", "🍜", "🌸", "💢", "🙏", "👀", "❤️", "🫡", "😳", "🤔"];
+
+  function replyChips() {
+    return [
+      { box: els.chatReply, text: els.chatReplyText },
+      { box: els.chatDockReply, text: els.chatDockReplyText }
+    ];
+  }
+
+  function paintReply() {
+    var reply = app.chatReply;
+    replyChips().forEach(function (chip) {
+      if (!chip.box) return;
+      chip.box.hidden = !reply;
+      if (!reply || !chip.text) return;
+      chip.text.textContent =
+        "@" + String(reply.nick || "某人") + "：" + String(reply.text || "").slice(0, 40);
+    });
+  }
+
+  function setReply(item) {
+    app.chatReply = {
+      id: item.id,
+      nick: String(item.nickname || "某人").slice(0, 20),
+      text: String(item.content || "").slice(0, 80)
+    };
+    paintReply();
+    var target = app.dockOpen ? els.chatDockInput : els.chatInput;
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function clearReply() {
+    app.chatReply = null;
+    paintReply();
+  }
+
+  function insertEmoji(char) {
+    var input = app.dockOpen ? (els.chatDockInput || els.chatInput) : (els.chatInput || els.chatDockInput);
+    if (!input) return;
+    var start = input.selectionStart == null ? input.value.length : input.selectionStart;
+    var end = input.selectionEnd == null ? input.value.length : input.selectionEnd;
+    var value = input.value;
+    if (value.length + char.length > MAX_CHAT_CONTENT) return;
+    input.value = value.slice(0, start) + char + value.slice(end);
+    input.selectionStart = input.selectionEnd = start + char.length;
+    input.focus({ preventScroll: true });
+    updateChatCounter();
+  }
+
+  function initEmoji() {
+    if (!els.chatEmoji || els.chatEmoji.childElementCount) return;
+    CHAT_EMOJI.forEach(function (char) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chat-emoji-cell";
+      btn.textContent = char;
+      btn.setAttribute("aria-label", "插入 " + char);
+      btn.addEventListener("click", function () { insertEmoji(char); });
+      els.chatEmoji.appendChild(btn);
+    });
+  }
+
+  function toggleEmoji(force) {
+    if (!els.chatEmoji) return;
+    initEmoji();
+    var next = typeof force === "boolean" ? force : els.chatEmoji.hidden;
+    els.chatEmoji.hidden = !next;
+    if (els.chatEmojiToggle) els.chatEmojiToggle.setAttribute("aria-expanded", String(next));
+  }
+
   function buildChatItem(item) {
     var li = document.createElement("li");
     var own = !!(app.user && item.user_id === app.user.id);
     li.className = "chat-item" + (own ? " is-own" : "");
     li.setAttribute("data-chat-id", String(item.id));
-
     var avatarUrl = avatarOf(item.user_id);
     var name = String(item.nickname || "无名氏").slice(0, 24);
 
@@ -1255,7 +1327,30 @@
       who.title = profile && profile.bio ? profile.bio : clock;
       meta.appendChild(who);
     }
+    var replyBtn = document.createElement("button");
+    replyBtn.className = "chat-reply-btn";
+    replyBtn.type = "button";
+    replyBtn.textContent = "回复";
+    replyBtn.setAttribute("aria-label", "回复这条消息");
+    replyBtn.addEventListener("click", function () { setReply(item); });
+    meta.appendChild(replyBtn);
     body.appendChild(meta);
+
+    /* v13 引用：对方撤回也留得住，因为发的时候已经把原话抄了一份 */
+    if (item.reply_text || item.reply_nick) {
+      var quote = document.createElement("p");
+      quote.className = "chat-quote";
+      var qNick = document.createElement("span");
+      qNick.className = "chat-quote-nick";
+      qNick.textContent = "@" + String(item.reply_nick || "某人").slice(0, 20);
+      quote.appendChild(qNick);
+      quote.appendChild(document.createTextNode("："));
+      var qText = document.createElement("span");
+      qText.className = "chat-quote-text";
+      qText.textContent = String(item.reply_text || "").slice(0, 80);
+      quote.appendChild(qText);
+      body.appendChild(quote);
+    }
 
     var text = document.createElement("p");
     text.className = "chat-text";
@@ -1308,7 +1403,13 @@
     app.chatState = "loading";
     renderChat();
     try {
-      var res = await client.from(CHAT_TABLE).select("id, user_id, nickname, content, created_at")
+      /* v13：先探一次 reply_* 列在不在，不在就按普通消息跑，绝不因为没跑 SQL 就白屏 */
+      if (app.chatReplyOK === null) {
+        var probe = await client.from(CHAT_TABLE).select("reply_nick").limit(1);
+        app.chatReplyOK = !probe.error;
+      }
+      var fields = "id, user_id, nickname, content, created_at" + (app.chatReplyOK ? ", reply_nick, reply_text" : "");
+      var res = await client.from(CHAT_TABLE).select(fields)
         .order("created_at", { ascending: false }).limit(MAX_CHAT);
       if (res.error) throw res.error;
       app.chat = (res.data || []).slice().reverse();
@@ -1341,14 +1442,32 @@
     app.busy = true;
     if (button) button.disabled = true;
     try {
-      var res = await app.sb.from(CHAT_TABLE).insert({
+      var payload = {
         user_id: app.user.id,
         nickname: nickOf(app.user, app.profile).slice(0, 24),
         content: content
-      });
+      };
+      var withReply = !!(app.chatReply && app.chatReplyOK !== false);
+      if (withReply) {
+        payload.reply_to = app.chatReply.id;
+        payload.reply_nick = app.chatReply.nick;
+        payload.reply_text = app.chatReply.text;
+      }
+      var res = await app.sb.from(CHAT_TABLE).insert(payload);
+      if (res.error && withReply) {
+        /* 没跑 v13 的 SQL：去掉引用再发一次，然后记住这台浏览器别再加引用列 */
+        app.chatReplyOK = false;
+        delete payload.reply_to;
+        delete payload.reply_nick;
+        delete payload.reply_text;
+        res = await app.sb.from(CHAT_TABLE).insert(payload);
+        if (!res.error && hint) hint.textContent = "回复列还没建，已按普通消息发出。";
+      }
       if (res.error) { if (hint) hint.textContent = friendly(res.error); return; }
       if (input) input.value = "";
-      if (hint) hint.textContent = "发出去了。";
+      if (hint && hint.textContent !== "回复列还没建，已按普通消息发出。") hint.textContent = "发出去了。";
+      clearReply();
+      toggleEmoji(false);
       updateChatCounter();
       await loadChat(true);
       markChatSeen();
@@ -1686,6 +1805,15 @@
     els.chatDockSend = $("#chat-dock-send");
     els.chatPanelNote = $("#chat-panel-note");
 
+    els.chatReply = $("#chat-reply");
+    els.chatReplyText = $("#chat-reply-text");
+    els.chatReplyCancel = $("#chat-reply-cancel");
+    els.chatDockReply = $("#chat-dock-reply");
+    els.chatDockReplyText = $("#chat-dock-reply-text");
+    els.chatDockReplyCancel = $("#chat-dock-reply-cancel");
+    els.chatEmoji = $("#chat-emoji");
+    els.chatEmojiToggle = $("#chat-emoji-toggle");
+
     els.gbForm = $("#gb-form");
     els.gbInput = $("#gb-input");
     els.gbSubmit = $("#gb-submit");
@@ -1816,8 +1944,9 @@
         });
       }
       if (form) {
-        /* 没登录时整块输入区都是“去登录”的入口 */
-        form.addEventListener("click", function () {
+        /* 没登录时整块输入区都是“去登录”的入口（表情条、回复取消这些按钮不算） */
+        form.addEventListener("click", function (event) {
+          if (event.target.closest(".chat-emoji-btn, .chat-emoji, .chat-reply-x, .chat-reply")) return;
           if (!app.user) openAuthDialog("login");
         });
       }
@@ -1833,6 +1962,13 @@
     }
     wireChatForm(els.chatForm, els.chatInput, false);
     wireChatForm(els.chatDockForm, els.chatDockInput, true);
+    [els.chatReplyCancel, els.chatDockReplyCancel].forEach(function (btn) {
+      if (btn) btn.addEventListener("click", clearReply);
+    });
+    if (els.chatEmojiToggle) {
+      els.chatEmojiToggle.addEventListener("click", function () { toggleEmoji(); });
+    }
+    initEmoji();
     if (els.chatRefresh) {
       els.chatRefresh.addEventListener("click", function () { loadChat(true); });
     }

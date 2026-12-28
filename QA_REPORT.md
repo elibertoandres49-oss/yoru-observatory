@@ -1,5 +1,16 @@
 # QA 报告 · QISHの窝
 
+## v12.0 翻页手感 + 足迹页 + 动效验收（2026-12-28）
+
+- **结果**：`site-version=qish-nest-v12.0`，`qa/qish_nest_v12_qa.py` 共 **114 项 / 114 通过**（`failed = []`）。
+- **覆盖**：390×844、360×740 两档手机各 12 页（每页 3 项：是当前页 / 无横向溢出 / 滚到底不被底部浮层压住），桌面 1440×900 回归，另加 reduced-motion 一档。
+- **触摸手势（CDP `Input.dispatchTouchEvent` 真事件）**：390 与 360 档左滑都到第 2 页、右滑都回第 1 页、竖滑不翻页；点 `#pager-next` / `#pager-prev` 各翻一页。
+- **翻页控件几何**：两档手机上箭头 `display:grid`、按钮底边 ≤ 音乐条顶边（390 实测 788；360 实测 684）。
+- **足迹页**：12 页总数、7 根柱、今日 ≥ 1、总数是数字、首次日期有值；刷新后 `window.__QISH_VISITS__.local.hits` 正好 +1。本地未跑 SQL 时状态为 `local`（只记在这台设备），云端通了会变 `cloud` 并显示云端累计。
+- **动画开关**：正常档翻页后 `[data-page-active].is-landing` 上得去；`prefers-reduced-motion: reduce` 档不上类，但仍能正常翻页。
+- **桌面回归**：12 页滚动高度 home 945 / bangumi 1353 / gallery 1009 / manga 1401 / rhythm 4023 / gacha 1230 / visits 1010，条幅仍贴封面底（`|Δ| < 4`），箭头在两侧中部，音游 50 款全显示、折叠按钮 `display:none`，0 pageerror。
+- **有内容时也够**：往留言板塞 6 条假留言后重测，滚到底内容最底边 722 < 音乐条 788（足迹页同口径 722）。
+
 ## v11.2 手机端专项验收（2026-12-28）
 
 - **结果**：`site-version=qish-nest-v11.2`，脚本 `qa/qish_nest_v11_2_mobile_qa.py` 共 **62 项**，**62 / 62** 通过（`failed = []`）；覆盖 390×844、360×740 两档手机逐页检查，加 1440×900 桌面回归。

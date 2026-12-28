@@ -5915,3 +5915,332 @@ html.pager-on #main-content > .about > .container {
   .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-actions .btn { width: 100%; }
 }
+/* ============================================================================
+   v12 · 翻页手感 + 足迹（访问统计）+ 漫画式按压
+   —— 手机左右翻页：跟手拖动、甩一下、底部箭头、首访提示
+   —— 足迹页：累计 / 今天 / 昨天 / 近 7 天柱状
+   —— 动效：落页入场（qish-land）、栏柱生长、按压压扁回弹
+   ========================================================================== */
+
+/* ── 1. deck 拖动与落页 ── */
+html.pager-on #main-content.is-dragging { transition: none; }
+html.pager-on #main-content.is-dragging > * { user-select: none; }
+#main-content > [data-page-active].is-landing {
+  animation: qish-land 0.46s var(--ease-out) both;
+}
+@keyframes qish-land {
+  0% {
+    opacity: 0.6;
+    transform: translate3d(var(--land-x, 18px), 0, 0) scale(0.994);
+    filter: contrast(1.08) brightness(0.97);
+  }
+  58% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* 手机：横向手势交给 JS，竖向仍是页面自己滚 */
+@media (max-width: 900px) {
+  html.pager-on #main-content > * { touch-action: pan-y pinch-zoom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content > [data-page-active].is-landing { animation: none; }
+}
+
+/* ── 2. 翻页控件：手机上给一对能按的箭头 ── */
+@media (max-width: 900px) {
+  .pager-btn {
+    display: grid;
+    top: auto;
+    width: 42px;
+    height: 42px;
+    margin-top: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--t-line-strong);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #pager-prev { left: calc(50% - 92px); }
+  #pager-next { right: calc(50% - 92px); }
+  .pager-btn svg { width: 17px; height: 17px; }
+  .pager-btn:active { transform: scale(0.88, 0.76) translateY(2px); }
+  .pager-count {
+    bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+    font-size: 10px;
+    padding: 4px 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+.pager-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  margin: 0;
+  padding: 7px 14px;
+  border: 2px solid var(--t-strong);
+  border-radius: 999px;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--t-line-strong);
+  pointer-events: none;
+  animation: pager-hint-bob 1.7s ease-in-out infinite;
+  transition: opacity 0.4s ease, translate 0.4s ease;
+}
+.pager-hint i { font-style: normal; color: var(--t-soft); padding: 0 2px; }
+.pager-hint.is-gone { opacity: 0; translate: -50% 10px; animation: none; }
+@keyframes pager-hint-bob {
+  0%, 100% { translate: -50% 0; }
+  50% { translate: -50% -5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pager-hint { animation: none; }
+}
+
+/* ── 3. 足迹页 ── */
+.visits { padding: clamp(84px, 8vw, 112px) 0 clamp(84px, 8vw, 116px); }
+.visit-shell { display: block; }
+.visit-total { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 0; }
+.visit-total strong {
+  color: var(--t-strong);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6.6vw, 72px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.visit-total span {
+  color: var(--t-muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.visit-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--t-line-strong);
+  border-radius: 999px;
+  background: var(--t-bg);
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.visit-state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+.visit-state[data-state="cloud"] { color: var(--t-fg); }
+.visit-state[data-state="cloud"]::before { background: var(--t-strong); border-color: var(--t-strong); }
+.visit-state[data-state="loading"]::before { animation: visit-dot 1s ease-in-out infinite; }
+@keyframes visit-dot {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.visit-card {
+  position: relative;
+  padding: 10px 12px 11px;
+  border: 2px solid var(--t-line-strong);
+  border-radius: 3px;
+  background: var(--t-bg);
+  box-shadow: 3px 3px 0 var(--t-line);
+}
+.visit-card dt {
+  color: var(--t-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.visit-card dd {
+  margin: 5px 0 0;
+  color: var(--t-strong);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-chart { margin: 18px 0 0; padding: 13px 2px 0; border-top: 2px dashed var(--t-line); }
+.visit-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--t-soft);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.visit-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  align-items: end;
+  height: 138px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.visit-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+  gap: 4px;
+}
+.visit-bar-n {
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 11px;
+}
+.visit-bar-fill {
+  display: block;
+  height: var(--h, 8%);
+  min-height: 5px;
+  border: 2px solid var(--t-strong);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background-image: radial-gradient(var(--t-line-strong) 1px, transparent 1.3px);
+  background-size: 5px 5px;
+  background-color: transparent;
+  transition: height 0.5s var(--ease-out);
+}
+.visit-bar.is-peak .visit-bar-fill {
+  background-color: var(--t-strong);
+  background-image: radial-gradient(var(--t-bg) 1px, transparent 1.4px);
+}
+.visit-bar-d {
+  color: var(--t-soft);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.visit-legend {
+  margin: 14px 0 0;
+  color: var(--t-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.visits .gb-note { margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .visit-card { padding: 9px 10px 10px; }
+  .visit-bars { height: 112px; gap: 5px; }
+  .visit-total strong { font-size: clamp(38px, 11vw, 54px); }
+  .visit-legend { font-size: 11.5px; }
+}
+@media (max-width: 380px) {
+  .visit-bars { gap: 4px; }
+  .visit-bar-d { font-size: 8px; }
+}
+
+/* 落页时柱状一根根长出来 */
+.is-landing .visit-bar {
+  animation: visit-bar-in 0.42s var(--ease-out) both;
+}
+.is-landing .visit-bar:nth-child(2) { animation-delay: 0.03s; }
+.is-landing .visit-bar:nth-child(3) { animation-delay: 0.06s; }
+.is-landing .visit-bar:nth-child(4) { animation-delay: 0.09s; }
+.is-landing .visit-bar:nth-child(5) { animation-delay: 0.12s; }
+.is-landing .visit-bar:nth-child(6) { animation-delay: 0.15s; }
+.is-landing .visit-bar:nth-child(7) { animation-delay: 0.18s; }
+@keyframes visit-bar-in {
+  0% { opacity: 0; transform: translateY(10px) scaleY(0.2); transform-origin: bottom; }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-landing .visit-bar { animation: none; }
+  .visit-bar-fill { transition: none; }
+}
+
+/* ── 4. 漫画式按压：先压扁再弹回 ── */
+.btn,
+.gb-refresh,
+.pager-btn,
+.gacha-tab,
+.rhythm-filter-btn,
+.menu-btn,
+.theme-toggle button,
+.sakuga-button,
+sk-button {
+  transition-timing-function: var(--ease-out), var(--ease-out), ease, ease;
+}
+.btn:active { transform: translate(0, 1px) scale(0.965, 0.9); }
+.btn-pop:active,
+.btn-outline:active { box-shadow: 1px 1px 0 var(--t-line-strong); }
+.gb-refresh:active { transform: translate(0, 1px) scale(0.955, 0.9); box-shadow: 0 0 0 var(--t-strong); }
+.gacha-tab:active,
+.rhythm-filter-btn:active { transform: translateY(1px) scale(0.96, 0.9); }
+.menu-btn:active,
+.theme-toggle button:active { transform: translateY(1px) scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .gb-refresh:active,
+  .gacha-tab:active,
+  .rhythm-filter-btn:active,
+  .menu-btn:active,
+  .theme-toggle button:active { transform: none; }
+}
+
+/* 0 的那天只留一条虚线底，别让柱子凭空消失 */
+.visit-bar.is-zero .visit-bar-fill {
+  height: 0;
+  min-height: 0;
+  border: 0;
+  border-top: 2px dashed var(--t-line-strong);
+  border-radius: 0;
+  background-image: none;
+}
+
+/* 0 的那天改成一颗小圆点，别拉成整行虚线 */
+.visit-bar.is-zero .visit-bar-fill {
+  height: 6px;
+  min-height: 6px;
+  width: 6px;
+  margin: 0 auto;
+  border: 2px solid var(--t-line-strong);
+  border-radius: 50%;
+  background-image: none;
+}
+
+/* 大屏别把 7 根柱拉成一片荒地 */
+.visit-chart-head,
+.visit-bars { max-width: 840px; }

@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-28",
-  "site_version": "qish-nest-v11.2",
+  "site_version": "qish-nest-v12.0",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
     "passed": 98,
@@ -28272,6 +28272,26 @@
         "音游默认 8 款 + 「展开全部 50 款」，展开后 50 款；手机页高 11682 → 3489",
         "聊天 #chat-form 底边 690 < 音乐条 788；body.at-chat 隐藏桌宠",
         "桌面 11 页高度、条幅位置、音游 50 款与 v11.1 一致，0 pageerror / 0 console error"
+      ]
+    },
+    "v12_qa": {
+      "script": "qa/qish_nest_v12_qa.py",
+      "viewport": [
+        "390x844",
+        "360x740",
+        "1440x900",
+        "390x844 reduced-motion"
+      ],
+      "passed": 114,
+      "total": 114,
+      "failed": [],
+      "notes": [
+        "CDP 真触摸：左滑到第 2 页 / 右滑回第 1 页 / 竖滑不翻页 / 箭头各翻一页（390 与 360 两档）",
+        "箭头底边 ≤ 音乐条顶边（390: 788；360: 684）",
+        "足迹页 7 根柱、今日 ≥ 1、刷新后本机计数 +1",
+        "reduced-motion 不挂 is-landing 但仍可翻页",
+        "桌面 12 页高度、条幅贴底、音游 50 款与 v11.2 一致，0 pageerror",
+        "塞入 6 条假留言后滚到底内容最底边 722 < 音乐条 788"
       ]
     }
   },

@@ -38,6 +38,22 @@
   var index = 0;
   var locked = false;
 
+  /* ---------------- deck 位移：一律用 px ----------------
+     % 和 px 之间没法插值，跟手拖动结束时若从 -100% 切到 -100%+dx，
+     transition 会直接跳一下；统一 px 才能滑得连贯。 */
+  function deckWidth() {
+    return main.clientWidth || window.innerWidth || 1;
+  }
+  function offsetOf(i) {
+    return -i * deckWidth();
+  }
+  function applyOffset(i, extra) {
+    main.style.transform = "translate3d(" + (offsetOf(i) + (extra || 0)) + "px, 0, 0)";
+  }
+  function setDragging(on) {
+    main.classList.toggle("is-dragging", !!on);
+  }
+
   function idOf(i) {
     var el = slides[i];
     return (el && el.id) || "";
@@ -88,19 +104,47 @@
   }
 
   /* ---------------- 翻页的漫画动效（sakuga-vfx，没有就静默跳过） ---------------- */
+  var PAGE_WORDS = { manga: 1, gacha: 1, rhythm: 1 };
+
   function pageFx(from, to) {
     var fx = window.SakugaFX;
     if (!fx || typeof fx.ticks !== "function") return;
     if (reduceMotion.matches || fx.calm) return;
     try {
       var forward = to > from;
-      var x = forward ? window.innerWidth - 78 : 78;
-      var y = Math.round(window.innerHeight * 0.46);
-      fx.ticks(x, y, { dir: forward ? Math.PI : 0, n: 3, r: 11, len: 26, fan: 0.7, life: 0.3 });
-      if (to === total - 2 && typeof fx.sfx === "function") {
-        fx.sfx("don", window.innerWidth / 2, Math.round(window.innerHeight * 0.42), { size: 132, rot: -0.1, life: 0.95 });
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      // 边缘的速度线：跟着翻页方向扫一下，像分镜切换的「シュッ」
+      fx.ticks(forward ? w - 74 : 74, Math.round(h * 0.46), {
+        dir: forward ? Math.PI : 0, n: 4, r: 10, len: 30, fan: 0.85, life: 0.3
+      });
+      fx.ticks(forward ? w - 54 : 54, Math.round(h * 0.68), {
+        dir: forward ? Math.PI : 0, n: 2, r: 6, len: 18, fan: 0.6, life: 0.26
+      });
+      // 有「重量」的页面才砸一个字，其余只扫线，节奏才不乱
+      if (PAGE_WORDS[idOf(to)] && typeof fx.sfx === "function") {
+        fx.sfx("don", Math.round(w * (forward ? 0.72 : 0.28)), Math.round(h * 0.4), {
+          size: Math.min(150, Math.round(w * 0.34)), rot: forward ? -0.12 : 0.12, life: 0.8
+        });
+      }
+      if (typeof fx.focusLines === "function" && to === total - 2) {
+        fx.focusLines(w / 2, h * 0.5, { rx: w * 0.3, ry: h * 0.26, outer: w * 0.9, n: 26, life: 0.4 });
       }
     } catch (error) {}
+  }
+
+  /* 落页：给新页一个「原画压上来」的入场（CSS 里定义 qish-land） */
+  function landSlide(to, from) {
+    var el = slides[to];
+    if (!el || reduceMotion.matches) return;
+    el.style.setProperty("--land-x", (to > from ? 1 : -1) * 22 + "px");
+    el.classList.remove("is-landing");
+    void el.offsetWidth;
+    el.classList.add("is-landing");
+    window.clearTimeout(el.__landTimer);
+    el.__landTimer = window.setTimeout(function () {
+      el.classList.remove("is-landing");
+    }, 560);
   }
 
   function go(next, options) {
@@ -117,12 +161,13 @@
 
     if (opts.instant) {
       main.classList.add("is-jumping");
-      main.style.transform = "translate3d(" + (-index * 100) + "%, 0, 0)";
+      setDragging(false);
+      applyOffset(index);
       // 强制一次样式计算，保证下一帧恢复过渡
       void main.offsetWidth;
       main.classList.remove("is-jumping");
     } else {
-      main.style.transform = "translate3d(" + (-index * 100) + "%, 0, 0)";
+      applyOffset(index);
     }
 
     slides.forEach(function (slide, i) {
@@ -136,6 +181,13 @@
     paintChrome();
     syncHeader();
     pageFx(from, index);
+    landSlide(index, from);
+    if (hintEl) {
+      hintEl.classList.add("is-gone");
+      try {
+        window.localStorage.setItem(HINT_KEY, "1");
+      } catch (error) {}
+    }
     document.body.classList.toggle("at-chat", idOf(index) === "chat");
     // 锚点导航可能把文档横向滚开半页，这里拉回 0，否则页码和画面会错位
     if (window.scrollX || window.scrollY) {
@@ -284,37 +336,133 @@
     true
   );
 
-  /* ---------------- 触屏滑动 / 触控板横扫 ---------------- */
-  var swipe = null;
+  /* ---------------- 触屏：跟手拖动 + 甩一下就翻 ---------------- */
+  var touch = null;
+
+  function isFormish(target) {
+    return !!(target && target.closest && target.closest("input, textarea, select, [contenteditable], dialog, .no-swipe"));
+  }
+
   main.addEventListener(
-    "pointerdown",
+    "touchstart",
     function (event) {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest && event.target.closest("input, textarea, select, [contenteditable], dialog, .no-swipe")) return;
-      swipe = { x: event.clientX, y: event.clientY, t: Date.now(), type: event.pointerType };
+      if (event.touches.length !== 1 || isFormish(event.target) || modalOpen()) {
+        touch = null;
+        return;
+      }
+      var t = event.touches[0];
+      touch = {
+        sx: t.clientX,
+        sy: t.clientY,
+        t: Date.now(),
+        dx: 0,
+        axis: null
+      };
     },
     { passive: true }
   );
+
   main.addEventListener(
-    "pointerup",
+    "touchmove",
     function (event) {
-      if (!swipe) return;
-      var dx = event.clientX - swipe.x;
-      var dy = event.clientY - swipe.y;
-      var dt = Date.now() - swipe.t;
-      var start = swipe;
-      swipe = null;
-      if (dt > 900) return;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      if (start.type === "mouse" && dt > 600) return;
-      step(dx < 0 ? 1 : -1);
+      if (!touch || event.touches.length !== 1) return;
+      var t = event.touches[0];
+      var dx = t.clientX - touch.sx;
+      var dy = t.clientY - touch.sy;
+
+      if (!touch.axis) {
+        // 先判方向：竖向就整段交给页面自己滚，横向才接管
+        if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
+          touch.axis = "y";
+          return;
+        }
+        if (Math.abs(dx) > 12) {
+          touch.axis = "x";
+          setDragging(true);
+        } else {
+          return;
+        }
+      }
+      if (touch.axis !== "x") return;
+
+      event.preventDefault();
+      var over = (dx > 0 && index === 0) || (dx < 0 && index === total - 1);
+      touch.dx = over ? dx * 0.32 : dx;   // 到头了给点阻尼，知道没路了
+      applyOffset(index, touch.dx);
     },
-    { passive: true }
+    { passive: false }
   );
-  main.addEventListener("pointercancel", function () {
-    swipe = null;
+
+  function settleTouch() {
+    if (!touch) return;
+    var st = touch;
+    touch = null;
+    if (st.axis !== "x") return;
+    setDragging(false);
+
+    var limit = deckWidth();
+    var dx = st.dx;
+    var dt = Math.max(1, Date.now() - st.t);
+    var dir = dx < 0 ? 1 : -1;
+    var reachable = dir > 0 ? index < total - 1 : index > 0;
+    var far = Math.abs(dx) > Math.min(92, limit * 0.22);
+    var fast = Math.abs(dx) / dt > 0.42 && Math.abs(dx) > 28;
+
+    if (reachable && (far || fast)) {
+      step(dir);
+    } else {
+      applyOffset(index);   // 没够长，弹回去
+    }
+  }
+
+  main.addEventListener("touchend", settleTouch, { passive: true });
+  main.addEventListener("touchcancel", settleTouch, { passive: true });
+
+  /* ---------------- 鼠标拖拽（桌面也有点手感） ---------------- */
+  var mouseDrag = null;
+
+  main.addEventListener("pointerdown", function (event) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (isFormish(event.target) || modalOpen()) return;
+    mouseDrag = { x: event.clientX, y: event.clientY, t: Date.now(), dx: 0, axis: null };
   });
 
+  main.addEventListener("pointermove", function (event) {
+    if (!mouseDrag || event.pointerType !== "mouse") return;
+    var dx = event.clientX - mouseDrag.x;
+    var dy = event.clientY - mouseDrag.y;
+    if (!mouseDrag.axis) {
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        mouseDrag.axis = "x";
+        setDragging(true);
+      } else {
+        return;
+      }
+    }
+    var over = (dx > 0 && index === 0) || (dx < 0 && index === total - 1);
+    mouseDrag.dx = over ? dx * 0.32 : dx;
+    applyOffset(index, mouseDrag.dx);
+  });
+
+  main.addEventListener("pointerup", function (event) {
+    if (!mouseDrag) return;
+    var st = mouseDrag;
+    mouseDrag = null;
+    if (st.axis !== "x") return;
+    setDragging(false);
+    var limit = deckWidth();
+    if (Math.abs(st.dx) > Math.min(92, limit * 0.22)) step(st.dx < 0 ? 1 : -1);
+    else applyOffset(index);
+  });
+
+  main.addEventListener("pointercancel", function () {
+    if (!mouseDrag) return;
+    mouseDrag = null;
+    setDragging(false);
+    applyOffset(index);
+  });
+
+  /* ---------------- 触控板横扫 ---------------- */
   var wheelLock = 0;
   main.addEventListener(
     "wheel",
@@ -349,7 +497,7 @@
     if (i === index) slide.setAttribute("data-page-active", "");
   });
 
-  main.style.transform = "translate3d(" + (-index * 100) + "%, 0, 0)";
+  main.style.transform = "translate3d(" + offsetOf(index) + "px, 0, 0)";
   void main.offsetWidth;
   main.style.transition = "";
   document.body.classList.toggle("at-chat", idOf(index) === "chat");
@@ -357,6 +505,38 @@
   paintChrome();
   syncHeader();
   if (pager) pager.hidden = false;
+
+  /* 窗口变化：位移用 px 记的，得跟着重算（不带动画，否则会滑一下） */
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      main.classList.add("is-jumping");
+      applyOffset(index);
+      void main.offsetWidth;
+      main.classList.remove("is-jumping");
+    }, 120);
+  });
+
+  /* 手机上第一次来，给一句「左右滑」的提示，滑过就不再出现 */
+  var HINT_KEY = "qish-swipe-hint-v1";
+  var hintEl = null;
+  try {
+    if (
+      window.matchMedia("(max-width: 900px)").matches &&
+      window.matchMedia("(hover: none)").matches &&
+      !window.localStorage.getItem(HINT_KEY)
+    ) {
+      hintEl = document.createElement("p");
+      hintEl.className = "pager-hint";
+      hintEl.setAttribute("aria-hidden", "true");
+      hintEl.innerHTML = "<i>←</i> 左右滑一下 <i>→</i>";
+      (pager || document.body).appendChild(hintEl);
+      window.setTimeout(function () {
+        if (hintEl) hintEl.classList.add("is-gone");
+      }, 6000);
+    }
+  } catch (error) {}
 
   window.addEventListener("hashchange", function () {
     var target = indexOfId((window.location.hash || "").replace("#", ""));

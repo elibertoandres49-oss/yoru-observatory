@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v11.2">
+  <meta name="site-version" content="qish-nest-v12.0">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -66,7 +66,8 @@
         <a href="#rhythm" data-nav="rhythm"><i>06</i><span>音游</span></a>
         <a href="#gacha" data-nav="gacha"><i>07</i><span>抽卡</span></a>
         <a href="#guestbook" data-nav="guestbook"><i>08</i><span>留言</span></a>
-        <a href="#chat" data-nav="chat"><i>09</i><span>聊天</span></a>
+        <a href="#visits" data-nav="visits"><i>09</i><span>足迹</span></a>
+        <a href="#chat" data-nav="chat"><i>10</i><span>聊天</span></a>
       </nav>
 
       <div class="header-tools">
@@ -794,12 +795,58 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 09 · CHAT ROOM ───────────────────────── -->
+    <!-- ───────────────────────── 09 · VISITS ───────────────────────── -->
+    <section class="visits" id="visits" aria-labelledby="visits-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="kicker" data-reveal><span class="k-num">09</span><span>足迹</span><span class="k-line" aria-hidden="true"></span><span class="k-en">TOTAL VISITS</span></p>
+            <h2 class="section-title" id="visits-title" data-reveal><span class="hl">来过</span>多少次</h2>
+          </div>
+          <p class="section-side" data-reveal>只数次数，不认人。</p>
+        </header>
+
+        <div class="gb-shell visit-shell" data-reveal>
+          <div class="gb-head">
+            <div class="gb-head-info">
+              <span class="gb-small-label">TOTAL VISITS <i>·</i> 累计访问</span>
+              <p class="visit-total"><strong id="visit-total">0</strong><span>次</span></p>
+            </div>
+            <span class="visit-state" id="visit-state" data-state="loading">读取中</span>
+          </div>
+
+          <dl class="visit-grid">
+            <div class="visit-card"><dt>今天</dt><dd id="visit-today">0</dd></div>
+            <div class="visit-card"><dt>昨天</dt><dd id="visit-yesterday">0</dd></div>
+            <div class="visit-card"><dt>近 7 天</dt><dd id="visit-week">0</dd></div>
+            <div class="visit-card"><dt>来过几天</dt><dd id="visit-days">0</dd></div>
+            <div class="visit-card"><dt>这台设备</dt><dd id="visit-device">0</dd></div>
+            <div class="visit-card"><dt>第一次</dt><dd id="visit-first">—</dd></div>
+          </dl>
+
+          <div class="visit-chart">
+            <div class="visit-chart-head">
+              <span>最近 7 天</span>
+              <span id="visit-peak"></span>
+            </div>
+            <ol class="visit-bars" id="visit-bars" aria-hidden="true"></ol>
+          </div>
+
+          <p class="visit-legend" id="visit-legend">全站每天 +1 一次。</p>
+          <p class="gb-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>只存每天的次数（日期 + 数字），不存 IP、不存设备、不认账号。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 10 · CHAT ROOM ───────────────────────── -->
     <section class="chatroom" id="chat" aria-labelledby="chat-title" tabindex="-1">
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="kicker" data-reveal><span class="k-num">09</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
+            <p class="kicker" data-reveal><span class="k-num">10</span><span>聊天室</span><span class="k-line" aria-hidden="true"></span><span class="k-en">CHAT ROOM</span></p>
             <h2 class="section-title" id="chat-title" data-reveal><span class="hl">聊天</span></h2>
           </div>
           <p class="section-side" data-reveal></p>
@@ -1352,6 +1399,7 @@
     })();
   </script>
   <script src="./pager.js"></script>
+<script src="./visits.js"></script>
 <script src="./cursor.js"></script>
 <script src="./desk-pet.js"></script>
 </body>

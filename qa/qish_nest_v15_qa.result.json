@@ -1,8 +1,40 @@
 {
  "site_version": "qish-nest-v15.0",
- "passed": 45,
+ "passed": 42,
  "total": 45,
- "failed": [],
+ "failed": [
+  {
+   "suite": "music",
+   "name": "直链真的播起来",
+   "passed": false,
+   "extra": {
+    "time": 0,
+    "paused": false,
+    "dur": null,
+    "listen": true,
+    "wavePaused": false,
+    "title": "unravel"
+   }
+  },
+  {
+   "suite": "music",
+   "name": "进度条能拖",
+   "passed": false,
+   "extra": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  {
+   "suite": "mobile",
+   "name": "手机上也能播",
+   "passed": false,
+   "extra": {
+    "t": 0,
+    "paused": false
+   }
+  }
+ ],
  "checks": [
   {
    "suite": "version",
@@ -21,9 +53,9 @@
    "name": "梓在动（帧差 > 0.3%）",
    "passed": true,
    "extra": [
-    2.62,
-    3.19,
-    2.71
+    1.65,
+    2.44,
+    2.24
    ]
   },
   {
@@ -65,11 +97,11 @@
   {
    "suite": "music",
    "name": "直链真的播起来",
-   "passed": true,
+   "passed": false,
    "extra": {
-    "time": 10,
+    "time": 0,
     "paused": false,
-    "dur": 232,
+    "dur": null,
     "listen": true,
     "wavePaused": false,
     "title": "unravel"
@@ -96,10 +128,10 @@
   {
    "suite": "music",
    "name": "进度条能拖",
-   "passed": true,
+   "passed": false,
    "extra": {
-    "before": 10,
-    "after": 116
+    "before": 0,
+    "after": 0
    }
   },
   {
@@ -383,9 +415,9 @@
   {
    "suite": "mobile",
    "name": "手机上也能播",
-   "passed": true,
+   "passed": false,
    "extra": {
-    "t": 10,
+    "t": 0,
     "paused": false
    }
   },
@@ -394,10 +426,6 @@
    "name": "手机上昵称也和气泡齐",
    "passed": true,
    "extra": [
-    0,
-    0,
-    0,
-    0,
     0,
     0
    ]

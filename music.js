@@ -524,10 +524,13 @@
     return state.index >= 0 && state.index < state.queue.length ? state.queue[state.index] : null;
   }
 
+  var srcTimer = 0;
   function setSource(text, modeName) {
     if (!els.source) return;
+    modeName = modeName || "idle";
+    if (els.source.textContent === text && els.source.dataset.state === modeName) return;
     els.source.textContent = text;
-    els.source.dataset.state = modeName || "idle";
+    els.source.dataset.state = modeName;
   }
 
   function setPlaying(on) {
@@ -970,17 +973,25 @@
   audio.addEventListener("pause", function () {
     setPlaying(false);
     paintWave();
+    if (srcTimer) { window.clearTimeout(srcTimer); srcTimer = 0; }
     setSource("暂停", "idle");
   });
   audio.addEventListener("waiting", function () {
     if (!audio.src) return;
-    setSource("缓冲中…", "loading");
+    // 手机流地址起播时会不停 waiting/canplay 来回跳，晚 0.5 秒再显示，避免标签闪
+    if (srcTimer || audio.readyState >= 3) return;
+    srcTimer = window.setTimeout(function () {
+      srcTimer = 0;
+      if (!audio.paused && audio.readyState < 3) setSource("缓冲中…", "loading");
+    }, 520);
   });
   audio.addEventListener("playing", function () {
+    if (srcTimer) { window.clearTimeout(srcTimer); srcTimer = 0; }
     setSource(state.label || "网易云 · 播放中", "ok");
     paintWave();
   });
   audio.addEventListener("canplay", function () {
+    if (srcTimer) { window.clearTimeout(srcTimer); srcTimer = 0; }
     if (!audio.paused && els.source && els.source.dataset.state === "loading") setSource(state.label || "网易云 · 播放中", "ok");
   });
   audio.addEventListener("timeupdate", updateTime);
@@ -994,7 +1005,8 @@
     if (!audio.src) return;
     state.failures += 1;
     if (state.failures >= 3) { setPlaying(false); setSource("这首放不了，换一首", "error"); return; }
-    step(1, true);
+    // 连着坏的时候慢半拍再跳，不然标题和封面一下一下地闪
+    window.setTimeout(function () { step(1, true); }, 700);
   });
 
   if ("mediaSession" in navigator && navigator.mediaSession.setActionHandler) {

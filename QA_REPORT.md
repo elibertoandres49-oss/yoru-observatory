@@ -1,5 +1,15 @@
 # QA 报告 · QISHの窝
 
+## v16.0 手机播放器去闪 + 梓的眼神收回来（2026-12-29）
+
+- **结果**：`site-version=qish-nest-v16.0`，`qa/qish_nest_v16_qa.py` 共 **15 项 / 15 通过**（`failed = []`），结果在 `qa/qish_nest_v16_qa.result.json`。
+- **手机播放器（390×844，`is_mobile`）**：`#music-stage` 计算样式 `backdrop-filter: none`、底色 `rgb(10,10,10)`、`animation-name: none`；`.music-sheet` 也是 `animation: none`；舞台高 844、sheet 高 844（`100svh` 严丝合缝）；`.music-wave` `mask-image: none`、可见条数 14；`scrollWidth - clientWidth = 0`。
+- **静止 6 帧**：间隔 200ms 连拍，帧差 `[2.68, 0, 0, 0, 0]`——第一张是刚打开还在落位，之后完全不动（阈值 1%）。
+- **浮层不漏手势**：打开播放器后在 `.music-sheet-body` 上模拟 70px 横拖，`__QISH_PAGER__.index` 一直是 0，没有翻页。
+- **梓**：对 `#model-stage` 连拍 4 帧（420ms），帧差 `2.21% / 1.94% / 1.99%`（阈值 0.3%），还在动。另做了对照组截图（指针分别放左上、右下、中间，以及放歌态），瞳孔在眼白里，没再越出眼眶。
+- **桌面没被牵连**：1440×900 下 `backdrop-filter` 仍是 `blur(3px)`，播放器能开能关，无 JS 报错。
+- **v15 回归**：复跑 `qa/qish_nest_v15_qa.py`，42/45 —— 没过的是「直链真的播起来 / 进度条能拖 / 手机上也能播」三项，原因是当时三个公开镜像全都打不开（gdstudio TLS 握手超时、i-meto 403、vkeys 连接被重置），属外部接口，非本站代码。
+
 ## v15.0 梓更灵动 + 聊天对齐/皮肤 + 网易云电台（2026-12-29）
 
 - **结果**：`site-version=qish-nest-v15.0`，`qa/qish_nest_v15_qa.py` 共 **45 项 / 45 通过**（`failed = []`），结果在 `qa/qish_nest_v15_qa.result.json`，截图在 `qa/shots/`。

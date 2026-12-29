@@ -1458,7 +1458,8 @@
       dur: type === "nod" ? 900 : type === "tilt" ? 1150 : type === "look" ? 1500 : 1500,
       dir: Math.random() < 0.5 ? -1 : 1
     };
-    state.nextAct = now + 3400 + Math.random() * 5200;
+    // v16：小动作放稀一点、幅度收小，之前 3～8 秒就动一次，手机上看着像在抽
+    state.nextAct = now + 5600 + Math.random() * 5200;
   }
 
   function actOffset(now, type) {
@@ -1489,7 +1490,7 @@
     if (state.blinkAt < 0 && now >= state.nextBlink) {
       state.blinkAt = now;
       state.nextBlink = now + 3000 + Math.random() * 3200;
-      if (!reduceMotion && Math.random() < 0.34) state.doubleBlinkAt = now + 300;
+      if (!reduceMotion && Math.random() < 0.18) state.doubleBlinkAt = now + 340;
     }
     var pulse = state.blinkAt >= 0 ? blinkPulse(now) : 1;
     var appliedEye = pulse >= 0.5 ? 1 : 0;
@@ -1500,28 +1501,29 @@
     var look = actOffset(now, "look");
     var stretch = actOffset(now, "stretch");
 
-    /* 眼珠：跟指针 + 小扫视，没人动也像在找东西看 */
+    /* 眼珠：跟指针 + 小扫视，没人动也像在找东西看
+       v16：瞳孔移动范围缩到 ±0.26 / ±0.18 以内，之前 ±0.62 会把虹膜甩出眼眶 */
     if (!reduceMotion && now >= state.sac.next) {
-      state.sac.x = (Math.random() * 2 - 1) * 0.09;
-      state.sac.y = (Math.random() * 2 - 1) * 0.06;
-      state.sac.next = now + 1500 + Math.random() * 2200;
+      state.sac.x = (Math.random() * 2 - 1) * 0.06;
+      state.sac.y = (Math.random() * 2 - 1) * 0.04;
+      state.sac.next = now + 2400 + Math.random() * 2600;
     }
-    var eyeTx = px * 0.5 + (tracking ? 0 : state.sac.x) + look * 0.12;
-    var eyeTy = py * 0.38 + (tracking ? 0 : state.sac.y) + look * 0.05;
-    springStep("gx", clamp(eyeTx, -0.62, 0.62), 170, 21, dt);
-    springStep("gy", clamp(eyeTy, -0.5, 0.5), 160, 21, dt);
+    var eyeTx = px * 0.2 + (tracking ? 0 : state.sac.x) + look * 0.06;
+    var eyeTy = py * 0.15 + (tracking ? 0 : state.sac.y) + look * 0.03;
+    springStep("gx", clamp(eyeTx, -0.26, 0.26), 150, 20, dt);
+    springStep("gy", clamp(eyeTy, -0.18, 0.18), 140, 20, dt);
 
     /* 头：快一点，带一点过冲 */
     var musicOn = state.music.playing && !reduceMotion;
     var beat = musicOn ? Math.sin((now - state.music.at) / 1000 * Math.PI * 1.6) : 0;
-    springStep("hx", clamp(px * 8.4 + tilt * 6.5 + look * 3.4, -11, 11), 115, 15.5, dt);
-    springStep("hy", clamp(py * 5.4 + nod * 5.8 + beat * 1.3, -8, 8), 110, 15.5, dt);
-    springStep("hz", clamp(px * 2.1 - px * py * 1.9 + tilt * 7.2 + nod * 1.4, -8.6, 8.6), 105, 15, dt);
+    springStep("hx", clamp(px * 7.2 + tilt * 4.4 + look * 2.0, -9, 9), 92, 16, dt);
+    springStep("hy", clamp(py * 4.6 + nod * 3.8 + beat * 0.9, -6.5, 6.5), 86, 16, dt);
+    springStep("hz", clamp(px * 1.8 - px * py * 1.5 + tilt * 4.8 + nod * 1.0, -7, 7), 88, 15.5, dt);
 
     /* 身体：慢一点、软一点，像有重量 */
-    springStep("bx", clamp(px * 6.4 + tilt * 3.2, -9, 9), 54, 11.5, dt);
-    springStep("by", clamp(py * 2.2 + nod * 1.6, -4.5, 4.5), 50, 11.5, dt);
-    springStep("bz", clamp(-px * 2.6 + tilt * 3.6, -8, 8), 48, 11.5, dt);
+    springStep("bx", clamp(px * 5.2 + tilt * 2.2, -7, 7), 44, 11.5, dt);
+    springStep("by", clamp(py * 1.8 + nod * 1.2, -3.5, 3.5), 42, 11.5, dt);
+    springStep("bz", clamp(-px * 2.0 + tilt * 2.4, -6, 6), 40, 11.5, dt);
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1533,8 +1535,8 @@
     var set = function (id, value) { core.setParameterValueById(id, value); };
     set("ParamEyeROpen", appliedEye);
 
-    var appliedGx = clamp(state.current.gx + Math.sin(t * 0.47) * 0.016 * idle, -0.62, 0.62);
-    var appliedGy = clamp(state.current.gy + Math.cos(t * 0.39 + 0.4) * 0.012 * idle, -0.5, 0.5);
+    var appliedGx = clamp(state.current.gx + Math.sin(t * 0.47) * 0.012 * idle, -0.26, 0.26);
+    var appliedGy = clamp(state.current.gy + Math.cos(t * 0.39 + 0.4) * 0.009 * idle, -0.18, 0.18);
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
     set("ParamEyeBallRX", appliedGx);
@@ -1543,36 +1545,36 @@
     set("ParamEyeRForm", 0);
     set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(state.current.hx + sway * 0.2, -11, 11);
-    var appliedHy = clamp(state.current.hy + soft * 0.16, -8, 8);
-    var appliedHz = clamp(state.current.hz + sway * 0.34, -8.6, 8.6);
+    var appliedHx = clamp(state.current.hx + sway * 0.2, -9, 9);
+    var appliedHy = clamp(state.current.hy + soft * 0.16, -6.5, 6.5);
+    var appliedHz = clamp(state.current.hz + sway * 0.34, -7, 7);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(state.current.bx + bodyWave * 1.6, -9, 9);
-    var appliedBy = clamp(state.current.by + soft * 0.55, -4.5, 4.5);
-    var appliedBz = clamp(state.current.bz + bodyWave * 3.2, -8, 8);
+    var appliedBx = clamp(state.current.bx + bodyWave * 1.2, -7, 7);
+    var appliedBy = clamp(state.current.by + soft * 0.45, -3.5, 3.5);
+    var appliedBz = clamp(state.current.bz + bodyWave * 2.2, -6, 6);
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);
     set("ParamBodyAngleZ", appliedBz);
-    set("ParamBustY", bodyWave * 1.1 + stretch * 2.4 + beat * 0.5);
-    set("ParamBodyLean", stretch * 1.6 + tilt * 1.2);
+    set("ParamBustY", bodyWave * 0.7 + stretch * 0.9 + beat * 0.35);
+    set("ParamBodyLean", stretch * 0.9 + tilt * 0.8);
 
-    /* 嘴巴：放歌的时候轻轻开合，像在跟着哼 */
-    var mouth = musicOn ? 0.2 + 0.28 * Math.abs(Math.sin(t * 3.1)) : 0;
+    /* 嘴巴：放歌的时候轻轻开合，像在跟着哼（v16：幅度压到很小，不再一直张着嘴） */
+    var mouth = musicOn ? 0.05 + 0.06 * Math.abs(Math.sin(t * 2.1)) : 0;
     set("ParamMouthOpenY", mouth);
-    set("ParamMouthForm", musicOn ? 0.25 : 0.06 + nod * 0.1);
-    set("ParamCheek", musicOn ? 0.22 : 0.08 + tilt * 0.08);
+    set("ParamMouthForm", musicOn ? 0.12 : 0.05 + nod * 0.05);
+    set("ParamCheek", musicOn ? 0.12 : 0.06 + tilt * 0.04);
 
     /* 头发：慢半拍，把动作带出来 */
-    set("ParamHairAhoge2Y", Math.sin(t * 1.9) * 5 * idle + nod * 6);
-    set("ParamHairAhoge21", Math.sin(t * 1.4 + 0.6) * 3 * idle);
-    set("ParamHairAhoge22", Math.cos(t * 1.6) * 3 * idle);
-    set("ParamHairFront3Y", Math.sin(t * 1.7 + 0.4) * 2.4 * idle + nod * 2);
-    set("ParamHairBack1Y", Math.sin(t * 0.8) * 2 * idle);
-    set("ParamHairBack1C1", Math.sin(t * 0.9 + 1.1) * 2.2 * idle - tilt * 2);
-    set("ParamHairBack1R1", Math.sin(t * 0.7) * 2 * idle);
+    set("ParamHairAhoge2Y", Math.sin(t * 1.9) * 3 * idle + nod * 3.5);
+    set("ParamHairAhoge21", Math.sin(t * 1.4 + 0.6) * 2 * idle);
+    set("ParamHairAhoge22", Math.cos(t * 1.6) * 2 * idle);
+    set("ParamHairFront3Y", Math.sin(t * 1.7 + 0.4) * 1.6 * idle + nod * 1.2);
+    set("ParamHairBack1Y", Math.sin(t * 0.8) * 1.4 * idle);
+    set("ParamHairBack1C1", Math.sin(t * 0.9 + 1.1) * 1.6 * idle - tilt * 1.2);
+    set("ParamHairBack1R1", Math.sin(t * 0.7) * 1.4 * idle);
 
     var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBreath", appliedBreath);

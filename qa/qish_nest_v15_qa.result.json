@@ -1,0 +1,418 @@
+{
+ "site_version": "qish-nest-v15.0",
+ "passed": 45,
+ "total": 45,
+ "failed": [],
+ "checks": [
+  {
+   "suite": "version",
+   "name": "site-version 是 qish-nest-v15.0",
+   "passed": true,
+   "extra": "qish-nest-v15.0"
+  },
+  {
+   "suite": "live2d",
+   "name": "梓的舞台 loaded",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "live2d",
+   "name": "梓在动（帧差 > 0.3%）",
+   "passed": true,
+   "extra": [
+    2.62,
+    3.19,
+    2.71
+   ]
+  },
+  {
+   "suite": "live2d",
+   "name": "canvas 有尺寸且不透明",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "music",
+   "name": "旧收音机的东西一个不剩",
+   "passed": true,
+   "extra": {
+    "playlist": false,
+    "disc": false,
+    "listToggle": false
+   }
+  },
+  {
+   "suite": "music",
+   "name": "完整界面打开",
+   "passed": true,
+   "extra": {
+    "open": true,
+    "lock": true,
+    "title": "窝内电台",
+    "search": true,
+    "queue": true,
+    "lyric": true,
+    "waveBars": 30
+   }
+  },
+  {
+   "suite": "music",
+   "name": "左栏有声波条",
+   "passed": true,
+   "extra": 30
+  },
+  {
+   "suite": "music",
+   "name": "直链真的播起来",
+   "passed": true,
+   "extra": {
+    "time": 10,
+    "paused": false,
+    "dur": 232,
+    "listen": true,
+    "wavePaused": false,
+    "title": "unravel"
+   }
+  },
+  {
+   "suite": "music",
+   "name": "梓跟着听歌（is-listening）",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "music",
+   "name": "声波在跳（不是暂停态）",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "music",
+   "name": "曲名进到左栏",
+   "passed": true,
+   "extra": "unravel"
+  },
+  {
+   "suite": "music",
+   "name": "进度条能拖",
+   "passed": true,
+   "extra": {
+    "before": 10,
+    "after": 116
+   }
+  },
+  {
+   "suite": "music",
+   "name": "模式能切三态",
+   "passed": true,
+   "extra": {
+    "before": "列表循环",
+    "after": "单曲循环",
+    "back": "列表循环"
+   }
+  },
+  {
+   "suite": "music",
+   "name": "队列里有这首",
+   "passed": true,
+   "extra": 1
+  },
+  {
+   "suite": "music",
+   "name": "能关掉",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "chat",
+   "name": "假消息进场",
+   "passed": true,
+   "extra": 4
+  },
+  {
+   "suite": "chat",
+   "name": "昵称和气泡文字左边界齐（≤1px）",
+   "passed": true,
+   "extra": [
+    0,
+    0
+   ]
+  },
+  {
+   "suite": "chat",
+   "name": "自己的气泡右对齐没被挤坏",
+   "passed": true,
+   "extra": [
+    {
+     "own": true,
+     "nameLeft": null,
+     "textLeft": 1127,
+     "bubbleLeft": 1113,
+     "bubbleRight": 1322,
+     "textRight": 1309,
+     "metaTop": 550.8,
+     "bubbleTop": 548.8
+    },
+    {
+     "own": true,
+     "nameLeft": null,
+     "textLeft": 1084.3,
+     "bubbleLeft": 1070.3,
+     "bubbleRight": 1322,
+     "textRight": 1309,
+     "metaTop": 700.5,
+     "bubbleTop": 698.5
+    }
+   ]
+  },
+  {
+   "suite": "chat",
+   "name": "样式面板能开",
+   "passed": true,
+   "extra": {
+    "hidden": false,
+    "bubbles": 4,
+    "frames": 4
+   }
+  },
+  {
+   "suite": "chat",
+   "name": "气泡 4 种",
+   "passed": true,
+   "extra": 4
+  },
+  {
+   "suite": "chat",
+   "name": "头像框 4 种",
+   "passed": true,
+   "extra": 4
+  },
+  {
+   "suite": "chat",
+   "name": "换皮肤落到 html[data-*]",
+   "passed": true,
+   "extra": {
+    "bubble": "paper",
+    "frame": "dots",
+    "saved": "{\"bubble\":\"paper\",\"frame\":\"dots\"}"
+   }
+  },
+  {
+   "suite": "chat",
+   "name": "皮肤记住了",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "chat",
+   "name": "burst 走 clip-path",
+   "passed": true,
+   "extra": {
+    "b": "burst",
+    "radius": "0px",
+    "clip": "polygon(2% 2%, 12% 0%, 24% 4%, 36% 0%, 48% 4%, 60% 0%, 72% 4%, 84% 0%, 96% 3%, 100% 14%, 96% 28%, 100% 42%, 96% 56%, 100% 70%, 96% 84%, 98% 96%, 84% 100%, 72% 96%, 60% 100%, 48% 96%, 36% 100%, 24% 96%, 12% 100%, 2% 95%, 0% 82%, 4% 68%, 0% 54%, 4% 40%, 0% 26%, 3% 12%)",
+    "bg": "rgb(243, 243, 243)"
+   }
+  },
+  {
+   "suite": "chat",
+   "name": "三种皮肤样式确实不一样",
+   "passed": true,
+   "extra": [
+    {
+     "b": "burst",
+     "radius": "0px",
+     "clip": "polygon(2% 2%, 12% 0%, 24% 4%, 36% 0%, 48% 4%, 60% 0%, 72% 4%, 84% 0%, 96% 3%, 100% 14%, 96% 28%, 100% 42%, 96% 56%, 100% 70%, 96% 84%, 98% 96%, 84% 100%, 72% 96%, 60% 100%, 48% 96%, 36% 100%, 24% 96%, 12% 100%, 2% 95%, 0% 82%, 4% 68%, 0% 54%, 4% 40%, 0% 26%, 3% 12%)",
+     "bg": "rgb(243, 243, 243)"
+    },
+    {
+     "b": "tape",
+     "radius": "2px",
+     "clip": "none",
+     "bg": "rgba(255, 255, 255, 0.05)"
+    },
+    {
+     "b": "ink",
+     "radius": "10px",
+     "clip": "none",
+     "bg": "rgb(243, 243, 243)"
+    }
+   ]
+  },
+  {
+   "suite": "pages",
+   "name": "home 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "about 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "bangumi 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "gallery 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "manga 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "posts 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "rhythm 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "gacha 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "guestbook 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "visits 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "chat 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "endcard 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "footer 是当前页且不横向溢出",
+   "passed": true,
+   "extra": {
+    "active": "",
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "pages",
+   "name": "没有 JS 报错",
+   "passed": true,
+   "extra": []
+  },
+  {
+   "suite": "mobile",
+   "name": "播放器整屏",
+   "passed": true,
+   "extra": {
+    "w": 390,
+    "h": 844,
+    "full": true,
+    "overflow": 0
+   }
+  },
+  {
+   "suite": "mobile",
+   "name": "播放器不横向溢出",
+   "passed": true,
+   "extra": 0
+  },
+  {
+   "suite": "mobile",
+   "name": "手机上也能播",
+   "passed": true,
+   "extra": {
+    "t": 10,
+    "paused": false
+   }
+  },
+  {
+   "suite": "mobile",
+   "name": "手机上昵称也和气泡齐",
+   "passed": true,
+   "extra": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "suite": "mobile",
+   "name": "手机上样式面板能开",
+   "passed": true,
+   "extra": null
+  },
+  {
+   "suite": "mobile",
+   "name": "手机上没 JS 报错",
+   "passed": true,
+   "extra": []
+  }
+ ]
+}

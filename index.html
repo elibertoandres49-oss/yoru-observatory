@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v14.0">
+  <meta name="site-version" content="qish-nest-v15.0">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -870,8 +870,20 @@
               <p class="gb-title-line"><strong id="chat-count">00</strong><span>句</span><i aria-hidden="true">✦</i><span id="chat-state">客人</span></p>
             </div>
             <div class="chat-head-tools">
+              <button class="chat-style-toggle" id="chat-style-toggle" type="button" aria-expanded="false" aria-controls="chat-style-panel">样式</button>
               <span class="chat-live" id="chat-live" data-live="off" aria-live="polite">轮询中</span>
               <button class="gb-refresh" id="chat-refresh" type="button">刷新</button>
+            </div>
+          </div>
+
+          <div class="chat-style-panel" id="chat-style-panel" hidden>
+            <div class="chat-style-group">
+              <span class="chat-style-label">气泡</span>
+              <div class="chat-style-row" id="chat-bubble-options" role="group" aria-label="气泡样式"></div>
+            </div>
+            <div class="chat-style-group">
+              <span class="chat-style-label">头像框</span>
+              <div class="chat-style-row" id="chat-frame-options" role="group" aria-label="头像框样式"></div>
             </div>
           </div>
 
@@ -1304,61 +1316,128 @@
     <p class="desk-pet-bubble" id="desk-pet-bubble" role="status" aria-live="polite"></p>
   </aside>
 
-  <!-- monochrome nest radio -->
-  <aside class="music-dock" id="music-dock" data-mode="collapsed" aria-label="窝内收音机">
-    <div class="music-panel" id="music-panel" hidden>
-      <div class="music-panel-head">
-        <span class="music-panel-title">PLAYLIST <i>·</i> 歌单</span>
-        <button class="music-panel-close" id="music-panel-close" type="button" aria-label="收起歌单">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <ol class="music-list" id="music-list"></ol>
-      <div class="music-panel-foot">
-        <label class="music-volume">
-          <span>音量</span>
-          <input id="music-volume" type="range" min="0" max="100" step="1" value="80" aria-label="音量">
-        </label>
-        <button class="music-mode" id="music-mode" type="button" aria-pressed="false">列表循环</button>
-      </div>
-      <p class="music-panel-note">音频放 <code>assets/music/</code>，在 <code>playlist.js</code> 登记。</p>
+  <!-- netease cloud mini player -->
+  <aside class="music-dock" id="music-dock" data-mode="mini" aria-label="网易云播放器">
+    <button class="music-open" id="music-open" type="button" aria-haspopup="dialog" aria-controls="music-stage" aria-label="打开网易云播放器">
+      <span class="music-cover" id="music-cover" aria-hidden="true">
+        <span class="music-cover-fallback">♪</span>
+        <img class="music-cover-img" id="music-cover-img" alt="" hidden decoding="async">
+      </span>
+      <span class="music-info">
+        <span class="music-label">NETEASE <i>·</i> 网易云</span>
+        <strong class="music-title" id="music-title">点开听歌</strong>
+        <span class="music-artist" id="music-artist">搜索 · 队列 · 歌词</span>
+      </span>
+    </button>
+    <div class="music-tools">
+      <button class="music-btn music-skip" id="music-prev" type="button" aria-label="上一首">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 5v14L7 12l11-7Z" fill="currentColor"/><path d="M5 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="music-btn music-toggle" id="music-play" type="button" aria-label="播放" aria-pressed="false">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5v-15Z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h3.4v15H7v-15Zm6.6 0H17v15h-3.4v-15Z" fill="currentColor"/></svg>
+      </button>
+      <button class="music-btn music-skip" id="music-next" type="button" aria-label="下一首">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14l11-7L6 5Z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
-
-    <div class="music-bar">
-      <span class="music-disc" id="music-disc" aria-hidden="true"><i></i></span>
-      <div class="music-info">
-        <span class="music-label">NEST RADIO <i>·</i> 收音机</span>
-        <strong class="music-title" id="music-title">未播放</strong>
-      </div>
-      <div class="music-tools">
-        <button class="music-btn music-skip" id="music-prev" type="button" aria-label="上一首">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 5v14L7 12l11-7Z" fill="currentColor"/><path d="M5 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="music-btn music-toggle" id="music-play" type="button" aria-label="播放" aria-pressed="false">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5v-15Z" fill="currentColor"/></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h3.4v15H7v-15Zm6.6 0H17v15h-3.4v-15Z" fill="currentColor"/></svg>
-        </button>
-        <button class="music-btn music-skip" id="music-next" type="button" aria-label="下一首">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14l11-7L6 5Z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="music-btn music-list-toggle" id="music-list-toggle" type="button" aria-label="打开歌单" aria-expanded="false" aria-controls="music-panel">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="music-btn music-collapse" id="music-collapse" type="button" aria-label="展开播放器" aria-expanded="false" aria-controls="music-dock">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="music-seek-row">
-      <div class="music-seek" id="music-seek" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span class="music-seek-fill" id="music-seek-fill"></span>
-      </div>
-      <span class="music-time" id="music-time">0:00</span>
-    </div>
-
     <audio id="music-audio" preload="none"></audio>
   </aside>
+
+  <!-- netease full player -->
+  <div class="music-stage" id="music-stage" hidden>
+    <div class="music-sheet" role="dialog" aria-modal="true" aria-labelledby="music-sheet-title">
+      <header class="music-sheet-head">
+        <div class="music-sheet-head-copy">
+          <span class="gb-small-label">NETEASE CLOUD <i>·</i> 网易云</span>
+          <h2 class="music-sheet-title" id="music-sheet-title">窝内电台</h2>
+        </div>
+        <div class="music-sheet-head-tools">
+          <span class="music-source" id="music-source" data-state="idle">网易云接口</span>
+          <button class="music-close" id="music-close" type="button" aria-label="关掉播放器">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="music-sheet-body">
+        <section class="music-now" aria-label="正在播放">
+          <div class="music-art" id="music-art">
+            <span class="music-art-fallback" aria-hidden="true">♪</span>
+            <img id="music-art-img" alt="" hidden decoding="async">
+          </div>
+          <div class="music-now-copy">
+            <strong class="music-now-title" id="music-now-title">还没选歌</strong>
+            <span class="music-now-artist" id="music-now-artist">右边搜一首，或者点队列里的第一首</span>
+            <span class="music-now-album" id="music-now-album"></span>
+          </div>
+
+          <div class="music-seek-row">
+            <div class="music-seek" id="music-seek" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="music-seek-fill" id="music-seek-fill"></span>
+              <span class="music-seek-knob" id="music-seek-knob"></span>
+            </div>
+            <span class="music-time" id="music-time">0:00 / 0:00</span>
+          </div>
+
+          <div class="music-controls">
+            <button class="music-btn music-mode" id="music-mode" type="button" aria-pressed="false" aria-label="播放模式">列表循环</button>
+            <button class="music-btn music-step" id="music-prev2" type="button" aria-label="上一首">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 5v14L7 12l11-7Z" fill="currentColor"/><path d="M5 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="music-btn music-play-big" id="music-play2" type="button" aria-label="播放" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5v-15Z" fill="currentColor"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h3.4v15H7v-15Zm6.6 0H17v15h-3.4v-15Z" fill="currentColor"/></svg>
+            </button>
+            <button class="music-btn music-step" id="music-next2" type="button" aria-label="下一首">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14l11-7L6 5Z" fill="currentColor"/><path d="M19 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <label class="music-volume">
+              <span>音量</span>
+              <input id="music-volume" type="range" min="0" max="100" step="1" value="78" aria-label="音量">
+            </label>
+          </div>
+
+          <p class="music-now-lyric" id="music-now-lyric" aria-live="off"></p>
+          <div class="music-wave" id="music-wave" aria-hidden="true"></div>
+        </section>
+
+        <section class="music-side" aria-label="搜索与队列">
+          <form class="music-search" id="music-search" role="search">
+            <label class="sr-only" for="music-search-input">搜歌</label>
+            <input id="music-search-input" type="search" placeholder="歌名、歌手、专辑" autocomplete="off" maxlength="60">
+            <button class="btn btn-pop music-search-btn" type="submit"><span>搜索</span></button>
+          </form>
+
+          <div class="music-quick" id="music-quick" aria-label="快捷搜索">
+            <button type="button" data-music-query="ヨルシカ">ヨルシカ</button>
+            <button type="button" data-music-query="米津玄師">米津玄師</button>
+            <button type="button" data-music-query="ずっと真夜中でいいのに">真夜中</button>
+            <button type="button" data-music-query="花譜">花譜</button>
+            <button type="button" data-music-query="久石让">久石让</button>
+          </div>
+
+          <div class="music-tabs" role="tablist" aria-label="播放器面板">
+            <button class="music-tab is-active" type="button" role="tab" data-music-tab="search" aria-selected="true">搜索</button>
+            <button class="music-tab" type="button" role="tab" data-music-tab="queue" aria-selected="false">队列</button>
+            <button class="music-tab" type="button" role="tab" data-music-tab="lyric" aria-selected="false">歌词</button>
+          </div>
+
+          <div class="music-pane" id="music-pane-search" data-pane="search" role="tabpanel">
+            <p class="music-note" id="music-search-note">输入关键词，按「搜索」。</p>
+            <ol class="music-results" id="music-results"></ol>
+          </div>
+          <div class="music-pane" id="music-pane-queue" data-pane="queue" role="tabpanel" hidden>
+            <ol class="music-results music-queue" id="music-queue"></ol>
+          </div>
+          <div class="music-pane music-lyric" id="music-pane-lyric" data-pane="lyric" role="tabpanel" hidden>
+            <p class="music-note" id="music-lyric-note">放歌的时候歌词会滚。</p>
+            <div class="music-lyric-box" id="music-lyric-box"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -1400,12 +1479,12 @@
   <script src="./vendor/pixi-live2d-display-cubism4.min.js"></script>
   <script src="./assets/manga-wall/wall-data.js"></script>
   <script src="./assets/manga/manga-data.js"></script>
-  <script src="./assets/music/playlist.js"></script>
   <script src="./vendor/supabase.min.js"></script>
   <script src="./app.js"></script>
   <script src="./posts/posts-data.js"></script>
   <script src="./posts.js"></script>
   <script src="./rhythm-data.js"></script>
+  <script src="./music.js"></script>
   <script src="./account.js"></script>
   <script src="./rhythm.js"></script>
   <script src="./gacha.js"></script>

@@ -1405,11 +1405,17 @@
     baseH: 2804,
     fitScale: 1,
     current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
+    vel: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
     pointer: { x: 0, y: 0, active: false },
     blinkAt: -1,
     nextBlink: performance.now() + 2600,
+    doubleBlinkAt: -1,
     elapsed: 0,
     lastTime: performance.now(),
+    act: null,
+    nextAct: performance.now() + 4200,
+    sac: { x: 0, y: 0, next: performance.now() + 1500 },
+    music: { playing: false, at: 0 },
     applied: { eye: 1, gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0, breath: 0.46 }
   };
   var BLINK_DURATION = 360;
@@ -1434,6 +1440,35 @@
     return smooth((phase - 0.54) / 0.46);
   }
 
+  /* v15：弹簧跟随 + 偶发小动作（点头 / 歪头 / 瞟一眼 / 伸懒腰）+ 听歌时跟着点。
+     一阶 lerp 换成了带速度的二阶弹簧，停下来会自己回弹一点，看着不像贴图。 */
+  function springStep(key, target, stiffness, damping, dt) {
+    var cur = state.current[key];
+    var vel = (state.vel[key] += ((target - cur) * stiffness - state.vel[key] * damping) * dt);
+    state.current[key] = cur + vel * dt;
+  }
+
+  function pickAct(now) {
+    if (reduceMotion) { state.nextAct = now + 6000; return; }
+    var roll = Math.random();
+    var type = roll < 0.4 ? "nod" : roll < 0.76 ? "tilt" : roll < 0.92 ? "look" : "stretch";
+    state.act = {
+      type: type,
+      at: now,
+      dur: type === "nod" ? 900 : type === "tilt" ? 1150 : type === "look" ? 1500 : 1500,
+      dir: Math.random() < 0.5 ? -1 : 1
+    };
+    state.nextAct = now + 3400 + Math.random() * 5200;
+  }
+
+  function actOffset(now, type) {
+    if (!state.act || state.act.type !== type) return 0;
+    var p = (now - state.act.at) / state.act.dur;
+    if (p < 0) return 0;
+    if (p > 1) { state.act = null; return 0; }
+    return Math.sin(Math.PI * p) * state.act.dir;
+  }
+
   function applyParametersToCoreModel() {
     if (!state.ready) return;
     var now = performance.now();
@@ -1445,27 +1480,48 @@
     var px = tracking ? state.pointer.x : 0;
     var py = tracking ? state.pointer.y : 0;
 
+    /* 眨眼：偶尔连眨两下 */
+    if (state.blinkAt < 0 && state.doubleBlinkAt > 0 && now >= state.doubleBlinkAt) {
+      state.blinkAt = now;
+      state.doubleBlinkAt = -1;
+      state.nextBlink = now + 3200 + Math.random() * 3200;
+    }
     if (state.blinkAt < 0 && now >= state.nextBlink) {
       state.blinkAt = now;
-      state.nextBlink = now + 2800 + Math.random() * 2800;
+      state.nextBlink = now + 3000 + Math.random() * 3200;
+      if (!reduceMotion && Math.random() < 0.34) state.doubleBlinkAt = now + 300;
     }
     var pulse = state.blinkAt >= 0 ? blinkPulse(now) : 1;
     var appliedEye = pulse >= 0.5 ? 1 : 0;
 
-    /* v10.2: more visible follow, with separate frame-time smoothing for
-       eyes, head and body so the motion settles naturally instead of snapping. */
-    var followEye = lerpFactor(dt, 13);
-    var followHead = lerpFactor(dt, 8);
-    var followBody = lerpFactor(dt, 6);
-    var cur = state.current;
-    cur.gx += (px * 0.42 - cur.gx) * followEye;
-    cur.gy += (py * 0.32 - cur.gy) * followEye;
-    cur.hx += (px * 7.4 - cur.hx) * followHead;
-    cur.hy += (py * 4.8 - cur.hy) * followHead;
-    cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
-    cur.bx += (px * 5.8 - cur.bx) * followBody;
-    cur.by += (py * 1.95 - cur.by) * followBody;
-    cur.bz += (-px * 2.45 - cur.bz) * followBody;
+    if (!state.act && now >= state.nextAct) pickAct(now);
+    var nod = actOffset(now, "nod");
+    var tilt = actOffset(now, "tilt");
+    var look = actOffset(now, "look");
+    var stretch = actOffset(now, "stretch");
+
+    /* 眼珠：跟指针 + 小扫视，没人动也像在找东西看 */
+    if (!reduceMotion && now >= state.sac.next) {
+      state.sac.x = (Math.random() * 2 - 1) * 0.09;
+      state.sac.y = (Math.random() * 2 - 1) * 0.06;
+      state.sac.next = now + 1500 + Math.random() * 2200;
+    }
+    var eyeTx = px * 0.5 + (tracking ? 0 : state.sac.x) + look * 0.12;
+    var eyeTy = py * 0.38 + (tracking ? 0 : state.sac.y) + look * 0.05;
+    springStep("gx", clamp(eyeTx, -0.62, 0.62), 170, 21, dt);
+    springStep("gy", clamp(eyeTy, -0.5, 0.5), 160, 21, dt);
+
+    /* 头：快一点，带一点过冲 */
+    var musicOn = state.music.playing && !reduceMotion;
+    var beat = musicOn ? Math.sin((now - state.music.at) / 1000 * Math.PI * 1.6) : 0;
+    springStep("hx", clamp(px * 8.4 + tilt * 6.5 + look * 3.4, -11, 11), 115, 15.5, dt);
+    springStep("hy", clamp(py * 5.4 + nod * 5.8 + beat * 1.3, -8, 8), 110, 15.5, dt);
+    springStep("hz", clamp(px * 2.1 - px * py * 1.9 + tilt * 7.2 + nod * 1.4, -8.6, 8.6), 105, 15, dt);
+
+    /* 身体：慢一点、软一点，像有重量 */
+    springStep("bx", clamp(px * 6.4 + tilt * 3.2, -9, 9), 54, 11.5, dt);
+    springStep("by", clamp(py * 2.2 + nod * 1.6, -4.5, 4.5), 50, 11.5, dt);
+    springStep("bz", clamp(-px * 2.6 + tilt * 3.6, -8, 8), 48, 11.5, dt);
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1477,32 +1533,51 @@
     var set = function (id, value) { core.setParameterValueById(id, value); };
     set("ParamEyeROpen", appliedEye);
 
-    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.55, 0.55);
-    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.46, 0.46);
+    var appliedGx = clamp(state.current.gx + Math.sin(t * 0.47) * 0.016 * idle, -0.62, 0.62);
+    var appliedGy = clamp(state.current.gy + Math.cos(t * 0.39 + 0.4) * 0.012 * idle, -0.5, 0.5);
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
     set("ParamEyeBallRX", appliedGx);
     set("ParamEyeBallRY", appliedGy);
+    set("ParamEyeBallForm", 0);
     set("ParamEyeRForm", 0);
     set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(cur.hx + sway * 0.22, -9.5, 9.5);
-    var appliedHy = clamp(cur.hy + soft * 0.16, -7, 7);
-    var appliedHz = clamp(cur.hz + sway * 0.38, -7, 7);
+    var appliedHx = clamp(state.current.hx + sway * 0.2, -11, 11);
+    var appliedHy = clamp(state.current.hy + soft * 0.16, -8, 8);
+    var appliedHz = clamp(state.current.hz + sway * 0.34, -8.6, 8.6);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(cur.bx + bodyWave * 1.55, -8.4, 8.4);
-    var appliedBy = clamp(cur.by + soft * 0.55, -4.2, 4.2);
-    var appliedBz = clamp(cur.bz + bodyWave * 3.15, -7.4, 7.4);
-    var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
+    var appliedBx = clamp(state.current.bx + bodyWave * 1.6, -9, 9);
+    var appliedBy = clamp(state.current.by + soft * 0.55, -4.5, 4.5);
+    var appliedBz = clamp(state.current.bz + bodyWave * 3.2, -8, 8);
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);
     set("ParamBodyAngleZ", appliedBz);
+    set("ParamBustY", bodyWave * 1.1 + stretch * 2.4 + beat * 0.5);
+    set("ParamBodyLean", stretch * 1.6 + tilt * 1.2);
+
+    /* 嘴巴：放歌的时候轻轻开合，像在跟着哼 */
+    var mouth = musicOn ? 0.2 + 0.28 * Math.abs(Math.sin(t * 3.1)) : 0;
+    set("ParamMouthOpenY", mouth);
+    set("ParamMouthForm", musicOn ? 0.25 : 0.06 + nod * 0.1);
+    set("ParamCheek", musicOn ? 0.22 : 0.08 + tilt * 0.08);
+
+    /* 头发：慢半拍，把动作带出来 */
+    set("ParamHairAhoge2Y", Math.sin(t * 1.9) * 5 * idle + nod * 6);
+    set("ParamHairAhoge21", Math.sin(t * 1.4 + 0.6) * 3 * idle);
+    set("ParamHairAhoge22", Math.cos(t * 1.6) * 3 * idle);
+    set("ParamHairFront3Y", Math.sin(t * 1.7 + 0.4) * 2.4 * idle + nod * 2);
+    set("ParamHairBack1Y", Math.sin(t * 0.8) * 2 * idle);
+    set("ParamHairBack1C1", Math.sin(t * 0.9 + 1.1) * 2.2 * idle - tilt * 2);
+    set("ParamHairBack1R1", Math.sin(t * 0.7) * 2 * idle);
+
+    var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBreath", appliedBreath);
 
-    state.applied = { eye: appliedEye, gx: appliedGx, gy: appliedGy, hx: appliedHx, hy: appliedHy, hz: appliedHz, bx: appliedBx, by: appliedBy, bz: appliedBz, breath: appliedBreath };
+    state.applied = { eye: appliedEye, gx: appliedGx, gy: appliedGy, hx: appliedHx, hy: appliedHy, hz: appliedHz, bx: appliedBx, by: appliedBy, bz: appliedBz, breath: appliedBreath, act: state.act ? state.act.type : "", music: musicOn };
   }
 
   function fitModel() {
@@ -1553,10 +1628,21 @@
     if (event.detail && event.detail.id !== "home") state.pointer.active = false;
   });
 
-  mascotBlinkButton.addEventListener("click", function () { triggerBlink(mascotBlinkButton); });
+  mascotBlinkButton.addEventListener("click", function () {
+    triggerBlink(mascotBlinkButton);
+    if (!reduceMotion) state.act = { type: "tilt", at: performance.now(), dur: 800, dir: 1 };
+  });
   heroStage.addEventListener("click", function (event) {
     if (event.target && event.target.closest && event.target.closest("button, a")) return;
     triggerBlink(null);
+    if (!reduceMotion) state.act = { type: "look", at: performance.now(), dur: 700, dir: Math.random() < 0.5 ? -1 : 1 };
+  });
+  document.addEventListener("qish:music", function (event) {
+    var detail = event && event.detail ? event.detail : null;
+    state.music.playing = !!(detail && detail.playing);
+    state.music.at = performance.now();
+    if (state.music.playing && heroStage) heroStage.classList.add("is-listening");
+    else if (heroStage) heroStage.classList.remove("is-listening");
   });
 
   function showError(error) {
@@ -1862,355 +1948,6 @@
       setResume: function (index) {
         saveProgress(clamp(Math.round(Number(index) || 0), 0, pages.length - 1));
         return savedProgress;
-      }
-    };
-  }
-
-  /* ======================================================================
-     NEST RADIO · monochrome music player
-     - Playlist comes from assets/music/playlist.js (window.QISH_MUSIC).
-     - Audio files are local; nothing streams from a third party.
-     - Volume, mode and last track stay in localStorage.
-     ====================================================================== */
-
-  var MUSIC_KEY = "qish-music-v1";
-  var MUSIC_SRC_RE = /^\.\/assets\/music\/[\w.-]+\.(m4a|mp3|ogg|wav|aac)$/i;
-  var MUSIC_MODES = ["loop-all", "loop-one", "shuffle"];
-  var MUSIC_MODE_LABELS = { "loop-all": "列表循环", "loop-one": "单曲循环", "shuffle": "随机播放" };
-
-  function initMusicPlayer() {
-    var dock = $("#music-dock");
-    var audio = $("#music-audio");
-    if (!dock || !audio) return;
-
-    var config = window.QISH_MUSIC || {};
-    var tracks = (Array.isArray(config.tracks) ? config.tracks : []).filter(function (track) {
-      return track && typeof track.src === "string" && MUSIC_SRC_RE.test(track.src) &&
-        typeof track.title === "string" && track.title.trim();
-    });
-    if (!tracks.length) {
-      dock.hidden = true;
-      return;
-    }
-
-    var titleEl = $("#music-title");
-    var playButton = $("#music-play");
-    var prevButton = $("#music-prev");
-    var nextButton = $("#music-next");
-    var listToggle = $("#music-list-toggle");
-    var panel = $("#music-panel");
-    var panelClose = $("#music-panel-close");
-    var listEl = $("#music-list");
-    var seek = $("#music-seek");
-    var seekFill = $("#music-seek-fill");
-    var timeEl = $("#music-time");
-    var volumeInput = $("#music-volume");
-    var modeButton = $("#music-mode");
-    var collapseButton = $("#music-collapse");
-
-    var player = { index: 0, mode: "loop-all", volume: 0.8, loaded: false, failures: 0, warned: false, view: "collapsed" };
-
-    try {
-      var savedView = localStorage.getItem(MUSIC_KEY + "-view");
-      if (savedView === "expanded" || savedView === "collapsed") player.view = savedView;
-    } catch (error) { /* private mode */ }
-
-    try {
-      var saved = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
-      if (saved && typeof saved === "object") {
-        if (Number.isInteger(saved.index) && saved.index >= 0 && saved.index < tracks.length) player.index = saved.index;
-        if (MUSIC_MODES.indexOf(saved.mode) >= 0) player.mode = saved.mode;
-        if (typeof saved.volume === "number") player.volume = clamp(saved.volume, 0, 1);
-      }
-    } catch (error) { /* private mode */ }
-
-    function persist() {
-      try {
-        localStorage.setItem(MUSIC_KEY, JSON.stringify({ index: player.index, mode: player.mode, volume: player.volume }));
-      } catch (error) { /* private mode */ }
-    }
-
-    function formatTime(seconds) {
-      if (!isFinite(seconds) || seconds < 0) return "0:00";
-      var total = Math.round(seconds);
-      return Math.floor(total / 60) + ":" + pad2(total % 60);
-    }
-
-    function buildList() {
-      var fragment = document.createDocumentFragment();
-      tracks.forEach(function (track, index) {
-        var item = document.createElement("li");
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "music-item";
-        button.dataset.track = String(index);
-
-        var num = document.createElement("span");
-        num.className = "music-item-num";
-        num.textContent = pad2(index + 1);
-
-        var text = document.createElement("span");
-        text.className = "music-item-text";
-        var name = document.createElement("strong");
-        name.textContent = track.title.trim();
-        var artist = document.createElement("small");
-        artist.textContent = (track.artist || "NEST RADIO").trim();
-        text.appendChild(name);
-        text.appendChild(artist);
-
-        var mark = document.createElement("span");
-        mark.className = "music-item-mark";
-        mark.setAttribute("aria-hidden", "true");
-        mark.textContent = "♪";
-
-        button.appendChild(num);
-        button.appendChild(text);
-        button.appendChild(mark);
-        item.appendChild(button);
-        fragment.appendChild(item);
-      });
-      listEl.replaceChildren(fragment);
-    }
-
-    function markActive() {
-      $$(".music-item", listEl).forEach(function (item) {
-        var on = Number(item.dataset.track) === player.index;
-        item.classList.toggle("is-current", on);
-        item.setAttribute("aria-current", on ? "true" : "false");
-      });
-    }
-
-    function updateTime() {
-      var duration = audio.duration;
-      var ratio = isFinite(duration) && duration > 0 ? audio.currentTime / duration : 0;
-      seekFill.style.width = (clamp(ratio, 0, 1) * 100).toFixed(2) + "%";
-      seek.setAttribute("aria-valuenow", String(Math.round(clamp(ratio, 0, 1) * 100)));
-      timeEl.textContent = formatTime(audio.currentTime) + " / " + formatTime(duration);
-      dock.classList.toggle("is-loaded", isFinite(duration) && duration > 0);
-    }
-
-    function setPlaying(on) {
-      dock.classList.toggle("is-playing", on);
-      playButton.setAttribute("aria-pressed", String(on));
-      playButton.setAttribute("aria-label", on ? "暂停" : "播放");
-    }
-
-    function setTrack(index, autoplay) {
-      player.index = ((index % tracks.length) + tracks.length) % tracks.length;
-      var track = tracks[player.index];
-      audio.src = track.src;
-      player.loaded = true;
-      titleEl.textContent = track.title.trim();
-      titleEl.title = track.title.trim() + (track.artist ? " · " + track.artist.trim() : "");
-      markActive();
-      updateTime();
-      persist();
-      if (autoplay) {
-        var promise = audio.play();
-        if (promise && promise.catch) {
-          promise.catch(function () { setPlaying(false); });
-        }
-      }
-    }
-
-    function playCurrent() {
-      if (!player.loaded) {
-        setTrack(player.index, true);
-        return;
-      }
-      var promise = audio.play();
-      if (promise && promise.catch) {
-        promise.catch(function () {
-          setPlaying(false);
-          showToast("浏览器拦了自动播放，点播放。", true);
-        });
-      }
-    }
-
-    function stepTrack(delta, autoplay) {
-      var shouldPlay = autoplay === true || !audio.paused;
-      if (player.mode === "shuffle" && delta > 0 && tracks.length > 1) {
-        var pick = player.index;
-        while (pick === player.index) pick = Math.floor(Math.random() * tracks.length);
-        setTrack(pick, shouldPlay);
-        return;
-      }
-      setTrack(player.index + delta, shouldPlay);
-    }
-
-    function cycleMode() {
-      var next = MUSIC_MODES[(MUSIC_MODES.indexOf(player.mode) + 1) % MUSIC_MODES.length];
-      player.mode = next;
-      modeButton.textContent = MUSIC_MODE_LABELS[next];
-      modeButton.setAttribute("aria-pressed", String(next !== "loop-all"));
-      modeButton.classList.toggle("is-on", next !== "loop-all");
-      persist();
-    }
-
-    function seekTo(clientX) {
-      if (!isFinite(audio.duration) || audio.duration <= 0) return;
-      var rect = seek.getBoundingClientRect();
-      var ratio = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
-      audio.currentTime = ratio * audio.duration;
-      updateTime();
-    }
-
-    buildList();
-    markActive();
-    audio.volume = player.volume;
-    volumeInput.value = String(Math.round(player.volume * 100));
-    modeButton.textContent = MUSIC_MODE_LABELS[player.mode];
-    modeButton.classList.toggle("is-on", player.mode !== "loop-all");
-    titleEl.textContent = tracks[player.index].title.trim();
-    updateTime();
-    setView(player.view);
-
-    playButton.addEventListener("click", function () {
-      if (!player.loaded) playCurrent();
-      else if (audio.paused) playCurrent();
-      else audio.pause();
-    });
-
-    prevButton.addEventListener("click", function () {
-      if (audio.currentTime > 3.2 && isFinite(audio.duration)) {
-        audio.currentTime = 0;
-        updateTime();
-        return;
-      }
-      stepTrack(-1, false);
-    });
-    nextButton.addEventListener("click", function () { stepTrack(1, false); });
-
-    listEl.addEventListener("click", function (event) {
-      var button = event.target.closest("[data-track]");
-      if (!button) return;
-      setTrack(Number(button.dataset.track), true);
-    });
-
-    function setPanel(open) {
-      panel.hidden = !open;
-      dock.classList.toggle("is-open", open);
-      listToggle.setAttribute("aria-expanded", String(open));
-      listToggle.setAttribute("aria-label", open ? "收起歌单" : "打开歌单");
-    }
-
-    function setView(view) {
-      var expanded = view === "expanded";
-      player.view = expanded ? "expanded" : "collapsed";
-      dock.dataset.mode = player.view;
-      if (!expanded) setPanel(false);
-      if (collapseButton) {
-        collapseButton.setAttribute("aria-expanded", String(expanded));
-        collapseButton.setAttribute("aria-label", expanded ? "收起播放器" : "展开播放器");
-      }
-      try {
-        localStorage.setItem(MUSIC_KEY + "-view", player.view);
-      } catch (error) { /* private mode */ }
-    }
-    listToggle.addEventListener("click", function () { setPanel(panel.hidden); });
-    panelClose.addEventListener("click", function () { setPanel(false); });
-
-    function toggleView() {
-      setView(player.view === "expanded" ? "collapsed" : "expanded");
-    }
-    if (collapseButton) collapseButton.addEventListener("click", toggleView);
-    var musicInfo = $(".music-info", dock);
-    if (musicInfo) {
-      musicInfo.addEventListener("click", function () {
-        if (player.view === "collapsed") setView("expanded");
-      });
-    }
-
-    seek.addEventListener("pointerdown", function (event) {
-      seek.setPointerCapture(event.pointerId);
-      seekTo(event.clientX);
-    });
-    seek.addEventListener("pointermove", function (event) {
-      if (seek.hasPointerCapture && seek.hasPointerCapture(event.pointerId)) seekTo(event.clientX);
-    });
-    seek.addEventListener("keydown", function (event) {
-      if (!isFinite(audio.duration)) return;
-      if (event.key === "ArrowRight") { event.preventDefault(); audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); updateTime(); }
-      else if (event.key === "ArrowLeft") { event.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 5); updateTime(); }
-    });
-
-    volumeInput.addEventListener("input", function () {
-      player.volume = clamp(Number(volumeInput.value) / 100, 0, 1);
-      audio.volume = player.volume;
-      audio.muted = player.volume === 0;
-      persist();
-    });
-
-    modeButton.addEventListener("click", cycleMode);
-
-    audio.addEventListener("play", function () {
-      setPlaying(true);
-      player.failures = 0;
-      if ("mediaSession" in navigator) {
-        try {
-          navigator.mediaSession.metadata = new window.MediaMetadata({
-            title: tracks[player.index].title.trim(),
-            artist: (tracks[player.index].artist || "QISHの窝").trim(),
-            album: "收音机"
-          });
-        } catch (error) { /* older browsers */ }
-      }
-    });
-    audio.addEventListener("pause", function () { setPlaying(false); });
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", updateTime);
-    audio.addEventListener("durationchange", updateTime);
-    audio.addEventListener("ended", function () {
-      if (player.mode === "loop-one") {
-        audio.currentTime = 0;
-        playCurrent();
-        return;
-      }
-      stepTrack(1, true);
-    });
-    audio.addEventListener("error", function () {
-      if (!player.loaded) return;
-      player.failures += 1;
-      if (!player.warned) {
-        player.warned = true;
-        showToast("找不到这首歌，放 assets/music/ 并登记。", true);
-      }
-      if (player.failures >= tracks.length) {
-        setPlaying(false);
-        return;
-      }
-      setTrack(player.index + 1, false);
-    });
-
-    if ("mediaSession" in navigator && navigator.mediaSession.setActionHandler) {
-      try {
-        navigator.mediaSession.setActionHandler("play", playCurrent);
-        navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
-        navigator.mediaSession.setActionHandler("previoustrack", function () { stepTrack(-1, false); });
-        navigator.mediaSession.setActionHandler("nexttrack", function () { stepTrack(1, false); });
-      } catch (error) { /* not supported */ }
-    }
-
-    window.__QISH_MUSIC__ = {
-      get tracks() { return tracks.map(function (t) { return { title: t.title, artist: t.artist, src: t.src }; }); },
-      get index() { return player.index; },
-      get playing() { return !audio.paused; },
-      get volume() { return audio.volume; },
-      get mode() { return player.mode; },
-      play: playCurrent,
-      pause: function () { audio.pause(); },
-      next: function () { stepTrack(1, false); },
-      prev: function () { stepTrack(-1, false); },
-      select: function (index) { setTrack(index, true); },
-      open: function () { setView("expanded"); },
-      selectAndOpen: function (index) {
-        setView("expanded");
-        var target = ((Number(index) % tracks.length) + tracks.length) % tracks.length;
-        if (player.loaded && player.index === target) {
-          if (audio.paused) playCurrent();
-          return;
-        }
-        setTrack(target, true);
       }
     };
   }
@@ -2590,7 +2327,6 @@
 
   buildMangaWall();
   initMangaReader();
-  initMusicPlayer();
   galleryReadyPromise = initGallery();
   document.addEventListener("qish:page", function (event) {
     var detail = event && event.detail ? event.detail : null;

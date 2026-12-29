@@ -1,5 +1,17 @@
 # QA 报告 · QISHの窝
 
+## v15.0 梓更灵动 + 聊天对齐/皮肤 + 网易云电台（2026-12-29）
+
+- **结果**：`site-version=qish-nest-v15.0`，`qa/qish_nest_v15_qa.py` 共 **45 项 / 45 通过**（`failed = []`），结果在 `qa/qish_nest_v15_qa.result.json`，截图在 `qa/shots/`。
+- **梓在动**：`#model-stage.is-ready` 为真；对舞台连拍 4 帧（间隔 420ms）算帧差 **2.62% / 3.19% / 2.71%**（阈值 0.3%），canvas 有尺寸且不透明。听歌时 `is-listening` 加上、声波条不在暂停态。
+- **聊天对齐（两次量）**：注入 4 条假消息后逐条量 `昵称 rect.left` 与 `气泡 rect.left + padding`，桌面 `[0, 0]`、手机 `[0, 0, 0, 0, 0, 0]`（差 0px）。自己的消息 `bubbleRight=1322`、`textRight=1309`，气泡没被挤压。
+- **气泡 / 头像框**：面板能开（`hidden=false`），气泡 4 个 chip、头像框 4 个 chip；`setChatStyle({bubble:'paper',frame:'dots'})` 落到 `html[data-chat-bubble/Frame]` 并写进 `localStorage['qish-chat-style-v1']`；`burst` 确实走 `clip-path: polygon(...)`，`tape` 是半透底色、`ink` 是实心墨块，三种皮肤样式哈希不同。
+- **旧收音机拆干净**：页面里没有 `script[src*="playlist.js"]`、没有 `.music-disc`、没有 `.music-list-toggle`；`assets/music/` 下的 3 个 m4a 与 playlist.js 已 `git rm`。
+- **播放器**：打开后 `#music-stage` 可见、`html.music-open` 锁滚动、标题「窝内电台」、搜索框 / 队列 / 歌词三块都在、左栏 30 根声波条；喂一首直链 11 秒后 `currentTime=10s`、`duration=232s`、未暂停，拖进度 10s → 116s，模式「列表循环 → 单曲循环 → 列表循环」，队列里 1 首，能关。
+- **手机**：播放器 sheet `390×844`（整屏）、无横向溢出，手机上也播得起来；手机聊天昵称对齐同上；样式面板能开。
+- **逐页**：13 页（首页 / 关于 / 番剧 / 图片 / 漫画 / 日志 / 音游 / 抽卡 / 留言 / 足迹 / 聊天 / 封底 / 页脚）逐页切过去，`scrollWidth - innerWidth <= 1`，桌面与手机都没有 JS 报错。
+- **已知不稳定（不是本站代码）**：网易云那三个公开镜像会抽风（gdstudio 偶发 503 / Cloudflare 拦截或 9 秒不回、i-meto 的 pic 401、vkeys 常 503）。表现是：搜索结果偶尔要等一次自动重试，或封面补不上就留唱片占位；`320k` 直链拿不到时退回流地址，起播要等几秒。真机上点播放是有手势的，不会像无头浏览器那样被自动播放策略拦。
+
 ## v14.0 日志留白 + 相册上云 + 删解释字 + 手机按键验收（2026-12-29）
 
 - **结果**：`site-version=qish-nest-v14.0`，`qa/qish_nest_v14_qa.py` 共 **203 项 / 203 通过**（`failed = []`）。

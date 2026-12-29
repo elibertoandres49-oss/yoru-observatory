@@ -1979,9 +1979,105 @@
     });
   }
 
+  /* ======================================================================
+     聊天气泡 + 头像框（只改自己的那条，别人保持默认）
+     ====================================================================== */
+  var CHAT_STYLE_KEY = "qish-chat-style-v1";
+  var CHAT_BUBBLES = [
+    { id: "ink", name: "墨块" },
+    { id: "paper", name: "白纸" },
+    { id: "tape", name: "胶带" },
+    { id: "burst", name: "爆炸" }
+  ];
+  var CHAT_FRAMES = [
+    { id: "none", name: "无框" },
+    { id: "bold", name: "粗框" },
+    { id: "dots", name: "网点" },
+    { id: "twin", name: "双线" }
+  ];
+  var chatStyle = { bubble: "ink", frame: "bold" };
+
+  function readChatStyle() {
+    var raw = null;
+    try { raw = localStorage.getItem(CHAT_STYLE_KEY); } catch (error) { raw = null; }
+    if (!raw) return;
+    var saved = null;
+    try { saved = JSON.parse(raw); } catch (error) { saved = null; }
+    if (!saved) return;
+    if (CHAT_BUBBLES.some(function (item) { return item.id === saved.bubble; })) chatStyle.bubble = saved.bubble;
+    if (CHAT_FRAMES.some(function (item) { return item.id === saved.frame; })) chatStyle.frame = saved.frame;
+  }
+
+  function paintChatStyle() {
+    document.documentElement.dataset.chatBubble = chatStyle.bubble;
+    document.documentElement.dataset.chatFrame = chatStyle.frame;
+  }
+
+  function saveChatStyle() {
+    try { localStorage.setItem(CHAT_STYLE_KEY, JSON.stringify(chatStyle)); } catch (error) { /* 隐私模式 */ }
+    paintChatStyle();
+    $$(".chat-style-chip").forEach(function (chip) {
+      var on = chip.dataset.bubble ? chip.dataset.bubble === chatStyle.bubble : chip.dataset.frame === chatStyle.frame;
+      chip.classList.toggle("is-on", on);
+      chip.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  function buildChatStyleChip(option, kind) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chat-style-chip chat-style-chip-" + kind;
+    chip.dataset[kind] = option.id;
+    chip.setAttribute("aria-label", option.name);
+    chip.innerHTML = '<span class="chat-style-preview" aria-hidden="true"><i></i></span><span class="chat-style-name"></span>';
+    chip.querySelector(".chat-style-name").textContent = option.name;
+    chip.addEventListener("click", function () {
+      if (kind === "bubble") chatStyle.bubble = option.id;
+      else chatStyle.frame = option.id;
+      saveChatStyle();
+    });
+    return chip;
+  }
+
+  function initChatStyle() {
+    readChatStyle();
+    paintChatStyle();
+    var toggle = $("#chat-style-toggle");
+    var panel = $("#chat-style-panel");
+    var bubbleRow = $("#chat-bubble-options");
+    var frameRow = $("#chat-frame-options");
+    if (bubbleRow && !bubbleRow.childElementCount) {
+      CHAT_BUBBLES.forEach(function (option) { bubbleRow.appendChild(buildChatStyleChip(option, "bubble")); });
+    }
+    if (frameRow && !frameRow.childElementCount) {
+      CHAT_FRAMES.forEach(function (option) { frameRow.appendChild(buildChatStyleChip(option, "frame")); });
+    }
+    saveChatStyle();
+    if (!toggle || !panel) return;
+    toggle.addEventListener("click", function () {
+      var next = panel.hidden;
+      panel.hidden = !next;
+      toggle.setAttribute("aria-expanded", String(next));
+    });
+    document.addEventListener("click", function (event) {
+      if (panel.hidden) return;
+      var target = event.target;
+      if (target.closest && (target.closest("#chat-style-panel") || target.closest("#chat-style-toggle"))) return;
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        panel.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   async function boot() {
     cacheElements();
     wire();
+    initChatStyle();
     renderAccount();
     renderGuestbookState();
     renderChatState();
@@ -2047,6 +2143,13 @@
   /* 给自动化留的只读接口 */
   window.__QISH_ACCOUNT__ = {
     get user() { return app.user ? { id: app.user.id, email: app.user.email } : null; },
+    get chatStyle() { return { bubble: chatStyle.bubble, frame: chatStyle.frame }; },
+    setChatStyle: function (next) {
+      if (next && CHAT_BUBBLES.some(function (item) { return item.id === next.bubble; })) chatStyle.bubble = next.bubble;
+      if (next && CHAT_FRAMES.some(function (item) { return item.id === next.frame; })) chatStyle.frame = next.frame;
+      saveChatStyle();
+      return { bubble: chatStyle.bubble, frame: chatStyle.frame };
+    },
     get nickname() { return app.user ? nickOf(app.user, app.profile) : null; },
     get bio() { return app.bio || ""; },
     get avatar() { return app.avatar || ""; },

@@ -185,19 +185,21 @@
   var photoDialogRemove = $("#photo-dialog-remove");
   var toastEl = $("#toast");
 
-  var GALLERY_DB_NAME = "qish-after-school-gallery";
-  var GALLERY_STORE = "photos";
   var MAX_PHOTOS = 60;
   var MAX_FILE_SIZE = 20 * 1024 * 1024;
-  var PRIVACY_DEFAULT = "照片只在本机，别人看不到。清浏览器数据就没了。";
-  var PRIVACY_SESSION_ONLY = "浏览器存不了：照片这次能看到，刷新就没了。";
+  var CLOUD_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
+  var CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+  var GALLERY_TABLE = "qish_gallery";
+  var GALLERY_BUCKET = "qish-gallery";
+  var MAX_UPLOAD_SIDE = 1800;
+  var UPLOAD_QUALITY = 0.86;
   var ALLOWED_MIME = { "image/jpeg": true, "image/jpg": true, "image/png": true, "image/webp": true, "image/gif": true, "image/avif": true, "image/bmp": true };
   var ALLOWED_EXT = { jpg: true, jpeg: true, png: true, webp: true, gif: true, avif: true, bmp: true };
 
   var gallery = {
     ready: false,
-    persistent: true,
-    db: null,
+    sb: null,
+    user: null,
     photos: [],
     importing: false,
     dialogIndex: -1,
@@ -264,63 +266,129 @@
       image.src = url;
     });
   }
-  function updatePrivacyNote() {
-    if (!galleryPrivacyText) return;
-    galleryPrivacyText.textContent = gallery.persistent ? PRIVACY_DEFAULT : PRIVACY_SESSION_ONLY;
-  }
-  function openGalleryDb() {
-    return new Promise(function (resolve, reject) {
-      if (!("indexedDB" in window)) { reject(new Error("IndexedDB unavailable")); return; }
-      var request;
-      try { request = window.indexedDB.open(GALLERY_DB_NAME, 1); }
-      catch (error) { reject(error); return; }
-      request.onupgradeneeded = function () {
-        var db = request.result;
-        if (!db.objectStoreNames.contains(GALLERY_STORE)) db.createObjectStore(GALLERY_STORE, { keyPath: "id" });
-      };
-      request.onsuccess = function () { resolve(request.result); };
-      request.onerror = function () { reject(request.error || new Error("IndexedDB open failed")); };
-      request.onblocked = function () { reject(new Error("IndexedDB blocked")); };
-    });
-  }
-  function idbRequest(request) {
-    return new Promise(function (resolve, reject) {
-      request.onsuccess = function () { resolve(request.result); };
-      request.onerror = function () { reject(request.error || new Error("IndexedDB request failed")); };
-    });
-  }
-  function loadGalleryRecords() {
-    return idbRequest(gallery.db.transaction(GALLERY_STORE, "readonly").objectStore(GALLERY_STORE).getAll());
-  }
-  function saveGalleryRecords(photos) {
-    return new Promise(function (resolve, reject) {
-      var tx = gallery.db.transaction(GALLERY_STORE, "readwrite");
-      var store = tx.objectStore(GALLERY_STORE);
-      photos.forEach(function (photo) {
-        store.put({ id: photo.id, name: photo.name, type: photo.type, blob: photo.blob, addedAt: photo.addedAt, width: photo.width, height: photo.height });
+  function updatePrivacyNote() { /* 说明文字已删，这里留空 */ }
+  function cloudClient() {
+    if (gallery.sb) return gallery.sb;
+    if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+    try {
+      gallery.sb = window.supabase.createClient(CLOUD_URL, CLOUD_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, storageKey: "sb-gmrzngjwwqftkwatrqcd-auth-token" }
       });
-      tx.oncomplete = function () { resolve(); };
-      tx.onerror = function () { reject(tx.error || new Error("IndexedDB save failed")); };
-      tx.onabort = function () { reject(tx.error || new Error("IndexedDB save aborted")); };
+    } catch (error) { gallery.sb = null; }
+    return gallery.sb;
+  }
+  async function currentUser() {
+    var sb = cloudClient();
+    if (!sb) return null;
+    try {
+      var res = await sb.auth.getSession();
+      var session = res && res.data ? res.data.session : null;
+      gallery.user = session && session.user ? session.user : null;
+    } catch (error) { gallery.user = null; }
+    return gallery.user;
+  }
+  function profileNick() {
+    try {
+      var raw = JSON.parse(window.localStorage.getItem("qish-profile-v1") || "null");
+      if (raw && typeof raw === "object") return String(raw.nickname || raw.nick || "").slice(0, 24);
+    } catch (error) { /* ignore */ }
+    return "";
+  }
+  function publicUrlOf(path) {
+    var sb = cloudClient();
+    if (!sb || !path) return "";
+    try {
+      var out = sb.storage.from(GALLERY_BUCKET).getPublicUrl(path);
+      return out && out.data ? out.data.publicUrl : "";
+    } catch (error) { return ""; }
+  }
+  function cloudPhoto(row) {
+    return {
+      id: String(row.id),
+      name: row.name || "照片",
+      nick: row.nick || "",
+      path: row.path || "",
+      url: publicUrlOf(row.path),
+      width: row.width || 0,
+      height: row.height || 0,
+      mine: !!(gallery.user && row.user_id && String(row.user_id) === String(gallery.user.id))
+    };
+  }
+  async function loadCloudPhotos() {
+    var sb = cloudClient();
+    if (!sb) return [];
+    var res = await sb
+      .from(GALLERY_TABLE)
+      .select("id,name,path,nick,width,height,user_id,created_at")
+      .order("created_at", { ascending: false })
+      .limit(MAX_PHOTOS);
+    if (res.error) throw res.error;
+    return (res.data || []).map(cloudPhoto);
+  }
+  async function reloadCloudPhotos() {
+    try {
+      await currentUser();
+      gallery.photos = await loadCloudPhotos();
+    } catch (error) {
+      gallery.photos = [];
+    }
+    renderGallery();
+    return gallery.photos;
+  }
+  function shrinkImage(file, maxSide, quality) {
+    return new Promise(function (resolve) {
+      if (!window.createImageBitmap) { resolve(null); return; }
+      window.createImageBitmap(file).then(function (bitmap) {
+        var scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+        var width = Math.max(1, Math.round(bitmap.width * scale));
+        var height = Math.max(1, Math.round(bitmap.height * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) { resolve(null); return; }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(bitmap, 0, 0, width, height);
+        if (typeof bitmap.close === "function") bitmap.close();
+        canvas.toBlob(function (blob) { resolve(blob); }, "image/jpeg", quality);
+      }).catch(function () { resolve(null); });
     });
   }
-  function deleteGalleryRecord(id) {
-    return new Promise(function (resolve, reject) {
-      var tx = gallery.db.transaction(GALLERY_STORE, "readwrite");
-      tx.objectStore(GALLERY_STORE).delete(id);
-      tx.oncomplete = function () { resolve(); };
-      tx.onerror = function () { reject(tx.error || new Error("IndexedDB delete failed")); };
-      tx.onabort = function () { reject(tx.error || new Error("IndexedDB delete aborted")); };
-    });
+  async function uploadPhoto(photo, user) {
+    var sb = cloudClient();
+    if (!sb) throw new Error("no client");
+    var blob = photo.blob;
+    var type = photo.type;
+    var ext = extensionOf(photo.name) || "jpg";
+    if (type !== "image/gif" && (blob.size > 1.6 * 1024 * 1024 || Math.max(photo.width, photo.height) > MAX_UPLOAD_SIDE)) {
+      var small = await shrinkImage(blob, MAX_UPLOAD_SIDE, UPLOAD_QUALITY);
+      if (small) { blob = small; type = "image/jpeg"; ext = "jpg"; }
+    }
+    if (!/^(image\/jpeg|image\/png|image\/webp|image\/gif|image\/avif|image\/bmp)$/.test(type)) { type = "image/jpeg"; ext = "jpg"; }
+    var path = String(user.id) + "/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+    var up = await sb.storage.from(GALLERY_BUCKET).upload(path, blob, { contentType: type, upsert: false, cacheControl: "31536000" });
+    if (up.error) throw up.error;
+    var ins = await sb.from(GALLERY_TABLE).insert({
+      user_id: user.id,
+      name: shortName(photo.name),
+      path: path,
+      nick: profileNick(),
+      width: photo.width,
+      height: photo.height
+    }).select("id,name,path,nick,width,height,user_id").single();
+    if (ins.error) {
+      try { await sb.storage.from(GALLERY_BUCKET).remove([path]); } catch (error) { /* ignore */ }
+      throw ins.error;
+    }
+    return ins.data;
   }
-  function clearGalleryRecords() {
-    return new Promise(function (resolve, reject) {
-      var tx = gallery.db.transaction(GALLERY_STORE, "readwrite");
-      tx.objectStore(GALLERY_STORE).clear();
-      tx.oncomplete = function () { resolve(); };
-      tx.onerror = function () { reject(tx.error || new Error("IndexedDB clear failed")); };
-      tx.onabort = function () { reject(tx.error || new Error("IndexedDB clear aborted")); };
-    });
+  async function removeCloudPhoto(photo) {
+    var sb = cloudClient();
+    if (!sb) throw new Error("no client");
+    var del = await sb.from(GALLERY_TABLE).delete().eq("id", photo.id);
+    if (del.error) throw del.error;
+    try { await sb.storage.from(GALLERY_BUCKET).remove([photo.path]); } catch (error) { /* 对象可能已不在 */ }
   }
   function createPhotoCard(photo, index) {
     var card = document.createElement("figure");
@@ -359,16 +427,18 @@
     name.className = "photo-name";
     name.textContent = photo.name;
     name.title = photo.name;
-    var removeButton = document.createElement("button");
-    removeButton.type = "button";
-    removeButton.className = "photo-remove";
-    removeButton.setAttribute("data-remove-photo", photo.id);
-    removeButton.setAttribute("aria-label", "删除照片 " + (index + 1) + "：" + photo.name);
-    removeButton.title = "删除这张照片";
-    removeButton.textContent = "×";
     caption.appendChild(frameIndex);
     caption.appendChild(name);
-    caption.appendChild(removeButton);
+    if (photo.mine) {
+      var removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "photo-remove";
+      removeButton.setAttribute("data-remove-photo", photo.id);
+      removeButton.setAttribute("aria-label", "删除照片 " + (index + 1) + "：" + photo.name);
+      removeButton.title = "删除这张照片";
+      removeButton.textContent = "×";
+      caption.appendChild(removeButton);
+    }
     card.appendChild(openButton);
     card.appendChild(caption);
     return card;
@@ -408,6 +478,13 @@
     if (gallery.importing) return;
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
+    var user = await currentUser();
+    if (!user) {
+      showToast("先登录再传照片。", true);
+      var trigger = document.getElementById("account-trigger");
+      if (trigger) trigger.click();
+      return;
+    }
     setGalleryBusy(true);
     try {
       var room = Math.max(0, MAX_PHOTOS - gallery.photos.length);
@@ -421,38 +498,41 @@
         var dimensions = await probeImage(file);
         if (!dimensions) { rejected.decode += 1; continue; }
         accepted.push({
-          id: makePhotoId(),
-          name: file.name || "未命名照片",
+          name: file.name || "照片",
           type: mimeForFile(file),
           blob: file,
-          addedAt: Date.now() + accepted.length,
           width: dimensions.width,
-          height: dimensions.height,
-          url: URL.createObjectURL(file)
+          height: dimensions.height
         });
       }
-      if (accepted.length) {
-        var saved = false;
-        if (gallery.persistent && gallery.db) {
-          try { await saveGalleryRecords(accepted); saved = true; }
-          catch (error) { saved = false; }
-        }
-        if (!saved) gallery.persistent = false;
-        gallery.photos = accepted.slice().reverse().concat(gallery.photos);
+      var uploaded = 0;
+      var failed = 0;
+      for (var j = 0; j < accepted.length; j += 1) {
+        try {
+          var row = await uploadPhoto(accepted[j], user);
+          var fresh = cloudPhoto(row);
+          fresh.mine = true;
+          gallery.photos.unshift(fresh);
+          uploaded += 1;
+        } catch (error) { failed += 1; }
         renderGallery();
-        var parts = ["已添加 " + accepted.length + " 张照片" + (saved ? "" : "。浏览器未能持久保存，仅本次打开可见")];
-        if (rejected.limit) parts.push("最多 " + MAX_PHOTOS + " 张，另外 " + rejected.limit + " 张没进");
-        if (rejected.types) parts.push(rejected.types + " 个文件格式不对");
-        if (rejected.sizes) parts.push(rejected.sizes + " 张超过 20MB");
-        if (rejected.decode) parts.push(rejected.decode + " 个文件读不出来");
+      }
+      if (uploaded) {
+        var parts = ["传好 " + uploaded + " 张"];
+        if (failed) parts.push(failed + " 张没传上去");
+        if (rejected.limit) parts.push("最多 " + MAX_PHOTOS + " 张");
+        if (rejected.types) parts.push(rejected.types + " 个不是图片");
+        if (rejected.sizes) parts.push(rejected.sizes + " 张太大");
+        if (rejected.decode) parts.push(rejected.decode + " 张读不出来");
         showToast(parts.join("；"), false);
       } else {
         var reasons = [];
+        if (failed) reasons.push("没传上去，看看网络或登录状态");
         if (rejected.limit) reasons.push("相册最多 " + MAX_PHOTOS + " 张，先删几张");
-        if (rejected.types) reasons.push(rejected.types + " 个文件格式不对");
+        if (rejected.types) reasons.push(rejected.types + " 个文件不是图片");
         if (rejected.sizes) reasons.push(rejected.sizes + " 张超过 20MB");
-        if (rejected.decode) reasons.push(rejected.decode + " 个文件读不出来");
-        showToast(reasons.length ? reasons.join("；") : "没有能导入的照片", true);
+        if (rejected.decode) reasons.push(rejected.decode + " 张读不出来");
+        showToast(reasons.length ? reasons.join("；") : "没有能传的照片", true);
       }
     } finally {
       setGalleryBusy(false);
@@ -461,33 +541,42 @@
   async function deletePhoto(id) {
     var index = findPhotoIndex(id);
     if (index < 0) return false;
-    var removed = gallery.photos[index];
-    if (gallery.persistent && gallery.db) {
-      try { await deleteGalleryRecord(id); }
-      catch (error) { gallery.persistent = false; }
+    var target = gallery.photos[index];
+    if (!target.mine) {
+      showToast("这张是别人传的，删不了。", true);
+      return false;
     }
+    setGalleryBusy(true);
+    try { await removeCloudPhoto(target); }
+    catch (error) {
+      setGalleryBusy(false);
+      showToast("没删掉，稍后再试。", true);
+      return false;
+    }
+    setGalleryBusy(false);
     index = findPhotoIndex(id);
-    if (index >= 0) {
-      gallery.photos.splice(index, 1);
-      try { URL.revokeObjectURL(removed.url); } catch (error) { /* ignore */ }
-    }
+    if (index >= 0) gallery.photos.splice(index, 1);
     renderGallery();
-    showToast("已移除「" + shortName(removed.name) + "」", false);
+    showToast("已删掉一张。", false);
     return true;
   }
   async function clearAllPhotos() {
-    if (gallery.importing || !gallery.photos.length) return;
-    if (!window.confirm("清空相册里的 " + gallery.photos.length + " 张照片？删了就没了。")) return;
-    if (gallery.persistent && gallery.db) {
-      try { await clearGalleryRecords(); }
-      catch (error) { showToast("清空失败，稍后再试。", true); return; }
+    if (gallery.importing) return;
+    var mine = gallery.photos.filter(function (photo) { return photo.mine; });
+    if (!mine.length) {
+      showToast("没有你能删的照片。", true);
+      return;
     }
-    var removed = gallery.photos.slice();
-    gallery.photos = [];
-    removed.forEach(function (photo) { try { URL.revokeObjectURL(photo.url); } catch (error) { /* ignore */ } });
+    if (!window.confirm("删掉你传的 " + mine.length + " 张照片？删了就没了。")) return;
+    setGalleryBusy(true);
+    for (var i = 0; i < mine.length; i += 1) {
+      try { await removeCloudPhoto(mine[i]); } catch (error) { /* 跳过的稍后再说 */ }
+    }
+    setGalleryBusy(false);
+    gallery.photos = gallery.photos.filter(function (photo) { return !photo.mine; });
     if (photoDialog.open) photoDialog.close();
     renderGallery();
-    showToast("相册空了", false);
+    showToast("清好了。", false);
     window.setTimeout(function () {
       var fallback = gallery.photos.length ? $(".photo-open", galleryGrid) : galleryPick;
       if (fallback) fallback.focus({ preventScroll: true });
@@ -502,7 +591,7 @@
     photoDialogImg.alt = photo.name;
     photoDialogCount.textContent = pad2(gallery.dialogIndex + 1) + " / " + pad2(gallery.photos.length);
     photoDialogTitle.textContent = photo.name;
-    photoDialogSub.textContent = (photo.width && photo.height ? photo.width + " × " + photo.height + " px · " : "") + "只存本机";
+    photoDialogSub.textContent = (photo.width && photo.height ? photo.width + " × " + photo.height + " px · " : "") + (photo.mine ? "我传的" : (photo.nick || "别人传的"));
     var single = gallery.photos.length < 2;
     photoDialog.classList.toggle("is-single", single);
     photoPrev.disabled = single;
@@ -555,34 +644,11 @@
   }
   async function initGallery() {
     renderGallery();
-    try { gallery.db = await openGalleryDb(); }
-    catch (error) { gallery.persistent = false; gallery.db = null; }
-    if (gallery.db) {
-      try {
-        var stored = await loadGalleryRecords();
-        stored.sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
-        gallery.photos = stored.filter(function (record) { return record && record.blob && record.id; }).map(function (record) {
-          return {
-            id: record.id,
-            name: record.name || "未命名照片",
-            type: record.type || record.blob.type || "image/*",
-            blob: record.blob,
-            addedAt: record.addedAt || 0,
-            width: record.width || 0,
-            height: record.height || 0,
-            url: URL.createObjectURL(record.blob)
-          };
-        });
-      } catch (error) {
-        gallery.persistent = false;
-        gallery.db = null;
-      }
-    }
+    await reloadCloudPhotos();
     gallery.ready = true;
     renderGallery();
     return gallery;
   }
-
   galleryDrop.addEventListener("click", function () { if (!gallery.importing) photoInput.click(); });
   [galleryAdd, galleryAddTile].forEach(function (button) {
     if (button) button.addEventListener("click", function () { if (!gallery.importing) photoInput.click(); });
@@ -2526,16 +2592,30 @@
   initMangaReader();
   initMusicPlayer();
   galleryReadyPromise = initGallery();
+  document.addEventListener("qish:page", function (event) {
+    var detail = event && event.detail ? event.detail : null;
+    if (detail && detail.id === "gallery" && !gallery.importing) reloadCloudPhotos();
+  });
   window.__QISH_GALLERY__ = {
     get ready() { return gallery.ready; },
-    get persistent() { return gallery.persistent; },
+    get cloud() { return !!cloudClient(); },
     get photos() {
       return gallery.photos.map(function (photo) {
-        return { id: photo.id, name: photo.name, type: photo.type, size: photo.blob.size, width: photo.width, height: photo.height };
+        return {
+          id: photo.id,
+          name: photo.name,
+          nick: photo.nick,
+          path: photo.path,
+          url: photo.url,
+          mine: photo.mine,
+          width: photo.width,
+          height: photo.height
+        };
       });
     },
     get dialogIndex() { return gallery.dialogIndex; },
-    addFiles: addPhotoFiles
+    addFiles: addPhotoFiles,
+    reload: reloadCloudPhotos
   };
 
   boot().catch(showError);

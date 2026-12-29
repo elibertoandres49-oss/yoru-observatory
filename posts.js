@@ -148,6 +148,12 @@
       );
     }
 
+    /* 没有文章时留一格空位，等填 */
+    if (!posts.length) {
+      listEl.innerHTML = '<li class="post-row"><span class="post-card is-empty" aria-hidden="true"><i>＋</i></span></li>';
+      return;
+    }
+
     /* 每行两张卡（flex:1 1 0 平分，不依赖百分比宽度）；单数时补一张隐身卡占位 */
     var html = "";
     for (var i = 0; i < posts.length; i += 2) {
@@ -184,6 +190,7 @@
   }
 
   function open(index) {
+    if (!posts.length) return false;
     var i = Math.max(0, Math.min(posts.length - 1, Number(index) || 0));
     paintPost(i);
     if (typeof dialog.showModal === "function") {

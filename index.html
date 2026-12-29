@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v13.0">
+  <meta name="site-version" content="qish-nest-v14.0">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -229,7 +229,7 @@
             <p class="kicker" data-reveal><span class="k-num">03</span><span>番剧</span><span class="k-line" aria-hidden="true"></span><span class="k-en">BANGUMI SHELF + AIRING NOW</span></p>
             <h2 class="section-title" id="bangumi-title" data-reveal><span class="hl hl-pink">我的番剧</span></h2>
           </div>
-          <p class="section-side" data-reveal>番剧和每周新番。数据来自 <a class="inline-link" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi</a>。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="bangumi-tabs" role="tablist" aria-label="番剧分区">
@@ -400,10 +400,6 @@
             </div>
             <ol class="sched-list" id="sched-list" aria-live="polite"></ol>
             <p class="gb-empty" id="sched-empty" hidden>这天没有番，换一天看看。</p>
-            <p class="gb-note">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>数据来自 Bangumi。只在本机缓存 6 小时。</span>
-            </p>
           </div>
       </div>
 
@@ -430,7 +426,7 @@
             <div class="gallery-toolbar-actions">
               <span class="gallery-local-chip">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                只存本机
+                所有人可见
               </span>
               <button class="btn btn-add" id="gallery-add" type="button" hidden>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -441,7 +437,7 @@
           </div>
 
           <div class="gallery-empty" id="gallery-empty">
-            <div class="gallery-drop" id="gallery-drop" aria-describedby="gallery-drop-desc">
+            <div class="gallery-drop" id="gallery-drop">
               <div class="drop-art" aria-hidden="true">
                 <div class="drop-photo drop-photo-a">
                   <span class="drop-face"><span class="drop-q">Q</span></span>
@@ -466,12 +462,10 @@
               <div class="drop-copy">
                 <span class="drop-overline">DROP YOUR SNAPSHOTS HERE</span>
                 <h3>拖照片进来</h3>
-                <p id="gallery-drop-desc">拖进来，或点下面选。可以多选，点开能放大。</p>
                 <button class="btn btn-pop drop-pick" id="gallery-pick" type="button">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.7" cy="10" r="1.5" fill="currentColor"/><path d="m5 17 4.7-4.4 3.4 3 2.4-2 3.5 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span>选择照片</span>
                 </button>
-                <small>JPG · PNG · WebP · GIF · AVIF · BMP <i>/</i> 单张不超过 20 MB</small>
               </div>
             </div>
           </div>
@@ -481,14 +475,9 @@
             <button class="gallery-add-tile" id="gallery-add-tile" type="button">
               <span class="gallery-add-icon" aria-hidden="true">+</span>
               <span>再加照片</span>
-              <small>也可以拖进来</small>
             </button>
           </div>
 
-          <p class="gallery-privacy">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>照片只在本机，别人看不到。清浏览器数据就没了。</span>
-          </p>
           <div class="gallery-drop-overlay" aria-hidden="true"><span>松手就放进相册</span></div>
         </div>
       </div>
@@ -502,7 +491,7 @@
             <p class="kicker" data-reveal><span class="k-num">05</span><span>漫画</span><span class="k-line" aria-hidden="true"></span><span class="k-en">MANGA READER</span></p>
             <h2 class="section-title" id="manga-title" data-reveal><span class="hl">漫画</span></h2>
           </div>
-          <p class="section-side" data-reveal>点一页开始看。← → 翻页，Esc 退出。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="manga-shell" data-reveal>
@@ -538,15 +527,11 @@
             <p class="kicker" data-reveal><span class="k-num">06</span><span>日志</span><span class="k-line" aria-hidden="true"></span><span class="k-en">NOTES</span></p>
             <h2 class="section-title" id="posts-title" data-reveal><span class="hl">写的</span>东西</h2>
           </div>
-          <p class="section-side" data-reveal>想到就写，短句为主。点开就是正文。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <ol class="post-list" id="post-list" aria-label="日志列表"></ol>
 
-        <p class="gb-note post-note">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>纯静态：文章就在 <code>posts/posts-data.js</code> 里，加一条就是一篇。</span>
-        </p>
       </div>
     </section>
 
@@ -558,7 +543,7 @@
             <p class="kicker" data-reveal><span class="k-num">07</span><span>音游</span><span class="k-line" aria-hidden="true"></span><span class="k-en">RHYTHM GAME LIBRARY + RADIO</span></p>
             <h2 class="section-title" id="rhythm-title" data-reveal><span class="hl hl-pink">音游</span></h2>
           </div>
-          <p class="section-side" data-reveal>音游书单和电台。平台与价格以官方为准。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="rhythm-top">
@@ -631,7 +616,7 @@
             <p class="kicker" data-reveal><span class="k-num">08</span><span>抽卡</span><span class="k-line" aria-hidden="true"></span><span class="k-en">FORTY-THOUSANDTH · CARD PACK</span></p>
             <h2 class="section-title" id="gacha-title" data-reveal><span class="hl hl-pink">抽卡</span></h2>
           </div>
-          <p class="section-side" data-reveal>抽角色卡。资料来自公开卡池，卡面是本机做的。卡包铺里还有稀有 / 黄金 / 动画 / 游戏 / 书籍 / 年代 / 性别 / 属性等 22 种卡包，每种的筛选范围、概率和外观都不同。进度只存本机。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="gacha-shell" data-reveal>
@@ -787,7 +772,7 @@
             <p class="kicker" data-reveal><span class="k-num">09</span><span>留言板</span><span class="k-line" aria-hidden="true"></span><span class="k-en">GUESTBOOK</span></p>
             <h2 class="section-title" id="guestbook-title" data-reveal><span class="hl">留言</span></h2>
           </div>
-          <p class="section-side" data-reveal>登录能留言，和 QISH 小站同一账号。留言公开，自己能删。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="gb-shell" data-reveal>
@@ -812,10 +797,6 @@
 
           <ol class="gb-list" id="gb-list" aria-live="polite"></ol>
           <p class="gb-empty" id="gb-empty" hidden>还没人留言，来第一条。</p>
-          <p class="gb-note">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>存在云端，公开可见。只存昵称，不存邮箱。</span>
-          </p>
         </div>
       </div>
     </section>
@@ -828,7 +809,7 @@
             <p class="kicker" data-reveal><span class="k-num">10</span><span>足迹</span><span class="k-line" aria-hidden="true"></span><span class="k-en">TOTAL VISITS</span></p>
             <h2 class="section-title" id="visits-title" data-reveal><span class="hl">来过</span>多少次</h2>
           </div>
-          <p class="section-side" data-reveal>只数次数，不认人。</p>
+          <p class="section-side" data-reveal></p>
         </header>
 
         <div class="gb-shell visit-shell" data-reveal>
@@ -867,11 +848,6 @@
             <ol class="visit-heat-grid" id="visit-heat" aria-label="最近 35 天每天的次数"></ol>
           </div>
 
-          <p class="visit-legend" id="visit-legend">全站每天 +1 一次。</p>
-          <p class="gb-note">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>只存每天的次数（日期 + 数字），不存 IP、不存设备、不认账号。</span>
-          </p>
         </div>
       </div>
     </section>
@@ -923,10 +899,6 @@
             </div>
           </form>
 
-          <p class="gb-note">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.7 7.4-7 9.2-4.3-1.8-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>存在云端，公开可见。只显示昵称和头像。</span>
-          </p>
         </div>
       </div>
     </section>

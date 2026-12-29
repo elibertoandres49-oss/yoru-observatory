@@ -26,7 +26,19 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
-## 最新（v13.0 日志页 · 全站搜索 · 足迹热力 · 聊天回复，2026-12-28）
+## 最新（v14.0 日志留白 · 相册上云 · 删解释字 · 手机按键更弹，2026-12-29）
+
+- **日志清空**：`posts/posts-data.js` 只剩一个空模板（字段说明写在注释里），列表显示一格虚线「＋」占位，点它不会打开弹窗。想写日志就照注释里的示例往 `window.QISH_POSTS` 里加对象。
+- **相册改成云端**：照片传到 Supabase Storage 桶 `qish-gallery`，记录写进表 `qish_gallery`，**所有访客都能看到**，谁传的谁才能删。上传前要登录；超过 1800px 或 1.6MB 的图会先压成 JPEG 再传。相册标签改成了「所有人可见」。
+  - 需要先在 Supabase 的 SQL Editor 里整段跑 `supabase/gallery.sql`（建桶、建表、三条 RLS、三条 Storage 策略），我把 SQL 放在正文下一条消息里。
+- **解释小字全删**：番剧、漫画、日志、音游、抽卡、留言、足迹的旁注，相册的「拖进来，或点下面选…」、格式说明、隐私说明，留言和聊天的「只存昵称」全部去掉。只剩漫画版权、两条「登录后才能…」和拖放时的「松手就放进相册」。
+- **手机按键更弹**：新增 `@media (hover: none), (pointer: coarse)` 段，点按统一 `translateY(1.5px) scale(0.945, 0.88)` 再回弹，`cubic-bezier(0.18, 1.55, 0.36, 1)`，去掉了安卓/iOS 的蓝色高亮和双击缩放；日志卡、照片卡按下去只轻压到 0.985，表情格压到 0.82，左右翻页箭头各自往里推 2px。`prefers-reduced-motion` 下位移关掉。
+
+![v14 · 日志留一格空位](screenshots/v14/posts-empty.jpg)
+
+![v14 · 相册改成所有人可见（空态）](screenshots/v14/gallery-cloud.jpg)
+
+## v13.0 日志页 · 全站搜索 · 足迹热力 · 聊天回复（2026-12-28）
 
 ![v13 · 06 日志：两列分镜格，点开在纸上读](screenshots/v13/posts-desktop.jpg)
 

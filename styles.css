@@ -6371,6 +6371,27 @@ sk-button {
 }
 .post-card-more i { font-style: normal; transition: transform 0.18s var(--ease-out); display: inline-block; }
 .post-card:hover .post-card-more i { transform: translateX(4px); }
+
+/* 没有文章时的空位 */
+.post-list .post-card.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+  border: 2px dashed var(--t-line-strong);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+.post-list .post-card.is-empty i {
+  color: var(--t-line-strong);
+  font-style: normal;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+.post-list .post-card.is-empty:hover i { color: var(--t-soft); transform: rotate(90deg); }
 .post-note {
   display: inline-flex;
   align-items: center;
@@ -6884,4 +6905,102 @@ sk-button {
 .chat-form.is-locked .chat-reply-x {
   position: relative;
   z-index: 2;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v14 · 手机按键：按下压扁、松手弹回（触屏才开）
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (hover: none), (pointer: coarse) {
+  a,
+  button,
+  [role="button"],
+  .btn {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn,
+  .nav-pill,
+  #main-nav a,
+  #pager-prev,
+  #pager-next,
+  .post-card-hit,
+  .photo-open,
+  .gallery-add-tile,
+  .drop-pick,
+  .chat-emoji-btn,
+  .chat-emoji-cell,
+  .chat-reply-btn,
+  .chat-reply-x,
+  .chat-dock-toggle,
+  .account-trigger,
+  .search-open,
+  .manga-start,
+  .gb-submit,
+  .gacha-tab,
+  .gacha-shelf-card,
+  .rhythm-fold,
+  .bgm-toggle,
+  .visit-state {
+    transition:
+      transform 0.36s cubic-bezier(0.18, 1.55, 0.36, 1),
+      box-shadow 0.2s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+    will-change: transform;
+  }
+
+  .btn:active,
+  #main-nav a:active,
+  #pager-prev:active,
+  #pager-next:active,
+  .post-card-hit:active,
+  .photo-open:active,
+  .gallery-add-tile:active,
+  .drop-pick:active,
+  .chat-emoji-btn:active,
+  .chat-emoji-cell:active,
+  .chat-reply-btn:active,
+  .account-trigger:active,
+  .search-open:active,
+  .manga-start:active,
+  .gb-submit:active,
+  .gacha-tab:active,
+  .gacha-shelf-card:active,
+  .rhythm-fold:active,
+  .bgm-toggle:active {
+    transform: translateY(1.5px) scale(0.945, 0.88);
+    box-shadow: 1px 1px 0 var(--t-pink);
+    transition-duration: 0.06s;
+  }
+
+  /* 卡片按下时整体缩一点，像被手指按住 */
+  .post-card:active,
+  .photo-card:active,
+  .rhythm-card:active {
+    transform: scale(0.985);
+    transition: transform 0.08s ease;
+  }
+
+  /* 圆形小按钮（表情、回复、箭头）按下更明显 */
+  .chat-emoji-cell:active,
+  .chat-emoji-btn:active,
+  .chat-reply-btn:active {
+    transform: scale(0.82);
+    transition-duration: 0.05s;
+  }
+
+  /* 翻页箭头按下往中间压 */
+  #pager-prev:active { transform: translateX(2px) scale(0.88); }
+  #pager-next:active { transform: translateX(-2px) scale(0.88); }
+}
+
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .post-card:active,
+  .photo-card:active,
+  .chat-emoji-cell:active {
+    transform: none;
+  }
 }

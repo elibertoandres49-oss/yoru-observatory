@@ -1,5 +1,15 @@
 # QA 报告 · QISHの窝
 
+## v14.0 日志留白 + 相册上云 + 删解释字 + 手机按键验收（2026-12-29）
+
+- **结果**：`site-version=qish-nest-v14.0`，`qa/qish_nest_v14_qa.py` 共 **203 项 / 203 通过**（`failed = []`）。
+- **日志**：0 篇、列表只剩一格虚线空位、空位里没有字、`QISH_POST_VIEW.open(0)` 返回 false 打不开弹窗；桌面空位宽 613（>400），手机单列。
+- **相册**：`__QISH_GALLERY__.cloud === true`、初始 0 张、标签写「所有人可见」、空态在、没登录时 `addFiles` 出「先登录再传照片」；桌面空态 900×300 以上。
+- **解释小字**：`.gb-note` / `.section-side:not(:empty)` / `.gallery-privacy` / `.visit-legend` / `.post-note` 合计 0 个。
+- **按键动效**：CSS 里有 `translateY(1.5px)` 与 `scale(0.82)` 两类按压规则，触屏上下文 `#pager-next` 的 `touch-action` 是 `manipulation`。
+- **逐页（390×844、360×740）**：每页三项（是当前页 / 无横向溢出 / 滚到底不被固定浮层压住），另加 CDP 真触摸左右滑与箭头点击。
+- **云端（必做一次）**：`supabase/gallery.sql` 没跑时相册是空的、上传会报错；`supabase/visits.sql`(v13) 与 `supabase/v13-chat-reply.sql` 同样按需跑。
+
 ## v13.0 日志 + 全站搜索 + 足迹热力 + 聊天回复验收（2026-12-28）
 
 - **结果**：`site-version=qish-nest-v13.0`，`qa/qish_nest_v13_qa.py` 共 **181 项 / 181 通过**（`failed = []`）。

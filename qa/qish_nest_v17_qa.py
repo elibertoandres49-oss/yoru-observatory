@@ -13,7 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
 
-EXPECT_VERSION = "qish-nest-v17"
+EXPECT_VERSION = "qish-nest-v17.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "qa", "shots")
 PORT = 8846
@@ -125,12 +125,22 @@ def main():
         page.evaluate("() => window.QISH_ADMIN_EDITOR.setAdmin(true)")
         page.wait_for_timeout(300)
         edit = page.evaluate(BOX, "#content-edit")
-        page.evaluate("() => window.QISH_ADMIN_EDITOR.open()")
+        plus = page.evaluate("() => (document.getElementById('content-edit') || {}).textContent")
+        if edit and edit[2] >= 44 and edit[3] >= 44 and plus.strip() == "＋":
+            ok("admin", "入口是个加号，指头按得到", {"box": edit, "text": plus})
+        else:
+            bad("admin", "入口是个加号，指头按得到", {"box": edit, "text": plus})
+        page.evaluate("() => document.getElementById('content-edit').click()")
         page.wait_for_timeout(500)
+        landing = page.evaluate("() => (document.querySelector('.admin-tab.is-active') || {}).textContent")
         sheet = page.evaluate(BOX, ".admin-sheet")
         tabs = page.evaluate("() => document.querySelectorAll('.admin-tab').length")
         fields = page.evaluate("() => document.querySelectorAll('.admin-field').length")
-        if edit and edit[2] >= 60 and sheet and tabs == 2 and fields >= 5:
+        if landing == "日志":
+            ok("admin", "点加号直接落在写日志那页", landing)
+        else:
+            bad("admin", "点加号直接落在写日志那页", landing)
+        if edit and sheet and tabs == 2 and fields >= 5:
             ok("admin", "管理员有入口，编辑器两页签、字段齐", {"edit": edit, "sheet": sheet, "tabs": tabs, "fields": fields})
         else:
             bad("admin", "管理员有入口，编辑器两页签、字段齐", {"edit": edit, "sheet": sheet, "tabs": tabs, "fields": fields})

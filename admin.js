@@ -31,12 +31,13 @@
     if (booted) return;
     booted = true;
 
-    var launch = el("button", "content-edit", "✎ 编辑");
+    var launch = el("button", "content-edit", "＋");
     launch.id = "content-edit";
     launch.type = "button";
     launch.hidden = true;
-    launch.setAttribute("aria-label", "编辑公告和日志");
-    launch.addEventListener("click", function () { open("notice"); });
+    launch.title = "写日志 / 改公告";
+    launch.setAttribute("aria-label", "写日志、改公告");
+    launch.addEventListener("click", function () { open("post"); });
     document.body.appendChild(launch);
 
     var stage = el("div", "admin-stage no-swipe");

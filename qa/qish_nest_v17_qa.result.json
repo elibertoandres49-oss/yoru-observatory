@@ -1,14 +1,14 @@
 {
-  "site_version": "qish-nest-v17",
-  "passed": 27,
-  "total": 27,
+  "site_version": "qish-nest-v17.1",
+  "passed": 29,
+  "total": 29,
   "failed": [],
   "checks": [
     {
       "group": "version",
-      "name": "版本号是 qish-nest-v17",
+      "name": "版本号是 qish-nest-v17.1",
       "ok": true,
-      "detail": "qish-nest-v17"
+      "detail": "qish-nest-v17.1"
     },
     {
       "group": "wiring",
@@ -57,20 +57,40 @@
     },
     {
       "group": "admin",
+      "name": "入口是个加号，指头按得到",
+      "ok": true,
+      "detail": {
+        "box": [
+          18,
+          830,
+          52,
+          52
+        ],
+        "text": "＋"
+      }
+    },
+    {
+      "group": "admin",
+      "name": "点加号直接落在写日志那页",
+      "ok": true,
+      "detail": "日志"
+    },
+    {
+      "group": "admin",
       "name": "管理员有入口，编辑器两页签、字段齐",
       "ok": true,
       "detail": {
         "edit": [
           18,
-          844,
-          70,
-          38
+          830,
+          52,
+          52
         ],
         "sheet": [
           280,
-          252,
+          70,
           880,
-          395
+          760
         ],
         "tabs": 2,
         "fields": 5
@@ -88,11 +108,11 @@
       "ok": true,
       "detail": {
         "paused": false,
-        "ct": 5.8,
+        "ct": 5.5,
         "rs": 4,
         "has": true,
         "title": "unravel",
-        "fill": "2.48%",
+        "fill": "2.34%",
         "queue": "1"
       }
     },
@@ -100,7 +120,7 @@
       "group": "music",
       "name": "进度条跟着动",
       "ok": true,
-      "detail": "2.48%"
+      "detail": "2.34%"
     },
     {
       "group": "music",
@@ -203,11 +223,11 @@
       "ok": true,
       "detail": {
         "paused": false,
-        "ct": 3.1,
+        "ct": 6.2,
         "rs": 4,
         "has": true,
         "title": "Lemon",
-        "fill": "10.05%",
+        "fill": "20.78%",
         "queue": "1"
       }
     },

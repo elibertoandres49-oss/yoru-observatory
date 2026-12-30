@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.3">
+  <meta name="site-version" content="qish-nest-v17.4">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -1170,6 +1170,14 @@
         <button class="btn btn-pop" id="profile-save" type="button"><span>保存资料</span></button>
         <button class="btn btn-outline" id="profile-push" type="button">上传</button>
         <button class="btn btn-outline" id="profile-pull" type="button">拉回</button>
+      </div>
+      <div class="admin-claim" id="admin-claim" hidden>
+        <p class="admin-claim-row"><span>管理员</span><b id="admin-claim-state">还没认领。</b></p>
+        <p class="admin-claim-mail" id="admin-claim-mail"></p>
+        <div class="admin-claim-btns">
+          <button class="btn btn-outline" id="admin-claim-btn" type="button">认领管理员</button>
+          <button class="btn btn-outline" id="admin-mail-btn" type="button">重发验证邮件</button>
+        </div>
       </div>
       <p class="auth-msg" id="profile-msg" role="status" aria-live="polite"></p>
       <p class="auth-note">头像 160 × 160，背景 960 × 320。云里只存番剧和页码，不存照片、密码、邮箱。</p>

@@ -8480,6 +8480,7 @@ body.modal-open .music-dock { display: none; }
 
 /* ---------------- v17.2 · 加号别被播放器压住 ---------------- */
 .content-edit { z-index: 500; }
+.content-edit[hidden] { display: none; }
 .content-edit[data-admin="0"] { opacity: 0.55; border-style: dashed; }
 .content-edit[data-admin="0"]:hover,
 .content-edit[data-admin="0"]:focus-visible { opacity: 1; }
@@ -8498,3 +8499,22 @@ body.modal-open .music-dock { display: none; }
 @media (min-width: 861px) and (max-width: 900px) {
   .content-edit { bottom: 84px; }
 }
+
+/* ---------------- v17.4 · 加号只给管理员 + 认领小面板 ---------------- */
+.admin-claim {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px dashed var(--t-strong);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--t-pink) 8%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.admin-claim[hidden] { display: none; }
+.admin-claim-row { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; }
+.admin-claim-row span { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
+.admin-claim-row b { font-weight: 700; }
+.admin-claim-mail { margin: 0 0 10px; font-size: 12px; opacity: 0.65; word-break: break-all; }
+.admin-claim-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-claim-btns .btn { font-size: 12px; padding: 7px 12px; }
+.admin-claim-btns .btn[hidden] { display: none; }

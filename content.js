@@ -229,18 +229,78 @@
     });
   }
 
-  /* 管理员入口按钮：一直留着，点开先看身份提示，免得「按钮根本不在」这种困惑 */
+  /* 管理员入口按钮：只有管理员看得见，别人连按钮都没有 */
   function paintAdmin() {
     if (barEdit) barEdit.hidden = !state.admin;
     var launch = document.getElementById("content-edit");
     if (launch) {
-      launch.hidden = false;
+      launch.hidden = !state.admin;
       launch.dataset.admin = state.admin ? "1" : "0";
     }
     if (window.QISH_ADMIN_EDITOR && typeof window.QISH_ADMIN_EDITOR.setAdmin === "function") {
       window.QISH_ADMIN_EDITOR.setAdmin(state.admin);
     }
+    paintClaim();
   }
+
+  /* 「我的资料」里那一小块：只有 @1369310673 的账号才看得到 */
+  var ADMIN_MAIL_LOCAL = "1369310673";
+
+  function paintClaim(mail) {
+    var box = document.getElementById("admin-claim");
+    if (!box) return;
+    var email = state.email || "";
+    var mine = email.toLowerCase().indexOf(ADMIN_MAIL_LOCAL + "@") === 0;
+    box.hidden = !mine;
+    if (!mine) return;
+    var note = document.getElementById("admin-claim-state");
+    var mailNode = document.getElementById("admin-claim-mail");
+    var btn = document.getElementById("admin-claim-btn");
+    if (mailNode) mailNode.textContent = email;
+    if (btn) btn.hidden = !!state.admin;
+    if (!note) return;
+    if (state.admin) note.textContent = "已经是管理员，加号在左下角。";
+    else if (mail) note.textContent = mail;
+    else if (state.adminError) note.textContent = "没认领：" + state.adminError;
+    else note.textContent = "还没认领。";
+  }
+
+  /* 认领管理员 + 重发验证邮件：都挂在「我的资料」那块小面板上 */
+  document.addEventListener("click", function (event) {
+    var t = event.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#admin-claim-btn")) {
+      var note = document.getElementById("admin-claim-state");
+      var btn = document.getElementById("admin-claim-btn");
+      if (btn) btn.disabled = true;
+      if (note) note.textContent = "正在认领…";
+      var content = window.QISH_CONTENT;
+      if (content && content.claim) {
+        content.claim().then(function (out) {
+          if (btn) btn.disabled = false;
+          var node = document.getElementById("admin-claim-state");
+          if (node) node.textContent = out && out.ok ? "认领成功，加号出现了。" : ("不行：" + (out && out.message ? out.message : "原因不明"));
+          paintAdmin();
+        }, function (error) {
+          if (btn) btn.disabled = false;
+          var node = document.getElementById("admin-claim-state");
+          if (node) node.textContent = "不行：" + (error && error.message ? error.message : error);
+        });
+      }
+      return;
+    }
+    if (t.closest("#admin-mail-btn")) {
+      var msg = document.getElementById("admin-claim-state");
+      var sb = client();
+      if (!sb || !state.email) { if (msg) msg.textContent = "先登录再点这个。"; return; }
+      if (msg) msg.textContent = "正在重发验证邮件…";
+      sb.auth.resend({ type: "signup", email: state.email }).then(function (res) {
+        if (msg) msg.textContent = res && res.error ? ("重发失败：" + res.error.message) : ("验证邮件已发给 " + state.email + "，去邮箱点链接。");
+      }, function (error) {
+        if (msg) msg.textContent = "重发失败：" + (error && error.message ? error.message : error);
+      });
+    }
+  });
 
   /* ---------------- 写 ---------------- */
   function saveNotice(body, active) {
@@ -314,5 +374,6 @@
   window.QISH_CONTENT.reload();
 
   document.addEventListener("qish:account", function () { checkAdmin(); });
+  document.addEventListener("qish:profile-open", function () { paintClaim(); });
   checkAdmin();
 })();

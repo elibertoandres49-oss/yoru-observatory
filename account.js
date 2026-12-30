@@ -839,6 +839,7 @@
       else els.profileDialog.setAttribute("open", "");
     }
     lockBody(true);
+    document.dispatchEvent(new CustomEvent("qish:profile-open"));
     window.setTimeout(function () { if (els.profileNickname) els.profileNickname.focus({ preventScroll: true }); }, 60);
   }
 

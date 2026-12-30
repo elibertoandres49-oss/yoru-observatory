@@ -420,7 +420,7 @@
     isAdmin = !!next;
     if (isAdmin) build();
     if (els.launch) {
-      els.launch.hidden = false;
+      els.launch.hidden = !isAdmin;
       els.launch.dataset.admin = isAdmin ? "1" : "0";
     }
     paintGate();

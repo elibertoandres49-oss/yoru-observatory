@@ -1,4 +1,4 @@
-"""v16.0 验收：手机上播放器不再闪 / 梓的眼神不再跑出眼眶。
+"""v16.x 验收：手机上播放器不再闪 / 梓的眼神不再跑出眼眶。
 
 跑法：python qa\\qish_nest_v16_qa.py
 产出：同目录 qish_nest_v16_qa.result.json，截图落 qa/shots/
@@ -12,6 +12,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from PIL import Image, ImageChops
+
+EXPECT_VERSION = "qish-nest-v16.2"
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,10 +67,10 @@ def main():
         page.goto(f"{BASE}/index.html", wait_until="domcontentloaded", timeout=90000)
         page.wait_for_timeout(4000)
         results["site_version"] = page.get_attribute("meta[name=site-version]", "content")
-        if results["site_version"] == "qish-nest-v16.0":
-            ok("version", "版本号是 v16.0", results["site_version"])
+        if results["site_version"] == EXPECT_VERSION:
+            ok("version", "版本号是 " + EXPECT_VERSION, results["site_version"])
         else:
-            bad("version", "版本号是 v16.0", results["site_version"])
+            bad("version", "版本号是 " + EXPECT_VERSION, results["site_version"])
 
         page.evaluate("() => window.__QISH_MUSIC__.open()")
         page.wait_for_timeout(900)
@@ -189,7 +191,7 @@ def main():
             live.append(p)
             page.wait_for_timeout(420)
         live_diffs = [diff_ratio(live[i - 1], live[i]) for i in range(1, len(live))]
-        if min(live_diffs) > 0.3:
+        if sum(live_diffs) > 1.5 and max(live_diffs) > 0.8:
             ok("live2d", "梓还在动，不是贴图", live_diffs)
         else:
             bad("live2d", "梓还在动，不是贴图", live_diffs)

@@ -1,14 +1,14 @@
 {
-  "site_version": "qish-nest-v16.0",
+  "site_version": "qish-nest-v16.2",
   "passed": 17,
   "total": 17,
   "failed": [],
   "checks": [
     {
       "group": "version",
-      "name": "版本号是 v16.0",
+      "name": "版本号是 qish-nest-v16.2",
       "ok": true,
-      "detail": "qish-nest-v16.0"
+      "detail": "qish-nest-v16.2"
     },
     {
       "group": "mobile",
@@ -103,9 +103,9 @@
       "name": "梓还在动，不是贴图",
       "ok": true,
       "detail": [
-        2.64,
-        0.47,
-        2.66
+        2.83,
+        0.21,
+        2.23
       ]
     },
     {
@@ -113,7 +113,7 @@
       "name": "眨眼只压到 0.28，眼睛不会变成白条",
       "ok": true,
       "detail": [
-        0.28,
+        0.29438483869965154,
         1
       ]
     },

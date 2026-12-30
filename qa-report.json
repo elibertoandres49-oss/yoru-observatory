@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-28",
-  "site_version": "qish-nest-v16.1",
+  "site_version": "qish-nest-v16.2",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
     "passed": 203,
@@ -29645,5 +29645,5 @@
     "Not implemented: ani work-specific/past/namesake/famous/country/warrior packs, stardust exchange shop, daily gifts, refresh button, sharing, save import/export, sound effects; some ani achievement tracks (level, talents, fame ranks etc) omitted. See README 仍未接入.",
     "Gacha QA filter note: after many reloads in the same Playwright context, headless Edge occasionally logs Live2D/WebGL context noise (QISH mascot Live2D / WebGL2RenderingContext / pixi-live2d). This gacha-only QA ignores exactly those messages in its error bag; other page errors, console errors and failed requests still fail. No gacha JS errors occurred."
   ],
-  "latest_site_version": "qish-nest-v16.1"
+  "latest_site_version": "qish-nest-v16.2"
 }

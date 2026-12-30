@@ -1405,18 +1405,11 @@
     baseH: 2804,
     fitScale: 1,
     current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
-    freeze: false,
-    vel: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
     pointer: { x: 0, y: 0, active: false },
     blinkAt: -1,
     nextBlink: performance.now() + 2600,
-    doubleBlinkAt: -1,
     elapsed: 0,
     lastTime: performance.now(),
-    act: null,
-    nextAct: performance.now() + 4200,
-    sac: { x: 0, y: 0, next: performance.now() + 1500 },
-    music: { playing: false, at: 0 },
     applied: { eye: 1, gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0, breath: 0.46 }
   };
   var BLINK_DURATION = 220;
@@ -1441,51 +1434,8 @@
     return smooth((phase - 0.54) / 0.46);
   }
 
-  /* v15：弹簧跟随 + 偶发小动作（点头 / 歪头 / 瞟一眼 / 伸懒腰）+ 听歌时跟着点。
-     一阶 lerp 换成了带速度的二阶弹簧，停下来会自己回弹一点，看着不像贴图。 */
-  function springStep(key, target, stiffness, damping, dt) {
-    var cur = state.current[key];
-    var vel = (state.vel[key] += ((target - cur) * stiffness - state.vel[key] * damping) * dt);
-    state.current[key] = cur + vel * dt;
-  }
-
-  function pickAct(now) {
-    if (reduceMotion) { state.nextAct = now + 6000; return; }
-    var roll = Math.random();
-    var type = roll < 0.4 ? "nod" : roll < 0.76 ? "tilt" : roll < 0.92 ? "look" : "stretch";
-    state.act = {
-      type: type,
-      at: now,
-      dur: type === "nod" ? 900 : type === "tilt" ? 1150 : type === "look" ? 1500 : 1500,
-      dir: Math.random() < 0.5 ? -1 : 1
-    };
-    // v16：小动作放稀一点、幅度收小，之前 3～8 秒就动一次，手机上看着像在抽
-    state.nextAct = now + 5600 + Math.random() * 5200;
-  }
-
-  function actOffset(now, type) {
-    if (!state.act || state.act.type !== type) return 0;
-    var p = (now - state.act.at) / state.act.dur;
-    if (p < 0) return 0;
-    if (p > 1) { state.act = null; return 0; }
-    return Math.sin(Math.PI * p) * state.act.dir;
-  }
-
   function applyParametersToCoreModel() {
-    if (!state.ready || state.freeze) {
-      /* QA 对照用：冻结时只写指定的眼睛开合，其他一律不动 */
-      if (state.ready && state.freeze && state.freezeEye) {
-        var c = state.model.internalModel.coreModel;
-        c.setParameterValueById("ParamEyeLOpen", state.freezeEye.l);
-        c.setParameterValueById("ParamEyeROpen", state.freezeEye.r);
-        if (state.freezeParams) {
-          for (var k in state.freezeParams) {
-            if (Object.prototype.hasOwnProperty.call(state.freezeParams, k)) c.setParameterValueById(k, state.freezeParams[k]);
-          }
-        }
-      }
-      return;
-    }
+    if (!state.ready) return;
     var now = performance.now();
     var dt = clamp((now - state.lastTime) / 1000, 0.001, 0.05);
     state.lastTime = now;
@@ -1495,51 +1445,27 @@
     var px = tracking ? state.pointer.x : 0;
     var py = tracking ? state.pointer.y : 0;
 
-    /* 眨眼：偶尔连眨两下 */
-    if (state.blinkAt < 0 && state.doubleBlinkAt > 0 && now >= state.doubleBlinkAt) {
-      state.blinkAt = now;
-      state.doubleBlinkAt = -1;
-      state.nextBlink = now + 3200 + Math.random() * 3200;
-    }
     if (state.blinkAt < 0 && now >= state.nextBlink) {
       state.blinkAt = now;
-      state.nextBlink = now + 3000 + Math.random() * 3200;
-      if (!reduceMotion && Math.random() < 0.18) state.doubleBlinkAt = now + 340;
+      state.nextBlink = now + 2800 + Math.random() * 2800;
     }
     var pulse = state.blinkAt >= 0 ? blinkPulse(now) : 1;
-    /* v16.1：不做全闭。闭到 0 时这只模型会变成一条白带，看截图就是「眼睛没了」。
-       留 0.28 的缝，眨眼读起来是眼皮压一下，虹膜一直在。 */
     var appliedEye = 0.28 + 0.72 * pulse;
 
-    if (!state.act && now >= state.nextAct) pickAct(now);
-    var nod = actOffset(now, "nod");
-    var tilt = actOffset(now, "tilt");
-    var look = actOffset(now, "look");
-    var stretch = actOffset(now, "stretch");
-
-    /* 眼珠：跟指针 + 小扫视，没人动也像在找东西看
-       v16：瞳孔移动范围缩到 ±0.26 / ±0.18 以内，之前 ±0.62 会把虹膜甩出眼眶 */
-    if (!reduceMotion && now >= state.sac.next) {
-      state.sac.x = (Math.random() * 2 - 1) * 0.06;
-      state.sac.y = (Math.random() * 2 - 1) * 0.04;
-      state.sac.next = now + 2400 + Math.random() * 2600;
-    }
-    var eyeTx = px * 0.2 + (tracking ? 0 : state.sac.x) + look * 0.06;
-    var eyeTy = py * 0.15 + (tracking ? 0 : state.sac.y) + look * 0.03;
-    springStep("gx", clamp(eyeTx, -0.26, 0.26), 150, 20, dt);
-    springStep("gy", clamp(eyeTy, -0.18, 0.18), 140, 20, dt);
-
-    /* 头：快一点，带一点过冲 */
-    var musicOn = state.music.playing && !reduceMotion;
-    var beat = musicOn ? Math.sin((now - state.music.at) / 1000 * Math.PI * 1.6) : 0;
-    springStep("hx", clamp(px * 7.2 + tilt * 4.4 + look * 2.0, -9, 9), 92, 16, dt);
-    springStep("hy", clamp(py * 4.6 + nod * 3.8 + beat * 0.9, -6.5, 6.5), 86, 16, dt);
-    springStep("hz", clamp(px * 1.8 - px * py * 1.5 + tilt * 4.8 + nod * 1.0, -7, 7), 88, 15.5, dt);
-
-    /* 身体：慢一点、软一点，像有重量 */
-    springStep("bx", clamp(px * 5.2 + tilt * 2.2, -7, 7), 44, 11.5, dt);
-    springStep("by", clamp(py * 1.8 + nod * 1.2, -3.5, 3.5), 42, 11.5, dt);
-    springStep("bz", clamp(-px * 2.0 + tilt * 2.4, -6, 6), 40, 11.5, dt);
+    /* v10.2: more visible follow, with separate frame-time smoothing for
+       eyes, head and body so the motion settles naturally instead of snapping. */
+    var followEye = lerpFactor(dt, 13);
+    var followHead = lerpFactor(dt, 8);
+    var followBody = lerpFactor(dt, 6);
+    var cur = state.current;
+    cur.gx += (px * 0.42 - cur.gx) * followEye;
+    cur.gy += (py * 0.32 - cur.gy) * followEye;
+    cur.hx += (px * 7.4 - cur.hx) * followHead;
+    cur.hy += (py * 4.8 - cur.hy) * followHead;
+    cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
+    cur.bx += (px * 5.8 - cur.bx) * followBody;
+    cur.by += (py * 1.95 - cur.by) * followBody;
+    cur.bz += (-px * 2.45 - cur.bz) * followBody;
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1549,51 +1475,33 @@
 
     var core = state.model.internalModel.coreModel;
     var set = function (id, value) { core.setParameterValueById(id, value); };
-    set("ParamEyeLOpen", appliedEye);
     set("ParamEyeROpen", appliedEye);
 
-    var appliedGx = clamp(state.current.gx + Math.sin(t * 0.47) * 0.012 * idle, -0.26, 0.26);
-    var appliedGy = clamp(state.current.gy + Math.cos(t * 0.39 + 0.4) * 0.009 * idle, -0.18, 0.18);
-    /* v16.1：只写通用的一对视线参数。之前同时写 ParamEyeBallX 和 ParamEyeBallRX，
-       模型会把两路叠起来，位移翻倍，虹膜直接被眼白边缘切掉一块。 */
+    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.55, 0.55);
+    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.46, 0.46);
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
+    
+    set("ParamEyeRForm", 0);
+    set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(state.current.hx + sway * 0.2, -9, 9);
-    var appliedHy = clamp(state.current.hy + soft * 0.16, -6.5, 6.5);
-    var appliedHz = clamp(state.current.hz + sway * 0.34, -7, 7);
+    var appliedHx = clamp(cur.hx + sway * 0.22, -9.5, 9.5);
+    var appliedHy = clamp(cur.hy + soft * 0.16, -7, 7);
+    var appliedHz = clamp(cur.hz + sway * 0.38, -7, 7);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(state.current.bx + bodyWave * 1.2, -7, 7);
-    var appliedBy = clamp(state.current.by + soft * 0.45, -3.5, 3.5);
-    var appliedBz = clamp(state.current.bz + bodyWave * 2.2, -6, 6);
+    var appliedBx = clamp(cur.bx + bodyWave * 1.55, -8.4, 8.4);
+    var appliedBy = clamp(cur.by + soft * 0.55, -4.2, 4.2);
+    var appliedBz = clamp(cur.bz + bodyWave * 3.15, -7.4, 7.4);
+    var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBodyAngleX", appliedBx);
     set("ParamBodyAngleY", appliedBy);
     set("ParamBodyAngleZ", appliedBz);
-    set("ParamBustY", bodyWave * 0.7 + stretch * 0.9 + beat * 0.35);
-    set("ParamBodyLean", stretch * 0.9 + tilt * 0.8);
-
-    /* 嘴巴：放歌的时候轻轻开合，像在跟着哼（v16：幅度压到很小，不再一直张着嘴） */
-    var mouth = musicOn ? 0.05 + 0.06 * Math.abs(Math.sin(t * 2.1)) : 0;
-    set("ParamMouthOpenY", mouth);
-    set("ParamMouthForm", musicOn ? 0.12 : 0.05 + nod * 0.05);
-    set("ParamCheek", musicOn ? 0.12 : 0.06 + tilt * 0.04);
-
-    /* 头发：慢半拍，把动作带出来 */
-    set("ParamHairAhoge2Y", Math.sin(t * 1.9) * 3 * idle + nod * 3.5);
-    set("ParamHairAhoge21", Math.sin(t * 1.4 + 0.6) * 2 * idle);
-    set("ParamHairAhoge22", Math.cos(t * 1.6) * 2 * idle);
-    set("ParamHairFront3Y", Math.sin(t * 1.7 + 0.4) * 1.6 * idle + nod * 1.2);
-    set("ParamHairBack1Y", Math.sin(t * 0.8) * 1.4 * idle);
-    set("ParamHairBack1C1", Math.sin(t * 0.9 + 1.1) * 1.6 * idle - tilt * 1.2);
-    set("ParamHairBack1R1", Math.sin(t * 0.7) * 1.4 * idle);
-
-    var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
     set("ParamBreath", appliedBreath);
 
-    state.applied = { eye: appliedEye, gx: appliedGx, gy: appliedGy, hx: appliedHx, hy: appliedHy, hz: appliedHz, bx: appliedBx, by: appliedBy, bz: appliedBz, breath: appliedBreath, act: state.act ? state.act.type : "", music: musicOn };
+    state.applied = { eye: appliedEye, gx: appliedGx, gy: appliedGy, hx: appliedHx, hy: appliedHy, hz: appliedHz, bx: appliedBx, by: appliedBy, bz: appliedBz, breath: appliedBreath };
   }
 
   function fitModel() {
@@ -1601,7 +1509,6 @@
     var w = Math.max(1, heroStage.clientWidth);
     var h = Math.max(1, heroStage.clientHeight);
     state.app.renderer.resize(w, h);
-    // 手机上多留一点天头，头顶的呆毛不会贴到框上
     var topPad = w < 460 ? 24 : 12;
     var bottomPad = 8;
     var sidePad = 10;
@@ -1645,21 +1552,10 @@
     if (event.detail && event.detail.id !== "home") state.pointer.active = false;
   });
 
-  mascotBlinkButton.addEventListener("click", function () {
-    triggerBlink(mascotBlinkButton);
-    if (!reduceMotion) state.act = { type: "tilt", at: performance.now(), dur: 800, dir: 1 };
-  });
+  mascotBlinkButton.addEventListener("click", function () { triggerBlink(mascotBlinkButton); });
   heroStage.addEventListener("click", function (event) {
     if (event.target && event.target.closest && event.target.closest("button, a")) return;
     triggerBlink(null);
-    if (!reduceMotion) state.act = { type: "look", at: performance.now(), dur: 700, dir: Math.random() < 0.5 ? -1 : 1 };
-  });
-  document.addEventListener("qish:music", function (event) {
-    var detail = event && event.detail ? event.detail : null;
-    state.music.playing = !!(detail && detail.playing);
-    state.music.at = performance.now();
-    if (state.music.playing && heroStage) heroStage.classList.add("is-listening");
-    else if (heroStage) heroStage.classList.remove("is-listening");
   });
 
   function showError(error) {
@@ -1712,33 +1608,22 @@
     internal.breath = undefined;
     if (internal.motionManager) {
       internal.motionManager.stopAllMotions();
-      /* 关掉 idle 动作：它自带一套眼开合和视线曲线，和我们每帧写参数打架，
-         表现就是眼皮抽、瞳孔乱跑。眼睛和呼吸全部由下面的参数接管。 */
       if (internal.motionManager.groups) internal.motionManager.groups.idle = undefined;
     }
     internal.on("beforeModelUpdate", applyParametersToCoreModel);
 
     state.ready = true;
     state.lastTime = performance.now();
-    state.nextBlink = state.lastTime + 2600;
     window.__QISH_LIVE2D__ = {
       get ready() { return state.ready; },
       get applied() { return state.applied; },
-      /* QA 用：手动写一个参数，返回读回来的值 */
-      param: function (id, value) {
+      param: function (id) {
         var core = state.model.internalModel.coreModel;
         var idx = core.getParameterIndex(id);
-        if (idx < 0) return null;
-        if (typeof value === "number") core.setParameterValueById(id, value);
-        return core.getParameterValueByIndex(idx);
-      },
-      /* QA 用：关掉自动写入，方便逐个参数对照截图 */
-      freeze: function (on) { state.freeze = !!on; },
-      /* QA 用：冻结时只驱动左右眼开合 */
-      freezeEye: function (l, r) { state.freezeEye = { l: l, r: r }; },
-      /* QA 用：冻结时每帧写一组参数，用来逐个对照 */
-      freezeSet: function (map) { state.freezeParams = map || {}; }
+        return idx < 0 ? null : core.getParameterValueByIndex(idx);
+      }
     };
+    state.nextBlink = state.lastTime + 2600;
     fitModel();
     if (window.ResizeObserver) new ResizeObserver(fitModel).observe(heroStage);
     window.addEventListener("resize", fitModel);

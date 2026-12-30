@@ -1,5 +1,13 @@
 # QA 报告 · QISHの窝
 
+## v16.2 梓退回原来那版动作（2026-12-30）
+
+- **结果**：`site-version=qish-nest-v16.2`，`qa/qish_nest_v16_qa.py` **17 项 / 17 通过**。
+- **做了什么**：把 `app.js` 的 Live2D 整段换回 v14（`1feac02`）原版——简单一阶跟随，没有 v15 那套弹簧 + 随机小动作（点头/歪头/瞥一眼/伸懒腰）。段落边界 `58791 → 05 · MANGA READER 前`，换前 15344 字符、换后 9492 + 兜底补丁。
+- **只留三处不影响手感的小兜底**：视线只走 `ParamEyeBallX/Y` 一路（原来叠写 `ParamEyeBallRX/RY` 会把虹膜挤出眼白）；眨眼 `appliedEye = 0.28 + 0.72*pulse`、220ms（原来全闭到 0 会变成一条白条）；`motionManager.groups.idle = undefined`（idle 曲线里带眼睛参数，会和手写打架）。手机 `topPad` 24。
+- **量测**：手机 390×844 舞台 340×502、`overflow 0`；`#model-stage` 4 帧帧差 `3.9 / 2.87 / 2.56`（桌面 `2.29 / 3.06 / 2.95`），还在动但比 v15 收敛；60 次采样 `applied.eye` `0.28 ~ 1`；`ParamEyeBallRX` 读回 0；两档视口都无 JS 报错。
+- **QA 改动**：`qa/qish_nest_v16_qa.py` 版本号改成常量 `EXPECT_VERSION`，动效判定由"每帧都 >0.3%"改成"总位移 >1.5% 且最大帧 >0.8%"（原版动作更缓，单帧可能几乎不动，但整体在动）。
+
 ## v16.1 梓的眼睛：关掉 idle 抢参数 + 视线不叠加 + 眨眼不全闭（2026-12-30）
 
 - **结果**：`site-version=qish-nest-v16.1`，`qa/qish_nest_v16_qa.py` 共 **17 项 / 17 通过**，结果在 `qa/qish_nest_v16_qa.result.json`。

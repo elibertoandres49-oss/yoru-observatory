@@ -26,6 +26,10 @@
 <img src="screenshots/mobile-hero-dark.jpg" width="250" alt="QISHの窝 手机黑白首页">
 <img src="screenshots/mobile-bangumi-light.jpg" width="250" alt="QISHの窝 手机番剧架">
 
+## 最新（v16.2 梓退回原来那版，2026-12-30）
+
+你说"还是原来的吧"，所以把 Live2D 整段换回 v14 原版：只有简单跟随，那些随机小动作（点头、歪头、瞥一眼）都去掉了。只留三处不改变手感的小兜底：视线不叠写两路、眨眼不压成白条、idle 动作关掉。`17 / 17` 通过。
+
 ## 最新（v16.1 梓的眼睛不再变白条，2026-12-30）
 
 - **眼睛为什么怪**：模型自带的 `idle` 动作会自己写 `ParamEyeROpen` 和视线，和我们每帧写的参数抢，眼皮就时而半搭着；同时我们写了 `ParamEyeBallX` 和 `ParamEyeBallRX` 两路，模型把位移叠起来，虹膜会滑到眼白外面被切。

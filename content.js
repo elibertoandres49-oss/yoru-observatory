@@ -20,7 +20,9 @@
     ready: false,
     error: "",
     admin: false,
-    adminState: "idle"
+    adminState: "idle",
+    adminError: "",
+    email: ""
   };
 
   function headers() {
@@ -151,8 +153,20 @@
     return state.sb;
   }
 
+  function claimRow(sb, user) {
+    return sb.from("qish_admin").insert({ user_id: user.id, note: "自动认领" })
+      .then(function (ins) {
+        if (ins.error) return { ok: false, message: String(ins.error.message || ins.error) };
+        return { ok: true, message: "" };
+      }, function (error) {
+        return { ok: false, message: String(error && error.message ? error.message : error) };
+      });
+  }
+
   function checkAdmin() {
     var user = accountUser();
+    state.email = user && user.email ? user.email : "";
+    state.adminError = "";
     if (!user) {
       state.admin = false;
       state.adminState = "guest";
@@ -161,17 +175,23 @@
     }
     var sb = client();
     if (!sb) {
+      state.admin = false;
       state.adminState = "no-sdk";
+      state.adminError = "supabase.min.js 没加载";
+      paintAdmin();
       return Promise.resolve(false);
     }
     state.adminState = "checking";
+    paintAdmin();
     return sb.from("qish_admin").select("user_id").eq("user_id", user.id).maybeSingle()
       .then(function (res) {
+        if (res.error) state.adminError = String(res.error.message || res.error);
         if (res.data && res.data.user_id) return true;
         // 没在名单里：如果邮箱对得上，自己认领一次（策略只放行指定邮箱）
-        return sb.from("qish_admin").insert({ user_id: user.id, note: "自动认领" }).then(function (ins) {
-          return !ins.error;
-        }, function () { return false; });
+        return claimRow(sb, user).then(function (out) {
+          if (!out.ok) state.adminError = out.message || state.adminError;
+          return out.ok;
+        });
       })
       .then(function (isAdmin) {
         state.admin = !!isAdmin;
@@ -179,24 +199,44 @@
         paintAdmin();
         return state.admin;
       })
-      .catch(function () {
+      .catch(function (error) {
         state.admin = false;
         state.adminState = "error";
+        state.adminError = String(error && error.message ? error.message : error);
         paintAdmin();
         return false;
       });
   }
 
-  /* 管理员入口按钮：只有管理员看得见 */
+  /* 手动认领：把页面上的失败原因直接抛给界面，不再静默失败 */
+  function claimAdmin() {
+    var user = accountUser();
+    var sb = client();
+    if (!user) return Promise.resolve({ ok: false, message: "还没登录" });
+    if (!sb) return Promise.resolve({ ok: false, message: "supabase.min.js 没加载" });
+    return claimRow(sb, user).then(function (out) {
+      if (out.ok) {
+        state.admin = true;
+        state.adminState = "admin";
+        state.adminError = "";
+        paintAdmin();
+      } else {
+        state.adminError = out.message;
+        state.adminState = "not-admin";
+        paintAdmin();
+      }
+      return out;
+    });
+  }
+
+  /* 管理员入口按钮：一直留着，点开先看身份提示，免得「按钮根本不在」这种困惑 */
   function paintAdmin() {
     if (barEdit) barEdit.hidden = !state.admin;
     var launch = document.getElementById("content-edit");
     if (launch) {
-      launch.hidden = !state.admin;
+      launch.hidden = false;
       launch.dataset.admin = state.admin ? "1" : "0";
     }
-    var hint = document.getElementById("content-edit-hint");
-    if (hint) hint.hidden = state.admin;
     if (window.QISH_ADMIN_EDITOR && typeof window.QISH_ADMIN_EDITOR.setAdmin === "function") {
       window.QISH_ADMIN_EDITOR.setAdmin(state.admin);
     }
@@ -252,6 +292,8 @@
     get error() { return state.error; },
     get admin() { return state.admin; },
     get adminState() { return state.adminState; },
+    get adminError() { return state.adminError; },
+    get email() { return state.email; },
     get posts() { return cloudPosts.slice(); },
     get notice() { return state.notice; },
     reload: function () {
@@ -262,6 +304,7 @@
     reloadPosts: loadPosts,
     reloadNotice: loadNotice,
     checkAdmin: checkAdmin,
+    claim: claimAdmin,
     saveNotice: saveNotice,
     savePost: savePost,
     deletePost: deletePost
@@ -271,8 +314,5 @@
   window.QISH_CONTENT.reload();
 
   document.addEventListener("qish:account", function () { checkAdmin(); });
-  try {
-    var api = window.__QISH_ACCOUNT__;
-    if (api && api.user) checkAdmin();
-  } catch (error) { /* 忽略 */ }
+  checkAdmin();
 })();

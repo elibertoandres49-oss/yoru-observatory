@@ -8298,6 +8298,19 @@ body.modal-open .music-dock { display: none; }
 .admin-title { margin: 2px 0 0; font-family: var(--font-display); font-size: 18px; font-weight: 900; }
 .admin-head-tools { display: flex; align-items: center; gap: 10px; }
 .admin-who { font-family: var(--font-mono); font-size: 9px; color: var(--t-soft); }
+.admin-gate {
+  flex: none;
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--t-line);
+  background: color-mix(in srgb, var(--t-pink) 12%, transparent);
+}
+.admin-gate[hidden] { display: none; }
+.admin-gate-text { margin: 0; font-size: 12px; line-height: 1.6; color: var(--t-strong); }
+.admin-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-gate-actions .btn { font-size: 11px; padding: 6px 12px; }
+.admin-gate-actions .btn[hidden] { display: none; }
 .admin-tabs { flex: none; display: flex; border-bottom: 2px solid var(--t-line); }
 .admin-tab {
   padding: 9px 16px;
@@ -8464,3 +8477,12 @@ body.modal-open .music-dock { display: none; }
 }
 
 /* ===== v17 end ===== */
+
+/* ---------------- v17.2 · 加号别被播放器压住 ---------------- */
+.content-edit { z-index: 500; }
+.content-edit[data-admin="0"] { opacity: 0.55; border-style: dashed; }
+.content-edit[data-admin="0"]:hover,
+.content-edit[data-admin="0"]:focus-visible { opacity: 1; }
+@media (max-width: 900px) {
+  .content-edit { bottom: 84px; }
+}

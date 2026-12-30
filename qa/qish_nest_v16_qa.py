@@ -13,7 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from PIL import Image, ImageChops
 
-EXPECT_VERSION = "qish-nest-v16.3"
+EXPECT_VERSION = "qish-nest-v16.3.1"
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

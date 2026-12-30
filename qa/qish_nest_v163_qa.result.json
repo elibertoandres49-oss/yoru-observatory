@@ -1,22 +1,22 @@
 {
-  "site_version": "qish-nest-v16.3",
+  "site_version": "qish-nest-v16.3.1",
   "passed": 17,
   "total": 17,
   "failed": [],
   "checks": [
     {
       "group": "version",
-      "name": "版本号是 qish-nest-v16.3",
+      "name": "版本号是 qish-nest-v16.3.1",
       "ok": true,
-      "detail": "qish-nest-v16.3"
+      "detail": "qish-nest-v16.3.1"
     },
     {
       "group": "gaze",
       "name": "停手 4 秒后眼睛自己看四周",
       "ok": true,
       "detail": [
-        -0.11,
-        0.24
+        -0.19,
+        0.16
       ]
     },
     {
@@ -33,7 +33,7 @@
       "name": "鼠标在右下，眼珠跟过去",
       "ok": true,
       "detail": [
-        0.5,
+        0.51,
         -0.63
       ]
     },

@@ -1,5 +1,11 @@
 # QA 报告 · QISHの窝
 
+## v16.3.1 列表里正在放的那首显示“暂停”（2026-12-30）
+
+- **结果**：`site-version=qish-nest-v16.3.1`；`qish_nest_v163_qa.py` 17 / 17，`qish_nest_v16_qa.py` 17 / 17。
+- **改法**：`music.js` 新增 `refreshRows()`，在 `setPlaying()`、搜索结果重绘、队列重绘后跑一遍：当前那首标 `is-on`、按钮文案在「播放 / 暂停」之间切。
+- **实测**：塞两首夹具，第一次点行内按钮 → 该行变「暂停」、`currentTime 2.6s`、`paused false`；再点播放键暂停 → 全部回到「播放」。
+
 ## v16.3 眼球跟得住 + 手机播放器一屏放得下（2026-12-30）
 
 - **结果**：`site-version=qish-nest-v16.3`；新写的 `qa/qish_nest_v163_qa.py` **17 项 / 17 通过**；旧 `qa/qish_nest_v16_qa.py` 复跑 **17 / 17**。

@@ -543,7 +543,27 @@
       button.classList.toggle("is-playing", !!on);
     });
     if (!on) state.playing = false;
+    refreshRows();
     document.dispatchEvent(new CustomEvent("qish:music", { detail: { playing: !!on, title: (current() || {}).title || "" } }));
+  }
+
+  /* v16.3：列表里正在放的那首，按钮显示“暂停” */
+  function refreshRows() {
+    var now = current();
+    [els.results, els.queue].forEach(function (list) {
+      if (!list) return;
+      var rows = list.querySelectorAll(".music-row");
+      for (var i = 0; i < rows.length; i += 1) {
+        var row = rows[i];
+        var on = !!(now && now.id === row.dataset.musicId);
+        row.classList.toggle("is-on", on);
+        var button = row.querySelector(".music-row-play");
+        if (!button) continue;
+        var playing = on && !audio.paused;
+        button.textContent = playing ? "暂停" : "播放";
+        button.setAttribute("aria-label", (playing ? "暂停 " : "播放 ") + ((now && now.title) || ""));
+      }
+    });
   }
 
   function updateTime() {
@@ -734,6 +754,7 @@
     var frag = document.createDocumentFragment();
     state.results.forEach(function (track) { frag.appendChild(resultRow(track, "search")); });
     els.results.replaceChildren(frag);
+    refreshRows();
     if (!state.resultsBusy && state.resultsFor) {
       els.searchNote.textContent = state.results.length ? "「" + state.resultsFor + "」· " + state.results.length + " 首" : "没搜到，换个词。";
       els.searchNote.hidden = false;
@@ -767,6 +788,7 @@
     var frag = document.createDocumentFragment();
     state.queue.forEach(function (track) { frag.appendChild(resultRow(track, "queue")); });
     els.queue.replaceChildren(frag);
+    refreshRows();
     if (!state.queue.length) {
       var empty = document.createElement("li");
       empty.className = "music-row-empty";

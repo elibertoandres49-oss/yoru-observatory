@@ -1,14 +1,14 @@
 {
-  "site_version": "qish-nest-v16.3",
+  "site_version": "qish-nest-v16.3.1",
   "passed": 17,
   "total": 17,
   "failed": [],
   "checks": [
     {
       "group": "version",
-      "name": "版本号是 qish-nest-v16.3",
+      "name": "版本号是 qish-nest-v16.3.1",
       "ok": true,
-      "detail": "qish-nest-v16.3"
+      "detail": "qish-nest-v16.3.1"
     },
     {
       "group": "mobile",
@@ -103,9 +103,9 @@
       "name": "梓还在动，不是贴图",
       "ok": true,
       "detail": [
-        2.75,
-        2.37,
-        1.48
+        3.65,
+        2.38,
+        1.09
       ]
     },
     {

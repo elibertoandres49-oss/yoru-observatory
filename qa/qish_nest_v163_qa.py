@@ -13,7 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
 
-EXPECT_VERSION = "qish-nest-v16.3"
+EXPECT_VERSION = "qish-nest-v16.3.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "qa", "shots")
 PORT = 8843

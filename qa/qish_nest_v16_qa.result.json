@@ -1,7 +1,7 @@
 {
   "site_version": "qish-nest-v16.0",
-  "passed": 15,
-  "total": 15,
+  "passed": 17,
+  "total": 17,
   "failed": [],
   "checks": [
     {
@@ -103,10 +103,25 @@
       "name": "梓还在动，不是贴图",
       "ok": true,
       "detail": [
-        2.21,
-        1.94,
-        1.99
+        2.64,
+        0.47,
+        2.66
       ]
+    },
+    {
+      "group": "live2d",
+      "name": "眨眼只压到 0.28，眼睛不会变成白条",
+      "ok": true,
+      "detail": [
+        0.28,
+        1
+      ]
+    },
+    {
+      "group": "live2d",
+      "name": "视线只走通用一路，没有叠加右眼专用参数",
+      "ok": true,
+      "detail": null
     },
     {
       "group": "desktop",

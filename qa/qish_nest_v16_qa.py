@@ -121,7 +121,8 @@ def main():
         else:
             bad("mobile", "播放器没有横向溢出", stage["overflow"])
 
-        # 静止 6 帧，看画面有没有自己闪
+        # 静止 6 帧，看画面有没有自己闪（先等搜索状态落定）
+        page.wait_for_timeout(2600)
         frames = []
         for i in range(6):
             p = os.path.join(SHOTS, f"v16-m-flash-{i}.png")
@@ -129,9 +130,7 @@ def main():
             frames.append(p)
             page.wait_for_timeout(200)
         diffs = [diff_ratio(frames[i - 1], frames[i]) for i in range(1, len(frames))]
-        # 第 1 张是刚打开、字体和搜索框还在落位，从第 2 张开始算“静止”
-        steady = diffs[1:]
-        if max(steady) < 1.0:
+        if max(diffs) < 1.0:
             ok("mobile", "摆着不动时画面不抖", diffs)
         else:
             bad("mobile", "摆着不动时画面不抖", diffs)
@@ -194,6 +193,28 @@ def main():
             ok("live2d", "梓还在动，不是贴图", live_diffs)
         else:
             bad("live2d", "梓还在动，不是贴图", live_diffs)
+
+        # v16.1：眼睛不全闭（闭到 0 会变成一条白带），也不被 idle 动作抢参数
+        eyes = page.evaluate(
+            """() => new Promise(res => {
+              const L = window.__QISH_LIVE2D__, out = [];
+              let n = 0;
+              const id = setInterval(() => {
+                out.push(L.applied ? L.applied.eye : null);
+                if (++n >= 70) { clearInterval(id); res(out); }
+              }, 70);
+            })"""
+        )
+        eyes = [e for e in eyes if isinstance(e, (int, float))]
+        if eyes and min(eyes) >= 0.27:
+            ok("live2d", "眨眼只压到 0.28，眼睛不会变成白条", [min(eyes), max(eyes)])
+        else:
+            bad("live2d", "眨眼只压到 0.28，眼睛不会变成白条", [min(eyes) if eyes else None, max(eyes) if eyes else None])
+        if page.evaluate("() => window.__QISH_LIVE2D__.param('ParamEyeBallRX')") in (0, 0.0):
+            ok("live2d", "视线只走通用一路，没有叠加右眼专用参数", None)
+        else:
+            bad("live2d", "视线只走通用一路，没有叠加右眼专用参数", page.evaluate("() => window.__QISH_LIVE2D__.param('ParamEyeBallRX')"))
+
         page.screenshot(path=os.path.join(SHOTS, "v16-home-mobile.png"))
 
         # ---------- 桌面 ----------

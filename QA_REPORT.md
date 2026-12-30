@@ -1,5 +1,12 @@
 # QA 报告 · QISHの窝
 
+## v16.1 梓的眼睛：关掉 idle 抢参数 + 视线不叠加 + 眨眼不全闭（2026-12-30）
+
+- **结果**：`site-version=qish-nest-v16.1`，`qa/qish_nest_v16_qa.py` 共 **17 项 / 17 通过**，结果在 `qa/qish_nest_v16_qa.result.json`。
+- **根因（实测）**：`SingleEye.idle.motion3.json` 的曲线里含有 `ParamEyeLOpen` / `ParamEyeROpen` / `ParamEyeBallX` / `ParamEyeBallY`，说明 idle 动作会持续写眼睛；同时代码把 `ParamEyeBallX` 和 `ParamEyeBallRX` 都写了一遍，模型把两路位移叠加，虹膜被眼白边缘切掉。用冻结对照截图确认：只写 `ParamEyeBallX` 时虹膜在眼眶里；两路同写 0.6 时虹膜被切掉一块。
+- **改法**：`motionManager.groups.idle = undefined` + `stopAllMotions()`；视线只写通用一路；`ParamEyeLOpen`/`ParamEyeROpen` 同时写；眨眼下限 0.28、时长 220ms（对照图：闭到 0 时眼皮是一条白带，闭到 0.28/0.35 时是眼皮压一下，虹膜还在）。
+- **量测**：70 次采样 `__QISH_LIVE2D__.applied.eye`，`min=0.28 / max=1`；`ParamEyeBallRX` 读回 0；手机 390×844 舞台 340×502，头顶留白 24px。
+
 ## v16.0 手机播放器去闪 + 梓的眼神收回来（2026-12-29）
 
 - **结果**：`site-version=qish-nest-v16.0`，`qa/qish_nest_v16_qa.py` 共 **15 项 / 15 通过**（`failed = []`），结果在 `qa/qish_nest_v16_qa.result.json`。

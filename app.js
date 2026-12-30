@@ -1405,6 +1405,7 @@
     baseH: 2804,
     fitScale: 1,
     current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
+    freeze: false,
     vel: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
     pointer: { x: 0, y: 0, active: false },
     blinkAt: -1,
@@ -1418,7 +1419,7 @@
     music: { playing: false, at: 0 },
     applied: { eye: 1, gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0, breath: 0.46 }
   };
-  var BLINK_DURATION = 360;
+  var BLINK_DURATION = 220;
 
   function triggerBlink(button) {
     var now = performance.now();
@@ -1471,7 +1472,20 @@
   }
 
   function applyParametersToCoreModel() {
-    if (!state.ready) return;
+    if (!state.ready || state.freeze) {
+      /* QA 对照用：冻结时只写指定的眼睛开合，其他一律不动 */
+      if (state.ready && state.freeze && state.freezeEye) {
+        var c = state.model.internalModel.coreModel;
+        c.setParameterValueById("ParamEyeLOpen", state.freezeEye.l);
+        c.setParameterValueById("ParamEyeROpen", state.freezeEye.r);
+        if (state.freezeParams) {
+          for (var k in state.freezeParams) {
+            if (Object.prototype.hasOwnProperty.call(state.freezeParams, k)) c.setParameterValueById(k, state.freezeParams[k]);
+          }
+        }
+      }
+      return;
+    }
     var now = performance.now();
     var dt = clamp((now - state.lastTime) / 1000, 0.001, 0.05);
     state.lastTime = now;
@@ -1493,7 +1507,9 @@
       if (!reduceMotion && Math.random() < 0.18) state.doubleBlinkAt = now + 340;
     }
     var pulse = state.blinkAt >= 0 ? blinkPulse(now) : 1;
-    var appliedEye = pulse >= 0.5 ? 1 : 0;
+    /* v16.1：不做全闭。闭到 0 时这只模型会变成一条白带，看截图就是「眼睛没了」。
+       留 0.28 的缝，眨眼读起来是眼皮压一下，虹膜一直在。 */
+    var appliedEye = 0.28 + 0.72 * pulse;
 
     if (!state.act && now >= state.nextAct) pickAct(now);
     var nod = actOffset(now, "nod");
@@ -1533,17 +1549,15 @@
 
     var core = state.model.internalModel.coreModel;
     var set = function (id, value) { core.setParameterValueById(id, value); };
+    set("ParamEyeLOpen", appliedEye);
     set("ParamEyeROpen", appliedEye);
 
     var appliedGx = clamp(state.current.gx + Math.sin(t * 0.47) * 0.012 * idle, -0.26, 0.26);
     var appliedGy = clamp(state.current.gy + Math.cos(t * 0.39 + 0.4) * 0.009 * idle, -0.18, 0.18);
+    /* v16.1：只写通用的一对视线参数。之前同时写 ParamEyeBallX 和 ParamEyeBallRX，
+       模型会把两路叠起来，位移翻倍，虹膜直接被眼白边缘切掉一块。 */
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
-    set("ParamEyeBallRX", appliedGx);
-    set("ParamEyeBallRY", appliedGy);
-    set("ParamEyeBallForm", 0);
-    set("ParamEyeRForm", 0);
-    set("ParamEyeRSmile", 0);
 
     var appliedHx = clamp(state.current.hx + sway * 0.2, -9, 9);
     var appliedHy = clamp(state.current.hy + soft * 0.16, -6.5, 6.5);
@@ -1587,7 +1601,8 @@
     var w = Math.max(1, heroStage.clientWidth);
     var h = Math.max(1, heroStage.clientHeight);
     state.app.renderer.resize(w, h);
-    var topPad = 8;
+    // 手机上多留一点天头，头顶的呆毛不会贴到框上
+    var topPad = w < 460 ? 24 : 12;
     var bottomPad = 8;
     var sidePad = 10;
     var s = Math.min((h - topPad - bottomPad) / state.baseH, (w - sidePad * 2) / state.baseW);
@@ -1695,12 +1710,35 @@
     var internal = model.internalModel;
     internal.eyeBlink = undefined;
     internal.breath = undefined;
-    if (internal.motionManager) internal.motionManager.stopAllMotions();
+    if (internal.motionManager) {
+      internal.motionManager.stopAllMotions();
+      /* 关掉 idle 动作：它自带一套眼开合和视线曲线，和我们每帧写参数打架，
+         表现就是眼皮抽、瞳孔乱跑。眼睛和呼吸全部由下面的参数接管。 */
+      if (internal.motionManager.groups) internal.motionManager.groups.idle = undefined;
+    }
     internal.on("beforeModelUpdate", applyParametersToCoreModel);
 
     state.ready = true;
     state.lastTime = performance.now();
     state.nextBlink = state.lastTime + 2600;
+    window.__QISH_LIVE2D__ = {
+      get ready() { return state.ready; },
+      get applied() { return state.applied; },
+      /* QA 用：手动写一个参数，返回读回来的值 */
+      param: function (id, value) {
+        var core = state.model.internalModel.coreModel;
+        var idx = core.getParameterIndex(id);
+        if (idx < 0) return null;
+        if (typeof value === "number") core.setParameterValueById(id, value);
+        return core.getParameterValueByIndex(idx);
+      },
+      /* QA 用：关掉自动写入，方便逐个参数对照截图 */
+      freeze: function (on) { state.freeze = !!on; },
+      /* QA 用：冻结时只驱动左右眼开合 */
+      freezeEye: function (l, r) { state.freezeEye = { l: l, r: r }; },
+      /* QA 用：冻结时每帧写一组参数，用来逐个对照 */
+      freezeSet: function (map) { state.freezeParams = map || {}; }
+    };
     fitModel();
     if (window.ResizeObserver) new ResizeObserver(fitModel).observe(heroStage);
     window.addEventListener("resize", fitModel);

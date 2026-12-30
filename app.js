@@ -1405,7 +1405,7 @@
     baseH: 2804,
     fitScale: 1,
     current: { gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0 },
-    pointer: { x: 0, y: 0, active: false },
+    pointer: { x: 0, y: 0, active: false, last: 0 },
     blinkAt: -1,
     nextBlink: performance.now() + 2600,
     elapsed: 0,
@@ -1441,9 +1441,14 @@
     state.lastTime = now;
     state.elapsed += dt;
     var t = state.elapsed;
-    var tracking = state.pointer.active && !reduceMotion;
-    var px = tracking ? state.pointer.x : 0;
-    var py = tracking ? state.pointer.y : 0;
+    /* v16.3：指针停手超过 4 秒，也交还给“自己看四周” */
+    var pointerFresh = state.pointer.last && (now - state.pointer.last) < 4000;
+    var tracking = state.pointer.active && pointerFresh && !reduceMotion;
+    /* v16.3：没在跟手指/鼠标的时候，眼睛自己慢慢看四周；一有指针就立刻接管 */
+    var driftX = reduceMotion ? 0 : Math.sin(t * 0.31) * 0.34 + Math.sin(t * 0.13 + 1.7) * 0.14;
+    var driftY = reduceMotion ? 0 : Math.cos(t * 0.23 + 0.5) * 0.24;
+    var px = tracking ? state.pointer.x : driftX;
+    var py = tracking ? state.pointer.y : driftY;
 
     if (state.blinkAt < 0 && now >= state.nextBlink) {
       state.blinkAt = now;
@@ -1454,12 +1459,12 @@
 
     /* v10.2: more visible follow, with separate frame-time smoothing for
        eyes, head and body so the motion settles naturally instead of snapping. */
-    var followEye = lerpFactor(dt, 13);
+    var followEye = lerpFactor(dt, 18);
     var followHead = lerpFactor(dt, 8);
     var followBody = lerpFactor(dt, 6);
     var cur = state.current;
-    cur.gx += (px * 0.42 - cur.gx) * followEye;
-    cur.gy += (py * 0.32 - cur.gy) * followEye;
+    cur.gx += (clamp(px * 0.86, -0.95, 0.95) - cur.gx) * followEye;
+    cur.gy += (clamp(py * 0.64, -0.86, 0.86) - cur.gy) * followEye;
     cur.hx += (px * 7.4 - cur.hx) * followHead;
     cur.hy += (py * 4.8 - cur.hy) * followHead;
     cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
@@ -1477,8 +1482,8 @@
     var set = function (id, value) { core.setParameterValueById(id, value); };
     set("ParamEyeROpen", appliedEye);
 
-    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.55, 0.55);
-    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.46, 0.46);
+    var appliedGx = clamp(cur.gx + Math.sin(t * 0.47) * 0.018 * idle, -0.92, 0.92);
+    var appliedGy = clamp(cur.gy + Math.cos(t * 0.39 + 0.4) * 0.014 * idle, -0.82, 0.82);
     set("ParamEyeBallX", appliedGx);
     set("ParamEyeBallY", appliedGy);
     
@@ -1539,10 +1544,11 @@
     state.pointer.x = clamp((target.x - cx) / halfW, -1, 1);
     state.pointer.y = -clamp((target.y - cy) / halfH, -1, 1);
     state.pointer.active = true;
+    state.pointer.last = performance.now();
   }
   window.addEventListener("pointermove", function (event) {
     if (!state.ready) return;
-    if (event.pointerType === "touch" && !(event.target.closest && event.target.closest("#model-stage"))) return;
+    if (event.pointerType === "touch" && event.target.closest && event.target.closest("#music-stage, #chat-panel, .music-dock, input, textarea, button")) return;
     pendingPointer = { x: event.clientX, y: event.clientY };
     if (!pointerRaf) pointerRaf = window.requestAnimationFrame(applyPendingPointer);
   }, { passive: true });

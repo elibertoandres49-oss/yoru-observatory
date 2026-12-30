@@ -1,17 +1,20 @@
 {
   "generated": "2026-12-28",
-  "site_version": "qish-nest-v16.2",
+  "site_version": "qish-nest-v16.3",
   "public_url": "https://elibertoandres49-oss.github.io/yoru-observatory/",
   "summary": {
-    "passed": 203,
-    "total": 203,
+    "passed": 217,
+    "total": 217,
     "failed": [],
     "passed_v15": 45,
     "total_v15": 45,
     "v15_failed": [],
     "passed_v16": 17,
     "total_v16": 17,
-    "v16_failed": []
+    "v16_failed": [],
+    "passed_v163": 17,
+    "total_v163": 17,
+    "v163_failed": []
   },
   "suites": {
     "local_browser_qa": {
@@ -29631,6 +29634,12 @@
         "live2d",
         "desktop"
       ]
+    },
+    "v163_qa": {
+      "passed": 17,
+      "total": 17,
+      "failed": [],
+      "result": "qa/qish_nest_v163_qa.result.json"
     }
   },
   "notes": [
@@ -29645,5 +29654,5 @@
     "Not implemented: ani work-specific/past/namesake/famous/country/warrior packs, stardust exchange shop, daily gifts, refresh button, sharing, save import/export, sound effects; some ani achievement tracks (level, talents, fame ranks etc) omitted. See README 仍未接入.",
     "Gacha QA filter note: after many reloads in the same Playwright context, headless Edge occasionally logs Live2D/WebGL context noise (QISH mascot Live2D / WebGL2RenderingContext / pixi-live2d). This gacha-only QA ignores exactly those messages in its error bag; other page errors, console errors and failed requests still fail. No gacha JS errors occurred."
   ],
-  "latest_site_version": "qish-nest-v16.2"
+  "latest_site_version": "qish-nest-v16.3"
 }

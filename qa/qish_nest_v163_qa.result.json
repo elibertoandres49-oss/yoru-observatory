@@ -1,0 +1,160 @@
+{
+  "site_version": "qish-nest-v16.3",
+  "passed": 17,
+  "total": 17,
+  "failed": [],
+  "checks": [
+    {
+      "group": "version",
+      "name": "版本号是 qish-nest-v16.3",
+      "ok": true,
+      "detail": "qish-nest-v16.3"
+    },
+    {
+      "group": "gaze",
+      "name": "停手 4 秒后眼睛自己看四周",
+      "ok": true,
+      "detail": [
+        -0.11,
+        0.24
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "鼠标在左下，眼珠跟过去",
+      "ok": true,
+      "detail": [
+        -0.86,
+        -0.63
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "鼠标在右下，眼珠跟过去",
+      "ok": true,
+      "detail": [
+        0.5,
+        -0.63
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "鼠标在右上，眼珠跟过去",
+      "ok": true,
+      "detail": [
+        0.51,
+        0.65
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "鼠标在左上，眼珠跟过去",
+      "ok": true,
+      "detail": [
+        -0.84,
+        0.65
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "眼珠幅度有上限，不会滑出眼眶",
+      "ok": true,
+      "detail": [
+        -0.49,
+        0.09
+      ]
+    },
+    {
+      "group": "gaze",
+      "name": "桌面上没 JS 报错",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "mobile-music",
+      "name": "封面缩到一屏放得下",
+      "ok": true,
+      "detail": [
+        143,
+        82,
+        104,
+        104
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "播放键够大，指头按得准",
+      "ok": true,
+      "detail": [
+        202,
+        264,
+        46,
+        46
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "控制条一行放得下，没有挤出去",
+      "ok": true,
+      "detail": [
+        12,
+        264,
+        366,
+        46
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "声波改成细条，不再是灰砖块",
+      "ok": true,
+      "detail": {
+        "box": 34,
+        "n": 30,
+        "w": 6
+      }
+    },
+    {
+      "group": "mobile-music",
+      "name": "搜索框够高，好点",
+      "ok": true,
+      "detail": [
+        12,
+        371,
+        298,
+        42
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "标签够高",
+      "ok": true,
+      "detail": [
+        12,
+        458,
+        51,
+        39
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "播放器没有横向溢出",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "group": "mobile-music",
+      "name": "歌曲行够大，缩略图看得清",
+      "ok": true,
+      "detail": [
+        52,
+        38
+      ]
+    },
+    {
+      "group": "mobile-music",
+      "name": "手机上没 JS 报错",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

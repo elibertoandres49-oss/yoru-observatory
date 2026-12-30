@@ -1,0 +1,241 @@
+{
+  "site_version": "qish-nest-v17",
+  "passed": 27,
+  "total": 27,
+  "failed": [],
+  "checks": [
+    {
+      "group": "version",
+      "name": "版本号是 qish-nest-v17",
+      "ok": true,
+      "detail": "qish-nest-v17"
+    },
+    {
+      "group": "wiring",
+      "name": "content.js 已挂上",
+      "ok": true,
+      "detail": "window.QISH_CONTENT"
+    },
+    {
+      "group": "wiring",
+      "name": "admin.js 已挂上",
+      "ok": true,
+      "detail": "window.QISH_ADMIN_EDITOR"
+    },
+    {
+      "group": "wiring",
+      "name": "posts.js 已挂上",
+      "ok": true,
+      "detail": "window.QISH_POSTS_RELOAD"
+    },
+    {
+      "group": "wiring",
+      "name": "music.js 已挂上",
+      "ok": true,
+      "detail": "window.__QISH_MUSIC__"
+    },
+    {
+      "group": "notice",
+      "name": "公告条节点在页面里",
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "notice",
+      "name": "公告出现时正文让位，不压字",
+      "ok": true,
+      "detail": {
+        "barBottom": 114,
+        "mainTop": 302,
+        "text": 14
+      }
+    },
+    {
+      "group": "admin",
+      "name": "管理员有入口，编辑器两页签、字段齐",
+      "ok": true,
+      "detail": {
+        "edit": [
+          18,
+          844,
+          70,
+          38
+        ],
+        "sheet": [
+          280,
+          252,
+          880,
+          395
+        ],
+        "tabs": 2,
+        "fields": 5
+      }
+    },
+    {
+      "group": "music",
+      "name": "搜关键词，结果列表出来了",
+      "ok": true,
+      "detail": 30
+    },
+    {
+      "group": "music",
+      "name": "点播放真的响，进度在走",
+      "ok": true,
+      "detail": {
+        "paused": false,
+        "ct": 5.8,
+        "rs": 4,
+        "has": true,
+        "title": "unravel",
+        "fill": "2.48%",
+        "queue": "1"
+      }
+    },
+    {
+      "group": "music",
+      "name": "进度条跟着动",
+      "ok": true,
+      "detail": "2.48%"
+    },
+    {
+      "group": "music",
+      "name": "点一首就进队列",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "group": "music",
+      "name": "队列只有一首时，下一首好好停住不报错",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "music",
+      "name": "歌词页有词、能跟着滚",
+      "ok": true,
+      "detail": 28
+    },
+    {
+      "group": "music",
+      "name": "队列页看得到歌",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "group": "music",
+      "name": "播放模式能切",
+      "ok": true,
+      "detail": [
+        "list",
+        "shuffle"
+      ]
+    },
+    {
+      "group": "music",
+      "name": "关得掉",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "desk",
+      "name": "桌面上没 JS 报错",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "mobile",
+      "name": "整页播放器正好一屏",
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        390,
+        844
+      ]
+    },
+    {
+      "group": "mobile",
+      "name": "播放键够大",
+      "ok": true,
+      "detail": [
+        181,
+        283,
+        46,
+        46
+      ]
+    },
+    {
+      "group": "mobile",
+      "name": "控制条没挤出去",
+      "ok": true,
+      "detail": [
+        12,
+        283,
+        366,
+        46
+      ]
+    },
+    {
+      "group": "mobile",
+      "name": "声波是整齐的一排竖条，底边对齐",
+      "ok": true,
+      "detail": {
+        "n": 26,
+        "w": 6,
+        "h": 30,
+        "spread": 0
+      }
+    },
+    {
+      "group": "mobile",
+      "name": "手机上搜得到",
+      "ok": true,
+      "detail": 30
+    },
+    {
+      "group": "mobile",
+      "name": "手机点播放真的响",
+      "ok": true,
+      "detail": {
+        "paused": false,
+        "ct": 3.1,
+        "rs": 4,
+        "has": true,
+        "title": "Lemon",
+        "fill": "10.05%",
+        "queue": "1"
+      }
+    },
+    {
+      "group": "mobile",
+      "name": "播放器没有横向溢出",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "group": "mobile",
+      "name": "手机上编辑器整屏好填",
+      "ok": true,
+      "detail": {
+        "sheet": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "fields": 5
+      }
+    },
+    {
+      "group": "mobile",
+      "name": "手机上没 JS 报错",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

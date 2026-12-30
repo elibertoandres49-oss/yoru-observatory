@@ -1,0 +1,278 @@
+/* ============================================================================
+   QISHの窝 · v17 云端内容（公告 + 日志）
+
+   - 公告：public.qish_notice 第一行，所有人可读
+   - 日志：public.qish_post 全部行，所有人可读
+   - 写权限在数据库里（RLS 只放给 qish_admin 里的人），前端能写不代表能改成，
+     拿不到管理员身份时 Supabase 会直接拒掉
+   - 读用 REST，写用 supabase-js（要带登录态）
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var CLOUD_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
+  var CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+  var DISMISS_KEY = "qish-notice-dismiss-v1";
+
+  var state = {
+    notice: null,
+    posts: [],
+    ready: false,
+    error: "",
+    admin: false,
+    adminState: "idle"
+  };
+
+  function headers() {
+    return { apikey: CLOUD_KEY, Authorization: "Bearer " + CLOUD_KEY };
+  }
+
+  function getJson(path, timeout) {
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, timeout || 9000) : 0;
+    return fetch(CLOUD_URL + path, {
+      headers: headers(),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).finally(function () {
+      if (timer) window.clearTimeout(timer);
+    });
+  }
+
+  /* ---------------- 公告 ---------------- */
+  var bar = document.getElementById("notice-bar");
+  var barText = document.getElementById("notice-text");
+  var barClose = document.getElementById("notice-close");
+  var barEdit = document.getElementById("notice-edit");
+  var barOpen = document.getElementById("notice-open");
+  var noticePanel = document.getElementById("notice-panel");
+  var noticePanelBody = document.getElementById("notice-panel-body");
+
+  function dismissedId() {
+    try {
+      return window.localStorage.getItem(DISMISS_KEY) || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function paintNotice() {
+    if (!bar || !barText) return;
+    var notice = state.notice;
+    if (!notice || !notice.active || !String(notice.body || "").trim()) {
+      bar.hidden = true;
+      document.documentElement.classList.remove("has-notice");
+      return;
+    }
+    var body = String(notice.body).trim();
+    var firstLine = body.split("\n")[0];
+    barText.textContent = firstLine;
+    barText.title = body;
+    noticePanelBody.textContent = body;
+    var key = (notice.updated_at || "") + "|" + body.slice(0, 40);
+    bar.hidden = dismissedId() === key;
+    document.documentElement.classList.toggle("has-notice", !bar.hidden);
+    if (barEdit) barEdit.hidden = !state.admin;
+  }
+
+  if (barClose) {
+    barClose.addEventListener("click", function () {
+      var notice = state.notice || {};
+      try {
+        window.localStorage.setItem(DISMISS_KEY, (notice.updated_at || "") + "|" + String(notice.body || "").trim().slice(0, 40));
+      } catch (error) { /* 忽略 */ }
+      if (bar) bar.hidden = true;
+      if (noticePanel) noticePanel.hidden = true;
+      document.documentElement.classList.remove("has-notice");
+    });
+  }
+
+  if (barOpen && noticePanel && noticePanelBody) {
+    barOpen.addEventListener("click", function () {
+      noticePanel.hidden = !noticePanel.hidden;
+    });
+  }
+
+  function loadNotice() {
+    return getJson("/rest/v1/qish_notice?id=eq.1&select=body,active,updated_at")
+      .then(function (rows) {
+        state.notice = Array.isArray(rows) && rows.length ? rows[0] : null;
+        paintNotice();
+      })
+      .catch(function (error) {
+        state.error = String(error && error.message ? error.message : error);
+        if (bar) bar.hidden = true;
+      });
+  }
+
+  /* ---------------- 日志 ---------------- */
+  var cloudPosts = [];
+
+  function normalizePost(row) {
+    return {
+      id: String(row.id || ""),
+      date: String(row.date || "").slice(0, 10),
+      title: String(row.title || ""),
+      tag: row.tag ? String(row.tag) : "",
+      summary: row.summary ? String(row.summary) : "",
+      body: String(row.body || ""),
+      pinned: !!row.pinned,
+      cloud: true,
+      updatedAt: row.updated_at || ""
+    };
+  }
+
+  function loadPosts() {
+    return getJson("/rest/v1/qish_post?select=id,date,title,tag,summary,body,pinned,updated_at&order=pinned.desc,date.desc,created_at.desc&limit=200")
+      .then(function (rows) {
+        cloudPosts = (Array.isArray(rows) ? rows : []).map(normalizePost).filter(function (p) { return p.title; });
+        if (typeof window.QISH_POSTS_RELOAD === "function") window.QISH_POSTS_RELOAD();
+      })
+      .catch(function (error) {
+        state.error = String(error && error.message ? error.message : error);
+      });
+  }
+
+  /* ---------------- 管理员身份 ---------------- */
+  function accountUser() {
+    var api = window.__QISH_ACCOUNT__;
+    return api && api.user ? api.user : null;
+  }
+
+  function client() {
+    if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+    if (!state.sb) {
+      state.sb = window.supabase.createClient(CLOUD_URL, CLOUD_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
+    }
+    return state.sb;
+  }
+
+  function checkAdmin() {
+    var user = accountUser();
+    if (!user) {
+      state.admin = false;
+      state.adminState = "guest";
+      paintAdmin();
+      return Promise.resolve(false);
+    }
+    var sb = client();
+    if (!sb) {
+      state.adminState = "no-sdk";
+      return Promise.resolve(false);
+    }
+    state.adminState = "checking";
+    return sb.from("qish_admin").select("user_id").eq("user_id", user.id).maybeSingle()
+      .then(function (res) {
+        if (res.data && res.data.user_id) return true;
+        // 没在名单里：如果邮箱对得上，自己认领一次（策略只放行指定邮箱）
+        return sb.from("qish_admin").insert({ user_id: user.id, note: "自动认领" }).then(function (ins) {
+          return !ins.error;
+        }, function () { return false; });
+      })
+      .then(function (isAdmin) {
+        state.admin = !!isAdmin;
+        state.adminState = isAdmin ? "admin" : "not-admin";
+        paintAdmin();
+        return state.admin;
+      })
+      .catch(function () {
+        state.admin = false;
+        state.adminState = "error";
+        paintAdmin();
+        return false;
+      });
+  }
+
+  /* 管理员入口按钮：只有管理员看得见 */
+  function paintAdmin() {
+    if (barEdit) barEdit.hidden = !state.admin;
+    var launch = document.getElementById("content-edit");
+    if (launch) {
+      launch.hidden = !state.admin;
+      launch.dataset.admin = state.admin ? "1" : "0";
+    }
+    var hint = document.getElementById("content-edit-hint");
+    if (hint) hint.hidden = state.admin;
+    if (window.QISH_ADMIN_EDITOR && typeof window.QISH_ADMIN_EDITOR.setAdmin === "function") {
+      window.QISH_ADMIN_EDITOR.setAdmin(state.admin);
+    }
+  }
+
+  /* ---------------- 写 ---------------- */
+  function saveNotice(body, active) {
+    var sb = client();
+    if (!sb) return Promise.reject(new Error("登录组件没加载"));
+    return sb.from("qish_notice").upsert({
+      id: 1,
+      body: String(body || ""),
+      active: !!active,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" }).then(function (res) {
+      if (res.error) throw res.error;
+      return loadNotice();
+    });
+  }
+
+  function savePost(post) {
+    var sb = client();
+    if (!sb) return Promise.reject(new Error("登录组件没加载"));
+    var row = {
+      id: String(post.id || "").trim() || ("p" + Date.now()),
+      date: String(post.date || "").slice(0, 10) || new Date().toISOString().slice(0, 10),
+      title: String(post.title || "").trim(),
+      tag: post.tag ? String(post.tag).trim() : null,
+      summary: post.summary ? String(post.summary).trim() : null,
+      body: String(post.body || ""),
+      pinned: !!post.pinned,
+      updated_at: new Date().toISOString()
+    };
+    if (!row.title) return Promise.reject(new Error("标题不能空"));
+    return sb.from("qish_post").upsert(row, { onConflict: "id" }).then(function (res) {
+      if (res.error) throw res.error;
+      return loadPosts();
+    });
+  }
+
+  function deletePost(id) {
+    var sb = client();
+    if (!sb) return Promise.reject(new Error("登录组件没加载"));
+    return sb.from("qish_post").delete().eq("id", String(id)).then(function (res) {
+      if (res.error) throw res.error;
+      return loadPosts();
+    });
+  }
+
+  /* ---------------- 对外 ---------------- */
+  window.QISH_CONTENT = {
+    get ready() { return state.ready; },
+    get error() { return state.error; },
+    get admin() { return state.admin; },
+    get adminState() { return state.adminState; },
+    get posts() { return cloudPosts.slice(); },
+    get notice() { return state.notice; },
+    reload: function () {
+      return Promise.all([loadNotice(), loadPosts()]).then(function () {
+        state.ready = true;
+      });
+    },
+    reloadPosts: loadPosts,
+    reloadNotice: loadNotice,
+    checkAdmin: checkAdmin,
+    saveNotice: saveNotice,
+    savePost: savePost,
+    deletePost: deletePost
+  };
+
+  state.ready = false;
+  window.QISH_CONTENT.reload();
+
+  document.addEventListener("qish:account", function () { checkAdmin(); });
+  try {
+    var api = window.__QISH_ACCOUNT__;
+    if (api && api.user) checkAdmin();
+  } catch (error) { /* 忽略 */ }
+})();

@@ -7,7 +7,25 @@
 (function () {
   "use strict";
 
-  var posts = Array.isArray(window.QISH_POSTS) ? window.QISH_POSTS.slice() : [];
+  /* v17：云端日志（window.QISH_CONTENT.posts）排在本地 posts-data.js 前面
+     同 id 只留云端那份，置顶的往上顶 */
+  function collect() {
+    var local = Array.isArray(window.QISH_POSTS) ? window.QISH_POSTS.slice() : [];
+    var cloud = window.QISH_CONTENT && Array.isArray(window.QISH_CONTENT.posts)
+      ? window.QISH_CONTENT.posts.slice() : [];
+    var seen = {};
+    var out = [];
+    cloud.concat(local).forEach(function (post) {
+      if (!post || !post.title) return;
+      var key = String(post.id || post.title);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(post);
+    });
+    return out;
+  }
+
+  var posts = collect();
   var listEl = document.getElementById("post-list");
   var dialog = document.getElementById("post-dialog");
   if (!listEl || !dialog) return;
@@ -239,6 +257,19 @@
   });
 
   paintList();
+
+  /* 云端日志加载完 / 管理员保存后，从 content.js 调这里重画 */
+  function reload() {
+    posts = collect();
+    posts.sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return String(b.date).localeCompare(String(a.date));
+    });
+    current = -1;
+    if (dialog.open) close();
+    paintList();
+  }
+  window.QISH_POSTS_RELOAD = reload;
 
   window.QISH_POST_VIEW = {
     get count() { return posts.length; },

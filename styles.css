@@ -8483,6 +8483,18 @@ body.modal-open .music-dock { display: none; }
 .content-edit[data-admin="0"] { opacity: 0.55; border-style: dashed; }
 .content-edit[data-admin="0"]:hover,
 .content-edit[data-admin="0"]:focus-visible { opacity: 1; }
-@media (max-width: 900px) {
+
+/* ---------------- v17.3 · 手机底部不再叠成一堆 ---------------- */
+@media (max-width: 860px) {
+  /* 播放器固定在 8px 底边，其余东西统统抬到它上面一行 */
+  #pager-prev,
+  #pager-next { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .pager-count { bottom: calc(109px + env(safe-area-inset-bottom, 0px)); }
+  .content-edit { left: 12px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .chat-dock { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .desk-pet { left: 12px; bottom: calc(166px + env(safe-area-inset-bottom, 0px)); width: 58px; }
+}
+/* 861–900 这段播放器已经在左下，加号抬起来但不占用 v17.3 的那一行 */
+@media (min-width: 861px) and (max-width: 900px) {
   .content-edit { bottom: 84px; }
 }

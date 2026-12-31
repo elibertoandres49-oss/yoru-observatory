@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.5">
+  <meta name="site-version" content="qish-nest-v17.6">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -1331,10 +1331,16 @@
   </dialog>
 
   <aside class="desk-pet" id="desk-pet" data-pose="wave" aria-label="网站桌宠 梓">
-    <button class="desk-pet-btn" id="desk-pet-btn" type="button" aria-label="桌宠梓：点一下和她互动" title="点一下，和梓互动">
+    <button class="desk-pet-btn" id="desk-pet-btn" type="button" aria-label="桌宠梓：点一下和她互动" title="点一下，和梓互动；按住能拖走">
+      <span class="desk-pet-shadow" aria-hidden="true"></span>
       <img class="desk-pet-art" id="desk-pet-art" src="./assets/desk-pet/wave.webp" width="220" height="300" alt="" draggable="false" decoding="async">
     </button>
     <p class="desk-pet-bubble" id="desk-pet-bubble" role="status" aria-live="polite"></p>
+    <div class="desk-pet-menu" id="desk-pet-menu" hidden>
+      <button type="button" data-pet-act="pose">换姿势</button>
+      <button type="button" data-pet-act="home">回角落</button>
+      <button type="button" data-pet-act="hide">藏起来</button>
+    </div>
   </aside>
 
   <!-- v17 网易云播放器：迷你条 -->

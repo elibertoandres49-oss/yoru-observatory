@@ -8588,3 +8588,166 @@ body.modal-open .music-dock { display: none; }
   #ne-qr-img { width: 148px; height: 148px; }
   .ne-pl { max-height: 30vh; }
 }
+
+/* ================= v17.6 · 桌宠重做 ================= */
+/* 不再做成「圆框头像」，她直接站在页面上，脚下有影子，能抓起来拖走 */
+.desk-pet { z-index: 470; }
+.desk-pet-btn::before { display: none !important; }
+.desk-pet-btn {
+  aspect-ratio: auto;
+  border-radius: 0;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  transform: translate3d(var(--pet-tx, 0px), var(--pet-ty, 0px), 0) rotate(var(--pet-rot, 0deg));
+  transition: filter 0.2s ease;
+}
+.desk-pet-btn:active { cursor: grabbing; }
+.desk-pet-btn:focus-visible { outline: 2px dashed var(--t-strong); outline-offset: 2px; }
+.desk-pet-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  width: 64%;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0) 75%);
+  pointer-events: none;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.desk-pet[data-pose="sleep"] .desk-pet-shadow { width: 76%; opacity: 0.9; }
+.desk-pet-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.26));
+  transform-origin: 50% 96%;
+  animation: desk-pet-breathe 4.2s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes desk-pet-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.015, 0.99); }
+}
+/* 被拎起来 */
+.desk-pet.is-grabbed .desk-pet-art {
+  animation-play-state: paused;
+  transform: translateY(-8px) rotate(var(--pet-sway, 0deg)) scale(0.98);
+}
+.desk-pet.is-grabbed .desk-pet-shadow { transform: translateX(-50%) scale(0.5); opacity: 0.3; }
+/* 落地 */
+@keyframes desk-pet-land {
+  0% { transform: translateY(-9px) scale(1.02, 0.94); }
+  45% { transform: translateY(1px) scale(0.95, 1.06); }
+  72% { transform: translateY(-3px) scale(1.01, 0.99); }
+  100% { transform: translateY(0) scale(1); }
+}
+.desk-pet.is-landing .desk-pet-art { animation: desk-pet-land 0.52s cubic-bezier(0.22, 0.61, 0.36, 1) 1; }
+/* 点一下的「嗯」 */
+@keyframes desk-pet-nod {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-5px) rotate(-3deg); }
+  70% { transform: translateY(0) rotate(2deg); }
+}
+.desk-pet.is-nodding .desk-pet-art { animation: desk-pet-nod 0.46s cubic-bezier(0.22, 0.61, 0.36, 1) 1; }
+/* 气泡：漫画描边 + 硬阴影 */
+.desk-pet-bubble {
+  border-radius: 12px 12px 12px 3px;
+  border-width: 2.5px;
+  box-shadow: 4px 4px 0 var(--t-line-strong);
+}
+.desk-pet-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  z-index: 6;
+  display: grid;
+  gap: 2px;
+  min-width: 104px;
+  padding: 6px;
+  border: 2px solid var(--t-strong);
+  border-radius: 12px;
+  background: var(--t-bg);
+  box-shadow: 4px 4px 0 var(--t-line-strong);
+  pointer-events: auto;
+}
+.desk-pet-menu[hidden] { display: none; }
+.desk-pet-menu button {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: transparent;
+  color: var(--t-fg);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+.desk-pet-menu button:hover,
+.desk-pet-menu button:focus-visible { background: var(--t-strong); color: var(--t-bg); }
+.desk-pet-restore {
+  position: fixed;
+  left: 12px;
+  bottom: calc(166px + env(safe-area-inset-bottom, 0px));
+  z-index: 470;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid var(--t-strong);
+  border-radius: 50%;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--t-pink);
+  cursor: pointer;
+}
+.desk-pet-restore:hover { background: var(--t-strong); color: var(--t-bg); }
+@media (max-width: 860px) {
+  .desk-pet-menu { min-width: 96px; font-size: 11px; }
+  .desk-pet-art { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.24)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-pet-art { animation: none !important; }
+  .desk-pet.is-landing .desk-pet-art,
+  .desk-pet.is-nodding .desk-pet-art { animation: none !important; }
+}
+
+/* 桌宠贴到右边时，气泡翻到左侧，别飘出屏幕 */
+.desk-pet.is-flip .desk-pet-bubble {
+  left: auto;
+  right: 78%;
+  border-radius: 12px 12px 3px 12px;
+}
+.desk-pet.is-grabbed { cursor: grabbing; }
+.desk-pet[data-moved="1"] { transition: none; }
+
+/* 桌面：站在底部跑马灯那条带子上，别让脚被它盖住 */
+@media (min-width: 861px) {
+  .desk-pet { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 22px; }
+}
+
+/* 脚下那块：深色主题当「地上的光斑」，浅色主题当影子 */
+.desk-pet-shadow {
+  width: 72%;
+  height: 14px;
+  bottom: -2px;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0) 74%);
+}
+html[data-theme="dark"] .desk-pet-shadow {
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.14) 44%, rgba(255, 255, 255, 0) 74%);
+}

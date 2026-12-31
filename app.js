@@ -473,6 +473,15 @@
     }
     return -1;
   }
+  function uploadReason(error) {
+    var msg = error && error.message ? String(error.message) : "";
+    if (/Invalid API key|invalid jwt|JWT expired|401/i.test(msg)) return "云端钥匙失效了，等站长换新的";
+    if (/Bucket not found/i.test(msg)) return "相册仓库还没建好";
+    if (/row-level security|permission denied|42501/i.test(msg)) return "相册权限没配好";
+    if (/Failed to fetch|NetworkError|network/i.test(msg)) return "网络断了，再试一次";
+    if (/exceeded the maximum allowed size/i.test(msg)) return "这张太大，压一下再传";
+    return msg ? msg.slice(0, 40) : "没传上去，再试一次";
+  }
   async function addPhotoFiles(fileList) {
     if (galleryReadyPromise) await galleryReadyPromise;
     if (gallery.importing) return;
@@ -507,6 +516,7 @@
       }
       var uploaded = 0;
       var failed = 0;
+      var firstError = null;
       for (var j = 0; j < accepted.length; j += 1) {
         try {
           var row = await uploadPhoto(accepted[j], user);
@@ -514,7 +524,10 @@
           fresh.mine = true;
           gallery.photos.unshift(fresh);
           uploaded += 1;
-        } catch (error) { failed += 1; }
+        } catch (error) {
+          failed += 1;
+          if (!firstError) firstError = error;
+        }
         renderGallery();
       }
       if (uploaded) {
@@ -527,7 +540,7 @@
         showToast(parts.join("；"), false);
       } else {
         var reasons = [];
-        if (failed) reasons.push("没传上去，看看网络或登录状态");
+        if (failed) reasons.push(uploadReason(firstError) + (failed > 1 ? "（" + failed + " 张都没传上）" : ""));
         if (rejected.limit) reasons.push("相册最多 " + MAX_PHOTOS + " 张，先删几张");
         if (rejected.types) reasons.push(rejected.types + " 个文件不是图片");
         if (rejected.sizes) reasons.push(rejected.sizes + " 张超过 20MB");

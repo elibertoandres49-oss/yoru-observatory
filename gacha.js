@@ -89,7 +89,7 @@
   function freshShelf() { return { slot: "", offers: [], claimed: [] }; }
   function freshSave() {
     return { version: 3, opened: 0, packs: { base: 10 }, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0,
-      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf(), setDone: {} };
+      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf(), setDone: {}, dupUsed: 0 };
   }
   function packCount(id) { return Math.max(0, Math.floor(Number(save.packs && save.packs[id]) || 0)); }
   function setPackCount(id, n) {
@@ -152,6 +152,7 @@
         if (raw.setDone[key]) out.setDone[String(key)] = 1;
       });
     }
+    out.dupUsed = Math.max(0, Math.floor(Number(raw.dupUsed) || 0));
     var seen = new Set();
     if (Array.isArray(raw.order)) {
       raw.order.forEach(function (id) {
@@ -968,6 +969,110 @@
     flashSetDone(hits[0], hits.length);
   }
 
+  /* 重复卡换包：攒够 5 张重复换 1 包 */
+  var DUP_PER_PACK = 5;
+
+  function dupBank() {
+    return Math.max(0, (Number(save.duplicates) || 0) - (Number(save.dupUsed) || 0));
+  }
+
+  function renderTrade() {
+    var button = els.trade;
+    if (!button) return;
+    var bank = dupBank();
+    var packs = Math.floor(bank / DUP_PER_PACK);
+    button.hidden = false;
+    if (packs > 0) {
+      button.disabled = false;
+      button.dataset.ready = "1";
+      button.textContent = "重复 " + number(bank) + " 张 · 换 " + packs + " 包";
+    } else {
+      button.disabled = true;
+      button.dataset.ready = "0";
+      button.textContent = "重复 " + number(bank) + " / " + DUP_PER_PACK + " 张换 1 包";
+    }
+  }
+
+  function tradeDuplicates() {
+    var bank = dupBank();
+    var packs = Math.floor(bank / DUP_PER_PACK);
+    if (packs <= 0) return;
+    save.dupUsed = (Number(save.dupUsed) || 0) + packs * DUP_PER_PACK;
+    setPackCount("base", Math.min(PACK_CAP, packCount("base") + packs));
+    persist();
+    renderAll();
+    if (els.trade) {
+      els.trade.textContent = "换到 " + packs + " 包";
+      els.trade.classList.remove("is-pop");
+      void els.trade.offsetWidth;
+      els.trade.classList.add("is-pop");
+      window.setTimeout(function () { renderTrade(); }, 1100);
+    }
+    if (window.QishSfx && typeof window.QishSfx.stamp === "function") window.QishSfx.stamp();
+  }
+
+  /* 详情里的「这一套还差几张」，点一下跳去集邮册 */
+  function setNoteFor(card) {
+    if (!data || !card) return null;
+    buildSetIndex();
+    var set = null;
+    for (var i = 0; i < SETS.length; i += 1) {
+      if (SETS[i].wi === card.workIndex) { set = SETS[i]; break; }
+    }
+    if (!set) return null;
+    set.owned = setOwned(set);
+    var box = node("div", "gacha-set-note");
+    var line = node("div", "gacha-set-note-line");
+    line.appendChild(node("span", "gacha-set-note-kicker", "这一套"));
+    line.appendChild(node("span", "gacha-set-note-name", set.title));
+    box.appendChild(line);
+    var bar = node("span", "gacha-set-bar");
+    var fill = node("i");
+    fill.style.width = (set.total ? (set.owned / set.total) * 100 : 0).toFixed(2) + "%";
+    bar.appendChild(fill);
+    box.appendChild(bar);
+    var foot = node("div", "gacha-set-note-foot");
+    foot.appendChild(node("span", "gacha-set-note-rate", set.owned + " / " + set.total + (set.owned >= set.total ? " · 已集齐" : " · 还差 " + (set.total - set.owned) + " 张")));
+    var go = node("button", "gacha-set-note-go", "看这一套");
+    go.type = "button";
+    go.dataset.gachaGoSet = String(set.wi);
+    foot.appendChild(go);
+    box.appendChild(foot);
+    return box;
+  }
+
+  function openSetOf(wi) {
+    closeDetail();
+    var at = -1;
+    for (var i = 0; i < SETS.length; i += 1) {
+      if (SETS[i].wi === Number(wi)) { at = i; break; }
+    }
+    if (at > 0) {
+      var picked = SETS.splice(at, 1)[0];
+      SETS.unshift(picked);
+    } else if (at === 0) {
+      var first = SETS.shift();
+      SETS.unshift(first);
+    }
+    setLimit = Math.max(setLimit, 8);
+    showTab("binder");
+    binderView = "sets";
+    $$("[data-gacha-view]").forEach(function (button) {
+      var on = button.dataset.gachaView === "sets";
+      button.setAttribute("aria-pressed", String(on));
+      button.classList.toggle("is-active", on);
+    });
+    if (els.rarityFilter) els.rarityFilter.hidden = true;
+    renderBinder();
+    window.setTimeout(function () {
+      var target = document.querySelector('.gacha-set[data-work="' + wi + '"]');
+      if (!target) return;
+      target.classList.add("is-flash");
+      target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+      window.setTimeout(function () { target.classList.remove("is-flash"); }, 1600);
+    }, 220);
+  }
+
   function flashSetDone(set, gain) {
     var box = els.setDone;
     if (!box) return;
@@ -1296,6 +1401,7 @@
     else if (activeTab === "trophy") renderTrophies();
     else refreshTrophyHeader();
     syncFavoriteButtons();
+    renderTrade();
     queueSetCheck();
   }
 
@@ -1512,7 +1618,11 @@
     var card = cardById(id);
     if (!card || !els.detailDialog) return;
     detailId = card.id;
-    if (els.detailCard) els.detailCard.replaceChildren(createFullCard(card, { isNew: false }));
+    if (els.detailCard) {
+      els.detailCard.replaceChildren(createFullCard(card, { isNew: false }));
+      var note = setNoteFor(card);
+      if (note) els.detailCard.appendChild(note);
+    }
     if (!els.detailDialog.open) {
       if (typeof els.detailDialog.showModal === "function") els.detailDialog.showModal();
       else els.detailDialog.setAttribute("open", "");
@@ -1597,6 +1707,7 @@
     els.setList = $("#gacha-set-list");
     els.setMore = $("#gacha-set-more");
     els.setDone = $("#gacha-set-done");
+    els.trade = $("#gacha-trade");
     els.viewSwitch = $("#gacha-view-switch");
     els.favGrid = $("#gacha-fav-grid");
     els.favCount = $("#gacha-fav-count");
@@ -1654,6 +1765,7 @@
       setLimit += 8;
       renderSets();
     });
+    if (els.trade) els.trade.addEventListener("click", tradeDuplicates);
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target || !target.closest) return;
@@ -1669,6 +1781,12 @@
       if (pick) { event.preventDefault(); pickKind(pick.dataset.gachaPickKind); return; }
       var useKind = target.closest("[data-gacha-use-kind]");
       if (useKind) { event.preventDefault(); pickKind(useKind.dataset.gachaUseKind); return; }
+      var goSet = target.closest("[data-gacha-go-set]");
+      if (goSet) {
+        event.preventDefault();
+        openSetOf(Number(goSet.dataset.gachaGoSet));
+        return;
+      }
       var open = target.closest("[data-gacha-card]");
       if (open) {
         event.preventDefault();

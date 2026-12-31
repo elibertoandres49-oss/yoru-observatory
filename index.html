@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.8">
+  <meta name="site-version" content="qish-nest-v17.9">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -719,9 +719,12 @@
               </div>
               <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
             </div>
-            <div class="gacha-view-switch" id="gacha-view-switch" role="group" aria-label="图鉴看法">
-              <button class="rhythm-filter-btn is-active" type="button" data-gacha-view="cards" aria-pressed="true">单张</button>
-              <button class="rhythm-filter-btn" type="button" data-gacha-view="sets" aria-pressed="false">按作品收</button>
+            <div class="gacha-binder-bar">
+              <div class="gacha-view-switch" id="gacha-view-switch" role="group" aria-label="图鉴看法">
+                <button class="rhythm-filter-btn is-active" type="button" data-gacha-view="cards" aria-pressed="true">单张</button>
+                <button class="rhythm-filter-btn" type="button" data-gacha-view="sets" aria-pressed="false">按作品收</button>
+              </div>
+              <button class="gacha-trade" id="gacha-trade" type="button" hidden>重复卡换包</button>
             </div>
             <div class="gacha-rarity-filter" id="gacha-rarity-filter" role="group" aria-label="按稀有度筛选图鉴">
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="all" aria-pressed="true">全部</button>

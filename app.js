@@ -1835,11 +1835,16 @@
     var bottomPad = 8;
     var sidePad = 10;
     var s = Math.min((h - topPad - bottomPad) / state.baseH, (w - sidePad * 2) / state.baseW);
+    // 角色在框里再放大一点：只放大立绘，舞台尺寸不动
+    s *= 1.09;
+    // 放大了也别把头顶切掉：高度封顶，脚仍贴着框底
+    var capH = (h - 4) / state.baseH;
+    if (s > capH) s = capH;
     s = Math.max(s, 0.01);
     state.fitScale = s;
     state.model.scale.set(s);
     state.model.x = (w - state.baseW * s) / 2;
-    state.model.y = h - state.baseH * s - bottomPad;
+    state.model.y = h - state.baseH * s + 4;
   }
 
   var pendingPointer = null;

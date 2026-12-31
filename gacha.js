@@ -24,6 +24,9 @@
   var REFILL_INTERVAL = 120000;
   var SHELF_INTERVAL = 300000;
   var SHELF_WEIGHTS = [[30, "normal"], [12, "blue"], [6, "purple"], [2, "gold"]];
+  /* v17.13 祈愿：每开一包攒 1 点，满 40 点换一次必得 SSR / UR 的抽卡 */
+  var VOW_CAP = 40;
+  var VOW_UR_RATE = 0.18;
 
   /* Pack kinds adapted from ani.linxy.dev (anime-pool.js / constants.js).
      Every pack has its own filter over the same 41,899-card pool and its own
@@ -89,7 +92,7 @@
   function freshShelf() { return { slot: "", offers: [], claimed: [] }; }
   function freshSave() {
     return { version: 3, opened: 0, packs: { base: 10 }, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0,
-      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf(), setDone: {}, dupUsed: 0 };
+      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf(), setDone: {}, dupUsed: 0, vow: 0 };
   }
   function packCount(id) { return Math.max(0, Math.floor(Number(save.packs && save.packs[id]) || 0)); }
   function setPackCount(id, n) {
@@ -153,6 +156,7 @@
       });
     }
     out.dupUsed = Math.max(0, Math.floor(Number(raw.dupUsed) || 0));
+    out.vow = Math.max(0, Math.min(VOW_CAP, Math.floor(Number(raw.vow) || 0)));
     var seen = new Set();
     if (Array.isArray(raw.order)) {
       raw.order.forEach(function (id) {
@@ -621,6 +625,20 @@
       else if (save.opened === 0) els.packHint.textContent = number(total) + " 张卡就位。点卡包或向右拖封口。";
       else els.packHint.textContent = kind.id === "base" ? "再点卡包，或直接全开。" : kind.name + " ×" + count + "，点卡包开一张。";
     }
+    renderVow();
+  }
+
+  function renderVow() {
+    if (!els.vowBtn) return;
+    var vow = Math.max(0, Math.min(VOW_CAP, Number(save.vow) || 0));
+    var full = vow >= VOW_CAP;
+    if (els.vowCount) els.vowCount.textContent = vow + " / " + VOW_CAP;
+    if (els.vowFill) els.vowFill.style.width = Math.round((vow / VOW_CAP) * 100) + "%";
+    var bar = els.vowBtn ? els.vowBtn.parentElement.querySelector(".gacha-vow-bar") : null;
+    if (bar) bar.setAttribute("aria-valuenow", String(vow));
+    if (els.vow) els.vow.classList.toggle("is-ready", full && !opening);
+    els.vowBtn.disabled = !!opening || !full;
+    els.vowBtn.textContent = full ? "祈愿一抽 · 必得 SSR" : "还差 " + (VOW_CAP - vow) + " 包";
   }
 
   function refillTick() {
@@ -1428,6 +1446,7 @@
   function recordPackOpen(kindId, cards, isTen) {
     var t = save.trophy;
     var n = t.n;
+    save.vow = Math.min(VOW_CAP, (Number(save.vow) || 0) + cards.length);
     var kind = PACK_BY_ID[kindId] || PACK_BY_ID.base;
     if (t.kinds.indexOf(kindId) < 0) t.kinds.push(kindId);
     if (kind.id === "gold") n.gold = (Number(n.gold) || 0) + 1;
@@ -1788,6 +1807,57 @@
     return openPacks(packCount(currentKind().id), "全开");
   }
 
+  /* ---------------------------------------------------------------- 祈愿 */
+  /* 攒满 VOW_CAP 点换一次必得 SSR 的抽卡，UR 另有 VOW_UR_RATE 的机会。
+     不吃卡包、不算开包，只白给一张；抽完祈愿值归零。 */
+
+  function drawVowCard() {
+    var buckets = getKindBuckets("base");
+    var ur = buckets[4] || [];
+    var ssr = buckets[3] || [];
+    var pool = null;
+    if (ur.length && (!ssr.length || Math.random() < VOW_UR_RATE)) pool = ur;
+    else if (ssr.length) pool = ssr;
+    if (!pool || !pool.length) return drawCard("base");
+    return cardOfIndex(pool[Math.floor(Math.random() * pool.length)]);
+  }
+
+  function collectFree(card) {
+    var key = String(card.id);
+    var wasNew = !save.cards[key];
+    if (wasNew) { save.cards[key] = 0; save.order.push(key); } else { save.duplicates += 1; }
+    save.cards[key] += 1;
+    save.opened += 1;
+    return { isNew: wasNew, count: save.cards[key] };
+  }
+
+  async function openVow() {
+    if (opening) return null;
+    if ((Number(save.vow) || 0) < VOW_CAP) return null;
+    opening = true;
+    renderPackState();
+    var loaded = await ensureData();
+    if (!loaded || !data) { opening = false; renderPackState(); return null; }
+    var card = drawVowCard();
+    if (!card) { opening = false; renderPackState(); return null; }
+    save.vow = 0;
+    var result = collectFree(card);
+    persist();
+    renderTop();
+    renderPackState();
+    if (els.revealCard) els.revealCard.replaceChildren(createFullCard(card, { isNew: result.isNew }));
+    if (els.revealStatus) {
+      els.revealStatus.textContent = "祈愿命中 · " + card.tierName + " " + (TIER_TITLES[card.tierName] || "") + "「" + card.name + "」" +
+        (result.isNew ? "已收入图鉴。" : "已经有了，重复 +" + result.count + "。");
+    }
+    showOpenSubview("reveal");
+    startRevealFx(card);
+    opening = false;
+    renderPackState();
+    checkTrophies();
+    return { card: card, result: result };
+  }
+
   /* ---------------------------------------------------------------- detail / favorite */
 
   function openDetail(id) {
@@ -1896,6 +1966,10 @@
     els.detailDialog = $("#gacha-detail-dialog");
     els.detailCard = $("#gacha-detail-card");
     els.detailClose = $("#gacha-detail-close");
+    els.vowCount = $("#gacha-vow-count");
+    els.vowFill = $("#gacha-vow-fill");
+    els.vowBtn = $("#gacha-vow-btn");
+    els.vow = $("#gacha-vow");
   }
 
   function bind() {
@@ -1918,6 +1992,7 @@
     }
     if (els.openTen) els.openTen.addEventListener("click", openTen);
     if (els.allOpen) els.allOpen.addEventListener("click", openAll);
+    if (els.vowBtn) els.vowBtn.addEventListener("click", function () { openVow(); });
     if (els.next) els.next.addEventListener("click", backToPack);
     if (els.tenNext) els.tenNext.addEventListener("click", openTen);
     if (els.backPack) els.backPack.addEventListener("click", backToPack);

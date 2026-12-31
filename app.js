@@ -1526,6 +1526,104 @@
   };
   var BLINK_DURATION = 220;
 
+  /* ---------------- 身体 / 头发 / 胸部的分层物理 ----------------
+     模型没有 physics3.json，这些参数原本全是静止的，身体才显得板。
+     这里用二阶弹簧手动驱动：重心慢波 → 腰 → 头发（软、滞后）→ 呆毛（硬、弹）。 */
+  var phys = {
+    bodyX: 0, bodyXv: 0,
+    bodyZ: 0, bodyZv: 0,
+    lean: 0, leanv: 0,
+    hair: 0, hairv: 0,
+    ahoge: 0, ahogev: 0,
+    bust: 0, bustv: 0,
+    front: 0, frontv: 0
+  };
+  var pmeta = {};
+  var nodAt = -1;
+  var NOD_DURATION = 560;
+
+  function springStep(cur, vel, target, k, d, dt) {
+    var accel = (target - cur) * k - vel * d;
+    vel += accel * dt;
+    cur += vel * dt;
+    return [cur, vel];
+  }
+  function metaOf(core, id) {
+    if (Object.prototype.hasOwnProperty.call(pmeta, id)) return pmeta[id];
+    var index = core.getParameterIndex(id);
+    if (index < 0) { pmeta[id] = null; return null; }
+    pmeta[id] = { index: index, min: core.getParameterMinimumValue(index), max: core.getParameterMaximumValue(index) };
+    return pmeta[id];
+  }
+  function setLimited(core, id, value) {
+    var meta = metaOf(core, id);
+    if (!meta) return;
+    core.setParameterValueByIndex(meta.index, clamp(value, meta.min, meta.max));
+  }
+
+  function driveBody(core, t, idle, cur, dt) {
+    var step = Math.min(dt, 0.033);
+    var breath = idle ? 0.5 + 0.5 * Math.sin(t * 1.46) : 0.5;
+    var weight = idle ? Math.sin(t * 0.74) : 0;
+    var weightB = idle ? Math.sin(t * 0.53 + 1.1) : 0;
+    var r;
+
+    var tbX = clamp(cur.bx * 0.92 + weightB * 1.15, -6.4, 6.4);
+    var tbY = clamp(cur.by * 0.7 + (breath - 0.5) * 2.6, -2.6, 2.6);
+    var tbZ = clamp(cur.bz * 0.86 + weight * 3.9, -6.4, 6.4);
+    var tLean = clamp((breath - 0.5) * 3.2 + weight * 0.55, -2.4, 2.4);
+
+    r = springStep(phys.bodyX, phys.bodyXv, tbX, 44, 9.5, step); phys.bodyX = r[0]; phys.bodyXv = r[1];
+    r = springStep(phys.bodyZ, phys.bodyZv, tbZ, 38, 9, step); phys.bodyZ = r[0]; phys.bodyZv = r[1];
+    r = springStep(phys.lean, phys.leanv, tLean, 30, 8, step); phys.lean = r[0]; phys.leanv = r[1];
+
+    var hairT = clamp(-phys.bodyZ * 0.122 - weightB * 0.17, -0.86, 0.86);
+    r = springStep(phys.hair, phys.hairv, hairT, 26, 6.4, step); phys.hair = r[0]; phys.hairv = r[1];
+
+    var ahogeT = clamp(-phys.bodyZ * 0.2 + Math.sin(t * 1.9) * 0.16, -0.95, 0.95);
+    r = springStep(phys.ahoge, phys.ahogev, ahogeT, 105, 9.5, step); phys.ahoge = r[0]; phys.ahogev = r[1];
+
+    var frontT = clamp(-cur.hx * 0.14 - weight * 0.1, -0.7, 0.7);
+    r = springStep(phys.front, phys.frontv, frontT, 26, 6.4, step); phys.front = r[0]; phys.frontv = r[1];
+
+    var bustT = clamp(-phys.bodyZ * 0.1 + (breath - 0.5) * 0.24, -0.7, 0.7);
+    r = springStep(phys.bust, phys.bustv, bustT, 24, 7.5, step); phys.bust = r[0]; phys.bustv = r[1];
+
+    setLimited(core, "ParamBodyAngleX", phys.bodyX);
+    setLimited(core, "ParamBodyAngleY", tbY);
+    setLimited(core, "ParamBodyAngleZ", phys.bodyZ);
+    setLimited(core, "ParamBodyLean", phys.lean);
+    setLimited(core, "ParamBreath", idle ? 0.3 + 0.6 * breath : 0.5);
+    setLimited(core, "ParamBustX", phys.bust * 0.62);
+    setLimited(core, "ParamBustY", phys.bust);
+
+    var side = phys.hair * 0.16;
+    setLimited(core, "ParamHairBack1C1", phys.hair * 0.45);
+    setLimited(core, "ParamHairBack1C2", phys.hair * 0.8);
+    setLimited(core, "ParamHairBack1C3", phys.hair);
+    setLimited(core, "ParamHairBack1L1", phys.hair * 0.4 + side);
+    setLimited(core, "ParamHairBack1L2", phys.hair * 0.72 + side * 1.3);
+    setLimited(core, "ParamHairBack1L3", phys.hair * 0.92 + side * 1.6);
+    setLimited(core, "ParamHairBack1R1", phys.hair * 0.4 - side);
+    setLimited(core, "ParamHairBack1R2", phys.hair * 0.72 - side * 1.3);
+    setLimited(core, "ParamHairBack1R3", phys.hair * 0.92 - side * 1.6);
+    setLimited(core, "ParamHairBack1Y", Math.abs(phys.hair) * 0.35);
+    setLimited(core, "ParamHairFront3C1", phys.front * 0.6);
+    setLimited(core, "ParamHairFront3C2", phys.front);
+    setLimited(core, "ParamHairFront3L1", phys.front * 0.5 + side * 0.6);
+    setLimited(core, "ParamHairFront3L2", phys.front * 0.85 + side * 0.9);
+    setLimited(core, "ParamHairFront3R1", phys.front * 0.5 - side * 0.6);
+    setLimited(core, "ParamHairFront3R2", phys.front * 0.85 - side * 0.9);
+    setLimited(core, "ParamHairFront3Y", Math.abs(phys.front) * 0.3);
+    setLimited(core, "ParamHairAhoge21", phys.ahoge * 0.62);
+    setLimited(core, "ParamHairAhoge22", phys.ahoge);
+    setLimited(core, "ParamHairAhoge2Y", Math.abs(phys.ahoge) * 0.3);
+
+    setLimited(core, "ParamMouthOpenY", idle ? 0.012 + 0.035 * breath : 0.012);
+
+    return { bodyX: phys.bodyX, bodyY: tbY, bodyZ: phys.bodyZ, lean: phys.lean, hair: phys.hair, ahoge: phys.ahoge };
+  }
+
   function triggerBlink(button) {
     var now = performance.now();
     state.blinkAt = now;
@@ -1587,8 +1685,6 @@
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
     var soft = Math.sin(t * 1.08 + 0.8) * idle;
-    var rawBody = Math.sin(t * 0.92) * 0.82 + Math.sin(t * 1.84 + 0.7) * 0.18;
-    var bodyWave = idle ? clamp((rawBody + 0.095) / 0.869, -1, 1) : 0;
 
     var core = state.model.internalModel.coreModel;
     var set = function (id, value) { core.setParameterValueById(id, value); };
@@ -1603,22 +1699,27 @@
     set("ParamEyeRSmile", 0);
 
     var appliedHx = clamp(cur.hx + sway * 0.22, -9.5, 9.5);
-    var appliedHy = clamp(cur.hy + soft * 0.16, -7, 7);
+    var nod = 0;
+    if (nodAt >= 0) {
+      var nodPhase = (now - nodAt) / NOD_DURATION;
+      if (nodPhase >= 1) { nodAt = -1; }
+      else { nod = Math.sin(nodPhase * Math.PI * 2) * (1 - nodPhase) * 5.5; }
+    }
+    var appliedHy = clamp(cur.hy + soft * 0.16 + nod, -7, 7);
     var appliedHz = clamp(cur.hz + sway * 0.38, -7, 7);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);
 
-    var appliedBx = clamp(cur.bx + bodyWave * 1.55, -8.4, 8.4);
-    var appliedBy = clamp(cur.by + soft * 0.55, -4.2, 4.2);
-    var appliedBz = clamp(cur.bz + bodyWave * 3.15, -7.4, 7.4);
-    var appliedBreath = idle ? 0.46 + 0.29 * (0.5 + 0.5 * Math.sin(t * 1.42)) : 0.46;
-    set("ParamBodyAngleX", appliedBx);
-    set("ParamBodyAngleY", appliedBy);
-    set("ParamBodyAngleZ", appliedBz);
-    set("ParamBreath", appliedBreath);
+    var bodyOut = driveBody(core, t, idle, cur, dt);
 
-    state.applied = { eye: appliedEye, gx: appliedGx, gy: appliedGy, hx: appliedHx, hy: appliedHy, hz: appliedHz, bx: appliedBx, by: appliedBy, bz: appliedBz, breath: appliedBreath };
+    state.applied = {
+      eye: appliedEye, gx: appliedGx, gy: appliedGy,
+      hx: appliedHx, hy: appliedHy, hz: appliedHz,
+      bx: bodyOut.bodyX, by: bodyOut.bodyY, bz: bodyOut.bodyZ,
+      lean: bodyOut.lean, hair: bodyOut.hair, ahoge: bodyOut.ahoge,
+      breath: idle ? 0.3 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.46)) : 0.5
+    };
   }
 
   function fitModel() {
@@ -1674,6 +1775,10 @@
   heroStage.addEventListener("click", function (event) {
     if (event.target && event.target.closest && event.target.closest("button, a")) return;
     triggerBlink(null);
+    /* v17.13：点一下会轻轻点头，头发与呆毛跟着甩一下 */
+    nodAt = performance.now();
+    phys.hairv += 26;
+    phys.ahogev -= 34;
   });
 
   function showError(error) {
@@ -1739,6 +1844,10 @@
         var core = state.model.internalModel.coreModel;
         var idx = core.getParameterIndex(id);
         return idx < 0 ? null : core.getParameterValueByIndex(idx);
+      },
+      range: function (id) {
+        var meta = metaOf(state.model.internalModel.coreModel, id);
+        return meta ? [meta.min, meta.max] : null;
       }
     };
     state.nextBlink = state.lastTime + 2600;

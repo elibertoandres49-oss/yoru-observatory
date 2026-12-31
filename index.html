@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.12">
+  <meta name="site-version" content="qish-nest-v17.13">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -673,6 +673,15 @@
                   <button class="btn btn-pop" id="gacha-open-ten" type="button" hidden><span>十连</span></button>
                   <button class="btn btn-outline" id="gacha-all-open" type="button" hidden>全开</button>
                 </div>
+                <div class="gacha-vow" id="gacha-vow">
+                  <div class="gacha-vow-head">
+                    <span class="gacha-vow-label">祈愿 <i>·</i> VOW</span>
+                    <output class="gacha-vow-count" id="gacha-vow-count">0 / 40</output>
+                  </div>
+                  <div class="gacha-vow-bar" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" aria-label="祈愿进度"><i id="gacha-vow-fill"></i></div>
+                  <button class="btn gacha-vow-btn" id="gacha-vow-btn" type="button" disabled>还差 40 包</button>
+                  <p class="gacha-vow-note">每开一包攒 1 点，满 40 点换一次必得 SSR。</p>
+                </div>
               </div>
 
               <div class="gacha-reveal" id="gacha-reveal" hidden>
@@ -708,7 +717,7 @@
                 </div>
               </div>
             </div>
-            <p class="gacha-odds">一包 1 张。概率 N 62%、R 31%、SR 6.2%、SSR 0.6%、UR 0.06%。第一次一定给 N，没有保底。卡名来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 和 Bangumi，图从原站加载。开包玩法照 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">ani.linxy.dev</a> / <a class="inline-link" href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener noreferrer">100bcards</a>（MIT）改，卡面和数值是本机做的。进度只存本机。</p>
+            <p class="gacha-odds">一包 1 张。N 62%、R 31%、SR 6.2%、SSR 0.6%、UR 0.06%。第一次一定给 N。开 40 包能祈愿一次 SSR。卡名来自 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">四万分之一</a> 和 Bangumi，图从原站加载。开包玩法照 <a class="inline-link" href="https://ani.linxy.dev/" target="_blank" rel="noopener noreferrer">ani.linxy.dev</a> / <a class="inline-link" href="https://github.com/eric-thy/100bcards" target="_blank" rel="noopener noreferrer">100bcards</a>（MIT）改，卡面和数值是本机做的。进度只存本机。</p>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-binder" role="tabpanel" aria-labelledby="gacha-tab-binder" hidden>

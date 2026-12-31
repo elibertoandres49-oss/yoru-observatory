@@ -9560,3 +9560,29 @@ html[data-theme="dark"] .desk-pet-art {
   .gacha-ten-card.is-rare::after { display: none !important; }
   .gacha-reveal[data-tier="UR"] .gacha-reveal-quality { animation: none !important; }
 }
+
+/* ==========================================================================
+   v17.13 · 祈愿（开包页）——每开一包攒 1 点，满 40 点换一次必得 SSR。
+   ========================================================================== */
+.gacha-vow { position: relative; width: min(360px, 100%); margin: 14px auto 0; padding: 10px 12px 9px; border: 1.5px solid currentColor; display: grid; gap: 7px; justify-items: center; opacity: .8; transition: opacity .3s ease; }
+.gacha-vow-head { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 10px; }
+.gacha-vow-label { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
+.gacha-vow-label i { font-style: normal; opacity: .45; }
+.gacha-vow-count { font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: .05em; }
+.gacha-vow-bar { position: relative; width: 100%; height: 6px; border: 1.2px solid currentColor; overflow: hidden; }
+.gacha-vow-bar i { display: block; height: 100%; width: 0%; background: currentColor; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.gacha-vow-btn { width: 100%; justify-content: center; font-size: 11px; letter-spacing: .03em; }
+.gacha-vow-btn:disabled { opacity: .36; cursor: not-allowed; }
+.gacha-vow-note { margin: 0; font-size: 9.5px; line-height: 1.7; opacity: .48; text-align: center; }
+.gacha-vow.is-ready { opacity: 1; }
+.gacha-vow.is-ready .gacha-vow-btn { animation: gacha-vow-pulse 2.1s ease-in-out infinite; }
+.gacha-vow.is-ready .gacha-vow-bar i { animation: gacha-vow-sheen 2.1s ease-in-out infinite; }
+@keyframes gacha-vow-pulse { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+@keyframes gacha-vow-sheen { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.5); } }
+@media (max-width: 600px) {
+  .gacha-vow { margin-top: 10px; padding: 9px 10px 8px; }
+  .gacha-vow-note { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gacha-vow.is-ready .gacha-vow-btn, .gacha-vow.is-ready .gacha-vow-bar i { animation: none !important; }
+}

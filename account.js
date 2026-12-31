@@ -16,7 +16,9 @@
   var SUPABASE_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_93641cSzi9EF-iRoYbvGXw_iDqbYQwI";
 
-  var AUTH_KEY = "qish-auth-v1";
+  /* 和旧站 QISH 小站、相册（app.js）、内容模块（content.js）共用同一把
+     storageKey，否则各自登录各自的，登录了也读不到对方的 session。 */
+  var AUTH_KEY = "sb-gmrzngjwwqftkwatrqcd-auth-token";
   var SHELF_KEY = "qish-bangumi-shelf-v1";
   var PROGRESS_KEY = "qish-manga-progress-v1";
   var PROFILE_CACHE_KEY = "qish-profile-v1";
@@ -2143,6 +2145,7 @@
 
   /* 给自动化留的只读接口 */
   window.__QISH_ACCOUNT__ = {
+    get client() { return initClient(); },
     get user() { return app.user ? { id: app.user.id, email: app.user.email } : null; },
     get chatStyle() { return { bubble: chatStyle.bubble, frame: chatStyle.frame }; },
     setChatStyle: function (next) {

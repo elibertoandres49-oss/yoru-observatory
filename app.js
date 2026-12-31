@@ -269,6 +269,12 @@
   function updatePrivacyNote() { /* 说明文字已删，这里留空 */ }
   function cloudClient() {
     if (gallery.sb) return gallery.sb;
+    /* 账号模块已经建好客户端时直接复用，省得两个实例抢着刷新 token */
+    var shared = window.__QISH_ACCOUNT__;
+    if (shared && shared.client) {
+      gallery.sb = shared.client;
+      return gallery.sb;
+    }
     if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
     try {
       gallery.sb = window.supabase.createClient(CLOUD_URL, CLOUD_KEY, {
@@ -489,7 +495,9 @@
     if (!files.length) return;
     var user = await currentUser();
     if (!user) {
-      showToast("先登录再传照片。", true);
+      var stale = false;
+      try { stale = !!window.localStorage.getItem("sb-gmrzngjwwqftkwatrqcd-auth-token"); } catch (error) { stale = false; }
+      showToast(stale ? "登录过期了，点一下登录重新进。" : "先登录再传照片。", true);
       var trigger = document.getElementById("account-trigger");
       if (trigger) trigger.click();
       return;

@@ -481,7 +481,8 @@
 
   function createMiniCard(card) {
     var id = String(card.id);
-    var btn = node("button", "gacha-mini tier-" + card.tierName);
+    var owned = Number(save.cards[id] || 0);
+    var btn = node("button", "gacha-mini tier-" + card.tierName + (owned ? "" : " is-unowned"));
     btn.type = "button";
     btn.dataset.gachaCard = id;
     btn.dataset.tier = card.tierName;
@@ -495,7 +496,7 @@
     btn.appendChild(art);
     btn.appendChild(node("strong", "gacha-mini-name", card.name));
     btn.appendChild(node("span", "gacha-mini-work", card.workTitle));
-    btn.appendChild(node("span", "gacha-mini-count", "×" + save.cards[id]));
+    btn.appendChild(node("span", "gacha-mini-count", owned ? "×" + owned : "未收"));
     return btn;
   }
 
@@ -789,6 +790,21 @@
     if (els.pack) window.setTimeout(function () { els.pack.focus({ preventScroll: true }); }, 50);
   }
 
+  var POOL_TIER_CACHE = null;
+
+  function poolTierCounts() {
+    if (POOL_TIER_CACHE) return POOL_TIER_CACHE;
+    var counts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+    if (data) {
+      for (var i = 0; i < total; i += 1) {
+        var name = tierName(Number(cards.tier[i]) || 0);
+        counts[name] = (counts[name] || 0) + 1;
+      }
+    }
+    POOL_TIER_CACHE = counts;
+    return counts;
+  }
+
   function renderRarityButtons() {
     if (!els.rarityFilter) return;
     var counts = { all: 0, N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
@@ -796,12 +812,13 @@
       var card = cardById(id);
       if (card) counts[card.tierName] = (counts[card.tierName] || 0) + 1;
     });
+    var pool = poolTierCounts();
     $$("[data-gacha-rarity]", els.rarityFilter).forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.gachaRarity === rarityFilter));
     });
     ["UR", "SSR", "SR", "R", "N"].forEach(function (t) {
       var countEl = $("#gacha-rarity-" + t);
-      if (countEl) countEl.textContent = String(counts[t] || 0);
+      if (countEl) countEl.textContent = (counts[t] || 0) + "/" + number(pool[t] || 0);
     });
   }
 
@@ -1057,11 +1074,7 @@
     setLimit = Math.max(setLimit, 8);
     showTab("binder");
     binderView = "sets";
-    $$("[data-gacha-view]").forEach(function (button) {
-      var on = button.dataset.gachaView === "sets";
-      button.setAttribute("aria-pressed", String(on));
-      button.classList.toggle("is-active", on);
-    });
+    syncViewButtons();
     if (els.rarityFilter) els.rarityFilter.hidden = true;
     renderBinder();
     window.setTimeout(function () {
@@ -1090,19 +1103,101 @@
     window.setTimeout(function () { box.classList.remove("is-on"); }, 2600);
   }
 
-  function setBinderView(view) {
-    binderView = view === "sets" ? "sets" : "cards";
+  /* ---------------------------------------------------------------- 图鉴搜索 / 排序 */
+
+  var searchRows = null;
+  var allIdCache = null;
+  var binderQuery = "";
+  var binderSort = "new";
+  var binderOnlyNew = false;
+  var SEARCH_CAP = 600;
+
+  function buildSearchRows() {
+    if (searchRows || !data) return searchRows;
+    var rows = new Array(total);
+    for (var i = 0; i < total; i += 1) {
+      var work = works[Number(cards.work[i])] || [0, "", 0, 0];
+      rows[i] = {
+        i: i,
+        id: String(cards.id[i]),
+        name: String(cards.name[i] || "").toLowerCase(),
+        ja: String(cards.ja[i] || "").toLowerCase(),
+        work: String(work[1] || "").toLowerCase()
+      };
+    }
+    searchRows = rows;
+    return searchRows;
+  }
+
+  function searchHits(query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return null;
+    var rows = buildSearchRows();
+    if (!rows) return null;
+    var digits = /^#?\d{2,6}$/.test(q) ? q.replace("#", "") : "";
+    var out = [];
+    for (var i = 0; i < rows.length; i += 1) {
+      var r = rows[i];
+      if (digits && (r.id === digits || r.id.indexOf(digits) === 0)) { out.push(r.i); continue; }
+      if (r.name.indexOf(q) >= 0 || r.ja.indexOf(q) >= 0 || r.work.indexOf(q) >= 0) {
+        out.push(r.i);
+        if (out.length >= SEARCH_CAP) break;
+      }
+    }
+    out.sort(function (a, b) {
+      var ao = save.cards[String(cards.id[a])] ? 1 : 0;
+      var bo = save.cards[String(cards.id[b])] ? 1 : 0;
+      if (ao !== bo) return bo - ao;
+      return (Number(cards.tier[b]) || 0) - (Number(cards.tier[a]) || 0);
+    });
+    return out;
+  }
+
+  function idsBySort(list) {
+    var ids = list.slice();
+    if (binderSort === "tier") {
+      ids.sort(function (a, b) {
+        var ca = cardById(a);
+        var cb = cardById(b);
+        var d = (cb ? cb.tier : 0) - (ca ? ca.tier : 0);
+        return d !== 0 ? d : String(b).localeCompare(String(a));
+      });
+    } else {
+      ids.reverse();
+    }
+    return ids;
+  }
+
+  function allIdsByTier() {
+    if (allIdCache) return allIdCache;
+    var list = new Array(total);
+    for (var i = 0; i < total; i += 1) list[i] = i;
+    list.sort(function (a, b) {
+      var d = (Number(cards.tier[b]) || 0) - (Number(cards.tier[a]) || 0);
+      return d !== 0 ? d : a - b;
+    });
+    allIdCache = list.map(function (i) { return String(cards.id[i]); });
+    return allIdCache;
+  }
+
+  function syncViewButtons() {
     $$("[data-gacha-view]").forEach(function (button) {
       var on = button.dataset.gachaView === binderView;
       button.setAttribute("aria-pressed", String(on));
       button.classList.toggle("is-active", on);
     });
+  }
+
+  function setBinderView(view) {
+    binderView = view === "sets" ? "sets" : "cards";
+    syncViewButtons();
     if (els.rarityFilter) els.rarityFilter.hidden = binderView === "sets";
     renderBinder();
   }
 
   function renderBinder() {
     if (!data) return;
+    if (els.binderTools) els.binderTools.hidden = binderView === "sets";
     if (binderView === "sets") {
       if (els.binderGrid) els.binderGrid.hidden = true;
       if (els.binderEmpty) els.binderEmpty.hidden = true;
@@ -1116,9 +1211,16 @@
     if (els.setList) els.setList.hidden = true;
     if (els.setMore) els.setMore.hidden = true;
     if (!els.binderGrid) return;
-    if (els.binderGrid) els.binderGrid.hidden = false;
-    var ids = save.order.slice().reverse(); // newest first
+    els.binderGrid.hidden = false;
+
+    var hits = searchHits(binderQuery);
+    var ids = hits
+      ? hits.map(function (i) { return String(cards.id[i]); })
+      : (binderOnlyNew ? allIdsByTier().slice() : idsBySort(save.order.slice()));
     if (rarityFilter !== "all") ids = ids.filter(function (id) { var c = cardById(id); return c && c.tierName === rarityFilter; });
+    if (binderOnlyNew) ids = ids.filter(function (id) { return !save.cards[id]; });
+    var ownedHits = 0;
+    for (var h = 0; h < ids.length; h += 1) { if (save.cards[ids[h]]) ownedHits += 1; }
     var shown = ids.slice(0, binderLimit);
     els.binderGrid.replaceChildren();
     shown.forEach(function (id) {
@@ -1126,10 +1228,24 @@
       if (card) els.binderGrid.appendChild(createMiniCard(card));
     });
     renderRarityButtons();
-    if (els.binderCount) els.binderCount.textContent = "已收集 " + number(save.order.length) + " / " + number(total) + (rarityFilter === "all" ? "" : " · " + rarityFilter + " " + number(ids.length) + " 张");
+    if (els.binderCount) {
+      if (binderOnlyNew) {
+        els.binderCount.textContent = hits
+          ? "没收到 " + number(ids.length) + " 张"
+          : "还差 " + number(ids.length) + " 张";
+      } else if (hits) {
+        els.binderCount.textContent = "找到 " + number(hits.length) + (hits.length >= SEARCH_CAP ? "+" : "") +
+          " 张 · 收了 " + number(ownedHits) + " 张";
+      } else {
+        els.binderCount.textContent = "已收集 " + number(save.order.length) + " / " + number(total) +
+          (rarityFilter === "all" ? "" : " · " + rarityFilter + " " + number(ids.length) + " 张");
+      }
+    }
     if (els.binderEmpty) {
       els.binderEmpty.hidden = ids.length > 0;
-      els.binderEmpty.textContent = rarityFilter === "all" ? "还没有卡，先去开一包。" : "这档还空着，换一档或去开包。";
+      if (binderOnlyNew) els.binderEmpty.textContent = "这一档都收到了。";
+      else if (hits) els.binderEmpty.textContent = "没搜到这个。换个词，或者输入编号。";
+      else els.binderEmpty.textContent = rarityFilter === "all" ? "还没有卡，先去开一包。" : "这档还空着，换一档或去开包。";
     }
     if (els.binderMore) {
       var remain = ids.length - shown.length;
@@ -1708,6 +1824,11 @@
     els.setMore = $("#gacha-set-more");
     els.setDone = $("#gacha-set-done");
     els.trade = $("#gacha-trade");
+    els.binderTools = $(".gacha-binder-tools");
+    els.search = $("#gacha-search");
+    els.searchClear = $("#gacha-search-clear");
+    els.sortBtn = $("#gacha-sort");
+    els.unownedBtn = $("#gacha-unowned-only");
     els.viewSwitch = $("#gacha-view-switch");
     els.favGrid = $("#gacha-fav-grid");
     els.favCount = $("#gacha-fav-count");
@@ -1766,6 +1887,70 @@
       renderSets();
     });
     if (els.trade) els.trade.addEventListener("click", tradeDuplicates);
+    var searchTimer = 0;
+    function syncClear() {
+      if (els.searchClear) els.searchClear.hidden = !(els.search && els.search.value);
+    }
+    function runSearch() {
+      binderQuery = els.search ? els.search.value : "";
+      binderLimit = PAGE_SIZE;
+      if (binderView !== "cards") {
+        binderView = "cards";
+        syncViewButtons();
+      }
+      syncClear();
+      renderBinder();
+    }
+    if (els.searchClear) {
+      els.searchClear.addEventListener("click", function () {
+        if (!els.search) return;
+        els.search.value = "";
+        window.clearTimeout(searchTimer);
+        runSearch();
+        els.search.focus();
+      });
+    }
+    if (els.search) {
+      els.search.addEventListener("input", function () {
+        syncClear();
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(runSearch, 220);
+      });
+      els.search.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          window.clearTimeout(searchTimer);
+          runSearch();
+        }
+        if (event.key === "Escape") {
+          els.search.value = "";
+          runSearch();
+        }
+      });
+    }
+    if (els.sortBtn) {
+      els.sortBtn.addEventListener("click", function () {
+        binderSort = binderSort === "new" ? "tier" : "new";
+        els.sortBtn.dataset.sort = binderSort;
+        els.sortBtn.textContent = binderSort === "new" ? "最新" : "稀有";
+        els.sortBtn.setAttribute("aria-pressed", String(binderSort === "tier"));
+        binderLimit = PAGE_SIZE;
+        renderBinder();
+      });
+    }
+    if (els.unownedBtn) {
+      els.unownedBtn.addEventListener("click", function () {
+        binderOnlyNew = !binderOnlyNew;
+        els.unownedBtn.setAttribute("aria-pressed", String(binderOnlyNew));
+        els.unownedBtn.dataset.on = binderOnlyNew ? "1" : "0";
+        binderLimit = PAGE_SIZE;
+        if (binderView !== "cards") {
+          binderView = "cards";
+          syncViewButtons();
+        }
+        renderBinder();
+      });
+    }
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target || !target.closest) return;

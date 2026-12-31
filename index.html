@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.9">
+  <meta name="site-version" content="qish-nest-v17.10">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -718,6 +718,15 @@
                 <h3 id="gacha-binder-title">抽到的卡</h3>
               </div>
               <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
+            </div>
+            <div class="gacha-binder-tools">
+              <label class="gacha-search" for="gacha-search">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.9"/><path d="m15.6 15.6 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                <input id="gacha-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜角色、作品、编号" aria-label="搜索卡池">
+                <button class="gacha-search-clear" id="gacha-search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+              </label>
+              <button class="gacha-sort gacha-unowned-only" id="gacha-unowned-only" type="button" aria-pressed="false">只看未收</button>
+              <button class="gacha-sort" id="gacha-sort" type="button" data-sort="new" aria-pressed="false">最新</button>
             </div>
             <div class="gacha-binder-bar">
               <div class="gacha-view-switch" id="gacha-view-switch" role="group" aria-label="图鉴看法">

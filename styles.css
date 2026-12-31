@@ -9255,3 +9255,116 @@ html[data-theme="dark"] .desk-pet-art {
   .gacha-trade.is-pop, .gacha-set.is-flash { animation: none; }
   .gacha-trade, .gacha-set-note-go { transition: none; }
 }
+/* ---------- 图鉴搜索 / 排序 ---------- */
+.gacha-binder-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.gacha-binder-tools[hidden] { display: none; }
+.gacha-search {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 11px;
+  border: 1.5px solid var(--t-line-strong);
+  border-radius: 3px;
+  background: var(--t-surface);
+  color: var(--t-soft);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.gacha-search:focus-within {
+  border-color: var(--t-strong);
+  box-shadow: 3px 3px 0 var(--t-pink);
+}
+.gacha-search svg { flex: none; width: 14px; height: 14px; }
+.gacha-search input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--t-fg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.gacha-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.gacha-search input::placeholder { color: var(--t-soft); opacity: 0.85; }
+.gacha-search-clear {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--t-soft);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.gacha-search-clear:hover, .gacha-search-clear:focus-visible {
+  background: var(--t-fg);
+  color: var(--t-bg);
+  outline: none;
+}
+.gacha-search-clear[hidden] { display: none; }
+.gacha-sort {
+  flex: none;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1.5px solid var(--t-line-strong);
+  border-radius: 3px;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.gacha-sort:hover { border-color: var(--t-strong); }
+.gacha-sort[data-sort="tier"] {
+  border-color: var(--t-strong);
+  box-shadow: 3px 3px 0 var(--t-pink);
+}
+
+.gacha-mini.is-unowned { opacity: 0.6; }
+.gacha-mini.is-unowned:hover { opacity: 0.92; }
+.gacha-mini.is-unowned .gacha-mini-art .gacha-art-img { filter: grayscale(1) contrast(0.92); }
+.gacha-mini.is-unowned .gacha-mini-count { color: var(--t-soft); }
+
+@media (max-width: 860px) {
+  .gacha-binder-tools { gap: 6px; margin-bottom: 8px; }
+  .gacha-search { height: 32px; padding: 0 9px; }
+  .gacha-search input { font-size: 11.5px; }
+  .gacha-sort { min-height: 32px; padding: 0 10px; font-size: 10px; }
+}
+.gacha-unowned-only[data-on="1"] {
+  background: var(--t-fg);
+  border-color: var(--t-fg);
+  color: var(--t-bg);
+  box-shadow: 3px 3px 0 var(--t-pink);
+}
+.gacha-unowned-only[data-on="1"]:hover { opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .gacha-unowned-only { transition: none; } }
+@media (max-width: 860px) {
+  .gacha-binder-tools { flex-wrap: wrap; row-gap: 6px; }
+  .gacha-binder-tools .gacha-search { flex: 1 1 100%; }
+  .gacha-unowned-only { margin-left: auto; }
+}

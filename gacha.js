@@ -89,7 +89,7 @@
   function freshShelf() { return { slot: "", offers: [], claimed: [] }; }
   function freshSave() {
     return { version: 3, opened: 0, packs: { base: 10 }, lastRefill: Date.now(), cards: {}, order: [], fav: [], duplicates: 0,
-      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf() };
+      currentPack: "base", trophy: freshTrophy(), shelf: freshShelf(), setDone: {} };
   }
   function packCount(id) { return Math.max(0, Math.floor(Number(save.packs && save.packs[id]) || 0)); }
   function setPackCount(id, n) {
@@ -145,6 +145,11 @@
       Object.keys(raw.cards).forEach(function (id) {
         var count = Number(raw.cards[id]);
         if (id && Number.isFinite(count) && count > 0) out.cards[String(id)] = Math.floor(count);
+      });
+    }
+    if (raw.setDone && typeof raw.setDone === "object") {
+      Object.keys(raw.setDone).forEach(function (key) {
+        if (raw.setDone[key]) out.setDone[String(key)] = 1;
       });
     }
     var seen = new Set();
@@ -799,8 +804,214 @@
     });
   }
 
+  /* ---------------------------------------------------------------- binder: 按作品收 */
+
+  var SETS = [];
+  var setsBuilt = false;
+  var SET_CELL_LIMIT = 12;
+  var SET_GAP_LIMIT = 6;
+  var setLimit = 8;
+  var binderView = "cards";
+  var setCheckTimer = 0;
+
+  function buildSetIndex() {
+    if (!data) return;
+    if (setsBuilt) return;
+    setsBuilt = true;
+    var buckets = new Array(works.length);
+    for (var i = 0; i < total; i += 1) {
+      var wi = Number(cards.work[i]);
+      if (!buckets[wi]) buckets[wi] = [];
+      buckets[wi].push(i);
+    }
+    SETS = [];
+    for (var w = 0; w < works.length; w += 1) {
+      var list = buckets[w];
+      if (!list || !list.length) continue;
+      var work = works[w] || [0, "无名作品", 0, 0];
+      SETS.push({
+        wi: w,
+        title: String(work[1] || "无名作品"),
+        media: media[String(work[2])] || "",
+        year: work[3] || "",
+        total: list.length,
+        indices: list,
+        owned: 0
+      });
+    }
+    SETS.forEach(function (set) { set.owned = setOwned(set); });
+    /* 已集齐的最先，然后离集齐近的，再然后套小的 */
+    SETS.sort(function (a, b) {
+      var aDone = a.owned >= a.total;
+      var bDone = b.owned >= b.total;
+      if (aDone !== bDone) return aDone ? -1 : 1;
+      var aGap = a.total - a.owned;
+      var bGap = b.total - b.owned;
+      if (aGap !== bGap) return aGap - bGap;
+      if (a.total !== b.total) return a.total - b.total;
+      return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+    });
+  }
+
+  function setOwned(set) {
+    var n = 0;
+    for (var i = 0; i < set.indices.length; i += 1) {
+      if (save.cards[String(cards.id[set.indices[i]])]) n += 1;
+    }
+    return n;
+  }
+
+  function renderSets() {
+    var wrap = els.setList;
+    if (!wrap || !data) return;
+    buildSetIndex();
+    wrap.replaceChildren();
+    var shown = SETS.slice(0, setLimit);
+    shown.forEach(function (set) { wrap.appendChild(createSetBlock(set)); });
+    var doneCount = 0;
+    SETS.forEach(function (set) { if (set.owned >= set.total) doneCount += 1; });
+    if (els.setMore) {
+      var remain = SETS.length - shown.length;
+      els.setMore.hidden = remain <= 0;
+      els.setMore.textContent = remain > 0 ? "多看一些（还有 " + number(remain) + " 套）" : "";
+    }
+    if (els.binderCount) {
+      els.binderCount.textContent = "按作品收 · 集齐 " + doneCount + " / " + number(SETS.length) + " 套 · 卡 " + number(save.order.length) + " / " + number(total);
+    }
+  }
+
+  function createSetBlock(set) {
+    var done = set.owned >= set.total;
+    var block = node("article", "gacha-set" + (done ? " is-done" : ""));
+    block.dataset.work = String(set.wi);
+
+    var head = node("header", "gacha-set-head");
+    var title = node("div", "gacha-set-title");
+    title.appendChild(node("strong", null, set.title));
+    var meta = [set.media, set.year].filter(Boolean).join(" · ");
+    if (meta) title.appendChild(node("span", "gacha-set-meta", meta));
+    head.appendChild(title);
+
+    var side = node("div", "gacha-set-side");
+    var rate = node("span", "gacha-set-rate");
+    rate.appendChild(node("b", null, String(set.owned)));
+    rate.appendChild(document.createTextNode(" / " + set.total));
+    side.appendChild(rate);
+    if (done) side.appendChild(node("span", "gacha-set-stamp", "集齐了"));
+    head.appendChild(side);
+    block.appendChild(head);
+
+    var bar = node("span", "gacha-set-bar");
+    var fill = node("i");
+    fill.style.width = (set.total ? (set.owned / set.total) * 100 : 0).toFixed(2) + "%";
+    bar.appendChild(fill);
+    block.appendChild(bar);
+
+    var row = node("div", "gacha-set-cells");
+    var ownedList = [];
+    var gapList = [];
+    set.indices.forEach(function (index) {
+      var card = cardOfIndex(index);
+      if (!card) return;
+      if (save.cards[String(card.id)]) ownedList.push(card);
+      else gapList.push(card);
+    });
+    ownedList.slice(0, SET_CELL_LIMIT).forEach(function (card) {
+      var mini = node("button", "gacha-set-cell is-owned tier-" + card.tierName);
+      mini.type = "button";
+      mini.dataset.gachaCard = String(card.id);
+      mini.setAttribute("aria-label", "查看 " + card.name);
+      var art = createArtBox(card, "gacha-set-art", "", false);
+      art.setAttribute("aria-hidden", "true");
+      mini.appendChild(art);
+      mini.appendChild(node("span", "gacha-set-name", card.name));
+      row.appendChild(mini);
+    });
+    var gapRoom = Math.max(0, SET_CELL_LIMIT - Math.min(ownedList.length, SET_CELL_LIMIT));
+    var shownGap = gapList.slice(0, Math.min(SET_GAP_LIMIT, gapRoom));
+    shownGap.forEach(function (card) {
+      var gap = node("span", "gacha-set-cell is-gap");
+      gap.appendChild(node("span", "gacha-set-q", "?"));
+      gap.appendChild(node("span", "gacha-set-name", "NO." + padId(card.id)));
+      row.appendChild(gap);
+    });
+    var restGap = gapList.length - shownGap.length;
+    var restOwned = ownedList.length - Math.min(ownedList.length, SET_CELL_LIMIT);
+    var rest = restGap + restOwned;
+    if (rest > 0) row.appendChild(node("span", "gacha-set-cell is-more", "+" + rest));
+    block.appendChild(row);
+
+    return block;
+  }
+
+  function queueSetCheck() {
+    if (!data) return;
+    window.clearTimeout(setCheckTimer);
+    setCheckTimer = window.setTimeout(checkSets, 460);
+  }
+
+  function checkSets() {
+    if (!data) return;
+    buildSetIndex();
+    var hits = [];
+    SETS.forEach(function (set) {
+      set.owned = setOwned(set);
+      if (set.owned >= set.total && !save.setDone[String(set.wi)]) {
+        save.setDone[String(set.wi)] = 1;
+        hits.push(set);
+      }
+    });
+    if (!hits.length) return;
+    setPackCount("base", Math.min(PACK_CAP, packCount("base") + hits.length));
+    persist();
+    renderAll();
+    flashSetDone(hits[0], hits.length);
+  }
+
+  function flashSetDone(set, gain) {
+    var box = els.setDone;
+    if (!box) return;
+    box.replaceChildren();
+    box.appendChild(node("span", "gacha-set-done-kicker", "集齐一套"));
+    box.appendChild(node("strong", null, set.title));
+    box.appendChild(node("span", "gacha-set-done-note", "白送 " + gain + " 包"));
+    box.classList.remove("is-on");
+    void box.offsetWidth;
+    box.classList.add("is-on");
+    if (!reduceMotion() && window.SakugaFX && typeof window.SakugaFX.kira === "function") {
+      try { window.SakugaFX.kira(box); } catch (error) { /* fx 挂了不影响 */ }
+    }
+    if (window.QishSfx && typeof window.QishSfx.stamp === "function") window.QishSfx.stamp();
+    window.setTimeout(function () { box.classList.remove("is-on"); }, 2600);
+  }
+
+  function setBinderView(view) {
+    binderView = view === "sets" ? "sets" : "cards";
+    $$("[data-gacha-view]").forEach(function (button) {
+      var on = button.dataset.gachaView === binderView;
+      button.setAttribute("aria-pressed", String(on));
+      button.classList.toggle("is-active", on);
+    });
+    if (els.rarityFilter) els.rarityFilter.hidden = binderView === "sets";
+    renderBinder();
+  }
+
   function renderBinder() {
-    if (!els.binderGrid || !data) return;
+    if (!data) return;
+    if (binderView === "sets") {
+      if (els.binderGrid) els.binderGrid.hidden = true;
+      if (els.binderEmpty) els.binderEmpty.hidden = true;
+      if (els.binderMore) els.binderMore.hidden = true;
+      if (els.rarityFilter) els.rarityFilter.hidden = true;
+      if (els.setList) els.setList.hidden = false;
+      renderSets();
+      return;
+    }
+    if (els.rarityFilter) els.rarityFilter.hidden = false;
+    if (els.setList) els.setList.hidden = true;
+    if (els.setMore) els.setMore.hidden = true;
+    if (!els.binderGrid) return;
+    if (els.binderGrid) els.binderGrid.hidden = false;
     var ids = save.order.slice().reverse(); // newest first
     if (rarityFilter !== "all") ids = ids.filter(function (id) { var c = cardById(id); return c && c.tierName === rarityFilter; });
     var shown = ids.slice(0, binderLimit);
@@ -1085,6 +1296,7 @@
     else if (activeTab === "trophy") renderTrophies();
     else refreshTrophyHeader();
     syncFavoriteButtons();
+    queueSetCheck();
   }
 
   /* ---------------------------------------------------------------- opening FX */
@@ -1382,6 +1594,10 @@
     els.binderEmpty = $("#gacha-binder-empty");
     els.binderMore = $("#gacha-binder-more");
     els.rarityFilter = $("#gacha-rarity-filter");
+    els.setList = $("#gacha-set-list");
+    els.setMore = $("#gacha-set-more");
+    els.setDone = $("#gacha-set-done");
+    els.viewSwitch = $("#gacha-view-switch");
     els.favGrid = $("#gacha-fav-grid");
     els.favCount = $("#gacha-fav-count");
     els.favEmpty = $("#gacha-fav-empty");
@@ -1391,6 +1607,10 @@
   }
 
   function bind() {
+    /* 集齐弹层挂在 body 上，免得被抽卡面板的 overflow/transform 裁掉 */
+    if (els.setDone && els.setDone.parentElement !== document.body) {
+      document.body.appendChild(els.setDone);
+    }
     if (els.tabs) els.tabs.addEventListener("click", function (event) {
       var tab = event.target.closest("[data-gacha-tab]");
       if (tab) showTab(tab.dataset.gachaTab);
@@ -1423,6 +1643,17 @@
         renderBinder();
       });
     }
+    if (els.viewSwitch) {
+      els.viewSwitch.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-gacha-view]");
+        if (!button) return;
+        setBinderView(button.dataset.gachaView);
+      });
+    }
+    if (els.setMore) els.setMore.addEventListener("click", function () {
+      setLimit += 8;
+      renderSets();
+    });
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target || !target.closest) return;

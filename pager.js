@@ -147,6 +147,64 @@
     }, 560);
   }
 
+  /* ---------------- 分镜角标：每次翻页右下角闪一下「03 · 相册」 ---------------- */
+  var tabEl = null;
+  var tabTimer = 0;
+
+  function pageLabel(i) {
+    var el = slides[i];
+    if (!el) return "尾页";
+    var title = el.querySelector(".section-title, .endcard-title, h2, h3");
+    var text = title ? (title.textContent || "") : "";
+    text = text.replace(/\s+/g, "").trim();
+    if (text) return text;
+    return el.id ? el.id : "—";
+  }
+
+  function mountTab() {
+    if (tabEl) return tabEl;
+    tabEl = document.createElement("div");
+    tabEl.className = "page-tab";
+    tabEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(tabEl);
+    return tabEl;
+  }
+
+  function flashTab(to) {
+    if (reduceMotion.matches) return;
+    var el = mountTab();
+    el.innerHTML = "<b>P." + pad(to + 1) + "</b><i>" + pageLabel(to) + "</i>";
+    el.classList.remove("is-on");
+    void el.offsetWidth;
+    el.classList.add("is-on");
+    window.clearTimeout(tabTimer);
+    tabTimer = window.setTimeout(function () {
+      el.classList.remove("is-on");
+    }, 1150);
+  }
+
+  /* 纸页翻过去那一道光：纯 CSS 动画，跑完自己收 */
+  var turnEl = null;
+  var turnTimer = 0;
+
+  function pageTurn(forward) {
+    if (reduceMotion.matches) return;
+    if (!turnEl) {
+      turnEl = document.createElement("div");
+      turnEl.className = "page-turn";
+      turnEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(turnEl);
+    }
+    turnEl.setAttribute("data-dir", forward ? "next" : "prev");
+    turnEl.classList.remove("is-on");
+    void turnEl.offsetWidth;
+    turnEl.classList.add("is-on");
+    window.clearTimeout(turnTimer);
+    turnTimer = window.setTimeout(function () {
+      turnEl.classList.remove("is-on");
+    }, 560);
+  }
+
   function go(next, options) {
     var opts = options || {};
     var target = Math.max(0, Math.min(total - 1, Math.floor(Number(next))));
@@ -182,6 +240,13 @@
     syncHeader();
     pageFx(from, index);
     landSlide(index, from);
+    if (!opts.instant) {
+      pageTurn(index > from);
+      flashTab(index);
+      if (window.QishSfx && typeof window.QishSfx.swish === "function") {
+        window.QishSfx.swish(index > from ? 1 : -1);
+      }
+    }
     if (hintEl) {
       hintEl.classList.add("is-gone");
       try {

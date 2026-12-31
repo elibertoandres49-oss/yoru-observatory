@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.7">
+  <meta name="site-version" content="qish-nest-v17.8">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -485,6 +485,7 @@
 
           <div class="gallery-grid-wrap" id="gallery-grid-wrap" hidden>
             <div class="gallery-grid" id="gallery-grid" role="list" aria-label="我的照片"></div>
+            <p class="gallery-film-frame" aria-hidden="true"></p>
             <button class="gallery-add-tile" id="gallery-add-tile" type="button">
               <span class="gallery-add-icon" aria-hidden="true">+</span>
               <span>再加照片</span>
@@ -718,6 +719,10 @@
               </div>
               <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
             </div>
+            <div class="gacha-view-switch" id="gacha-view-switch" role="group" aria-label="图鉴看法">
+              <button class="rhythm-filter-btn is-active" type="button" data-gacha-view="cards" aria-pressed="true">单张</button>
+              <button class="rhythm-filter-btn" type="button" data-gacha-view="sets" aria-pressed="false">按作品收</button>
+            </div>
             <div class="gacha-rarity-filter" id="gacha-rarity-filter" role="group" aria-label="按稀有度筛选图鉴">
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="all" aria-pressed="true">全部</button>
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="UR" aria-pressed="false">UR <i id="gacha-rarity-UR">0</i></button>
@@ -729,6 +734,9 @@
             <div class="gacha-binder-grid" id="gacha-binder-grid"></div>
             <p class="gacha-empty" id="gacha-binder-empty" hidden>还没有卡，先去开包。</p>
             <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>多看一些</button>
+            <div class="gacha-set-list" id="gacha-set-list" hidden></div>
+            <button class="btn btn-outline gacha-more" id="gacha-set-more" type="button" hidden>多看一些</button>
+            <div class="gacha-set-done" id="gacha-set-done" role="status" aria-live="polite"></div>
           </div>
 
           <div class="gacha-pane" id="gacha-pane-favorites" role="tabpanel" aria-labelledby="gacha-tab-favorites" hidden>
@@ -1549,7 +1557,8 @@
   <script src="./assets/manga-wall/wall-data.js"></script>
   <script src="./assets/manga/manga-data.js"></script>
   <script src="./vendor/supabase.min.js"></script>
-  <script src="./app.js"></script>
+  <script src="./sfx.js"></script>
+<script src="./app.js"></script>
   <script src="./content.js"></script>
   <script src="./posts/posts-data.js"></script>
   <script src="./posts.js"></script>

@@ -633,6 +633,7 @@
     if (gallery.photos.length < 2) return;
     gallery.dialogIndex = (gallery.dialogIndex + delta + gallery.photos.length) % gallery.photos.length;
     updateLightbox();
+    if (window.QishSfx && window.QishSfx.paper) window.QishSfx.paper();
   }
   function hasDraggedFiles(dataTransfer) {
     if (!dataTransfer) return false;
@@ -675,6 +676,96 @@
     });
   });
   galleryClear.addEventListener("click", clearAllPhotos);
+
+  /* ---------------- 相册胶片条：横向拖着看，松手还有一点惯性 ---------------- */
+  var film = { down: false, startX: 0, startLeft: 0, moved: 0, vx: 0, lastX: 0, lastT: 0, raf: 0 };
+
+  function filmStop() {
+    if (film.raf) window.cancelAnimationFrame(film.raf);
+    film.raf = 0;
+  }
+
+  function filmGlide() {
+    if (Math.abs(film.vx) < 0.35) { film.raf = 0; return; }
+    var before = galleryGrid.scrollLeft;
+    galleryGrid.scrollLeft = before - film.vx * 15;
+    film.vx *= 0.94;
+    if (galleryGrid.scrollLeft === before) { film.vx = 0; film.raf = 0; return; }
+    film.raf = window.requestAnimationFrame(filmGlide);
+  }
+
+  function initFilmStrip() {
+    if (!galleryGrid || galleryGrid.getAttribute("data-film") === "1") return;
+    galleryGrid.setAttribute("data-film", "1");
+    // 胶片里横着滑是看照片，不该被翻页抢走
+    galleryGrid.classList.add("no-swipe");
+
+    galleryGrid.addEventListener("pointerdown", function (event) {
+      event.stopPropagation();
+      if (event.pointerType === "touch" || event.button !== 0) return;
+      filmStop();
+      film.down = true;
+      film.moved = 0;
+      film.vx = 0;
+      film.startX = event.clientX;
+      film.startLeft = galleryGrid.scrollLeft;
+      film.lastX = event.clientX;
+      film.lastT = Date.now();
+      galleryGrid.classList.add("is-dragging");
+    });
+
+    window.addEventListener("pointermove", function (event) {
+      if (!film.down || event.pointerType === "touch") return;
+      var dx = event.clientX - film.startX;
+      film.moved = Math.max(film.moved, Math.abs(dx));
+      galleryGrid.scrollLeft = film.startLeft - dx;
+      var now = Date.now();
+      var dt = Math.max(8, now - film.lastT);
+      film.vx = ((event.clientX - film.lastX) / dt) * 0.85 + film.vx * 0.15;
+      film.lastX = event.clientX;
+      film.lastT = now;
+    });
+
+    window.addEventListener("pointerup", function () {
+      if (!film.down) return;
+      film.down = false;
+      galleryGrid.classList.remove("is-dragging");
+      if (Math.abs(film.vx) > 0.04) film.raf = window.requestAnimationFrame(filmGlide);
+    });
+
+    // 拖完顺手放开时别把照片点开
+    galleryGrid.addEventListener("click", function (event) {
+      if (film.moved > 6) {
+        event.preventDefault();
+        event.stopPropagation();
+        film.moved = 0;
+      }
+    }, true);
+
+    // 鼠标滚轮竖着滚也当横着用，并且别让它跑去翻页
+    galleryGrid.addEventListener("wheel", function (event) {
+      event.stopPropagation();
+      if (galleryGrid.scrollWidth <= galleryGrid.clientWidth + 2) return;
+      if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      galleryGrid.scrollLeft += event.deltaY;
+    }, { passive: false });
+
+    // 右下角显示现在是第几张
+    var badge = document.querySelector(".gallery-film-frame");
+    function paintFrameBadge() {
+      if (!badge) return;
+      var total = galleryGrid.children.length;
+      if (!total) { badge.textContent = ""; return; }
+      var step = galleryGrid.scrollWidth / total;
+      var current = Math.min(total, Math.max(1, Math.round(galleryGrid.scrollLeft / Math.max(1, step)) + 1));
+      badge.textContent = "NO." + pad2(current) + " / " + pad2(total);
+    }
+    galleryGrid.addEventListener("scroll", paintFrameBadge, { passive: true });
+    paintFrameBadge();
+  }
+
+  initFilmStrip();
   photoDialogClose.addEventListener("click", closeLightbox);
   photoPrev.addEventListener("click", function () { stepLightbox(-1); });
   photoNext.addEventListener("click", function () { stepLightbox(1); });
@@ -1774,6 +1865,7 @@
 
     function step(delta) {
       paint(reader.index + delta);
+      if (window.QishSfx && window.QishSfx.paper) window.QishSfx.paper();
     }
 
     img.addEventListener("load", function () {

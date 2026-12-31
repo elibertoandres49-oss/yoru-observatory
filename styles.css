@@ -9710,11 +9710,17 @@ html[data-theme="dark"] .desk-pet-art {
 }
 
 @media (max-width: 740px) {
-  .hero-grid { gap: 20px; }
+  .hero-grid { gap: 18px; }
+  /* 巨字收一点，首屏才装得下标题 + 按钮 + 梓 */
+  .hero .hero-title .title-qish { font-size: clamp(44px, 12.4vw, 58px); }
+  .hero .hero-title .title-no { font-size: clamp(28px, 8vw, 38px); }
+  .hero .hero-title .title-main-text { font-size: clamp(66px, 18.4vw, 100px); }
+  .hero .hero-title .title-star { font-size: clamp(19px, 5.4vw, 28px); }
+  .hero .hero-title .title-bang { font-size: clamp(38px, 11vw, 58px); }
   .hero-desc { margin-top: 11px; font-size: 13.5px; line-height: 1.85; }
   .hero-actions { margin-top: 16px; gap: 10px; }
   .hero-note { margin-top: 13px; }
-  .mascot-stage { height: clamp(420px, 54vh, 540px); border-radius: 15px; }
+  .mascot-stage { height: clamp(376px, 48vh, 462px); border-radius: 15px; }
   .mascot-panel { padding: 6px; border-radius: 19px; box-shadow: 5px 5px 0 var(--t-pink); }
   .section-head { gap: 12px; margin-bottom: 22px; }
   .kicker { margin-bottom: 12px; }
@@ -9722,7 +9728,8 @@ html[data-theme="dark"] .desk-pet-art {
 
 /* 音乐条在手机上缩成一条，别压着人 */
 @media (max-width: 600px) {
-  .music-dock { right: 10px; bottom: 8px; padding: 4px 5px; }
+  .music-dock[data-mode="mini"] { padding: 3px 5px; }
+  .music-dock { right: 10px; bottom: 8px; padding: 3px 5px; }
   .music-dock[data-mode="mini"],
   .music-dock[data-mode="collapsed"] {
     left: auto;
@@ -9739,6 +9746,9 @@ html[data-theme="dark"] .desk-pet-art {
   .music-dock .music-title,
   .music-dock[data-mode="mini"] .music-title { font-size: 11px; max-width: 104px; }
   .music-open { padding: 5px 6px 6px; gap: 7px; }
+  /* 眨一下眼按钮抬高一点，别被左下角音乐条压住 */
+  .mascot-blink { right: 10px; bottom: 62px; }
+  .speech-bubble { bottom: 18px; }
 }
 
 /* 手机相册/抽卡面板的内边距也收一点 */

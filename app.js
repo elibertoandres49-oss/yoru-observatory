@@ -698,95 +698,111 @@
   });
   galleryClear.addEventListener("click", clearAllPhotos);
 
-  /* ---------------- 相册胶片条：横向拖着看，松手还有一点惯性 ---------------- */
-  var film = { down: false, startX: 0, startLeft: 0, moved: 0, vx: 0, lastX: 0, lastT: 0, raf: 0 };
+  /* ---------------- 相册：每行张数，可切 2–5，切换带重排过渡 ---------------- */
+  var GAL_COLS_KEY = "qish-gallery-cols-v1";
+  var galleryColsBar = $("#gallery-cols");
+  var galleryCols = 3;
 
-  function filmStop() {
-    if (film.raf) window.cancelAnimationFrame(film.raf);
-    film.raf = 0;
+  function defaultGalleryCols() {
+    var w = window.innerWidth;
+    if (w < 520) return 2;
+    if (w < 900) return 3;
+    return 4;
   }
 
-  function filmGlide() {
-    if (Math.abs(film.vx) < 0.35) { film.raf = 0; return; }
-    var before = galleryGrid.scrollLeft;
-    galleryGrid.scrollLeft = before - film.vx * 15;
-    film.vx *= 0.94;
-    if (galleryGrid.scrollLeft === before) { film.vx = 0; film.raf = 0; return; }
-    film.raf = window.requestAnimationFrame(filmGlide);
+  function paintGalleryCols() {
+    if (!galleryColsBar) return;
+    $$("[data-gallery-cols]", galleryColsBar).forEach(function (button) {
+      var on = Number(button.getAttribute("data-gallery-cols")) === galleryCols;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
+    });
   }
 
-  function initFilmStrip() {
-    if (!galleryGrid || galleryGrid.getAttribute("data-film") === "1") return;
-    galleryGrid.setAttribute("data-film", "1");
-    // 胶片里横着滑是看照片，不该被翻页抢走
-    galleryGrid.classList.add("no-swipe");
-
-    galleryGrid.addEventListener("pointerdown", function (event) {
-      event.stopPropagation();
-      if (event.pointerType === "touch" || event.button !== 0) return;
-      filmStop();
-      film.down = true;
-      film.moved = 0;
-      film.vx = 0;
-      film.startX = event.clientX;
-      film.startLeft = galleryGrid.scrollLeft;
-      film.lastX = event.clientX;
-      film.lastT = Date.now();
-      galleryGrid.classList.add("is-dragging");
-    });
-
-    window.addEventListener("pointermove", function (event) {
-      if (!film.down || event.pointerType === "touch") return;
-      var dx = event.clientX - film.startX;
-      film.moved = Math.max(film.moved, Math.abs(dx));
-      galleryGrid.scrollLeft = film.startLeft - dx;
-      var now = Date.now();
-      var dt = Math.max(8, now - film.lastT);
-      film.vx = ((event.clientX - film.lastX) / dt) * 0.85 + film.vx * 0.15;
-      film.lastX = event.clientX;
-      film.lastT = now;
-    });
-
-    window.addEventListener("pointerup", function () {
-      if (!film.down) return;
-      film.down = false;
-      galleryGrid.classList.remove("is-dragging");
-      if (Math.abs(film.vx) > 0.04) film.raf = window.requestAnimationFrame(filmGlide);
-    });
-
-    // 拖完顺手放开时别把照片点开
-    galleryGrid.addEventListener("click", function (event) {
-      if (film.moved > 6) {
-        event.preventDefault();
-        event.stopPropagation();
-        film.moved = 0;
-      }
-    }, true);
-
-    // 鼠标滚轮竖着滚也当横着用，并且别让它跑去翻页
-    galleryGrid.addEventListener("wheel", function (event) {
-      event.stopPropagation();
-      if (galleryGrid.scrollWidth <= galleryGrid.clientWidth + 2) return;
-      if (Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-      event.preventDefault();
-      galleryGrid.scrollLeft += event.deltaY;
-    }, { passive: false });
-
-    // 右下角显示现在是第几张
-    var badge = document.querySelector(".gallery-film-frame");
-    function paintFrameBadge() {
-      if (!badge) return;
-      var total = galleryGrid.children.length;
-      if (!total) { badge.textContent = ""; return; }
-      var step = galleryGrid.scrollWidth / total;
-      var current = Math.min(total, Math.max(1, Math.round(galleryGrid.scrollLeft / Math.max(1, step)) + 1));
-      badge.textContent = "NO." + pad2(current) + " / " + pad2(total);
+  function applyGalleryCols(cols, animate) {
+    galleryCols = Math.max(2, Math.min(5, Number(cols) || defaultGalleryCols()));
+    if (galleryGrid) galleryGrid.style.setProperty("--gal-cols", String(galleryCols));
+    if (animate && galleryGrid) {
+      galleryGrid.classList.remove("is-reshuffling");
+      void galleryGrid.offsetWidth;
+      galleryGrid.classList.add("is-reshuffling");
+      window.setTimeout(function () { galleryGrid.classList.remove("is-reshuffling"); }, 520);
     }
-    galleryGrid.addEventListener("scroll", paintFrameBadge, { passive: true });
-    paintFrameBadge();
+    paintGalleryCols();
+    try { window.localStorage.setItem(GAL_COLS_KEY, String(galleryCols)); } catch (error) { /* 隐私模式 */ }
   }
 
-  initFilmStrip();
+  function loadGalleryCols() {
+    var saved = 0;
+    try { saved = Number(window.localStorage.getItem(GAL_COLS_KEY)) || 0; } catch (error) { saved = 0; }
+    applyGalleryCols(saved || defaultGalleryCols(), false);
+  }
+
+  if (galleryColsBar) {
+    galleryColsBar.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-gallery-cols]");
+      if (!button) return;
+      var next = Number(button.getAttribute("data-gallery-cols"));
+      if (next === galleryCols) return;
+      applyGalleryCols(next, true);
+      if (window.QishSfx && window.QishSfx.paper) window.QishSfx.paper();
+    });
+  }
+  loadGalleryCols();
+  // 网格里上下滑是看照片，不该被翻页抢走
+  if (galleryGrid) galleryGrid.classList.add("no-swipe");
+
+  /* ---------------- 卡面倾斜：鼠标在卡上滑，卡片跟着歪（PC 才开） ---------------- */
+  function initCardTilt() {
+    if (!window.matchMedia) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var TILT_X = 8;
+    var TILT_Y = 11;
+    var selector = ".gacha-card, .gacha-mini, .gacha-ten-card, .photo-card";
+    var active = null;
+    var frame = 0;
+    var point = null;
+
+    function rest(el) {
+      el.style.setProperty("--tilt-x", "0deg");
+      el.style.setProperty("--tilt-y", "0deg");
+      el.classList.remove("is-tilting");
+    }
+    function paint() {
+      frame = 0;
+      if (!active || !point) return;
+      var box = active.getBoundingClientRect();
+      if (box.width < 40 || box.height < 40) return;
+      var nx = Math.max(-0.5, Math.min(0.5, (point.x - box.left) / box.width - 0.5)) * 2;
+      var ny = Math.max(-0.5, Math.min(0.5, (point.y - box.top) / box.height - 0.5)) * 2;
+      active.style.setProperty("--tilt-y", (nx * TILT_Y).toFixed(2) + "deg");
+      active.style.setProperty("--tilt-x", (-ny * TILT_X).toFixed(2) + "deg");
+    }
+    function drop() {
+      if (active) rest(active);
+      active = null;
+      point = null;
+    }
+
+    document.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var hit = event.target && event.target.closest ? event.target.closest(selector) : null;
+      if (hit !== active) {
+        if (active) rest(active);
+        active = hit;
+        if (!active) { point = null; return; }
+        active.classList.add("is-tilting");
+      }
+      point = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", drop);
+    window.addEventListener("blur", drop);
+  }
+
+  initCardTilt();
   photoDialogClose.addEventListener("click", closeLightbox);
   photoPrev.addEventListener("click", function () { stepLightbox(-1); });
   photoNext.addEventListener("click", function () { stepLightbox(1); });
@@ -1568,19 +1584,19 @@
     var weightB = idle ? Math.sin(t * 0.53 + 1.1) : 0;
     var r;
 
-    var tbX = clamp(cur.bx * 0.92 + weightB * 1.15, -6.4, 6.4);
-    var tbY = clamp(cur.by * 0.7 + (breath - 0.5) * 2.6, -2.6, 2.6);
-    var tbZ = clamp(cur.bz * 0.86 + weight * 3.9, -6.4, 6.4);
-    var tLean = clamp((breath - 0.5) * 3.2 + weight * 0.55, -2.4, 2.4);
+    var tbX = clamp(cur.bx * 0.92 + weightB * 1.6, -8, 8);
+    var tbY = clamp(cur.by * 0.7 + (breath - 0.5) * 3.6, -3.4, 3.4);
+    var tbZ = clamp(cur.bz * 0.86 + weight * 5.2, -8.2, 8.2);
+    var tLean = clamp((breath - 0.5) * 4.2 + weight * 0.75, -3.2, 3.2);
 
     r = springStep(phys.bodyX, phys.bodyXv, tbX, 44, 9.5, step); phys.bodyX = r[0]; phys.bodyXv = r[1];
     r = springStep(phys.bodyZ, phys.bodyZv, tbZ, 38, 9, step); phys.bodyZ = r[0]; phys.bodyZv = r[1];
     r = springStep(phys.lean, phys.leanv, tLean, 30, 8, step); phys.lean = r[0]; phys.leanv = r[1];
 
-    var hairT = clamp(-phys.bodyZ * 0.122 - weightB * 0.17, -0.86, 0.86);
+    var hairT = clamp(-phys.bodyZ * 0.128 - weightB * 0.22, -0.9, 0.9);
     r = springStep(phys.hair, phys.hairv, hairT, 26, 6.4, step); phys.hair = r[0]; phys.hairv = r[1];
 
-    var ahogeT = clamp(-phys.bodyZ * 0.2 + Math.sin(t * 1.9) * 0.16, -0.95, 0.95);
+    var ahogeT = clamp(-phys.bodyZ * 0.24 + Math.sin(t * 1.9) * 0.2, -0.98, 0.98);
     r = springStep(phys.ahoge, phys.ahogev, ahogeT, 105, 9.5, step); phys.ahoge = r[0]; phys.ahogev = r[1];
 
     var frontT = clamp(-cur.hx * 0.14 - weight * 0.1, -0.7, 0.7);
@@ -1593,7 +1609,7 @@
     setLimited(core, "ParamBodyAngleY", tbY);
     setLimited(core, "ParamBodyAngleZ", phys.bodyZ);
     setLimited(core, "ParamBodyLean", phys.lean);
-    setLimited(core, "ParamBreath", idle ? 0.3 + 0.6 * breath : 0.5);
+    setLimited(core, "ParamBreath", idle ? 0.22 + 0.72 * breath : 0.5);
     setLimited(core, "ParamBustX", phys.bust * 0.62);
     setLimited(core, "ParamBustY", phys.bust);
 
@@ -1655,8 +1671,8 @@
     var pointerFresh = state.pointer.last && (now - state.pointer.last) < 4000;
     var tracking = state.pointer.active && pointerFresh && !reduceMotion;
     /* v16.3：没在跟手指/鼠标的时候，眼睛自己慢慢看四周；一有指针就立刻接管 */
-    var driftX = reduceMotion ? 0 : Math.sin(t * 0.31) * 0.34 + Math.sin(t * 0.13 + 1.7) * 0.14;
-    var driftY = reduceMotion ? 0 : Math.cos(t * 0.23 + 0.5) * 0.24;
+    var driftX = reduceMotion ? 0 : Math.sin(t * 0.31) * 0.42 + Math.sin(t * 0.13 + 1.7) * 0.16;
+    var driftY = reduceMotion ? 0 : Math.cos(t * 0.23 + 0.5) * 0.3;
     var px = tracking ? state.pointer.x : driftX;
     var py = tracking ? state.pointer.y : driftY;
 
@@ -1675,9 +1691,9 @@
     var cur = state.current;
     cur.gx += (clamp(px * 0.86, -0.95, 0.95) - cur.gx) * followEye;
     cur.gy += (clamp(py * 0.64, -0.86, 0.86) - cur.gy) * followEye;
-    cur.hx += (px * 7.4 - cur.hx) * followHead;
-    cur.hy += (py * 4.8 - cur.hy) * followHead;
-    cur.hz += ((px * 2.0 - px * py * 1.8) - cur.hz) * followHead;
+    cur.hx += (px * 8.8 - cur.hx) * followHead;
+    cur.hy += (py * 5.8 - cur.hy) * followHead;
+    cur.hz += ((px * 2.6 - px * py * 2.3) - cur.hz) * followHead;
     cur.bx += (px * 5.8 - cur.bx) * followBody;
     cur.by += (py * 1.95 - cur.by) * followBody;
     cur.bz += (-px * 2.45 - cur.bz) * followBody;
@@ -1698,7 +1714,7 @@
     set("ParamEyeRForm", 0);
     set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(cur.hx + sway * 0.22, -9.5, 9.5);
+    var appliedHx = clamp(cur.hx + sway * 0.36, -11, 11);
     var nod = 0;
     if (nodAt >= 0) {
       var nodPhase = (now - nodAt) / NOD_DURATION;
@@ -1706,7 +1722,7 @@
       else { nod = Math.sin(nodPhase * Math.PI * 2) * (1 - nodPhase) * 5.5; }
     }
     var appliedHy = clamp(cur.hy + soft * 0.16 + nod, -7, 7);
-    var appliedHz = clamp(cur.hz + sway * 0.38, -7, 7);
+    var appliedHz = clamp(cur.hz + sway * 0.56, -8.5, 8.5);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);

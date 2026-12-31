@@ -75,8 +75,25 @@
   var local = bumpLocal();
 
   /* ---------------- 云端计数 ---------------- */
+  /* 云端函数没建好时别每次刷新都打一发 404：失败后 24 小时内不再重试 */
+  var OFF_KEY = "qish-visit-rpc-off-v1";
+
+  function rpcOff() {
+    try {
+      var at = Number(window.localStorage.getItem(OFF_KEY)) || 0;
+      return at > 0 && Date.now() - at < 86400000;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function noteRpcOff() {
+    try { window.localStorage.setItem(OFF_KEY, String(Date.now())); } catch (error) {}
+  }
+
   function hitCloud() {
     if (!window.fetch) return Promise.resolve(null);
+    if (rpcOff()) return Promise.resolve(null);
     var url = SUPABASE_URL + "/rest/v1/rpc/qish_visit_hit";
     return fetch(url, {
       method: "POST",
@@ -89,6 +106,7 @@
       cache: "no-store"
     })
       .then(function (res) {
+        if (res.status === 404 || res.status === 400) noteRpcOff();
         if (!res.ok) return null;
         return res.json();
       })

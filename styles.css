@@ -1436,7 +1436,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   animation: photo-in 0.34s var(--ease-out) both;
   transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
 }
-.photo-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--t-pink); }
+.photo-card:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--t-pink); }
 .photo-open {
   position: relative;
   display: block;
@@ -5413,7 +5413,7 @@ button.chat-avatar:focus-visible, button.gb-item-badge:focus-visible { outline: 
 .gacha-ten-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .gacha-ten-item { min-width: 0; }
 .gacha-ten-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 148px; padding: 9px 9px 8px; overflow: hidden; border: 1.5px solid var(--t-line-strong); border-radius: 4px; background: var(--t-surface); color: var(--t-fg); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--t-line); transition: transform 0.16s var(--ease), box-shadow 0.16s ease; }
-.gacha-ten-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--t-pink); }
+.gacha-ten-card:hover { translate: -1px -1px; box-shadow: 5px 5px 0 var(--t-pink); }
 .gacha-ten-card.tier-UR { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
 .gacha-ten-card.tier-UR .gacha-ten-work { color: var(--t-bg); opacity: 0.76; }
 .gacha-ten-card.tier-SSR { border-width: 2.5px; box-shadow: 3px 3px 0 var(--t-strong); }
@@ -5434,7 +5434,7 @@ button.chat-avatar:focus-visible, button.gb-item-badge:focus-visible { outline: 
 .gacha-rarity-filter i { margin-left: 2px; font-style: normal; font-weight: 700; opacity: 0.66; }
 .gacha-binder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; margin-top: 13px; }
 .gacha-mini { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; min-height: 122px; padding: 9px 10px 8px; overflow: hidden; border: 1.5px solid var(--t-line-strong); border-radius: 4px; background: var(--t-surface); color: var(--t-fg); text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--t-line); transition: transform 0.16s var(--ease), box-shadow 0.16s ease; }
-.gacha-mini:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--t-pink); }
+.gacha-mini:hover { translate: -1px -1px; box-shadow: 5px 5px 0 var(--t-pink); }
 .gacha-mini.tier-UR { border-color: var(--t-strong); background: var(--t-strong); color: var(--t-bg); }
 .gacha-mini.tier-UR .gacha-mini-work { color: var(--t-bg); opacity: 0.75; }
 .gacha-mini.tier-SSR { border-width: 2.5px; box-shadow: 3px 3px 0 var(--t-strong); }
@@ -9585,4 +9585,163 @@ html[data-theme="dark"] .desk-pet-art {
 }
 @media (prefers-reduced-motion: reduce) {
   .gacha-vow.is-ready .gacha-vow-btn, .gacha-vow.is-ready .gacha-vow-bar i { animation: none !important; }
+}
+
+/* ==========================================================================
+   v17.14 · 卡面倾斜 + 相册网格（每行 2–5 张）
+   ========================================================================== */
+
+/* --- 卡面陀螺仪倾斜：鼠标在卡上滑，卡片跟着歪；离开弹回 --- */
+.gacha-card,
+.gacha-mini,
+.gacha-ten-card,
+.photo-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform .52s cubic-bezier(.22, .61, .36, 1), box-shadow .25s ease, translate .22s ease;
+  will-change: transform;
+}
+.gacha-card.is-tilting,
+.gacha-mini.is-tilting,
+.gacha-ten-card.is-tilting,
+.photo-card.is-tilting {
+  transition: transform .07s linear, box-shadow .25s ease, translate .22s ease;
+}
+@media (hover: none), (pointer: coarse) {
+  .gacha-card, .gacha-mini, .gacha-ten-card, .photo-card { transform: none; will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gacha-card, .gacha-mini, .gacha-ten-card, .photo-card { transform: none !important; transition: none !important; }
+}
+
+/* --- 相册：网格 + 每行张数切换 --- */
+.gallery-cols {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 11px;
+  padding: 0;
+}
+.gallery-cols-label {
+  margin-right: 3px;
+  color: rgba(255, 255, 255, 0.46);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.gallery-cols button {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s var(--ease);
+}
+.gallery-cols button:hover { border-color: #ffffff; color: #ffffff; }
+.gallery-cols button:active { transform: scale(0.94); }
+.gallery-cols button.is-active { border-color: #ffffff; background: #ffffff; color: #0c0c0c; }
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  cursor: default;
+  --gal-cols: 4;
+}
+.gallery-grid > .photo-card {
+  flex: 0 0 auto;
+  width: calc((100% - 11px * (var(--gal-cols) - 1)) / var(--gal-cols));
+  scroll-snap-align: none;
+  transition: width .48s cubic-bezier(.22, .61, .36, 1), transform .52s cubic-bezier(.22, .61, .36, 1), box-shadow .25s ease, translate .22s ease;
+}
+.gallery-grid.is-reshuffling > .photo-card { animation: gallery-card-set 0.5s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes gallery-card-set {
+  0% { opacity: .72; scale: .965; }
+  60% { opacity: 1; scale: 1.004; }
+  100% { opacity: 1; scale: 1; }
+}
+.gallery-grid .photo-open { aspect-ratio: 1 / 1; }
+.gallery-grid .photo-caption { padding: 6px 7px 7px 9px; gap: 5px; }
+.gallery-grid .photo-index { display: none; }
+.gallery-grid .photo-name { font-size: 10px; }
+.gallery-grid .photo-remove { width: 24px; height: 24px; border-width: 1.5px; font-size: 14px; box-shadow: 1px 1px 0 var(--t-pink); }
+
+.gallery-grid-wrap { padding: 16px 14px 12px; overflow: visible; }
+.gallery-add-tile { margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .gallery-grid { gap: 8px; }
+  .gallery-grid > .photo-card { width: calc((100% - 8px * (var(--gal-cols) - 1)) / var(--gal-cols)); }
+  .gallery-cols { margin-bottom: 9px; }
+  .gallery-cols button { min-width: 30px; height: 28px; }
+  .gallery-grid-wrap { padding: 12px 10px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid > .photo-card { transition: none; }
+  .gallery-grid.is-reshuffling > .photo-card { animation: none; }
+}
+
+/* ==========================================================================
+   v17.14 · 收一收：区块留白、移动端浮层与首页面板
+   ========================================================================== */
+
+/* 段落之间别那么松 */
+.section-head { margin-bottom: clamp(26px, 3.2vw, 40px); }
+.gallery-toolbar { margin-bottom: 14px; }
+
+/* 首页：梓的框别占那么高，两侧留白收一点 */
+@media (min-width: 741px) {
+  .mascot-stage { height: clamp(500px, 64vh, 620px); }
+  .mascot-panel { padding: 8px; border-radius: 24px; }
+}
+
+@media (max-width: 740px) {
+  .hero-grid { gap: 20px; }
+  .hero-desc { margin-top: 11px; font-size: 13.5px; line-height: 1.85; }
+  .hero-actions { margin-top: 16px; gap: 10px; }
+  .hero-note { margin-top: 13px; }
+  .mascot-stage { height: clamp(420px, 54vh, 540px); border-radius: 15px; }
+  .mascot-panel { padding: 6px; border-radius: 19px; box-shadow: 5px 5px 0 var(--t-pink); }
+  .section-head { gap: 12px; margin-bottom: 22px; }
+  .kicker { margin-bottom: 12px; }
+}
+
+/* 音乐条在手机上缩成一条，别压着人 */
+@media (max-width: 600px) {
+  .music-dock { right: 10px; bottom: 8px; padding: 4px 5px; }
+  .music-dock[data-mode="mini"],
+  .music-dock[data-mode="collapsed"] {
+    left: auto;
+    width: min(238px, calc(100vw - 26px));
+    max-width: calc(100vw - 26px);
+  }
+  .music-dock .music-artist { display: none; }
+  .music-dock .music-cover,
+  .music-dock[data-mode="mini"] .music-cover { width: 28px; height: 28px; }
+  .music-dock .music-btn,
+  .music-dock[data-mode="mini"] .music-btn { width: 22px; height: 22px; }
+  .music-dock .music-toggle,
+  .music-dock[data-mode="mini"] .music-toggle { width: 26px; height: 26px; }
+  .music-dock .music-title,
+  .music-dock[data-mode="mini"] .music-title { font-size: 11px; max-width: 104px; }
+  .music-open { padding: 5px 6px 6px; gap: 7px; }
+}
+
+/* 手机相册/抽卡面板的内边距也收一点 */
+@media (max-width: 600px) {
+  .gallery-shell, .gacha-shell { padding-inline: 12px; }
 }

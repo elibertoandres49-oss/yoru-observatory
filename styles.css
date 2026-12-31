@@ -9368,3 +9368,195 @@ html[data-theme="dark"] .desk-pet-art {
   .gacha-binder-tools .gacha-search { flex: 1 1 100%; }
   .gacha-unowned-only { margin-left: auto; }
 }
+/* ==========================================================================
+   v17.11 · 抽卡冲击层（UR / SSR 全屏演出）
+   ========================================================================== */
+.gacha-blast {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  contain: strict;
+}
+.gacha-blast.is-on { opacity: 1; visibility: visible; }
+.gacha-blast > span { position: absolute; }
+.blast-flash { z-index: 1; }
+.blast-lines { z-index: 2; }
+.blast-ring { z-index: 3; }
+.blast-tier { z-index: 4; }
+.blast-sfx { z-index: 5; }
+
+.blast-flash { inset: -12%; background: #fff; opacity: 0; }
+.gacha-blast[data-tier="UR"] .blast-flash {
+  background: linear-gradient(118deg, #fff 0 34%, #ffe14d 58% 72%, #fff 100%);
+}
+.gacha-blast.is-on .blast-flash { animation: blast-flash 0.62s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
+.gacha-blast[data-tier="UR"].is-on .blast-flash { animation-duration: 0.92s; }
+@keyframes blast-flash {
+  0% { opacity: 0; }
+  6% { opacity: 0.86; }
+  20% { opacity: 0.24; }
+  44% { opacity: 0.1; }
+  100% { opacity: 0; }
+}
+
+.blast-lines {
+  width: 190vmax;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from 0deg, #0c0c0c 0deg 1.1deg, transparent 1.1deg 6.2deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 24%, #000 26% 60%, transparent 65%);
+  mask-image: radial-gradient(circle, transparent 0 24%, #000 26% 60%, transparent 65%);
+  opacity: 0;
+}
+.gacha-blast.is-on .blast-lines { animation: blast-lines 0.86s cubic-bezier(0.16, 0.9, 0.24, 1) both; }
+.gacha-blast[data-tier="UR"].is-on .blast-lines { animation-duration: 1.15s; }
+@keyframes blast-lines {
+  0% { opacity: 0; transform: scale(0.32) rotate(-16deg); }
+  16% { opacity: 0.55; }
+  55% { opacity: 0.42; transform: scale(1.22) rotate(3deg); }
+  100% { opacity: 0; transform: scale(1.66) rotate(6deg); }
+}
+
+.blast-ring {
+  width: 34vmax;
+  aspect-ratio: 1;
+  border: 7px solid #0c0c0c;
+  border-radius: 50%;
+  opacity: 0;
+}
+.gacha-blast[data-tier="UR"] .blast-ring { border-color: #ffe14d; box-shadow: 0 0 0 3px #0c0c0c, 0 0 40px rgba(0, 0, 0, 0.45) inset; }
+.gacha-blast.is-on .blast-ring { animation: blast-ring 0.78s cubic-bezier(0.12, 0.8, 0.2, 1) both; }
+.gacha-blast[data-tier="UR"].is-on .blast-ring { animation-duration: 1s; }
+@keyframes blast-ring {
+  0% { opacity: 0.9; transform: scale(0.08); }
+  100% { opacity: 0; transform: scale(2.7); }
+}
+
+.blast-tier {
+  font-family: var(--font-display);
+  font-size: clamp(140px, 28vw, 380px);
+  font-weight: 900;
+  line-height: 0.76;
+  letter-spacing: -0.045em;
+  color: #fff;
+  -webkit-text-stroke: 6px #0c0c0c;
+  paint-order: stroke fill;
+  text-shadow: 12px 12px 0 rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: rotate(-7deg);
+}
+.gacha-blast[data-tier="UR"] .blast-tier {
+  color: #ffe14d;
+  -webkit-text-stroke: 8px #0c0c0c;
+  text-shadow: 14px 14px 0 rgba(0, 0, 0, 0.34);
+}
+.gacha-blast.is-on .blast-tier { animation: blast-tier 0.86s cubic-bezier(0.14, 0.86, 0.22, 1.05) both; }
+.gacha-blast[data-tier="UR"].is-on .blast-tier { animation-duration: 1.2s; }
+@keyframes blast-tier {
+  0% { opacity: 0; transform: rotate(-22deg) scale(2.7); letter-spacing: 0.2em; }
+  30% { opacity: 1; transform: rotate(-7deg) scale(0.94); }
+  44% { transform: rotate(-7deg) scale(1.04); }
+  58% { opacity: 1; transform: rotate(-6.2deg) scale(0.99); }
+  74% { transform: rotate(-7.4deg) scale(1.01); }
+  100% { opacity: 0; transform: rotate(-7deg) scale(1); }
+}
+
+.blast-sfx {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7.4vw, 92px);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 5px #0c0c0c;
+  paint-order: stroke fill;
+  transform: translate(36%, -172%) rotate(-13deg);
+  opacity: 0;
+}
+.gacha-blast[data-tier="SSR"] .blast-sfx { color: #0c0c0c; -webkit-text-stroke: 5px #fff; }
+.gacha-blast[data-tier="SSR"] .blast-tier { color: #0c0c0c; -webkit-text-stroke: 6px #fff; text-shadow: 10px 10px 0 rgba(12, 12, 12, 0.2); }
+.gacha-blast[data-tier="UR"] .blast-sfx { color: #ffe14d; }
+.gacha-blast.is-on .blast-sfx { animation: blast-sfx 0.8s cubic-bezier(0.16, 0.9, 0.22, 1.08) both; }
+.gacha-blast[data-tier="UR"].is-on .blast-sfx { animation-duration: 1.1s; }
+@keyframes blast-sfx {
+  0% { opacity: 0; transform: translate(36%, -172%) rotate(-30deg) scale(1.9); }
+  18% { opacity: 1; transform: translate(36%, -172%) rotate(-13deg) scale(0.94); }
+  30% { transform: translate(34%, -176%) rotate(-10deg) scale(1.04); }
+  46% { transform: translate(37%, -170%) rotate(-14deg) scale(0.99); }
+  70% { opacity: 1; transform: translate(36%, -172%) rotate(-13deg) scale(1); }
+  100% { opacity: 0; transform: translate(36%, -166%) rotate(-13deg) scale(1.02); }
+}
+
+/* 抽卡舞台在稀有演出时震一下 */
+.gacha-open-stage.is-shaking { animation: gacha-stage-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes gacha-stage-shake {
+  10%, 90% { transform: translate(-3px, 1px); }
+  20%, 80% { transform: translate(5px, -2px); }
+  30%, 50%, 70% { transform: translate(-7px, 2px); }
+  40%, 60% { transform: translate(7px, -1px); }
+}
+
+/* 稀有的卡：光带扫过 + 粉边 */
+.gacha-reveal.is-rare .gacha-reveal-card { position: relative; }
+.gacha-reveal.is-rare .gacha-reveal-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(102deg, transparent 30%, rgba(255, 255, 255, 0.92) 44%, rgba(255, 255, 255, 0.2) 52%, transparent 64%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.gacha-reveal.is-rare.is-revealing .gacha-reveal-card::after { animation: gacha-sheen 1.05s 0.26s ease-out both; }
+.gacha-reveal[data-tier="UR"].is-rare.is-revealing .gacha-reveal-card::after { animation: gacha-sheen 1.5s 0.24s ease-out both; }
+@keyframes gacha-sheen {
+  0% { opacity: 0; transform: translateX(-32%); }
+  22% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(34%); }
+}
+.gacha-reveal[data-tier="SSR"] .gacha-reveal-quality { box-shadow: 3px 3px 0 var(--t-pink), 0 0 0 2px var(--t-strong); }
+.gacha-reveal[data-tier="UR"] .gacha-reveal-quality {
+  background: #ffe14d;
+  color: #0c0c0c;
+  box-shadow: 4px 4px 0 #0c0c0c, 0 0 22px rgba(0, 0, 0, 0.28);
+  animation: gacha-quality-flash 1.6s 0.2s ease-in-out 3 alternate both;
+}
+@keyframes gacha-quality-flash {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-1px) scale(1.06); }
+}
+
+/* 十连里稀有的那一格 */
+.gacha-ten-card.is-rare { box-shadow: 0 0 0 2px #0c0c0c, 5px 5px 0 var(--t-pink); }
+.gacha-ten-card.is-rare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(102deg, transparent 32%, rgba(255, 255, 255, 0.9) 46%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.gacha-ten.is-revealing .gacha-ten-card.is-rare::after { animation: gacha-sheen 1s 0.4s ease-out both; }
+.gacha-ten.is-rare .gacha-ten-status { color: var(--t-fg); }
+
+@media (max-width: 600px) {
+  .blast-tier { font-size: clamp(120px, 40vw, 210px); -webkit-text-stroke-width: 5px; }
+  .gacha-blast[data-tier="UR"] .blast-tier { -webkit-text-stroke-width: 6px; }
+  .blast-sfx { font-size: clamp(34px, 11vw, 58px); -webkit-text-stroke-width: 4px; transform: translate(16%, -178%) rotate(-13deg); }
+  .blast-lines { width: 220vmax; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha-blast { display: none !important; }
+  .gacha-open-stage.is-shaking { animation: none !important; }
+  .gacha-reveal.is-rare .gacha-reveal-card::after,
+  .gacha-ten-card.is-rare::after { display: none !important; }
+  .gacha-reveal[data-tier="UR"] .gacha-reveal-quality { animation: none !important; }
+}

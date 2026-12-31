@@ -1526,27 +1526,87 @@
   var revealTimer = 0;
   var tenTimer = 0;
 
+  /* UR / SSR 的全屏冲击层：一片白闪 + 速度线 + 巨大稀有度 + 拟声词 + 扩散环。
+     挂在 body 上，免得被抽卡面板的 overflow 裁掉。 */
+  var blastBox = null;
+  var blastTimer = 0;
+  var shakeTimer = 0;
+
+  function ensureBlast() {
+    if (blastBox && blastBox.isConnected) return blastBox;
+    blastBox = node("div", "gacha-blast");
+    blastBox.id = "gacha-blast";
+    blastBox.setAttribute("aria-hidden", "true");
+    blastBox.innerHTML =
+      '<span class="blast-flash"></span>' +
+      '<span class="blast-lines"></span>' +
+      '<span class="blast-ring"></span>' +
+      '<span class="blast-tier"></span>' +
+      '<span class="blast-sfx"></span>';
+    document.body.appendChild(blastBox);
+    return blastBox;
+  }
+
+  function blast(tier) {
+    if (reduceMotion()) return;
+    if (tier !== "UR" && tier !== "SSR") return;
+    var box = ensureBlast();
+    box.dataset.tier = tier;
+    var tierEl = box.querySelector(".blast-tier");
+    var sfxEl = box.querySelector(".blast-sfx");
+    if (tierEl) tierEl.textContent = tier;
+    if (sfxEl) sfxEl.textContent = tier === "UR" ? "ドン!" : "バン!";
+    box.classList.remove("is-on");
+    void box.offsetWidth;
+    box.classList.add("is-on");
+    if (window.QishSfx) {
+      try {
+        QishSfx.stamp();
+        if (tier === "UR") QishSfx.chime();
+      } catch (error) { /* 音效开关关掉时静默 */ }
+    }
+    var stage = $(".gacha-open-stage");
+    if (stage) {
+      stage.classList.remove("is-shaking");
+      void stage.offsetWidth;
+      stage.classList.add("is-shaking");
+      window.clearTimeout(shakeTimer);
+      shakeTimer = window.setTimeout(function () { stage.classList.remove("is-shaking"); }, 620);
+    }
+    window.clearTimeout(blastTimer);
+    blastTimer = window.setTimeout(function () {
+      box.classList.remove("is-on");
+    }, tier === "UR" ? 1400 : 980);
+  }
+
   function startRevealFx(card) {
     if (!els.reveal) return;
+    var rare = card.tierName === "UR" || card.tierName === "SSR";
     els.reveal.dataset.tier = card.tierName;
     if (els.revealFx) els.revealFx.dataset.tier = card.tierName;
     if (els.fxTier) els.fxTier.textContent = card.tierName;
     if (els.revealQuality) els.revealQuality.textContent = card.tierName + " · " + (TIER_TITLES[card.tierName] || "");
+    els.reveal.classList.toggle("is-rare", rare);
     els.reveal.classList.remove("is-revealing");
     void els.reveal.offsetWidth;
     els.reveal.classList.add("is-revealing");
+    blast(card.tierName);
     window.clearTimeout(revealTimer);
     var hold = card.tierName === "UR" ? 4400 : card.tierName === "SSR" ? 3200 : card.tierName === "SR" ? 2100 : card.tierName === "R" ? 1500 : 1100;
     revealTimer = window.setTimeout(function () { if (els.reveal) els.reveal.classList.remove("is-revealing"); }, hold);
   }
 
-  function startTenFx() {
+  function startTenFx(best) {
     if (!els.ten) return;
+    var top = typeof best === "number" ? tierName(best) : "N";
+    var rare = top === "UR" || top === "SSR";
+    els.ten.classList.toggle("is-rare", rare);
     els.ten.classList.remove("is-revealing");
     void els.ten.offsetWidth;
     els.ten.classList.add("is-revealing");
+    blast(top);
     window.clearTimeout(tenTimer);
-    tenTimer = window.setTimeout(function () { if (els.ten) els.ten.classList.remove("is-revealing"); }, 2200);
+    tenTimer = window.setTimeout(function () { if (els.ten) els.ten.classList.remove("is-revealing"); }, rare ? 3200 : 2200);
   }
 
   /* ---------------------------------------------------------------- draw actions */
@@ -1688,7 +1748,7 @@
       els.tenList.replaceChildren();
       results.forEach(function (entry, at) {
         var li = node("li", "gacha-ten-item");
-        var button = node("button", "gacha-ten-card tier-" + entry.card.tierName);
+        var button = node("button", "gacha-ten-card tier-" + entry.card.tierName + (entry.card.tier >= 3 ? " is-rare" : ""));
         button.type = "button";
         button.dataset.gachaCard = String(entry.card.id);
         button.dataset.tier = entry.card.tierName;
@@ -1711,7 +1771,7 @@
     var freshCount = results.filter(function (entry) { return entry.result.isNew; }).length;
     if (els.tenStatus) els.tenStatus.textContent = label + " " + results.length + " 包：NEW " + freshCount + " 张 · 重复 " + (results.length - freshCount) + " 张 · 最高 " + tierName(best) + " " + (TIER_TITLES[tierName(best)] || "") + "。";
     showOpenSubview("ten");
-    startTenFx();
+    startTenFx(best);
     opening = false;
     renderPackState();
     checkTrophies();

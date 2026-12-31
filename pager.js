@@ -553,8 +553,14 @@
 
   /* ---------------- 初始化 ---------------- */
   main.style.transition = "none";
-  var startIndex = indexOfId((window.location.hash || "").replace("#", ""));
-  if (startIndex < 0) startIndex = 0;
+  /* 进站一律从主页开始（刷新、回访、带 #页名 的旧链接都一样），
+     页内翻页照旧会写 hash，但下次打开还是先看主页 */
+  if (window.location.hash) {
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (error) { /* file:// 打开时可能不允许，忽略 */ }
+  }
+  var startIndex = 0;
   index = startIndex;
 
   slides.forEach(function (slide, i) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.14.1">
+  <meta name="site-version" content="qish-nest-v17.15">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -1057,7 +1057,10 @@
           <h3 id="photo-dialog-title">照片</h3>
           <span id="photo-dialog-sub"></span>
         </div>
-        <button class="photo-dialog-remove" id="photo-dialog-remove" type="button">从相册移除</button>
+        <div class="photo-dialog-btns">
+          <a class="photo-dialog-orig" id="photo-dialog-orig" href="#" target="_blank" rel="noopener noreferrer">看原图</a>
+          <button class="photo-dialog-remove" id="photo-dialog-remove" type="button">从相册移除</button>
+        </div>
       </div>
     </div>
   </dialog>
@@ -1222,19 +1225,25 @@
   <!-- v10.4 · personal homepage (opened from account menu / message avatars) -->
   <dialog class="person-dialog" id="person-dialog" aria-labelledby="person-name">
     <article class="person-page">
-      <header class="person-cover" id="person-cover" data-cover="ink">
+      <header class="person-hero" id="person-cover" data-cover="ink">
+        <span class="person-hero-dots" aria-hidden="true"></span>
         <span class="person-cover-kicker">QISHの窝 <i>·</i> PERSONAL HOMEPAGE</span>
+        <span class="person-hero-no" aria-hidden="true">01</span>
+        <span class="person-hero-word" aria-hidden="true">PROFILE</span>
         <button class="photo-dialog-close person-close-x" id="person-close-x" type="button" aria-label="关闭个人主页">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
+
+        <div class="person-id">
+          <div class="person-avatar" id="person-avatar" aria-hidden="true">梓</div>
+          <div class="person-id-text">
+            <p class="person-kicker">MEMBER PROFILE · 主页</p>
+            <h3 id="person-name">—</h3>
+            <p class="person-bio" id="person-bio"></p>
+          </div>
+        </div>
       </header>
       <div class="person-body">
-        <div class="person-avatar" id="person-avatar" aria-hidden="true">梓</div>
-        <div class="person-headline">
-          <p class="person-kicker">MEMBER PROFILE · 主页</p>
-          <h3 id="person-name">—</h3>
-          <p class="person-bio" id="person-bio"></p>
-        </div>
         <div class="person-chips">
           <span class="person-chip">QISHの窝 · 窝内成员</span>
           <span class="person-chip" id="person-home-note">公开主页</span>

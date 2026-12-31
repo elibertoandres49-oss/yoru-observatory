@@ -183,6 +183,7 @@
   var photoPrev = $("#photo-prev");
   var photoNext = $("#photo-next");
   var photoDialogRemove = $("#photo-dialog-remove");
+  var photoDialogOrig = $("#photo-dialog-orig");
   var toastEl = $("#toast");
 
   var MAX_PHOTOS = 60;
@@ -411,42 +412,14 @@
 
     var image = document.createElement("img");
     image.src = photo.url;
-    image.alt = "";
+    image.alt = photo.name || "照片";
     image.draggable = false;
     image.decoding = "async";
     image.loading = "lazy";
     image.addEventListener("error", function () { image.alt = "这张图显示不了"; });
-
-    var zoom = document.createElement("span");
-    zoom.className = "photo-zoom";
-    zoom.setAttribute("aria-hidden", "true");
-    zoom.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="m15.4 15.4 4.3 4.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
     openButton.appendChild(image);
-    openButton.appendChild(zoom);
 
-    var caption = document.createElement("figcaption");
-    caption.className = "photo-caption";
-    var frameIndex = document.createElement("span");
-    frameIndex.className = "photo-index";
-    frameIndex.textContent = "NO." + pad2(index + 1);
-    var name = document.createElement("span");
-    name.className = "photo-name";
-    name.textContent = photo.name;
-    name.title = photo.name;
-    caption.appendChild(frameIndex);
-    caption.appendChild(name);
-    if (photo.mine) {
-      var removeButton = document.createElement("button");
-      removeButton.type = "button";
-      removeButton.className = "photo-remove";
-      removeButton.setAttribute("data-remove-photo", photo.id);
-      removeButton.setAttribute("aria-label", "删除照片 " + (index + 1) + "：" + photo.name);
-      removeButton.title = "删除这张照片";
-      removeButton.textContent = "×";
-      caption.appendChild(removeButton);
-    }
     card.appendChild(openButton);
-    card.appendChild(caption);
     return card;
   }
   function renderGallery() {
@@ -613,6 +586,11 @@
     photoDialogCount.textContent = pad2(gallery.dialogIndex + 1) + " / " + pad2(gallery.photos.length);
     photoDialogTitle.textContent = photo.name;
     photoDialogSub.textContent = (photo.width && photo.height ? photo.width + " × " + photo.height + " px · " : "") + (photo.mine ? "我传的" : (photo.nick || "别人传的"));
+    if (photoDialogOrig) {
+      if (photo.url) { photoDialogOrig.href = photo.url; photoDialogOrig.hidden = false; }
+      else { photoDialogOrig.hidden = true; }
+    }
+    if (photoDialogRemove) photoDialogRemove.hidden = !photo.mine;
     var single = gallery.photos.length < 2;
     photoDialog.classList.toggle("is-single", single);
     photoPrev.disabled = single;
@@ -752,13 +730,13 @@
   // 网格里上下滑是看照片，不该被翻页抢走
   if (galleryGrid) galleryGrid.classList.add("no-swipe");
 
-  /* ---------------- 卡面倾斜：鼠标在卡上滑，卡片跟着歪（PC 才开） ---------------- */
+  /* ---------------- 卡面倾斜：鼠标滑过跟着歪 + 一道反光；手机走陀螺仪 ---------------- */
   function initCardTilt() {
     if (!window.matchMedia) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    var TILT_X = 8;
-    var TILT_Y = 11;
+    var TILT_X = 12;
+    var TILT_Y = 16;
     var selector = ".gacha-card, .gacha-mini, .gacha-ten-card, .photo-card";
     var active = null;
     var frame = 0;
@@ -767,6 +745,9 @@
     function rest(el) {
       el.style.setProperty("--tilt-x", "0deg");
       el.style.setProperty("--tilt-y", "0deg");
+      el.style.setProperty("--mx", "50%");
+      el.style.setProperty("--my", "50%");
+      el.style.setProperty("--glare", "0");
       el.classList.remove("is-tilting");
     }
     function paint() {
@@ -778,6 +759,9 @@
       var ny = Math.max(-0.5, Math.min(0.5, (point.y - box.top) / box.height - 0.5)) * 2;
       active.style.setProperty("--tilt-y", (nx * TILT_Y).toFixed(2) + "deg");
       active.style.setProperty("--tilt-x", (-ny * TILT_X).toFixed(2) + "deg");
+      active.style.setProperty("--mx", ((nx * 0.5 + 0.5) * 100).toFixed(1) + "%");
+      active.style.setProperty("--my", ((ny * 0.5 + 0.5) * 100).toFixed(1) + "%");
+      active.style.setProperty("--glare", (0.34 + Math.abs(nx) * 0.26 + Math.abs(ny) * 0.2).toFixed(2));
     }
     function drop() {
       if (active) rest(active);
@@ -803,6 +787,56 @@
   }
 
   initCardTilt();
+
+  /* ---------------- 陀螺仪：手机晃一下，照片和卡跟着倾 ---------------- */
+  function initGyro() {
+    if (!window.matchMedia) return;
+    // 陀螺仪不挑设备：手机、平板、带传感器的笔电都能收到事件；收不到就什么都不发生
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var root = document.documentElement;
+    var tx = 0, ty = 0, sx = 0, sy = 0;
+    var frame = 0;
+    var seen = false;
+
+    function paint() {
+      frame = 0;
+      sx += (tx - sx) * 0.16;
+      sy += (ty - sy) * 0.16;
+      root.style.setProperty("--gyro-x", sx.toFixed(2) + "deg");
+      root.style.setProperty("--gyro-y", sy.toFixed(2) + "deg");
+      if (Math.abs(tx - sx) > 0.04 || Math.abs(ty - sy) > 0.04) frame = window.requestAnimationFrame(paint);
+    }
+    function onOrient(event) {
+      if (event.beta == null && event.gamma == null) return;
+      seen = true;
+      root.classList.add("gyro-live");
+      var beta = Number(event.beta) || 0;
+      var gamma = Number(event.gamma) || 0;
+      // 竖着拿手机时 beta 大约 45–70，减掉基准再映射成倾斜角
+      ty = Math.max(-15, Math.min(15, (gamma / 32) * 15));
+      tx = Math.max(-11, Math.min(11, (-(beta - 52) / 28) * 11));
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }
+    function attach() {
+      root.dataset.gyro = "on";
+      window.addEventListener("deviceorientation", onOrient, { passive: true });
+      window.setTimeout(function () {
+        if (!seen) root.classList.remove("gyro-live");
+      }, 2600);
+    }
+    // 先无条件挂上：Android / 平板 / 带传感器的电脑直接就有数据
+    attach();
+    // iOS 13+ 还要用户点一下才给权限，授权后事件自然接上
+    if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === "function") {
+      var ask = function () {
+        var result;
+        try { result = window.DeviceOrientationEvent.requestPermission(); } catch (error) { return; }
+        if (result && typeof result.then === "function") result.catch(function () {});
+      };
+      document.addEventListener("pointerdown", ask, { capture: true, once: true });
+    }
+  }
+  initGyro();
   photoDialogClose.addEventListener("click", closeLightbox);
   photoPrev.addEventListener("click", function () { stepLightbox(-1); });
   photoNext.addEventListener("click", function () { stepLightbox(1); });
@@ -1536,6 +1570,10 @@
     pointer: { x: 0, y: 0, active: false, last: 0 },
     blinkAt: -1,
     nextBlink: performance.now() + 2600,
+    nextWind: 0,
+    windUntil: -1,
+    windDir: 1,
+    nextGesture: 0,
     elapsed: 0,
     lastTime: performance.now(),
     applied: { eye: 1, gx: 0, gy: 0, hx: 0, hy: 0, hz: 0, bx: 0, by: 0, bz: 0, breath: 0.46 }
@@ -1579,37 +1617,40 @@
 
   function driveBody(core, t, idle, cur, dt) {
     var step = Math.min(dt, 0.033);
-    var breath = idle ? 0.5 + 0.5 * Math.sin(t * 1.46) : 0.5;
-    var weight = idle ? Math.sin(t * 0.74) : 0;
-    var weightB = idle ? Math.sin(t * 0.53 + 1.1) : 0;
+    var nowMs = performance.now();
+    var windPhase = state.windUntil > nowMs ? (state.windUntil - nowMs) / 980 : 0;
+    var wind = windPhase > 0 ? state.windDir * (0.3 + 0.62 * (1 - windPhase)) : 0;
+    var breath = idle ? 0.5 + 0.5 * Math.sin(t * 1.36) : 0.5;
+    var weight = idle ? Math.sin(t * 0.72) : 0;
+    var weightB = idle ? Math.sin(t * 0.51 + 1.1) : 0;
     var r;
 
-    var tbX = clamp(cur.bx * 0.92 + weightB * 1.6, -8, 8);
-    var tbY = clamp(cur.by * 0.7 + (breath - 0.5) * 3.6, -3.4, 3.4);
-    var tbZ = clamp(cur.bz * 0.86 + weight * 5.2, -8.2, 8.2);
-    var tLean = clamp((breath - 0.5) * 4.2 + weight * 0.75, -3.2, 3.2);
+    var tbX = clamp(cur.bx * 0.95 + weightB * 2.2 + wind * 2.2, -9, 9);
+    var tbY = clamp(cur.by * 0.72 + (breath - 0.5) * 4.8, -4.2, 4.2);
+    var tbZ = clamp(cur.bz * 0.9 + weight * 7.4 + wind * 2.6, -10.5, 10.5);
+    var tLean = clamp((breath - 0.5) * 5.4 + weight * 1.1, -4, 4);
 
-    r = springStep(phys.bodyX, phys.bodyXv, tbX, 44, 9.5, step); phys.bodyX = r[0]; phys.bodyXv = r[1];
-    r = springStep(phys.bodyZ, phys.bodyZv, tbZ, 38, 9, step); phys.bodyZ = r[0]; phys.bodyZv = r[1];
-    r = springStep(phys.lean, phys.leanv, tLean, 30, 8, step); phys.lean = r[0]; phys.leanv = r[1];
+    r = springStep(phys.bodyX, phys.bodyXv, tbX, 42, 9, step); phys.bodyX = r[0]; phys.bodyXv = r[1];
+    r = springStep(phys.bodyZ, phys.bodyZv, tbZ, 34, 7.6, step); phys.bodyZ = r[0]; phys.bodyZv = r[1];
+    r = springStep(phys.lean, phys.leanv, tLean, 28, 7.4, step); phys.lean = r[0]; phys.leanv = r[1];
 
-    var hairT = clamp(-phys.bodyZ * 0.128 - weightB * 0.22, -0.9, 0.9);
-    r = springStep(phys.hair, phys.hairv, hairT, 26, 6.4, step); phys.hair = r[0]; phys.hairv = r[1];
+    var hairT = clamp(-phys.bodyZ * 0.17 - weightB * 0.3 + wind * 0.55, -1.15, 1.15);
+    r = springStep(phys.hair, phys.hairv, hairT, 22, 5.6, step); phys.hair = r[0]; phys.hairv = r[1];
 
-    var ahogeT = clamp(-phys.bodyZ * 0.24 + Math.sin(t * 1.9) * 0.2, -0.98, 0.98);
-    r = springStep(phys.ahoge, phys.ahogev, ahogeT, 105, 9.5, step); phys.ahoge = r[0]; phys.ahogev = r[1];
+    var ahogeT = clamp(-phys.bodyZ * 0.32 + Math.sin(t * 1.9) * 0.26 + wind * 0.7, -1.2, 1.2);
+    r = springStep(phys.ahoge, phys.ahogev, ahogeT, 78, 8.2, step); phys.ahoge = r[0]; phys.ahogev = r[1];
 
-    var frontT = clamp(-cur.hx * 0.14 - weight * 0.1, -0.7, 0.7);
-    r = springStep(phys.front, phys.frontv, frontT, 26, 6.4, step); phys.front = r[0]; phys.frontv = r[1];
+    var frontT = clamp(-cur.hx * 0.18 - weight * 0.14 + wind * 0.4, -0.9, 0.9);
+    r = springStep(phys.front, phys.frontv, frontT, 22, 5.4, step); phys.front = r[0]; phys.frontv = r[1];
 
-    var bustT = clamp(-phys.bodyZ * 0.1 + (breath - 0.5) * 0.24, -0.7, 0.7);
-    r = springStep(phys.bust, phys.bustv, bustT, 24, 7.5, step); phys.bust = r[0]; phys.bustv = r[1];
+    var bustT = clamp(-phys.bodyZ * 0.12 + (breath - 0.5) * 0.32, -0.8, 0.8);
+    r = springStep(phys.bust, phys.bustv, bustT, 22, 7, step); phys.bust = r[0]; phys.bustv = r[1];
 
     setLimited(core, "ParamBodyAngleX", phys.bodyX);
     setLimited(core, "ParamBodyAngleY", tbY);
     setLimited(core, "ParamBodyAngleZ", phys.bodyZ);
     setLimited(core, "ParamBodyLean", phys.lean);
-    setLimited(core, "ParamBreath", idle ? 0.22 + 0.72 * breath : 0.5);
+    setLimited(core, "ParamBreath", idle ? 0.1 + 0.88 * breath : 0.5);
     setLimited(core, "ParamBustX", phys.bust * 0.62);
     setLimited(core, "ParamBustY", phys.bust);
 
@@ -1635,7 +1676,7 @@
     setLimited(core, "ParamHairAhoge22", phys.ahoge);
     setLimited(core, "ParamHairAhoge2Y", Math.abs(phys.ahoge) * 0.3);
 
-    setLimited(core, "ParamMouthOpenY", idle ? 0.012 + 0.035 * breath : 0.012);
+    setLimited(core, "ParamMouthOpenY", idle ? 0.01 + 0.05 * breath : 0.012);
 
     return { bodyX: phys.bodyX, bodyY: tbY, bodyZ: phys.bodyZ, lean: phys.lean, hair: phys.hair, ahoge: phys.ahoge };
   }
@@ -1676,6 +1717,32 @@
     var px = tracking ? state.pointer.x : driftX;
     var py = tracking ? state.pointer.y : driftY;
 
+    /* v17.15：隔一会儿来一阵风，头发、呆毛、衣摆（身体）一起甩一下 */
+    if (!reduceMotion) {
+      if (!state.nextWind) state.nextWind = now + 3400;
+      if (now >= state.nextWind) {
+        state.nextWind = now + 6400 + Math.random() * 4200;
+        state.windUntil = now + 980;
+        state.windDir = Math.random() < 0.5 ? -1 : 1;
+        phys.hairv += state.windDir * 2.4;
+        phys.ahogev += state.windDir * 3.8;
+        phys.frontv += state.windDir * 1.7;
+        phys.bodyZv += state.windDir * 0.75;
+        phys.bustv += state.windDir * 0.5;
+      }
+      /* 偶尔自己动一下：点头，或者轻轻晃一下身子 */
+      if (!state.nextGesture) state.nextGesture = now + 8200;
+      if (now >= state.nextGesture) {
+        state.nextGesture = now + 9200 + Math.random() * 6600;
+        if (Math.random() < 0.55) {
+          nodAt = now;
+        } else {
+          phys.bodyZv += (Math.random() < 0.5 ? -1 : 1) * 2.7;
+          phys.hairv += 0.9;
+        }
+      }
+    }
+
     if (state.blinkAt < 0 && now >= state.nextBlink) {
       state.blinkAt = now;
       state.nextBlink = now + 2800 + Math.random() * 2800;
@@ -1686,17 +1753,17 @@
     /* v10.2: more visible follow, with separate frame-time smoothing for
        eyes, head and body so the motion settles naturally instead of snapping. */
     var followEye = lerpFactor(dt, 18);
-    var followHead = lerpFactor(dt, 8);
-    var followBody = lerpFactor(dt, 6);
+    var followHead = lerpFactor(dt, 7);
+    var followBody = lerpFactor(dt, 5.4);
     var cur = state.current;
-    cur.gx += (clamp(px * 0.86, -0.95, 0.95) - cur.gx) * followEye;
-    cur.gy += (clamp(py * 0.64, -0.86, 0.86) - cur.gy) * followEye;
-    cur.hx += (px * 8.8 - cur.hx) * followHead;
-    cur.hy += (py * 5.8 - cur.hy) * followHead;
-    cur.hz += ((px * 2.6 - px * py * 2.3) - cur.hz) * followHead;
-    cur.bx += (px * 5.8 - cur.bx) * followBody;
-    cur.by += (py * 1.95 - cur.by) * followBody;
-    cur.bz += (-px * 2.45 - cur.bz) * followBody;
+    cur.gx += (clamp(px * 0.92, -0.98, 0.98) - cur.gx) * followEye;
+    cur.gy += (clamp(py * 0.68, -0.9, 0.9) - cur.gy) * followEye;
+    cur.hx += (px * 10.6 - cur.hx) * followHead;
+    cur.hy += (py * 7.0 - cur.hy) * followHead;
+    cur.hz += ((px * 3.4 - px * py * 2.9) - cur.hz) * followHead;
+    cur.bx += (px * 7.2 - cur.bx) * followBody;
+    cur.by += (py * 2.4 - cur.by) * followBody;
+    cur.bz += (-px * 3.1 - cur.bz) * followBody;
 
     var idle = reduceMotion ? 0 : 1;
     var sway = Math.sin(t * 0.67) * idle;
@@ -1714,15 +1781,15 @@
     set("ParamEyeRForm", 0);
     set("ParamEyeRSmile", 0);
 
-    var appliedHx = clamp(cur.hx + sway * 0.36, -11, 11);
+    var appliedHx = clamp(cur.hx + sway * 0.62, -13, 13);
     var nod = 0;
     if (nodAt >= 0) {
       var nodPhase = (now - nodAt) / NOD_DURATION;
       if (nodPhase >= 1) { nodAt = -1; }
       else { nod = Math.sin(nodPhase * Math.PI * 2) * (1 - nodPhase) * 5.5; }
     }
-    var appliedHy = clamp(cur.hy + soft * 0.16 + nod, -7, 7);
-    var appliedHz = clamp(cur.hz + sway * 0.56, -8.5, 8.5);
+    var appliedHy = clamp(cur.hy + soft * 0.26 + nod, -8, 8);
+    var appliedHz = clamp(cur.hz + sway * 0.86, -10.5, 10.5);
     set("ParamAngleX", appliedHx);
     set("ParamAngleY", appliedHy);
     set("ParamAngleZ", appliedHz);

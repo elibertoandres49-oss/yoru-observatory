@@ -80,6 +80,16 @@
     }
   }
 
+  var farTimer = 0;
+
+  /* 只让当前页和左右邻居参与绘制，其它页先藏起来 —— 手机上切页不再卡 */
+  function markFar() {
+    for (var i = 0; i < total; i += 1) {
+      if (Math.abs(i - index) > 1) slides[i].setAttribute("data-far", "");
+      else slides[i].removeAttribute("data-far");
+    }
+  }
+
   function paintChrome() {
     if (countEl) {
       countEl.innerHTML = "<b>" + pad(index + 1) + "</b>/<span>" + pad(total) + "</span>";
@@ -106,7 +116,11 @@
   /* ---------------- 翻页的漫画动效（sakuga-vfx，没有就静默跳过） ---------------- */
   var PAGE_WORDS = { manga: 1, gacha: 1, rhythm: 1 };
 
+  /* v17.16：翻页的撒线 / 砸字 / 纸页光全部关掉，只留位置移动，切换才不吵 */
+  var PAGE_FX_ON = false;
+
   function pageFx(from, to) {
+    if (!PAGE_FX_ON) return;
     var fx = window.SakugaFX;
     if (!fx || typeof fx.ticks !== "function") return;
     if (reduceMotion.matches || fx.calm) return;
@@ -239,10 +253,12 @@
     paintChrome();
     syncHeader();
     pageFx(from, index);
+    // 位移过程中所有页都要能画（否则跳页会看到空白滑过），停稳后再收起远页
+    slides.forEach(function (slide) { slide.removeAttribute("data-far"); });
+    window.clearTimeout(farTimer);
+    farTimer = window.setTimeout(markFar, 460);
     landSlide(index, from);
     if (!opts.instant) {
-      pageTurn(index > from);
-      flashTab(index);
       if (window.QishSfx && typeof window.QishSfx.swish === "function") {
         window.QishSfx.swish(index > from ? 1 : -1);
       }
@@ -567,6 +583,7 @@
     setInert(i !== index, slide);
     if (i === index) slide.setAttribute("data-page-active", "");
   });
+  markFar();
 
   main.style.transform = "translate3d(" + offsetOf(index) + "px, 0, 0)";
   void main.offsetWidth;
@@ -594,6 +611,7 @@
   var hintEl = null;
   try {
     if (
+      false &&
       window.matchMedia("(max-width: 900px)").matches &&
       window.matchMedia("(hover: none)").matches &&
       !window.localStorage.getItem(HINT_KEY)

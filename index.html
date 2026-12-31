@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.15.1">
+  <meta name="site-version" content="qish-nest-v17.16">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -1022,15 +1022,17 @@
   </footer>
   </main>
 
-  <!-- 横向翻页控件：左右箭头 + 页码 -->
+  <!-- 横向翻页控件：底部一条，箭头 + 页码 -->
   <div class="pager" id="pager" hidden>
-    <button class="pager-btn" id="pager-prev" type="button" aria-label="上一页" aria-controls="main-content">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <p class="pager-count" id="pager-count" aria-live="polite"><b>01</b>/<span>11</span></p>
-    <button class="pager-btn" id="pager-next" type="button" aria-label="下一页" aria-controls="main-content">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+    <div class="pager-bar">
+      <button class="pager-btn" id="pager-prev" type="button" aria-label="上一页" aria-controls="main-content">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="pager-count" id="pager-count" aria-live="polite"><b>01</b>/<span>11</span></p>
+      <button class="pager-btn" id="pager-next" type="button" aria-label="下一页" aria-controls="main-content">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
   <!-- file input + lightbox + toast -->
   <input class="sr-only" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp" multiple tabindex="-1" aria-hidden="true">

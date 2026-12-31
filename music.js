@@ -1132,7 +1132,7 @@
 
   /* ---------------- 我的：登录自己的网易云 ---------------- */
   var NE_URL = window.QISH_NETEASE_URL || "https://gmrzngjwwqftkwatrqcd.supabase.co/functions/v1/netease";
-  var NE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+  var NE_ANON = "sb_publishable_93641cSzi9EF-iRoYbvGXw_iDqbYQwI";
   var NE_COOKIE_KEY = "qish-ne-cookie-v1";
 
   var mine = {

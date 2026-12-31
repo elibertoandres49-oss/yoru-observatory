@@ -188,7 +188,7 @@
   var MAX_PHOTOS = 60;
   var MAX_FILE_SIZE = 20 * 1024 * 1024;
   var CLOUD_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
-  var CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+  var CLOUD_KEY = "sb_publishable_93641cSzi9EF-iRoYbvGXw_iDqbYQwI";
   var GALLERY_TABLE = "qish_gallery";
   var GALLERY_BUCKET = "qish-gallery";
   var MAX_UPLOAD_SIDE = 1800;

@@ -10,7 +10,7 @@
 
   var SUPABASE_URL = "https://gmrzngjwwqftkwatrqcd.supabase.co";
   var SUPABASE_ANON_KEY =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+    "sb_publishable_93641cSzi9EF-iRoYbvGXw_iDqbYQwI";
 
   var LOCAL_KEY = "qish-visits-v1";
   var section = document.getElementById("visits");

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.4">
+  <meta name="site-version" content="qish-nest-v17.5">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -1456,12 +1456,39 @@
             <button class="music-tab is-active" type="button" role="tab" data-music-tab="search" aria-selected="true">搜索</button>
             <button class="music-tab" type="button" role="tab" data-music-tab="queue" aria-selected="false">队列<i id="music-queue-count">0</i></button>
             <button class="music-tab" type="button" role="tab" data-music-tab="lyric" aria-selected="false">歌词</button>
+            <button class="music-tab" type="button" role="tab" data-music-tab="mine" aria-selected="false">我的</button>
             <button class="music-queue-clear" id="music-queue-clear" type="button" hidden>清空队列</button>
           </div>
 
           <div class="music-pane" id="music-pane-search" data-pane="search" role="tabpanel">
             <p class="music-note" id="music-search-note">输入关键词，按「搜索」。</p>
             <ol class="music-results" id="music-results"></ol>
+          </div>
+          <div class="music-pane" id="music-pane-mine" data-pane="mine" role="tabpanel" hidden>
+            <div class="ne-login" id="ne-login">
+              <p class="music-note" id="ne-note">扫一下码就能听自己的歌单。</p>
+              <div class="ne-qr" id="ne-qr-wrap" hidden>
+                <img id="ne-qr-img" alt="网易云扫码登录" width="176" height="176">
+                <p class="ne-qr-state" id="ne-qr-state">拿二维码…</p>
+              </div>
+              <div class="ne-actions">
+                <button class="btn btn-pop" id="ne-login-btn" type="button"><span>扫码登录</span></button>
+                <button class="btn btn-outline" id="ne-cookie-btn" type="button">粘贴 Cookie</button>
+              </div>
+              <div class="ne-cookie" id="ne-cookie" hidden>
+                <input id="ne-cookie-input" type="text" placeholder="MUSIC_U=..." autocomplete="off" spellcheck="false">
+                <button class="btn btn-outline" id="ne-cookie-save" type="button">存下</button>
+              </div>
+            </div>
+            <div class="ne-me" id="ne-me" hidden>
+              <div class="ne-me-row">
+                <img class="ne-avatar" id="ne-avatar" alt="">
+                <div class="ne-me-text"><b id="ne-name">—</b><span id="ne-vip"></span></div>
+                <button class="btn btn-outline ne-out" id="ne-logout" type="button">退出</button>
+              </div>
+              <p class="music-note" id="ne-pl-note">我的歌单</p>
+              <ol class="ne-pl" id="ne-pl"></ol>
+            </div>
           </div>
           <div class="music-pane" id="music-pane-queue" data-pane="queue" role="tabpanel" hidden>
             <ol class="music-results music-queue" id="music-queue"></ol>

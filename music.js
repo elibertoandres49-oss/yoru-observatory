@@ -388,17 +388,29 @@
     if (state.urlCache[track.key]) return Promise.resolve(state.urlCache[track.key]);
     var id = track.urlId || track.id;
     if (!id) return Promise.reject(new Error("没有歌曲 id"));
+    /* 登录了自己的账号就先问网易云，拿到的才是真地址（未登录时它会回 404） */
+    var own = mine.cookie
+      ? function () {
+        return neApi("urls", { ids: [id], br: 320000 }).then(function (res) {
+          var row = res && res.ok && res.urls ? res.urls[0] : null;
+          if (!row || !row.url) throw new Error("没拿到地址");
+          return row.url;
+        });
+      }
+      : null;
     var chain = [
       function () { return metingStream(id); },
       function () { return gdUrl(id); }
     ];
+    if (own) chain.unshift(own);
     return chain.reduce(function (prev, fn, index) {
       return prev.catch(function () {
         return fn().then(function (url) {
           if (!url) throw new Error("没拿到地址");
           return url;
         }, function (error) {
-          markBad(index === 0 ? "meting" : "gd");
+          if (fn === metingStream) markBad("meting");
+          if (fn === gdUrl) markBad("gd");
           throw error;
         });
       });
@@ -1042,17 +1054,275 @@
     });
     if (name === "queue") paintQueue();
     if (name === "lyric") syncLyric(true);
+    if (name === "mine") paintMine();
   }
 
   els.tabs.forEach(function (tab) {
     tab.addEventListener("click", function () { setTab(tab.dataset.musicTab); });
   });
 
+  /* ---------------- 我的：登录自己的网易云 ---------------- */
+  var NE_URL = window.QISH_NETEASE_URL || "https://gmrzngjwwqftkwatrqcd.supabase.co/functions/v1/netease";
+  var NE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdtcnpuZ2p3d3FmdGt3YXRycWNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxNzM1NjMsImV4cCI6MjEwMjc0OTU2M30.iy-RrMQ-hg6-r0Y0RKkmxq3pBPbPmjkq2piifrcRh1M";
+  var NE_COOKIE_KEY = "qish-ne-cookie-v1";
+
+  var mine = {
+    cookie: "",
+    profile: null,
+    playlists: [],
+    key: "",
+    poll: 0,
+    loaded: false
+  };
+  try { mine.cookie = window.localStorage.getItem(NE_COOKIE_KEY) || ""; } catch (error) { mine.cookie = ""; }
+
+  var neEls = {
+    login: document.getElementById("ne-login"),
+    note: document.getElementById("ne-note"),
+    qrWrap: document.getElementById("ne-qr-wrap"),
+    qrImg: document.getElementById("ne-qr-img"),
+    qrState: document.getElementById("ne-qr-state"),
+    loginBtn: document.getElementById("ne-login-btn"),
+    cookieBtn: document.getElementById("ne-cookie-btn"),
+    cookie: document.getElementById("ne-cookie"),
+    cookieInput: document.getElementById("ne-cookie-input"),
+    cookieSave: document.getElementById("ne-cookie-save"),
+    me: document.getElementById("ne-me"),
+    avatar: document.getElementById("ne-avatar"),
+    name: document.getElementById("ne-name"),
+    vip: document.getElementById("ne-vip"),
+    logout: document.getElementById("ne-logout"),
+    plNote: document.getElementById("ne-pl-note"),
+    pl: document.getElementById("ne-pl")
+  };
+
+  function saveNeCookie(value) {
+    mine.cookie = value || "";
+    try {
+      if (mine.cookie) window.localStorage.setItem(NE_COOKIE_KEY, mine.cookie);
+      else window.localStorage.removeItem(NE_COOKIE_KEY);
+    } catch (error) { /* 忽略 */ }
+  }
+
+  function neApi(action, extra) {
+    var body = { action: action, cookie: mine.cookie };
+    if (extra) Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
+    return fetch(NE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: NE_ANON,
+        Authorization: "Bearer " + NE_ANON
+      },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return { ok: false, message: "函数没回 JSON（检查部署）" }; });
+    }, function () {
+      return { ok: false, message: "连不上代理函数" };
+    });
+  }
+
+  function neTrack(row) {
+    var track = {
+      id: String(row.id || ""),
+      title: row.title || "",
+      artist: row.artist || "",
+      album: row.album || "",
+      cover: row.cover || "",
+      direct: "",
+      lyricUrl: "",
+      picId: "",
+      lyricId: "",
+      urlId: String(row.id || ""),
+      via: "ne"
+    };
+    track.key = trackKey(track);
+    return track;
+  }
+
+  function paintMine() {
+    if (!neEls.me) return;
+    var logged = !!mine.cookie;
+    neEls.login.hidden = logged;
+    neEls.me.hidden = !logged;
+    if (logged && !mine.loaded) loadMine();
+  }
+
+  function loadMine() {
+    if (!mine.cookie) return Promise.resolve();
+    return neApi("me").then(function (res) {
+      if (!res.ok) {
+        if (neEls.note) neEls.note.textContent = res.message || "登录失效了";
+        saveNeCookie("");
+        paintMine();
+        return;
+      }
+      if (res.cookie) saveNeCookie(res.cookie);
+      mine.profile = res.profile || null;
+      if (neEls.name) neEls.name.textContent = (mine.profile && mine.profile.name) || "网易云用户";
+      if (neEls.avatar && mine.profile) {
+        neEls.avatar.src = mine.profile.avatar || "";
+        neEls.avatar.hidden = !mine.profile.avatar;
+      }
+      if (neEls.vip) neEls.vip.textContent = mine.profile && mine.profile.vip ? "黑胶" : "普通";
+      mine.loaded = true;
+      return neApi("playlists", { uid: mine.profile && mine.profile.uid }).then(function (out) {
+        if (!out.ok) return;
+        mine.playlists = out.playlist || [];
+        paintPlaylists();
+      });
+    });
+  }
+
+  function paintPlaylists() {
+    if (!neEls.pl) return;
+    if (!mine.playlists.length) {
+      if (neEls.plNote) neEls.plNote.textContent = "没读到歌单";
+      neEls.pl.innerHTML = "";
+      return;
+    }
+    if (neEls.plNote) neEls.plNote.textContent = "我的歌单 · " + mine.playlists.length + " 个，点一个换成队列";
+    neEls.pl.innerHTML = mine.playlists.map(function (p, i) {
+      return '<li class="ne-pl-item" data-ne-pl="' + i + '">' +
+        '<span class="ne-pl-cover">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : "") + "</span>" +
+        '<span class="ne-pl-text"><b>' + esc(p.name) + "</b><i>" + (p.count || 0) + " 首</i></span>" +
+        '<span class="ne-pl-go">换成队列</span>' +
+        "</li>";
+    }).join("");
+  }
+
+  function loadPlaylist(index) {
+    var pl = mine.playlists[index];
+    if (!pl) return;
+    if (neEls.plNote) neEls.plNote.textContent = "正在读「" + pl.name + "」…";
+    neApi("playlist", { id: pl.id }).then(function (res) {
+      if (!res.ok || !res.tracks || !res.tracks.length) {
+        if (neEls.plNote) neEls.plNote.textContent = "这个歌单没读到：" + (res.message || "空的");
+        return;
+      }
+      var tracks = res.tracks.map(neTrack).filter(function (t) { return t.id; });
+      state.queue = tracks.slice(0, MAX_QUEUE);
+      state.index = -1;
+      state.urlCache = {};
+      paintQueue();
+      paintNow();
+      persist();
+      select(0, true);
+      setSource("队列：" + pl.name, "ok");
+      if (neEls.plNote) neEls.plNote.textContent = "「" + pl.name + "」" + tracks.length + " 首，已经换成队列";
+    });
+  }
+
+  function stopPoll() {
+    if (mine.poll) {
+      window.clearInterval(mine.poll);
+      mine.poll = 0;
+    }
+  }
+
+  function startQr() {
+    stopPoll();
+    if (neEls.qrState) neEls.qrState.textContent = "拿二维码…";
+    if (neEls.qrWrap) neEls.qrWrap.hidden = false;
+    neApi("qrkey").then(function (res) {
+      if (!res.ok || !res.key) {
+        if (neEls.qrState) neEls.qrState.textContent = res.message || "拿不到二维码";
+        return;
+      }
+      mine.key = res.key;
+      if (neEls.qrImg) {
+        neEls.qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=176x176&margin=8&data=" +
+          encodeURIComponent("https://music.163.com/login?codekey=" + res.key);
+      }
+      if (neEls.qrState) neEls.qrState.textContent = "扫一下，再在手机上点确认";
+      mine.poll = window.setInterval(checkQr, 2200);
+    });
+  }
+
+  function checkQr() {
+    if (!mine.key) { stopPoll(); return; }
+    neApi("qrcheck", { key: mine.key }).then(function (res) {
+      var code = Number(res.code || 0);
+      if (code === 801) {
+        if (neEls.qrState) neEls.qrState.textContent = "等扫码…";
+        return;
+      }
+      if (code === 802) {
+        if (neEls.qrState) neEls.qrState.textContent = "扫到了，手机上点确认";
+        return;
+      }
+      if (code === 800) {
+        stopPoll();
+        if (neEls.qrState) neEls.qrState.textContent = "二维码过时了，再点一次";
+        return;
+      }
+      if (code === 803) {
+        stopPoll();
+        saveNeCookie(res.cookie || "");
+        mine.loaded = false;
+        if (neEls.qrWrap) neEls.qrWrap.hidden = true;
+        if (neEls.note) neEls.note.textContent = "登录上了";
+        paintMine();
+        setSource("网易云：已登录", "ok");
+        state.urlCache = {};
+      }
+    });
+  }
+
+  if (neEls.loginBtn) {
+    neEls.loginBtn.addEventListener("click", function () {
+      neEls.loginBtn.disabled = true;
+      window.setTimeout(function () { neEls.loginBtn.disabled = false; }, 1500);
+      startQr();
+    });
+  }
+  if (neEls.cookieBtn) {
+    neEls.cookieBtn.addEventListener("click", function () {
+      if (!neEls.cookie) return;
+      neEls.cookie.hidden = !neEls.cookie.hidden;
+      if (!neEls.cookie.hidden && neEls.cookieInput) neEls.cookieInput.focus({ preventScroll: true });
+    });
+  }
+  if (neEls.cookieSave) {
+    neEls.cookieSave.addEventListener("click", function () {
+      var raw = neEls.cookieInput ? neEls.cookieInput.value.trim() : "";
+      var hit = raw.match(/MUSIC_U=([^;\s]+)/);
+      if (!hit) {
+        if (neEls.note) neEls.note.textContent = "没看到 MUSIC_U，整段 Cookie 发来也行";
+        return;
+      }
+      saveNeCookie("MUSIC_U=" + hit[1]);
+      stopPoll();
+      mine.loaded = false;
+      if (neEls.qrWrap) neEls.qrWrap.hidden = true;
+      paintMine();
+    });
+  }
+  if (neEls.logout) {
+    neEls.logout.addEventListener("click", function () {
+      saveNeCookie("");
+      stopPoll();
+      mine.profile = null;
+      mine.playlists = [];
+      mine.loaded = false;
+      if (neEls.pl) neEls.pl.innerHTML = "";
+      paintMine();
+    });
+  }
+  if (neEls.pl) {
+    neEls.pl.addEventListener("click", function (event) {
+      var row = event.target.closest("[data-ne-pl]");
+      if (!row) return;
+      loadPlaylist(Number(row.getAttribute("data-ne-pl")));
+    });
+  }
+
   function open() {
     stage.hidden = false;
     document.body.classList.add("modal-open");
     paintNow();
     paintResults();
+    paintMine();
     if (els.input) window.setTimeout(function () { els.input.focus({ preventScroll: true }); }, 120);
   }
 

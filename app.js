@@ -734,13 +734,13 @@
   function initCardTilt() {
     if (!window.matchMedia) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     var TILT_X = 12;
     var TILT_Y = 16;
     var selector = ".gacha-card, .gacha-mini, .gacha-ten-card, .photo-card";
     var active = null;
     var frame = 0;
     var point = null;
+    var touching = false;
 
     function rest(el) {
       el.style.setProperty("--tilt-x", "0deg");
@@ -770,7 +770,7 @@
     }
 
     document.addEventListener("pointermove", function (event) {
-      if (event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse" && !touching) return;
       var hit = event.target && event.target.closest ? event.target.closest(selector) : null;
       if (hit !== active) {
         if (active) rest(active);
@@ -781,6 +781,27 @@
       point = { x: event.clientX, y: event.clientY };
       if (!frame) frame = window.requestAnimationFrame(paint);
     }, { passive: true });
+
+    // 手机没有陀螺仪（或浏览器不给权限）时的兜底：按住卡片拖动，一样能歪、一样有反光
+    document.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse") return;
+      var hit = event.target && event.target.closest ? event.target.closest(selector) : null;
+      if (!hit) return;
+      if (active && active !== hit) rest(active);
+      active = hit;
+      touching = true;
+      active.classList.add("is-tilting");
+      point = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }, { passive: true });
+
+    function releaseTouch() {
+      if (!touching) return;
+      touching = false;
+      drop();
+    }
+    document.addEventListener("pointerup", releaseTouch, { passive: true });
+    document.addEventListener("pointercancel", releaseTouch, { passive: true });
 
     document.addEventListener("pointerleave", drop);
     window.addEventListener("blur", drop);

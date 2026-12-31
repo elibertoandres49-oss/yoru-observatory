@@ -9800,14 +9800,15 @@ html[data-theme="dark"] .desk-pet-art {
   box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.16), 2px 2px 0 var(--t-pink);
 }
 
-/* --- 手机：照片和卡跟着手机的倾角一起歪 --- */
+/* --- 手机：照片和卡跟着手机的倾角一起歪（按住拖动也能歪，陀螺仪和手指叠加） --- */
 @media (hover: none), (pointer: coarse) {
   .gallery-grid .photo-card,
   .gacha-open-stage .gacha-card,
   .gacha-ten .gacha-ten-card {
-    transform: perspective(1000px) rotateX(var(--gyro-x, 0deg)) rotateY(var(--gyro-y, 0deg));
-    transition: transform 0.24s linear, box-shadow 0.2s ease;
+    transform: perspective(1000px) rotateX(calc(var(--gyro-x, 0deg) + var(--tilt-x, 0deg))) rotateY(calc(var(--gyro-y, 0deg) + var(--tilt-y, 0deg)));
+    transition: transform 0.18s cubic-bezier(.22, .61, .36, 1), box-shadow 0.2s ease;
     will-change: transform;
+    -webkit-touch-callout: none;
   }
   .gallery-grid .photo-card::after,
   .gacha-open-stage .gacha-card::after {

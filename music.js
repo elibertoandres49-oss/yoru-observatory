@@ -18,6 +18,7 @@
   var KEY = "qish-music-v17";
   var HEALTH_KEY = "qish-music-health-v17";
   var CACHE_KEY = "qish-music-cache-v17";
+  var COVER_KEY = "qish-music-cover-v17";
   var MAX_QUEUE = 60;
   var SEARCH_TIMEOUT = 9000;
 
@@ -420,14 +421,67 @@
     });
   }
 
+  /* 封面单独一套：i-meto 搜出来的 pic 带签名能直接显示，
+     另外两家只给歌不给图，所以实在没有就用歌名歌手再向 i-meto 要一次。 */
+  function imtoPic(track) {
+    var keyword = [track.title, track.artist].filter(Boolean).join(" ").trim();
+    if (!keyword) return Promise.resolve("");
+    return withTimeout(IMT + "?server=netease&type=search&id=" + encodeURIComponent(keyword), 8000)
+      .then(function (raw) {
+        var list = normalize(raw, "imto");
+        for (var i = 0; i < list.length; i += 1) {
+          if (list[i].cover) return list[i].cover;
+        }
+        return "";
+      });
+  }
+
+  function gdPic(id) {
+    if (!id) return Promise.resolve("");
+    return withTimeout(GD + "?types=pic&source=netease&id=" + encodeURIComponent(id), 8000, false).then(grabUrl);
+  }
+
+  function saveCovers() {
+    try {
+      var keys = Object.keys(state.coverCache);
+      if (keys.length > 240) {
+        keys.slice(0, keys.length - 240).forEach(function (k) { delete state.coverCache[k]; });
+      }
+      window.localStorage.setItem(COVER_KEY, JSON.stringify(state.coverCache));
+    } catch (error) { /* 隐私模式 */ }
+  }
+
+  function loadCovers() {
+    try {
+      var raw = window.localStorage.getItem(COVER_KEY);
+      if (raw) {
+        var data = JSON.parse(raw);
+        if (data && typeof data === "object") state.coverCache = data;
+      }
+    } catch (error) { state.coverCache = {}; }
+  }
+
   function resolveCover(track) {
     if (track.cover) return Promise.resolve(track.cover);
     if (state.coverCache[track.key]) return Promise.resolve(state.coverCache[track.key]);
     var id = track.picId || track.id;
-    if (!id) return Promise.resolve("");
-    return meting(id, "pic").then(function (url) {
-      if (url) state.coverCache[track.key] = url;
-      return url;
+    var attempts = [
+      function () { return meting(id, "pic"); },
+      function () { return gdPic(id); },
+      function () { return imtoPic(track); }
+    ];
+    var chain = attempts.reduce(function (prev, fn) {
+      return prev.then(function (found) {
+        if (found) return found;
+        return fn().catch(function () { return ""; });
+      });
+    }, Promise.resolve(""));
+    return chain.then(function (url) {
+      if (url) {
+        state.coverCache[track.key] = url;
+        saveCovers();
+      }
+      return url || "";
     }).catch(function () { return ""; });
   }
 
@@ -675,8 +729,9 @@
         ? index === state.index
         : !!(current() && current().key === track.key);
       var playingThis = on && !audio.paused;
-      var cover = track.cover
-        ? '<img src="' + esc(track.cover) + '" alt="" loading="lazy" decoding="async">'
+      var thumb = track.cover || state.coverCache[track.key] || "";
+      var cover = thumb
+        ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">'
         : "♪";
       var actions = "";
       if (kind === "queue") {
@@ -722,6 +777,20 @@
   function paintRows() {
     paintResults();
     paintQueue();
+  }
+
+  /* 队列里没图的，慢慢补上，补到一张重画一次 */
+  function fillCovers() {
+    var pending = state.queue.filter(function (track) {
+      return !track.cover && !state.coverCache[track.key];
+    }).slice(0, 8);
+    pending.forEach(function (track) {
+      resolveCover(track).then(function (url) {
+        if (!url) return;
+        track.cover = url;
+        paintRows();
+      }).catch(function () { /* 没图就留音符 */ });
+    });
   }
 
   /* ---------------- 歌词 ---------------- */
@@ -1317,12 +1386,36 @@
     });
   }
 
+  /* 一打开就有封面可看：队列空的时候先无声预载一批歌，不自动放音 */
+  var WARM_TEXT = "ヨルシカ";
+  var warmed = false;
+  function warmUp() {
+    if (warmed || state.queue.length) return;
+    warmed = true;
+    var run = typeof imtoSearch === "function" ? imtoSearch(WARM_TEXT) : Promise.reject(new Error("no"));
+    run.catch(function () { return vkeysSearch(WARM_TEXT); })
+      .then(function (list) {
+        if (!list || !list.length || state.queue.length) return;
+        state.queue = list.slice(0, 24);
+        state.index = 0;
+        paintQueueCount();
+        paintQueue();
+        paintNow();
+        persist();
+        setSource("待播放 · 点一下播放", "idle");
+        if (!state.query && !state.results.length) setTab("queue");
+      })
+      .catch(function () { /* 接口全挂就算了，界面照旧 */ });
+  }
+
   function open() {
     stage.hidden = false;
     document.body.classList.add("modal-open");
     paintNow();
     paintResults();
     paintMine();
+    warmUp();
+    fillCovers();
     if (els.input) window.setTimeout(function () { els.input.focus({ preventScroll: true }); }, 120);
   }
 
@@ -1385,6 +1478,7 @@
 
   /* ---------------- 启动 ---------------- */
   restore();
+  loadCovers();
   buildWave();
   if (els.mode) {
     els.mode.textContent = MODE_TEXT[state.mode];

@@ -8741,13 +8741,26 @@ body.modal-open .music-dock { display: none; }
   .desk-pet { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 22px; }
 }
 
-/* 脚下那块：深色主题当「地上的光斑」，浅色主题当影子 */
+/* 脚下那块：立绘的白底和白描边已经清掉了，这里只补一层很淡的落影 */
 .desk-pet-shadow {
-  width: 72%;
-  height: 14px;
-  bottom: -2px;
-  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0) 74%);
+  width: 78%;
+  height: 20px;
+  bottom: -6px;
+  filter: blur(2px);
+  background: radial-gradient(ellipse at 50% 60%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.12) 46%, rgba(0, 0, 0, 0) 76%);
 }
 html[data-theme="dark"] .desk-pet-shadow {
-  background: radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.14) 44%, rgba(255, 255, 255, 0) 74%);
+  background: radial-gradient(ellipse at 50% 60%, rgba(186, 192, 232, 0.20) 0%, rgba(186, 192, 232, 0.08) 46%, rgba(186, 192, 232, 0) 76%);
+}
+/* 深色主题里给她一圈很淡的背光，别靠白色描边撑轮廓 */
+html[data-theme="dark"] .desk-pet-art {
+  filter: drop-shadow(0 0 2px rgba(216, 218, 248, 0.55)) drop-shadow(0 7px 8px rgba(0, 0, 0, 0.35));
+}
+
+/* ================= v17.7 · 封面与白边 ================= */
+/* 迷你条封面：放大一点，点开就有图，不平一个小黑块 */
+.music-cover { width: 42px; height: 42px; border-radius: 3px; }
+.music-dock[data-mode="mini"] .music-cover { border-width: 2px; }
+@media (max-width: 420px) {
+  .music-cover { width: 40px; height: 40px; }
 }

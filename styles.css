@@ -10405,3 +10405,53 @@ html.pager-on #main-content > [data-far] { visibility: hidden; }
   }
   .hero .hero-note { margin-left: 0; }
 }
+
+/* v17.18 · 切页不卡：每页各自一格绘制区，翻页只重画进出那两页 */
+html.pager-on #main-content > * {
+  contain: layout paint style;
+}
+
+/* v17.18 · 图鉴：先摆抽到的卡，筛选项挪到下面 */
+.gacha-binder-grid { margin-top: 8px; }
+.gacha-binder-grid + .gacha-binder-tools { margin-top: 18px; }
+.gacha-binder-tools + .gacha-binder-bar { margin-top: 12px; }
+
+/* v17.18 · 手机陀螺仪：首页那张大卡也跟着手机倾，光跟着角度走 */
+@media (hover: none), (pointer: coarse) {
+  .mascot-panel {
+    transform: perspective(1200px)
+      rotateX(calc(var(--gyro-x, 0deg) * 0.7))
+      rotateY(calc(var(--gyro-y, 0deg) * 0.7))
+      rotate(0.5deg);
+    transform-origin: 50% 62%;
+    transition: transform 0.16s cubic-bezier(.22, .61, .36, 1);
+    will-change: transform;
+  }
+  .mascot-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at calc(52% + var(--gyro-yn, 0) * 1.3%) calc(44% + var(--gyro-xn, 0) * 1.3%),
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0) 60%
+    );
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  html.gyro-live .mascot-stage::after { opacity: 0.55; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce), (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  .mascot-panel { transform: rotate(0.5deg); }
+  .mascot-stage::after { display: none; }
+}
+
+/* v17.18 · 切页卡顿真凶：整页 [data-reveal] 同时做入场过渡，一次几十个元素重绘。
+   进页时直接到位，不做过渡。 */
+html.pager-on #main-content > [data-page-active] [data-reveal] {
+  transition: none !important;
+}

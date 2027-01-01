@@ -825,17 +825,49 @@
       sy += (ty - sy) * 0.16;
       root.style.setProperty("--gyro-x", sx.toFixed(2) + "deg");
       root.style.setProperty("--gyro-y", sy.toFixed(2) + "deg");
+      // 无单位的版本，给渐变位置这类要算百分比的属性用
+      root.style.setProperty("--gyro-xn", sx.toFixed(3));
+      root.style.setProperty("--gyro-yn", sy.toFixed(3));
       if (Math.abs(tx - sx) > 0.04 || Math.abs(ty - sy) > 0.04) frame = window.requestAnimationFrame(paint);
+    }
+    /* 用户怎么拿手机就是零位：前 6 个事件取平均当基准，
+       换成横屏时 beta/gamma 会互换，先按屏幕方向换算成「前后仰 / 左右歪」 */
+    var cal = { pitch: null, roll: null, n: 0 };
+    function screenAngle() {
+      var angle = 0;
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number") {
+        angle = window.screen.orientation.angle;
+      } else if (typeof window.orientation === "number") {
+        angle = window.orientation;
+      }
+      angle = ((Math.round(angle) % 360) + 360) % 360;
+      return angle === 90 || angle === 180 || angle === 270 ? angle : 0;
     }
     function onOrient(event) {
       if (event.beta == null && event.gamma == null) return;
-      seen = true;
-      root.classList.add("gyro-live");
-      var beta = Number(event.beta) || 0;
-      var gamma = Number(event.gamma) || 0;
-      // 竖着拿手机时 beta 大约 45–70，减掉基准再映射成倾斜角
-      ty = Math.max(-15, Math.min(15, (gamma / 32) * 15));
-      tx = Math.max(-11, Math.min(11, (-(beta - 52) / 28) * 11));
+      var beta = Number(event.beta);
+      var gamma = Number(event.gamma);
+      if (!isFinite(beta) && !isFinite(gamma)) return;
+      beta = isFinite(beta) ? beta : 0;
+      gamma = isFinite(gamma) ? gamma : 0;
+      // 有些机器只会一直报 0/0，当作没有传感器，别加 gyro-live
+      if (beta === 0 && gamma === 0) return;
+      if (!seen) { seen = true; root.classList.add("gyro-live"); }
+      var angle = screenAngle();
+      var pitch = beta;
+      var roll = gamma;
+      if (angle === 90) { pitch = gamma; roll = -beta; }
+      else if (angle === 180) { pitch = -beta; roll = -gamma; }
+      else if (angle === 270) { pitch = -gamma; roll = beta; }
+      if (cal.n < 6 || cal.pitch === null) {
+        cal.pitch = cal.pitch === null ? pitch : cal.pitch * 0.7 + pitch * 0.3;
+        cal.roll = cal.roll === null ? roll : cal.roll * 0.7 + roll * 0.3;
+        cal.n += 1;
+      }
+      var dp = pitch - (cal.pitch || 0);
+      var dr = roll - (cal.roll || 0);
+      ty = Math.max(-17, Math.min(17, (dr / 22) * 17));
+      tx = Math.max(-13, Math.min(13, (-dp / 20) * 13));
       if (!frame) frame = window.requestAnimationFrame(paint);
     }
     function attach() {
@@ -850,6 +882,9 @@
     // iOS 13+ 还要用户点一下才给权限，授权后事件自然接上
     if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === "function") {
       var ask = function () {
+        cal.pitch = null;
+        cal.roll = null;
+        cal.n = 0;
         var result;
         try { result = window.DeviceOrientationEvent.requestPermission(); } catch (error) { return; }
         if (result && typeof result.then === "function") result.catch(function () {});

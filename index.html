@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-color-meta">
   <meta name="color-scheme" content="dark light">
-  <meta name="site-version" content="qish-nest-v17.17">
+  <meta name="site-version" content="qish-nest-v17.18">
   <meta name="description" content="QISH 的个人博客：漫画墙、漫画、番剧、图片、音游、抽卡、留言、聊天。">
   <title>QISHの窝</title>
   <meta property="og:type" content="website">
@@ -142,7 +142,7 @@
           <div class="hero-status" aria-label="站点状态">
             <span class="status-live"><i aria-hidden="true"></i>在放歌</span>
             <span class="status-sep" aria-hidden="true"></span>
-            <span class="status-ver">v17.17</span>
+            <span class="status-ver">v17.18</span>
             <span class="status-sep" aria-hidden="true"></span>
             <span class="status-hint">左右翻页</span>
           </div>
@@ -737,6 +737,12 @@
               </div>
               <p class="gacha-collection-count" id="gacha-binder-count" role="status" aria-live="polite">已收集 0 / 41899</p>
             </div>
+            <div class="gacha-binder-grid" id="gacha-binder-grid"></div>
+            <p class="gacha-empty" id="gacha-binder-empty" hidden>还没有卡，先去开包。</p>
+            <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>多看一些</button>
+            <div class="gacha-set-list" id="gacha-set-list" hidden></div>
+            <button class="btn btn-outline gacha-more" id="gacha-set-more" type="button" hidden>多看一些</button>
+            <div class="gacha-set-done" id="gacha-set-done" role="status" aria-live="polite"></div>
             <div class="gacha-binder-tools">
               <label class="gacha-search" for="gacha-search">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.9"/><path d="m15.6 15.6 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -761,14 +767,7 @@
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="R" aria-pressed="false">R <i id="gacha-rarity-R">0</i></button>
               <button class="rhythm-filter-btn" type="button" data-gacha-rarity="N" aria-pressed="false">N <i id="gacha-rarity-N">0</i></button>
             </div>
-            <div class="gacha-binder-grid" id="gacha-binder-grid"></div>
-            <p class="gacha-empty" id="gacha-binder-empty" hidden>还没有卡，先去开包。</p>
-            <button class="btn btn-outline gacha-more" id="gacha-binder-more" type="button" hidden>多看一些</button>
-            <div class="gacha-set-list" id="gacha-set-list" hidden></div>
-            <button class="btn btn-outline gacha-more" id="gacha-set-more" type="button" hidden>多看一些</button>
-            <div class="gacha-set-done" id="gacha-set-done" role="status" aria-live="polite"></div>
           </div>
-
           <div class="gacha-pane" id="gacha-pane-favorites" role="tabpanel" aria-labelledby="gacha-tab-favorites" hidden>
             <div class="gacha-collection-head">
               <div>

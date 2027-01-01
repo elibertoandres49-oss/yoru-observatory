@@ -902,17 +902,33 @@
     if (!wrap || !data) return;
     buildSetIndex();
     wrap.replaceChildren();
-    var shown = SETS.slice(0, setLimit);
+    /* 只列收着的作品：一张都没收到的套不占地方 */
+    SETS.forEach(function (set) { set.owned = setOwned(set); });
+    var pool = SETS.filter(function (set) { return set.owned > 0; });
+    var query = String(binderQuery || "").trim().toLowerCase();
+    if (query) {
+      pool = pool.filter(function (set) {
+        return String(set.title).toLowerCase().indexOf(query) >= 0 ||
+          String(set.media || "").toLowerCase().indexOf(query) >= 0;
+      });
+    }
+    if (binderOnlyNew) pool = pool.filter(function (set) { return set.owned < set.total; });
+    if (!pool.length) {
+      wrap.appendChild(node("p", "gacha-empty",
+        query ? "没搜到这个作品。" : (binderOnlyNew ? "都集齐了，厉害。" : "还没收着卡的作品，先去开一包。")));
+    }
+    var shown = pool.slice(0, setLimit);
     shown.forEach(function (set) { wrap.appendChild(createSetBlock(set)); });
     var doneCount = 0;
     SETS.forEach(function (set) { if (set.owned >= set.total) doneCount += 1; });
     if (els.setMore) {
-      var remain = SETS.length - shown.length;
+      var remain = pool.length - shown.length;
       els.setMore.hidden = remain <= 0;
       els.setMore.textContent = remain > 0 ? "多看一些（还有 " + number(remain) + " 套）" : "";
     }
     if (els.binderCount) {
-      els.binderCount.textContent = "按作品收 · 集齐 " + doneCount + " / " + number(SETS.length) + " 套 · 卡 " + number(save.order.length) + " / " + number(total);
+      els.binderCount.textContent = (query ? "找到 " + number(pool.length) + " 套" : "收着 " + number(pool.length) + " 套") +
+        " · 集齐 " + number(doneCount) + " 套 · 卡 " + number(save.order.length) + " / " + number(total);
     }
   }
 
@@ -1215,7 +1231,11 @@
 
   function renderBinder() {
     if (!data) return;
-    if (els.binderTools) els.binderTools.hidden = binderView === "sets";
+    /* 两栏都留着筛选：搜索只管这一栏（单张搜卡、按作品搜作品名） */
+    if (els.binderTools) els.binderTools.hidden = false;
+    if (els.sortBtn) els.sortBtn.hidden = binderView === "sets";
+    /* 按作品收只列收着的作品，「只看未收」在这里没意义，收起来 */
+    if (els.unownedBtn) els.unownedBtn.hidden = binderView === "sets";
     if (binderView === "sets") {
       if (els.binderGrid) els.binderGrid.hidden = true;
       if (els.binderEmpty) els.binderEmpty.hidden = true;

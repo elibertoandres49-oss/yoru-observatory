@@ -158,7 +158,11 @@
       els.radioList.appendChild(li);
     });
     if (!shown) els.radioList.appendChild(node("p", "rhythm-radio-empty", "电台还没接上，稍后再来。"));
-    if (els.radioPlayall) els.radioPlayall.disabled = !shown;
+    if (els.radioPlayall) {
+      els.radioPlayall.disabled = !shown;
+      /* 没有曲子就别留一个点不动的按钮 */
+      els.radioPlayall.hidden = !shown;
+    }
   }
 
   function radioTitle(index) {

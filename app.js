@@ -736,7 +736,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var TILT_X = 12;
     var TILT_Y = 16;
-    var selector = ".gacha-card, .gacha-mini, .gacha-ten-card, .photo-card";
+    var selector = ".gacha-card, .gacha-ten-card, .photo-card";
     var active = null;
     var frame = 0;
     var point = null;
@@ -1866,20 +1866,32 @@
     var w = Math.max(1, heroStage.clientWidth);
     var h = Math.max(1, heroStage.clientHeight);
     state.app.renderer.resize(w, h);
-    var topPad = w < 460 ? 24 : 12;
-    var bottomPad = 8;
-    var sidePad = 10;
-    var s = Math.min((h - topPad - bottomPad) / state.baseH, (w - sidePad * 2) / state.baseW);
-    // 角色在框里再放大一点：只放大立绘，舞台尺寸不动
-    s *= 1.09;
-    // 放大了也别把头顶切掉：高度封顶，脚仍贴着框底
-    var capH = (h - 4) / state.baseH;
-    if (s > capH) s = capH;
+    // 宽幅（16:9 分镜框）：做半身特写，脚出框，人不会缩成一个点
+    var wide = w / h >= 1.35;
+    var s;
+    var y;
+    if (wide) {
+      s = (h * 1.38) / state.baseH;
+      var maxByW = (w - 28) / state.baseW;
+      if (s > maxByW) s = maxByW;
+      y = 13;
+    } else {
+      var topPad = w < 460 ? 24 : 12;
+      var bottomPad = 8;
+      var sidePad = 10;
+      s = Math.min((h - topPad - bottomPad) / state.baseH, (w - sidePad * 2) / state.baseW);
+      // 角色在框里再放大一点：只放大立绘，舞台尺寸不动
+      s *= 1.09;
+      // 放大了也别把头顶切掉：高度封顶，脚仍贴着框底
+      var capH = (h - 4) / state.baseH;
+      if (s > capH) s = capH;
+      y = h - state.baseH * s + 4;
+    }
     s = Math.max(s, 0.01);
     state.fitScale = s;
     state.model.scale.set(s);
     state.model.x = (w - state.baseW * s) / 2;
-    state.model.y = h - state.baseH * s + 4;
+    state.model.y = y;
   }
 
   var pendingPointer = null;
